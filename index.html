@@ -3204,21 +3204,27 @@
 
   .btn-yellow, .btn-gold {
     --btn-bg: #F2B93B; --btn-lip: #BA7F14; --btn-border: #26211D; --btn-text: #26211D;
+    color: #26211D;
   }
   .btn-green {
     --btn-bg: #4C9B55; --btn-lip: #2F6E37; --btn-border: #26211D; --btn-text: #FAF6ED;
+    color: #FAF6ED;
   }
   .btn-blue {
     --btn-bg: #3D7FBF; --btn-lip: #265685; --btn-border: #26211D; --btn-text: #FAF6ED;
+    color: #FAF6ED;
   }
   .btn-purple, .btn-mythic {
     --btn-bg: #6F4AA3; --btn-lip: #492C73; --btn-border: #26211D; --btn-text: #FAF6ED;
+    color: #FAF6ED;
   }
   .btn-red {
     --btn-bg: #D64C4C; --btn-lip: #9B2E2E; --btn-border: #26211D; --btn-text: #FAF6ED;
+    color: #FAF6ED;
   }
   .btn-cream, .btn-sand, .btn-gray, .btn-quiet {
     --btn-bg: #F4EDE0; --btn-lip: #C9BBA2; --btn-border: #2A241E; --btn-text: #26211D;
+    color: #26211D;
   }
   .btn-hero-cta {
     box-shadow: 0 4px 0 #BA7F14, 0 8px 18px rgba(38, 33, 29, 0.16);
@@ -3744,12 +3750,53 @@
     box-shadow: 0 3px 0 #CFC1A7;
     color: var(--text-ink);
   }
-  .chest-card.rarity-MYTHIC {
+  .chest-card.rarity-MYTHIC,
+  .chest-card.chest-tier-sgrade {
     background-color: #342449;
     background-image: var(--paper-grain);
     border: 2px solid #C99D4E;
     box-shadow: 0 3px 0 #1F142E;
     color: #F7F0FF;
+  }
+  .chest-card.chest-tier-sgrade .txt-hud { color: #F2C96B; }
+  .chest-card.chest-tier-sgrade .txt-body { color: #E2D1F9; }
+  .chest-card.chest-tier-edf {
+    background-color: #EAF2FA;
+    background-image: var(--paper-grain);
+    border: 1.8px solid var(--ink);
+    box-shadow: 0 3px 0 #B6C9DC;
+  }
+  .chest-ico-pad, .deal-ico-pad {
+    border: 1.5px solid var(--ink);
+    box-shadow: none;
+  }
+  .chest-tier-sgrade .chest-ico-pad {
+    background: #241736;
+    border-color: #C99D4E;
+    box-shadow: none;
+  }
+  .trophy-career-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .trophy-career-cell {
+    background: #F3ECDD;
+    border: 1.2px solid #DDD1BC;
+    border-radius: 10px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .trophy-goal-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 10px;
+    background: #F3ECDD;
+    border: 1.2px solid #DDD1BC;
+    border-radius: 10px;
   }
   .deal-ribbon { border: 1.2px solid var(--ink); font-size: 9.5px; padding: 1.5px 7px; background: #D64C4C; color: #FAF6ED; }
   .deal-ribbon.is-done { background: #4C9B55; color: #FAF6ED; }
@@ -3907,6 +3954,50 @@
   .game-toast.tone-warn { background-color: #FBEAEA; border-color: #A12F2F; box-shadow: 0 3px 0 #D8A4A4; }
   .game-toast.tone-good { background-color: #E8F5E8; border-color: #32703A; box-shadow: 0 3px 0 #A5CFA8; }
 
+  /* Unified Paper-Craft Chest Opening Modal, Battle Pass & Reward Celebration Toasts */
+  .chest-modal-box {
+    background-color: #342449;
+    background-image: var(--paper-grain);
+    border: 2px solid #C99D4E;
+    color: #F7F0FF;
+    box-shadow: 0 5px 0 #1F142E, 0 18px 40px rgba(20, 12, 32, 0.42);
+  }
+  .chest-modal-box .modal-title {
+    background: transparent;
+    border-bottom: 1.5px solid rgba(201, 157, 78, 0.35);
+    color: #F2C96B;
+    box-shadow: none;
+  }
+  .chest-spotlight {
+    border: 1.8px solid #C99D4E;
+    background: #241736;
+  }
+  .chest-tap-pip { border: 1.5px solid #C99D4E; background: #241736; }
+  .chest-tap-pip.active { background: #F2B93B; }
+  .bp-hero-banner {
+    background-color: #342449;
+    background-image: var(--paper-grain);
+    border: 2px solid #C99D4E;
+    border-radius: 14px;
+    box-shadow: 0 3px 0 #1F142E;
+  }
+  .bp-cell, .bp-ico-box { border: 1.5px solid var(--ink); box-shadow: none; }
+  .reward-fx-toast {
+    background-color: #FAF6ED;
+    background-image: var(--paper-grain);
+    border: 1.8px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 0 3px 0 #CBBBA0, 0 10px 24px rgba(38, 33, 29, 0.18);
+  }
+  .reward-fx-pill {
+    background-color: #EFE6D5;
+    border: 1.5px solid var(--ink);
+    box-shadow: none;
+  }
+  .notice-ico-ring { border: 1.5px solid var(--ink); box-shadow: none; }
+  .modal-box.rarity-MYTHIC .txt-hero,
+  .modal-box.rarity-MYTHIC .txt-action { color: #F7F0FF; text-shadow: none; }
+
   /* =========================================================
      MATTE PAPER-CRAFT IN-GAME BATTLE HUD (Clean Single-Row Stationery Console)
      ========================================================= */
@@ -4023,43 +4114,164 @@
     border: 1.5px solid var(--ink);
     box-shadow: 0 2px 0 #CBBBA0;
   }
-  .hud-cond-row { justify-content: center; min-height: 0; padding: 0; }
-  .hud-gauges-right { justify-content: center; }
+  .hud-cond-row {
+    display: flex;
+    justify-content: center;
+    min-height: 0;
+    padding: 0;
+  }
+  .hud-cond-row:not(:has(.active)) { display: none; }
+  .hud-gauges-right { justify-content: center; gap: 5px; }
   .hud-combo-pill, .hud-fury-pill, .hud-zone-pill {
-    height: 24px;
+    height: 22px;
+    padding: 0 9px;
     border: 1.5px solid var(--ink);
-    box-shadow: 0 2px 0 rgba(38, 33, 29, 0.25);
+    box-shadow: 0 2px 0 rgba(38, 33, 29, 0.20);
     -webkit-text-stroke: 0;
     text-shadow: none;
-    font-size: 11px;
+    font-size: 10.5px;
+    font-weight: 800;
   }
-  .hud-combo-pill { background: #FAF6ED; color: var(--text-ink); }
-  .hud-combo-pill.is-fever { background: #F2B93B; color: #26211D; border-color: var(--ink); }
-  .hud-fury-pill { background: #DF6B2C; color: #FAF6ED; }
-  .hud-zone-pill { background: #D64C4C; color: #FAF6ED; }
-  .void-gauge-wrap, .giant-gauge-wrap { border: 1.5px solid var(--ink); box-shadow: 0 2px 0 rgba(38, 33, 29, 0.24); }
+  .hud-combo-pill { background-color: #FAF6ED; background-image: var(--paper-grain); color: var(--text-ink); }
+  .hud-combo-pill.is-fever { background-color: #F2B93B; color: #26211D; border-color: var(--ink); }
+  .hud-fury-pill { background-color: #DF6B2C; color: #FAF6ED; }
+  .hud-zone-pill { background-color: #D64C4C; color: #FAF6ED; }
+  .void-gauge-wrap, .giant-gauge-wrap { border: 1.5px solid var(--ink); box-shadow: 0 2px 0 rgba(38, 33, 29, 0.22); }
+
+  /* Unified In-Flow Event & Boss Banners (Mathematically IMPOSSIBLE to overlap!) */
   .wave-event-banner {
+    position: relative;
+    top: auto; left: auto; transform: none;
+    align-self: center;
+    padding: 5px 12px 5px 8px;
     background-color: #FCF0D0;
     background-image: var(--paper-grain);
     border: 1.8px solid var(--ink);
-    box-shadow: 0 3px 0 rgba(38, 33, 29, 0.25);
+    border-radius: 11px;
+    box-shadow: 0 2.5px 0 rgba(38, 33, 29, 0.22);
     color: var(--text-ink);
+    font-size: 12px;
   }
-  .boss-hp-outer { border: 2px solid var(--ink); background: #342429; box-shadow: 0 3px 0 rgba(38, 33, 29, 0.28); }
-  .boss-hp-inner { background: #D64C4C; box-shadow: none; }
-  .boss-skull-badge { border: 1.8px solid var(--ink); background: #FAF6ED; box-shadow: 0 2px 0 rgba(38, 33, 29, 0.25); }
   .boss-warning-banner {
-    background: #D64C4C;
-    border: 2px solid var(--ink);
+    position: relative;
+    top: auto; left: auto; transform: none;
+    align-self: center;
+    padding: 6px 14px 6px 9px;
+    background-color: #C94444;
+    background-image: var(--paper-grain);
+    border: 1.8px solid var(--ink);
+    border-radius: 11px;
     color: #FAF6ED;
+    font-size: 13px;
     box-shadow: 0 3px 0 #7E2020;
+    animation: bossWarnBeat 0.55s ease-in-out infinite alternate;
   }
+  @keyframes bossWarnBeat { from { transform: scale(0.98); } to { transform: scale(1.02); } }
+
+  .boss-cutin-banner {
+    position: relative;
+    top: auto; left: auto; transform: none;
+    align-self: center;
+    width: min(360px, 100%);
+    padding: 8px 14px 8px 10px;
+    background-color: #342449;
+    background-image: var(--paper-grain);
+    border: 2px solid #C99D4E;
+    border-radius: 14px;
+    box-shadow: 0 4px 0 #1F142E, 0 10px 22px rgba(31, 20, 46, 0.28);
+    color: #FAF6ED;
+    gap: 11px;
+  }
+  .boss-cutin-banner.active { display: inline-flex; animation: bossBarDrop 0.26s ease-out; }
+  .boss-cutin-banner #bossCutinCanvas {
+    border-radius: 10px !important;
+    border: 1.5px solid #C99D4E !important;
+    background: #231636 !important;
+  }
+  .boss-cutin-eyebrow {
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #E8C984;
+    line-height: 1.1;
+  }
+  .boss-cutin-banner #bossCutinName {
+    color: #FAF6ED !important;
+    -webkit-text-stroke: 0 !important;
+    text-shadow: none !important;
+    font-size: 17px !important;
+    line-height: 1.2;
+    margin-top: 2px;
+  }
+
+  /* Self-Contained Cotton-Paper Boss Health Plate (Zero Naked Floating Text!) */
+  .boss-hp-wrap {
+    width: 100%;
+    margin: 0;
+    padding: 6px 10px 7px;
+    background-color: #FAF6ED;
+    background-image: var(--paper-grain);
+    border: 1.8px solid var(--ink);
+    border-radius: 12px;
+    box-shadow: 0 3px 0 rgba(38, 33, 29, 0.22);
+    display: none;
+  }
+  .boss-hp-wrap.active { display: flex; flex-direction: column; gap: 5px; animation: bossBarDrop 0.24s ease-out; }
+  .boss-plate-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .boss-plate-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+  }
+  .boss-name-lbl {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 900;
+    color: var(--text-ink) !important;
+    -webkit-text-stroke: 0 !important;
+    text-shadow: none !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .boss-hp-pct-lbl {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 900;
+    color: #A12F2F;
+    flex-shrink: 0;
+  }
+  .boss-bar-row { padding-left: 0; }
+  .boss-hp-outer {
+    height: 11px;
+    border: 1.5px solid var(--ink);
+    border-radius: var(--r-pill);
+    background: #362825;
+    box-shadow: none;
+  }
+  .boss-hp-outer::after {
+    width: 1.5px;
+    background: rgba(250, 246, 237, 0.55);
+  }
+  .boss-hp-trail { background: #F2B93B; }
+  .boss-hp-inner { background: #D64C4C; box-shadow: none; }
+
   .tut-banner {
+    padding: 6px 12px 6px 8px;
     background-color: #FAF6ED;
     background-image: var(--paper-grain);
     border: 1.5px solid var(--ink);
+    border-radius: 11px;
     color: var(--text-ink);
-    box-shadow: 0 2.5px 0 rgba(38, 33, 29, 0.22);
+    font-size: 11.5px;
+    box-shadow: 0 2.5px 0 rgba(38, 33, 29, 0.20);
   }
 
   /* Tactile Paper Tile Skill Slots (Bottom-Left) */
@@ -4331,6 +4543,7 @@
         <div id="chalPaneTrophy">
           <div class="section-hdr txt-action"><span class="section-hdr-title"><span class="ico" data-ico="trophy" data-size="18"></span><span>트로피 진척도</span></span></div>
           <div id="trophyRoadList" class="trophy-track"></div>
+          <div id="trophyCareerMount" style="display:flex;flex-direction:column;gap:8px;margin-top:8px;"></div>
         </div>
         <div id="chalPaneQuest" style="display:none;">
           <div class="section-hdr txt-action"><span class="section-hdr-title"><span class="ico" data-ico="star" data-size="18"></span><span>일일 특공 퀘스트</span></span></div>
@@ -4446,6 +4659,40 @@
       </div>
     </div>
 
+    <div id="bossHpWrap" class="boss-hp-wrap">
+      <div class="boss-plate-head">
+        <div class="boss-plate-title">
+          <span class="ico" data-ico="skull" data-size="15"></span>
+          <span id="bossHpName" class="boss-name-lbl txt-action">보스</span>
+        </div>
+        <span id="bossHpPct" class="boss-hp-pct-lbl num-tabular">100%</span>
+      </div>
+      <div class="boss-bar-row">
+        <div class="boss-hp-outer">
+          <div id="bossHpTrail" class="boss-hp-trail"></div>
+          <div id="bossHpFill" class="boss-hp-inner"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="bossCutinBanner" class="boss-cutin-banner">
+      <canvas id="bossCutinCanvas" width="44" height="44" style="flex-shrink:0;"></canvas>
+      <div style="min-width:0;text-align:left;">
+        <div class="boss-cutin-eyebrow">WARNING · BOSS</div>
+        <div id="bossCutinName" class="txt-action">보스</div>
+      </div>
+    </div>
+
+    <div id="bossWarningBanner" class="boss-warning-banner txt-action">
+      <span class="ico" data-ico="warning" data-size="14"></span>
+      <span id="bossWarningText" style="color:#FAF6ED;">보스 출현 임박!</span>
+    </div>
+
+    <div id="waveEventBanner" class="wave-event-banner txt-action">
+      <span class="ico" data-ico="swords" data-size="13"></span>
+      <span id="waveEventText">포위 군단 출현!</span>
+    </div>
+
     <div class="hud-cond-row">
       <div class="hud-gauges-right">
         <div id="hudZoneWarn" class="hud-zone-pill txt-hud">
@@ -4470,41 +4717,11 @@
         </div>
       </div>
     </div>
-
-    <div id="waveEventBanner" class="wave-event-banner txt-action">
-      <span class="notice-ico-ring"><span class="ico" data-ico="swords" data-size="13"></span></span>
-      <span id="waveEventText">포위 군단 출현!</span>
-    </div>
-
-    <div id="bossHpWrap" class="boss-hp-wrap">
-      <div id="bossHpName" class="boss-name-lbl txt-hero">보스</div>
-      <div class="boss-bar-row">
-        <span class="boss-skull-badge ico" data-ico="skull" data-size="18"></span>
-        <div class="boss-hp-outer">
-          <div id="bossHpTrail" class="boss-hp-trail"></div>
-          <div id="bossHpFill" class="boss-hp-inner"></div>
-          <div id="bossHpPct" class="boss-hp-pct txt-hud-stroke">100%</div>
-        </div>
-      </div>
-    </div>
   </div>
 
   <div class="hud-bottom-loadout">
     <div id="hudWeaponSlots" class="slot-strip"></div>
     <div id="hudPassiveSlots" class="slot-strip"></div>
-  </div>
-
-  <div id="bossWarningBanner" class="boss-warning-banner txt-action">
-    <span class="notice-ico-ring is-red"><span class="ico" data-ico="warning" data-size="14"></span></span>
-    <span id="bossWarningText" style="color:#FFFDF5;">보스 출현 임박!</span>
-  </div>
-
-  <div id="bossCutinBanner" class="boss-cutin-banner">
-    <canvas id="bossCutinCanvas" width="44" height="44" style="border-radius:var(--r-slot);border:2px solid var(--ink);background:#341E4E;flex-shrink:0;"></canvas>
-    <div>
-      <div class="txt-hud" style="font-size:10.5px;color:#FFD447;">WARNING · BOSS</div>
-      <div id="bossCutinName" class="txt-hero" style="font-size:18px;">보스</div>
-    </div>
   </div>
 
   <div id="tutBanner" class="tut-banner txt-hud">
@@ -4723,7 +4940,7 @@
       </div>
       <button id="openGuideBtn" class="tactile-md btn-blue toggle-switch">보기</button>
     </div>
-    <div id="sandboxSettingRow" class="setting-row" style="background:#DFBAFF;">
+    <div id="sandboxSettingRow" class="setting-row" style="background:#EFE9F8;border-color:#C5B3DE;">
       <div>
         <div class="txt-hud" style="display:inline-flex;align-items:center;gap:6px;"><span class="ico" data-ico="flask" data-size="16"></span><span>샌드박스 체험 모드</span></div>
         <div class="txt-body" style="font-size:11px;color:#4A423A;">전체 15종 오리 즉시 해금 (해제 시 원본 세이브 복구)</div>
@@ -4858,7 +5075,7 @@
       <div class="result-cell"><div class="txt-body" style="font-size:11px;">생존 시간</div><div id="resTime" class="txt-hud" style="font-size:19px;">00:00</div></div>
       <div class="result-cell"><div class="txt-body" style="font-size:11px;">처치 수</div><div id="resKills" class="txt-hud" style="font-size:19px;">0</div></div>
       <div class="result-cell"><div class="txt-body" style="font-size:11px;">획득 옥수수 / 보석</div><div id="resCoins" class="txt-hud" style="font-size:17px;color:#B87810;">+0</div></div>
-      <div class="result-cell"><div class="txt-body" style="font-size:11px;">트로피 / 계정 XP</div><div id="resTrophies" class="txt-hud" style="font-size:17px;color:#4EA32D;">+0</div></div>
+      <div class="result-cell"><div class="txt-body" style="font-size:11px;">트로피 / 계정 XP</div><div id="resTrophies" class="txt-hud" style="font-size:17px;color:#35783C;">+0</div></div>
     </div>
     <div id="resDpsMount" class="dps-list"></div>
     <div id="resUnlockBanner" class="result-tag-row"></div>
@@ -14179,6 +14396,50 @@ const AppController = {
       trInner.appendChild(node);
     });
 
+    const careerMount = this.$('trophyCareerMount');
+    if (careerMount) {
+      const nextChap = CHAPTERS.find(c => s.trophies < c.unlockTrophies);
+      const chapGoalHtml = nextChap
+        ? `<div class="trophy-goal-row">
+            <div class="txt-hud num-tabular" style="font-size:12px;display:flex;justify-content:space-between;align-items:center;">
+              <span>다음 챕터 · ${nextChap.name}</span>
+              <span style="color:#2F6CA3;">${s.trophies} / ${nextChap.unlockTrophies}</span>
+            </div>
+            <div class="quest-bar"><div class="quest-bar-fill" style="width:${Math.min(100, (s.trophies / Math.max(1, nextChap.unlockTrophies)) * 100)}%;background:#3D7FBF;"></div></div>
+           </div>`
+        : `<div class="trophy-goal-row">
+            <div class="txt-hud" style="font-size:12px;color:#35783C;">모든 챕터 해금 완료! (8/8)</div>
+           </div>`;
+      const mythUnlocked = s.unlockedDucks.includes('purple');
+      const mythGoalHtml = mythUnlocked
+        ? `<div class="trophy-goal-row">
+            <div class="txt-hud" style="font-size:12px;color:#6F4AA3;">신화 보라색 오리 해금 완료!</div>
+           </div>`
+        : `<div class="trophy-goal-row">
+            <div class="txt-hud num-tabular" style="font-size:12px;display:flex;justify-content:space-between;align-items:center;">
+              <span>신화 해금 · 보라색 오리</span>
+              <span style="color:#6F4AA3;">${Math.min(300, s.trophies)} / 300</span>
+            </div>
+            <div class="quest-bar"><div class="quest-bar-fill" style="width:${Math.min(100, (s.trophies / 300) * 100)}%;background:#7851AE;"></div></div>
+           </div>`;
+      const bestSurv = Math.max(0, ...Object.values(s.bestTimes || {}));
+      careerMount.innerHTML = `
+        <div class="tactile-card" style="padding:10px 11px;display:flex;flex-direction:column;gap:7px;">
+          <div class="txt-action" style="font-size:13.5px;display:inline-flex;align-items:center;gap:5px;">${svgIcon('star', 15)}<span>다음 트로피 목표</span></div>
+          ${chapGoalHtml}
+          ${mythGoalHtml}
+        </div>
+        <div class="tactile-card" style="padding:10px 11px;display:flex;flex-direction:column;gap:7px;">
+          <div class="txt-action" style="font-size:13.5px;display:inline-flex;align-items:center;gap:5px;">${svgIcon('crown', 15)}<span>특공대 누적 전적</span></div>
+          <div class="trophy-career-grid">
+            <div class="trophy-career-cell"><span class="txt-body" style="font-size:10.5px;">총 출격 횟수</span><span class="txt-hud num-tabular" style="font-size:15px;">${(s.stats.runsPlayed || 0).toLocaleString()}회</span></div>
+            <div class="trophy-career-cell"><span class="txt-body" style="font-size:10.5px;">최장 생존</span><span class="txt-hud num-tabular" style="font-size:15px;">${this.fmtTime(bestSurv)}</span></div>
+            <div class="trophy-career-cell"><span class="txt-body" style="font-size:10.5px;">보스 격파</span><span class="txt-hud num-tabular" style="font-size:15px;">${(s.stats.bossesKilled || 0).toLocaleString()}회</span></div>
+            <div class="trophy-career-cell"><span class="txt-body" style="font-size:10.5px;">최고 콤보</span><span class="txt-hud num-tabular" style="font-size:15px;">${(s.maxComboEver || 0).toLocaleString()}</span></div>
+          </div>
+        </div>`;
+    }
+
     const qList = this.$('dailyQuestList');
     qList.innerHTML = '';
     const bestTimeAny = Math.max(0, ...Object.values(s.bestTimes || {}));
@@ -15065,10 +15326,14 @@ const AppController = {
       comboPill.classList.toggle('is-fever', ge.combo >= 30);
       this.$('hudComboText').textContent = ge.combo >= 30 ? `${ge.combo} FEVER!` : `${ge.combo} COMBO`;
     }
+    // Exclusive Single-Slot Event Banner Priority (bossCutin > bossWarning > waveEvent) — ZERO overlapping banners!
+    const cutinActive = ge.bossCutinTimer > 0 && !!ge.currentBoss;
+    const warnSoon = !cutinActive && !ge.currentBoss && !!(nextBoss && nextBoss - ge.time <= 4 && nextBoss > ge.time);
     const waveBanner = this.$('waveEventBanner');
     if (waveBanner) {
-      waveBanner.classList.toggle('active', ge.waveBannerTimer > 0);
-      if (ge.waveBannerTimer > 0) this.$('waveEventText').textContent = ge.waveBannerText;
+      const showWave = !cutinActive && !warnSoon && ge.waveBannerTimer > 0;
+      waveBanner.classList.toggle('active', showWave);
+      if (showWave) this.$('waveEventText').textContent = ge.waveBannerText;
     }
 
     // Void & Giant Gauges
@@ -15088,17 +15353,16 @@ const AppController = {
       this.$('hudGiantText').textContent = p.giantTimer > 0 ? `GIANT ${p.giantTimer.toFixed(1)}s` : `GIANT ${Math.floor(p.giantGauge)}%`;
     }
 
-    // Boss HP & Warning
+    // Boss HP Plate (hidden during 1.7s entrance cut-in so boss name NEVER duplicates!) & Cut-in / Warning
     const bossWarn = this.$('bossWarningBanner');
     if (bossWarn) {
-      const warnSoon = !ge.currentBoss && !!(nextBoss && nextBoss - ge.time <= 4 && nextBoss > ge.time);
       bossWarn.classList.toggle('active', warnSoon);
       if (warnSoon && this.$('bossWarningText')) {
         this.$('bossWarningText').textContent = `보스 출현 임박! ${Math.ceil(nextBoss - ge.time)}초`;
       }
     }
     const bossWrap = this.$('bossHpWrap');
-    bossWrap.classList.toggle('active', !!ge.currentBoss);
+    bossWrap.classList.toggle('active', !!ge.currentBoss && !cutinActive);
     if (ge.currentBoss) {
       const bossPct = Math.max(0, Math.min(100, (ge.currentBoss.hp / ge.currentBoss.maxHp) * 100));
       this.$('bossHpName').textContent = ge.currentBoss.name;
@@ -15108,8 +15372,8 @@ const AppController = {
     }
     const cutin = this.$('bossCutinBanner');
     if (cutin) {
-      cutin.classList.toggle('active', ge.bossCutinTimer > 0);
-      if (ge.bossCutinTimer > 0) {
+      cutin.classList.toggle('active', cutinActive);
+      if (cutinActive) {
         if (this.$('bossCutinName')) {
           this.$('bossCutinName').textContent = ge.bossCutinName || (ge.currentBoss ? ge.currentBoss.name : '보스');
         }
