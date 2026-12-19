@@ -7,81 +7,84 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="꽥꽥 특공대">
-<meta name="theme-color" content="#0F172A">
+<meta name="theme-color" content="#FAF6ED">
 <title>꽥꽥 특공대</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&family=Outfit:wght@700;800;900&display=swap">
 <style>
   :root {
-    /* Unified Tactical Slate & Luminous Gold Design System */
-    --ink: #0B1120;
-    --ui-shell: #0D1426;
-    --ui-panel: #131D35;
-    --ui-card: #1A2644;
-    --ui-card-hi: #223257;
-    --ui-inset: #0F182D;
-    --ui-border: rgba(148, 184, 255, 0.16);
-    --ui-border-hi: rgba(186, 214, 255, 0.28);
+    /* Artisanal Cotton Paper & Editorial Risograph Ink Design System (v4) */
+    --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
 
-    --text-ink: #F8FAFC;
-    --text-body: #CBD5E1;
-    --text-muted: #94A3B8;
-    --text-dark: #111827;
+    --ink: #26211D;
+    --ui-shell: #EAE0CE;
+    --ui-panel: #FAF6ED;
+    --ui-card: #FAF6ED;
+    --ui-card-hi: #FFFDF8;
+    --ui-inset: #EFE6D5;
+    --ui-inset-deep: #E2D5BE;
+    --ui-border: #2A241E;
+    --ui-border-soft: #CFC1A7;
 
-    /* Semantic Palette (Disciplined 5-Role System) */
-    --grass: #56B247;
-    --grass-tile: #63C052;
-    --grass-shade: #388832;
-    --navy-hi: #24355C;
-    --navy-mid: #16223D;
-    --navy-deep: #0D1426;
-    --cream: #1A2644;
-    --sand: #131D35;
-    --sand-dark: #0F182D;
-    --surface-soft: #142038;
-    --divider: rgba(148, 184, 255, 0.14);
+    --text-ink: #26211D;
+    --text-body: #4A423A;
+    --text-muted: #70665B;
+    --text-dark: #26211D;
 
-    --xp-sky: #38BDF8;
-    --xp-sky-hi: #7DD3FC;
-    --pond: #38BDF8;
-    --pond-shade: #0284C7;
-    --cta: #FACC15;
-    --cta-accent: #D97706;
-    --green: #34D399;
-    --green-shade: #059669;
-    --red: #FB7185;
-    --red-shade: #E11D48;
-    --purple: #A855F7;
-    --purple-shade: #7C3AED;
-    --gray: #334155;
-    --gray-shade: #1E293B;
+    /* Curated Matte Gouache & Risograph Pigment Palette */
+    --grass: #78B862;
+    --grass-tile: #85C46E;
+    --grass-shade: #569144;
+    --navy-hi: #3F3731;
+    --navy-mid: #2E2823;
+    --navy-deep: #221D19;
+    --cream: #FAF6ED;
+    --sand: #EFE6D5;
+    --sand-dark: #DDD0B8;
+    --surface-soft: #F3ECDD;
+    --divider: #DDD1BC;
 
-    --cat-weapon: #162947;
-    --cat-passive: #132C36;
-    --cat-evo: #2B241A;
+    --xp-sky: #3D7FBF;
+    --xp-sky-hi: #66A3DC;
+    --pond: #3D7FBF;
+    --pond-shade: #275A8C;
+    --cta: #F2B93B;
+    --cta-accent: #C28714;
+    --green: #4C9B55;
+    --green-shade: #32703A;
+    --red: #D64C4C;
+    --red-shade: #A12F2F;
+    --purple: #7851AE;
+    --purple-shade: #50317D;
+    --gray: #E6DCC9;
+    --gray-shade: #BFB199;
 
-    /* Rarity Accent Surfaces */
-    --common-bg: #172B36;
-    --rare-bg: #152847;
-    --epic-bg: #261B47;
-    --legendary-bg: #30241A;
-    --mythic-bg: #20123D;
-    --mythic-border: #D946EF;
+    --cat-weapon: #EAF3FA;
+    --cat-passive: #EAF5EB;
+    --cat-evo: #FCF1D2;
 
-    /* Crisp Geometric Radii */
-    --r-modal: 22px;
-    --r-card: 16px;
-    --r-btn: 12px;
-    --r-slot: 10px;
+    /* Subtle Tinted Paper Rarity Surfaces */
+    --common-bg: #E7F3E6;
+    --rare-bg: #E6F0F9;
+    --epic-bg: #EFE9F8;
+    --legendary-bg: #FCF0D0;
+    --mythic-bg: #342449;
+    --mythic-border: #C99D4E;
+
+    /* Tactile Stationery Radii */
+    --r-modal: 18px;
+    --r-card: 14px;
+    --r-btn: 10px;
+    --r-slot: 9px;
     --r-pill: 9999px;
 
-    /* 8px Spacing Grid */
+    /* 8px Spatial Grid */
     --sp-1: 8px;
     --sp-2: 16px;
     --sp-3: 24px;
 
-    /* Modern Crisp Arcade Typography */
+    /* Crisp Editorial Typography */
     --font-display: 'Outfit', 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
     --font-body: 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
   }
@@ -3135,30 +3138,32 @@
   }
 
   /* =========================================================
-     UNIFIED DESIGN SYSTEM v3 — TACTICAL SLATE & LUMINOUS GOLD
-     Consistent surfaces, typography, hierarchy & breathing room across EVERY screen
+     UNIFIED DESIGN SYSTEM v4 — WARM COTTON PAPER & EDITORIAL PRINT
+     100% Matte Pigment, Fine Paper Grain, Zero AI Gradients, Tactile Letterpress Craft
      ========================================================= */
   html, body {
-    background: var(--ui-shell);
+    background-color: var(--ui-shell);
+    background-image: var(--paper-grain);
     color: var(--text-ink);
   }
 
-  /* Clean Modern Typography (Zero Heavy Black Cartoon Outlines on UI Text) */
+  /* Crisp Editorial Typography — Espresso Charcoal Ink on Warm Cotton Stock */
   .txt-hero {
-    color: #F8FAFC;
+    color: var(--text-ink);
     -webkit-text-stroke: 0;
-    text-shadow: 0 2px 10px rgba(7, 11, 24, 0.65);
+    text-shadow: 0 1px 0 rgba(255, 253, 248, 0.7);
     letter-spacing: -0.02em;
   }
   .txt-hero-ink, .txt-action, .txt-hud {
     color: var(--text-ink);
     -webkit-text-stroke: 0;
+    text-shadow: none;
     letter-spacing: -0.015em;
   }
   .txt-hud-stroke {
-    color: #FFFFFF;
+    color: #FAF6ED;
     -webkit-text-stroke: 0;
-    text-shadow: 0 1px 3px rgba(5, 10, 24, 0.85);
+    text-shadow: 0 1px 1px rgba(38, 33, 29, 0.65);
   }
   .txt-body {
     color: var(--text-muted);
@@ -3166,175 +3171,174 @@
     letter-spacing: -0.01em;
   }
 
-  /* Sleek Sculpted Arcade Buttons (Zero Cartoon Reflection Pills) */
+  /* Pure Matte Letterpress Buttons (ZERO Gradients, ZERO Gloss Pills) */
   .tactile-btn, .tactile-lg, .tactile-md, .tactile-sm {
-    border: 1px solid var(--btn-border, rgba(255, 255, 255, 0.16));
+    border: 1.8px solid var(--btn-border, var(--ink));
     border-radius: var(--r-btn);
-    background: linear-gradient(180deg, var(--btn-top, #27375D) 0%, var(--btn-bg, #1D2B4C) 100%);
-    color: var(--btn-text, #F8FAFC);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 3px 0 var(--btn-lip, #0B1224), 0 6px 14px rgba(4, 8, 20, 0.28);
+    background-color: var(--btn-bg, var(--cream));
+    background-image: var(--paper-grain);
+    color: var(--btn-text, var(--text-ink));
+    box-shadow: 0 3px 0 var(--btn-lip, #C7B89E);
     font-weight: 800;
-    transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+    text-shadow: none;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
   }
   .tactile-btn::before, .tactile-lg::before, .tactile-md::before, .tactile-sm::before,
   .tactile-btn::after, .tactile-lg::after, .tactile-md::after, .tactile-sm::after {
-    display: none;
+    display: none !important;
   }
-  .tactile-lg { padding: 12px 20px; font-size: 17px; min-height: 50px; border-radius: 14px; }
-  .tactile-md { padding: 9px 14px; font-size: 13.5px; min-height: 42px; }
-  .tactile-sm { padding: 6px 11px; font-size: 12px; min-height: 36px; border-radius: 10px; }
+  .tactile-lg { padding: 12px 20px; font-size: 17px; min-height: 50px; border-radius: 12px; }
+  .tactile-md { padding: 9px 14px; font-size: 13.5px; min-height: 40px; }
+  .tactile-sm { padding: 6px 11px; font-size: 12px; min-height: 35px; border-radius: 9px; }
   .tactile-btn:hover:not(:disabled), .tactile-lg:hover:not(:disabled), .tactile-md:hover:not(:disabled), .tactile-sm:hover:not(:disabled) {
-    filter: brightness(1.06);
+    filter: brightness(0.97);
   }
   .tactile-btn:active:not(:disabled), .tactile-lg:active:not(:disabled), .tactile-md:active:not(:disabled), .tactile-sm:active:not(:disabled) {
     transform: translateY(2px);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 0 var(--btn-lip, #0B1224);
+    box-shadow: 0 1px 0 var(--btn-lip, #C7B89E);
   }
   .tactile-btn:disabled, .tactile-lg:disabled, .tactile-md:disabled, .tactile-sm:disabled {
-    opacity: 0.48;
-    --btn-top: #1E293B; --btn-bg: #162033; --btn-lip: #0B1120; --btn-text: #94A3B8; --btn-border: rgba(148,184,255,0.1);
+    opacity: 0.56;
+    --btn-bg: #E6DCC9; --btn-lip: #C7B89E; --btn-text: #7A7064; --btn-border: #B5A78E;
   }
 
   .btn-yellow, .btn-gold {
-    --btn-top: #FDE047; --btn-bg: #F59E0B; --btn-lip: #B45309; --btn-border: rgba(254, 240, 138, 0.55); --btn-text: #1A1205;
-    text-shadow: none;
+    --btn-bg: #F2B93B; --btn-lip: #BA7F14; --btn-border: #26211D; --btn-text: #26211D;
   }
   .btn-green {
-    --btn-top: #4ADE80; --btn-bg: #16A34A; --btn-lip: #166534; --btn-border: rgba(134, 239, 172, 0.45); --btn-text: #052E16;
-    text-shadow: none;
+    --btn-bg: #4C9B55; --btn-lip: #2F6E37; --btn-border: #26211D; --btn-text: #FAF6ED;
   }
   .btn-blue {
-    --btn-top: #38BDF8; --btn-bg: #2563EB; --btn-lip: #1D4ED8; --btn-border: rgba(125, 211, 252, 0.45); --btn-text: #F8FAFC;
-    text-shadow: 0 1px 2px rgba(15, 23, 42, 0.45);
+    --btn-bg: #3D7FBF; --btn-lip: #265685; --btn-border: #26211D; --btn-text: #FAF6ED;
   }
   .btn-purple, .btn-mythic {
-    --btn-top: #C084FC; --btn-bg: #7C3AED; --btn-lip: #5B21B6; --btn-border: rgba(233, 213, 255, 0.4); --btn-text: #FAF5FF;
-    text-shadow: 0 1px 2px rgba(24, 9, 54, 0.55);
+    --btn-bg: #6F4AA3; --btn-lip: #492C73; --btn-border: #26211D; --btn-text: #FAF6ED;
   }
   .btn-red {
-    --btn-top: #FB7185; --btn-bg: #E11D48; --btn-lip: #9F1239; --btn-border: rgba(253, 164, 175, 0.4); --btn-text: #FFF1F2;
-    text-shadow: 0 1px 2px rgba(76, 5, 25, 0.5);
+    --btn-bg: #D64C4C; --btn-lip: #9B2E2E; --btn-border: #26211D; --btn-text: #FAF6ED;
   }
   .btn-cream, .btn-sand, .btn-gray, .btn-quiet {
-    --btn-top: #243356; --btn-bg: #1A2644; --btn-lip: #0D1426; --btn-border: rgba(148, 184, 255, 0.18); --btn-text: #E2E8F0;
-    text-shadow: none;
+    --btn-bg: #F4EDE0; --btn-lip: #C9BBA2; --btn-border: #2A241E; --btn-text: #26211D;
   }
   .btn-hero-cta {
-    box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.58), 0 4px 0 #B45309, 0 10px 26px rgba(245, 158, 11, 0.36);
-  }
-  .btn-hero-cta::after {
-    display: block;
-    content: '';
-    position: absolute;
-    top: -15%;
-    left: -40%;
-    width: 28%;
-    height: 130%;
-    background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.42), rgba(255,255,255,0));
-    transform: skewX(-24deg);
-    animation: heroSheen 4s ease-in-out infinite;
-    pointer-events: none;
+    box-shadow: 0 4px 0 #BA7F14, 0 8px 18px rgba(38, 33, 29, 0.16);
   }
 
-  /* Unified Dark-Slate Elevated Cards */
+  /* Heavyweight Archival Cotton Cardstock Surfaces */
   .tactile-card {
-    background: linear-gradient(180deg, #1E2C4C 0%, #16213B 100%);
-    border: 1px solid var(--ui-border);
+    background-color: var(--cream);
+    background-image: var(--paper-grain);
+    border: 1.8px solid var(--ink);
     border-radius: var(--r-card);
     color: var(--text-ink);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 20px rgba(4, 8, 20, 0.32);
+    box-shadow: 0 3px 0 #CFC1A7, 0 6px 14px rgba(38, 33, 29, 0.07);
   }
-  .rarity-COMMON    { --rarity-stripe: linear-gradient(90deg, #34D399, #4ADE80); --rarity-glow: rgba(74, 222, 128, 0.14); }
-  .rarity-RARE      { --rarity-stripe: linear-gradient(90deg, #38BDF8, #60A5FA); --rarity-glow: rgba(56, 189, 248, 0.16); }
-  .rarity-EPIC      { --rarity-stripe: linear-gradient(90deg, #A855F7, #C084FC); --rarity-glow: rgba(168, 85, 247, 0.18); }
-  .rarity-LEGENDARY { --rarity-stripe: linear-gradient(90deg, #F59E0B, #FDE047); --rarity-glow: rgba(250, 204, 21, 0.18); }
+  .rarity-COMMON    { --rarity-stripe: #5AA862; --rarity-tint: #ECF5EB; }
+  .rarity-RARE      { --rarity-stripe: #3D7FBF; --rarity-tint: #E9F2FA; }
+  .rarity-EPIC      { --rarity-stripe: #7C55B5; --rarity-tint: #F1ECFA; }
+  .rarity-LEGENDARY { --rarity-stripe: #DF9B22; --rarity-tint: #FCF2D6; }
   .rarity-MYTHIC    {
-    background: linear-gradient(180deg, #2D1654 0%, #1B0E36 100%);
-    border-color: rgba(217, 70, 239, 0.45);
-    --rarity-stripe: linear-gradient(90deg, #A855F7, #EC4899);
-    --rarity-glow: rgba(217, 70, 239, 0.22);
+    background-color: #342449;
+    background-image: var(--paper-grain);
+    border: 2px solid #C99D4E;
+    box-shadow: 0 3px 0 #211530, 0 8px 18px rgba(33, 21, 48, 0.22);
+    color: #F7F0FF;
+    --rarity-stripe: #C99D4E;
+    --rarity-tint: #261938;
   }
+  .rarity-MYTHIC .txt-body, .rarity-MYTHIC .txt-hud, .rarity-MYTHIC .txt-action { color: #F7F0FF; }
+
   .rarity-pill {
-    border: none;
-    padding: 2px 7px;
+    border: 1.2px solid rgba(38, 33, 29, 0.22);
+    padding: 1.5px 7px;
     font-size: 9.5px;
     font-weight: 800;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.01em;
+    text-shadow: none;
   }
-  .pill-COMMON    { background: rgba(74, 222, 128, 0.18); color: #86EFAC; text-shadow: none; }
-  .pill-RARE      { background: rgba(56, 189, 248, 0.20); color: #7DD3FC; text-shadow: none; }
-  .pill-EPIC      { background: rgba(168, 85, 247, 0.24); color: #D8B4FE; text-shadow: none; }
-  .pill-LEGENDARY { background: rgba(250, 204, 21, 0.22); color: #FDE047; text-shadow: none; }
-  .pill-MYTHIC    { background: linear-gradient(90deg, #A855F7, #EC4899); color: #FFFFFF; text-shadow: none; }
+  .pill-COMMON    { background: #E3F2E1; color: #2A6331; border-color: #98C995; }
+  .pill-RARE      { background: #E3EFF9; color: #1E558A; border-color: #93BCE3; }
+  .pill-EPIC      { background: #EEE7F8; color: #523085; border-color: #BFA7E3; }
+  .pill-LEGENDARY { background: #FBF0CF; color: #8C5B08; border-color: #E3BD6B; }
+  .pill-MYTHIC    { background: #C99D4E; color: #211530; border-color: #E6C783; }
 
-  /* Unified Subpage Shell Backdrop (Calm Deep Slate with Subtle Zenith Ambient Light) */
+  /* Archival Linen-Kraft Tabletop Backdrop for Subpages (Sketchbook Dot-Grid + Fine Paper Fiber) */
   #lobbyScreen.is-subpage {
-    background:
-      radial-gradient(ellipse 90% 42% at 50% 0%, rgba(56, 130, 246, 0.18) 0%, transparent 72%),
-      linear-gradient(180deg, #0F172A 0%, #0B1120 100%);
+    background-color: #EAE0CE;
+    background-image:
+      var(--paper-grain),
+      radial-gradient(rgba(38, 33, 29, 0.09) 1px, transparent 1px);
+    background-size: 160px 160px, 18px 18px;
   }
   #lobbyScreen.is-subpage.void-mode {
-    background:
-      radial-gradient(ellipse 90% 42% at 50% 0%, rgba(168, 85, 247, 0.24) 0%, transparent 72%),
-      linear-gradient(180deg, #160B2E 0%, #0B0718 100%);
+    background-color: #2A1F3B;
+    background-image:
+      var(--paper-grain),
+      radial-gradient(rgba(201, 157, 78, 0.14) 1px, transparent 1px);
+    background-size: 160px 160px, 18px 18px;
   }
 
-  /* Unified Sleek Top Header Bar (Consistent Across Play AND Every Subpage!) */
+  /* Unified Warm Cotton-Paper Top Header Bar (Identical Across Play AND All Subpages) */
   .lobby-topbar {
     max-width: 460px;
     padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
-    background: linear-gradient(180deg, rgba(13, 20, 38, 0.88) 0%, rgba(13, 20, 38, 0.62) 100%);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(148, 184, 255, 0.12);
+    background-color: #FAF6ED;
+    background-image: var(--paper-grain);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom: 1.8px solid #D3C5AC;
     border-left: none;
     border-right: none;
     border-radius: 0;
-    box-shadow: 0 4px 16px rgba(4, 8, 20, 0.24);
+    box-shadow: 0 2px 8px rgba(38, 33, 29, 0.07);
   }
-  #lobbyScreen.is-subpage .lobby-topbar,
-  #lobbyScreen.is-subpage.void-mode .lobby-topbar {
-    background: rgba(13, 20, 38, 0.94);
+  #lobbyScreen.is-subpage .lobby-topbar {
+    background-color: #FAF6ED;
+    background-image: var(--paper-grain);
     border-left: none;
     border-right: none;
-    border-bottom: 1px solid rgba(148, 184, 255, 0.14);
+    border-bottom: 1.8px solid #D3C5AC;
     border-radius: 0;
-    box-shadow: 0 4px 16px rgba(4, 8, 20, 0.34);
+    box-shadow: 0 2px 8px rgba(38, 33, 29, 0.07);
+  }
+  #lobbyScreen.is-subpage.void-mode .lobby-topbar {
+    background-color: #342449;
+    border-bottom-color: #C99D4E;
   }
   .profile-pill {
-    background: rgba(26, 38, 68, 0.88);
-    border: 1px solid var(--ui-border);
-    box-shadow: none;
-    padding: 3px 9px 3px 3px;
+    background-color: #EFE6D5;
+    border: 1.5px solid var(--ink);
+    box-shadow: 0 2px 0 #CFC1A7;
+    padding: 2.5px 9px 2.5px 3px;
     gap: 6px;
   }
   .profile-avatar {
-    width: 28px;
-    height: 28px;
-    border: 1.5px solid rgba(250, 204, 21, 0.55);
-    background: #13213F;
+    width: 27px;
+    height: 27px;
+    border: 1.5px solid var(--ink);
+    background: #DCECF7;
   }
   .cloud-status-dot {
-    left: 23px;
+    left: 22px;
     bottom: 2px;
     width: 8px;
     height: 8px;
-    border: 1.5px solid #0D1426;
+    border: 1.5px solid #FAF6ED;
   }
   .profile-lv-tag {
-    background: rgba(250, 204, 21, 0.18);
-    color: #FDE047;
-    border: none;
-    font-size: 10.5px;
-    padding: 1px 6px;
+    background: #F2B93B;
+    color: #26211D;
+    border: 1.2px solid var(--ink);
+    font-size: 10px;
+    padding: 0.5px 6px;
   }
   .profile-xp-track {
     width: 40px;
     height: 4px;
-    background: rgba(15, 23, 42, 0.9);
+    background: #D8CBB3;
     border: none;
   }
-  .profile-xp-fill { background: linear-gradient(90deg, #38BDF8, #60A5FA); }
+  .profile-xp-fill { background: #3D7FBF; }
 
   .topbar-currencies { gap: 5px; }
   .curr-pill {
@@ -3342,10 +3346,10 @@
     padding: 0 8px 0 6px;
     margin-left: 0;
     gap: 4px;
-    background: rgba(22, 33, 59, 0.88);
-    border: 1px solid var(--ui-border);
-    box-shadow: none;
-    color: #F1F5F9;
+    background-color: #EFE6D5;
+    border: 1.5px solid var(--ink);
+    box-shadow: 0 2px 0 #CFC1A7;
+    color: var(--text-ink);
     font-size: 11.5px;
     font-weight: 800;
   }
@@ -3361,63 +3365,62 @@
     width: 32px;
     height: 32px;
     min-height: 32px;
-    border-radius: 10px;
-    background: rgba(26, 38, 68, 0.88);
-    border: 1px solid var(--ui-border);
-    box-shadow: none;
+    border-radius: 9px;
+    background-color: #EFE6D5;
+    border: 1.5px solid var(--ink);
+    box-shadow: 0 2px 0 #CFC1A7;
   }
 
-  /* Play Stage Layout — Wide Open Diorama Center + Structured Top & Bottom Docks */
+  /* Play Stage — Uncluttered Storybook Layout + Cotton Stationery Docks */
   .lobby-body {
     max-width: 460px;
     padding: 10px 12px 10px;
   }
-  .play-top-cluster {
-    gap: 8px;
-  }
+  .play-top-cluster { gap: 7px; }
   .chapter-bar {
     padding: 8px 10px;
-    background: rgba(15, 23, 42, 0.78);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(148, 184, 255, 0.20);
-    border-radius: 16px;
-    box-shadow: 0 8px 24px rgba(5, 10, 24, 0.34);
+    background-color: #FAF6ED;
+    background-image: var(--paper-grain);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 1.8px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 0 3px 0 #CBBBA0, 0 6px 14px rgba(38, 33, 29, 0.12);
   }
-  .chapter-bar.is-locked { background: rgba(30, 41, 59, 0.85); }
+  .chapter-bar.is-locked { background-color: #E6DCC9; }
   .chap-arrow {
     width: 34px;
     height: 34px;
     min-height: 34px;
-    border-radius: 10px;
-    --btn-top: #26365B; --btn-bg: #1B2847; --btn-lip: #0D1426; --btn-border: rgba(148,184,255,0.2); --btn-text: #F8FAFC;
-    box-shadow: none;
+    border-radius: 9px;
+    --btn-bg: #EFE6D5; --btn-lip: #C7B89E; --btn-border: #26211D; --btn-text: #26211D;
+    box-shadow: 0 2px 0 #C7B89E;
   }
-  .chapter-title { font-size: 15px; color: #F8FAFC; }
-  .chapter-sub { font-size: 11px; color: #94A3B8; margin-top: 2px; }
+  .chapter-title { font-size: 15px; color: var(--text-ink); }
+  .chapter-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
   .chap-dots {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 5px;
-    padding: 3px 10px;
+    padding: 3.5px 10px;
     border-radius: var(--r-pill);
-    background: rgba(15, 23, 42, 0.62);
-    border: 1px solid rgba(148, 184, 255, 0.14);
-    box-shadow: none;
+    background-color: #FAF6ED;
+    border: 1.5px solid var(--ink);
+    box-shadow: 0 2px 0 #CBBBA0;
   }
   .chap-dot {
     width: 6px;
     height: 6px;
     border-radius: var(--r-pill);
     border: none;
-    background: rgba(148, 163, 184, 0.42);
+    background: #CFC1A7;
     padding: 0;
   }
-  .chap-dot.active { width: 18px; background: #FACC15; box-shadow: 0 0 8px rgba(250, 204, 21, 0.55); }
-  .chap-dot.locked { background: rgba(100, 116, 139, 0.25); }
+  .chap-dot.active { width: 18px; background: #26211D; box-shadow: none; }
+  .chap-dot.locked { background: #E3D7C3; }
 
-  /* Sleek Horizontal Quick-Utility Dock (Replaces Noisy Floating Sky Stickers!) */
+  /* Tidy Single-Row Paper Quick-Utility Strip */
   .quick-utility-dock {
     width: 100%;
     display: grid;
@@ -3429,44 +3432,45 @@
     position: relative;
     height: 34px;
     padding: 0 6px;
-    border-radius: 10px;
-    background: rgba(15, 23, 42, 0.72);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(148, 184, 255, 0.18);
-    color: #E2E8F0;
+    border-radius: 9px;
+    background-color: #FAF6ED;
+    background-image: var(--paper-grain);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 1.5px solid var(--ink);
+    color: var(--text-ink);
     font-family: var(--font-display);
     font-size: 11.5px;
-    font-weight: 700;
+    font-weight: 800;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
+    gap: 4px;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(4, 8, 20, 0.22);
-    transition: transform 0.08s ease, background 0.12s ease;
+    box-shadow: 0 2.5px 0 #CBBBA0;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
   }
-  .quick-util-pill:active { transform: translateY(1px); background: rgba(30, 44, 76, 0.9); }
+  .quick-util-pill:active { transform: translateY(1.5px); box-shadow: 0 1px 0 #CBBBA0; }
   .rail-badge {
     position: absolute;
-    top: -3px;
-    right: -3px;
+    top: -3.5px;
+    right: -3.5px;
     min-width: 0;
     padding: 0;
     width: 9px;
     height: 9px;
     border-radius: var(--r-pill);
-    background: #F43F5E;
-    border: 2px solid #0F172A;
+    background: #D64C4C;
+    border: 1.8px solid #FAF6ED;
     font-size: 0;
     line-height: 0;
     color: transparent;
-    box-shadow: 0 0 8px rgba(244, 63, 94, 0.7);
+    box-shadow: none;
     display: none;
   }
   .rail-badge.show { display: block; }
 
-  /* Compact Hero Dock + Segmented Mode + Sculpted Gold Launch CTA */
+  /* Bottom Paper Launch Console */
   .play-bottom-dock {
     width: 100%;
     display: flex;
@@ -3476,380 +3480,416 @@
   }
   .hero-dock-card {
     padding: 9px 11px;
-    background: rgba(15, 23, 42, 0.84);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(148, 184, 255, 0.20);
-    border-radius: 16px;
-    box-shadow: 0 8px 24px rgba(4, 8, 20, 0.36);
+    background-color: #FAF6ED;
+    background-image: var(--paper-grain);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 1.8px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 0 3px 0 #CBBBA0, 0 6px 14px rgba(38, 33, 29, 0.12);
     gap: 10px;
   }
   .hero-dock-title { gap: 6px; }
-  .hero-dock-title #heroNameText { color: #F8FAFC; font-size: 15px !important; }
-  .hero-dock-title #heroTitleText { color: #94A3B8; }
-  .hero-dock-sub { color: #CBD5E1; font-size: 11px; line-height: 1.35; }
+  .hero-dock-title #heroNameText { color: var(--text-ink); font-size: 15px !important; }
+  .hero-dock-title #heroTitleText { color: var(--text-muted); }
+  .hero-dock-sub { color: var(--text-body); font-size: 11px; line-height: 1.38; }
   .hero-pick-btn {
     min-height: 36px;
     padding: 6px 11px;
     font-size: 12px;
-    border-radius: 10px;
+    border-radius: 9px;
   }
   .duration-seg {
     padding: 4px;
-    background: rgba(15, 23, 42, 0.84);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(148, 184, 255, 0.16);
-    border-radius: 13px;
-    box-shadow: 0 4px 14px rgba(4, 8, 20, 0.28);
+    background-color: #EFE6D5;
+    background-image: var(--paper-grain);
+    backdrop-filter: none;
+    border: 1.8px solid var(--ink);
+    border-radius: 12px;
+    box-shadow: 0 2.5px 0 #CBBBA0;
   }
   .seg-btn {
-    border: none;
-    border-radius: 9px;
-    padding: 7px 6px;
+    border: 1.5px solid transparent;
+    border-radius: 8px;
+    padding: 6.5px 6px;
     font-size: 12px;
-    font-weight: 700;
-    color: #94A3B8;
+    font-weight: 800;
+    color: var(--text-muted);
     background: transparent;
     box-shadow: none;
   }
   .seg-btn.active {
-    background: linear-gradient(180deg, #38BDF8 0%, #2563EB 100%);
-    color: #FFFFFF;
-    border: none;
-    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.45);
+    background-color: #FAF6ED;
+    color: var(--text-ink);
+    border-color: var(--ink);
+    box-shadow: 0 2px 0 #CBBBA0;
   }
   .play-cta {
     min-height: 52px;
     font-size: 19px;
-    letter-spacing: 0.02em;
-    border-radius: 14px;
+    letter-spacing: 0.01em;
+    border-radius: 12px;
   }
 
-  /* Sleek Native Bottom Tab Bar (Zero Chunky Popping Boxes) */
+  /* Tactile Cotton-Paper Index Tab Bottom Dock */
   .lobby-nav {
     max-width: 460px;
     width: 100%;
     padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
-    background: #0D1528;
-    border-top: 1px solid rgba(148, 184, 255, 0.14);
+    background-color: #FAF6ED;
+    background-image: var(--paper-grain);
+    border-top: 1.8px solid #D3C5AC;
     border-left: none;
     border-right: none;
     border-radius: 0;
-    box-shadow: 0 -6px 24px rgba(4, 8, 20, 0.45);
-    gap: 4px;
+    box-shadow: 0 -2px 10px rgba(38, 33, 29, 0.08);
+    gap: 5px;
   }
   .nav-tab-btn {
     min-height: 48px;
     padding: 5px 4px;
-    border-radius: 12px;
-    border: 1px solid transparent;
+    border-radius: 10px;
+    border: 1.5px solid transparent;
     background: transparent;
     box-shadow: none;
-    color: #94A3B8;
+    color: var(--text-muted);
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 800;
     gap: 3px;
   }
-  .nav-tab-btn:hover { background: rgba(148, 184, 255, 0.06); filter: none; }
+  .nav-tab-btn:hover { background: #F1E9D8; filter: none; }
   .nav-tab-btn.active {
     transform: none;
-    background: rgba(250, 204, 21, 0.14);
-    border-color: rgba(250, 204, 21, 0.34);
-    color: #FDE047;
-    box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.2);
+    background-color: #FAE9BE;
+    border-color: var(--ink);
+    color: var(--text-ink);
+    box-shadow: 0 2px 0 #C9A652;
   }
   .nav-dot {
     top: 4px;
     right: 12px;
     width: 7px;
     height: 7px;
-    border: 1.5px solid #0D1528;
-    background: #F43F5E;
+    border: 1.5px solid #FAF6ED;
+    background: #D64C4C;
   }
 
-  /* Subpage Section Headers, Subtabs & Filter Chips */
+  /* Subpage Section Headers, Subtabs & Stationery Filter Chips */
   .section-hdr,
   #lobbyScreen.is-subpage .section-hdr,
   #lobbyScreen.is-subpage .talent-header-bar > .txt-action {
-    color: #F8FAFC;
+    color: var(--text-ink);
     -webkit-text-stroke: 0;
     text-shadow: none;
     font-size: 14.5px;
-    font-weight: 800;
+    font-weight: 900;
     padding: 4px 2px 2px;
   }
+  #lobbyScreen.is-subpage.void-mode .section-hdr,
+  #lobbyScreen.is-subpage.void-mode .talent-header-bar > .txt-action {
+    color: #F7F0FF;
+  }
   .subtab-bar {
-    background: #0F182D;
+    background-color: #E4D8C3;
     padding: 4px;
-    border-radius: 14px;
-    border: 1px solid var(--ui-border);
+    border-radius: 12px;
+    border: 1.5px solid var(--ink);
     gap: 4px;
     margin-bottom: 10px;
   }
   .subtab-btn {
-    min-height: 38px;
+    min-height: 36px;
     padding: 6px 10px;
     font-size: 13px;
-    border: none;
-    border-radius: 10px;
+    border: 1.5px solid transparent;
+    border-radius: 8px;
     background: transparent;
     box-shadow: none;
-    color: #94A3B8;
+    color: var(--text-muted);
   }
   .subtab-btn.active {
-    background: linear-gradient(180deg, #FDE047 0%, #F59E0B 100%);
-    color: #1A1205;
-    border: none;
-    box-shadow: 0 2px 10px rgba(245, 158, 11, 0.34);
+    background-color: #FAF6ED;
+    color: var(--text-ink);
+    border-color: var(--ink);
+    box-shadow: 0 2px 0 #CBBBA0;
   }
   .filter-strip { gap: 6px; margin-bottom: 10px; }
   .filter-chip {
     min-height: 30px;
-    border: 1px solid var(--ui-border);
-    background: #131D35;
-    color: #94A3B8;
+    border: 1.5px solid #C5B69D;
+    background-color: #F5EEE0;
+    color: var(--text-muted);
     font-size: 11.5px;
-    font-weight: 700;
+    font-weight: 800;
     box-shadow: none;
   }
   .filter-chip.active {
-    background: rgba(56, 189, 248, 0.22);
-    border-color: rgba(56, 189, 248, 0.55);
-    color: #7DD3FC;
+    background-color: #26211D;
+    border-color: #26211D;
+    color: #FAF6ED;
     text-shadow: none;
   }
 
-  /* Collectible Duck & Equipment Cards (Dark Slate + Top Rarity Accent Bar) */
+  /* Collectible Artisanal Paper Duck & Equipment Cards */
   .equip-grid, .duck-grid { gap: 10px; }
   .equip-card, .duck-card {
     padding: 13px 10px 10px;
-    background: linear-gradient(180deg, #1E2C4C 0%, #16213B 100%);
-    border: 1px solid var(--ui-border);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 6px 16px rgba(4, 8, 20, 0.30);
+    background-color: #FAF6ED;
+    background-image: var(--paper-grain);
+    border: 1.8px solid var(--ink);
+    box-shadow: 0 3px 0 #CFC1A7, 0 5px 12px rgba(38, 33, 29, 0.06);
     gap: 7px;
   }
   .equip-card::before, .duck-card::before {
-    height: 4px;
-    border-bottom: none;
-    background: var(--rarity-stripe, linear-gradient(90deg, #34D399, #4ADE80));
+    height: 4.5px;
+    border-bottom: 1.2px solid rgba(38, 33, 29, 0.25);
+    background: var(--rarity-stripe, #5AA862);
   }
   .duck-card.selected {
-    border-color: rgba(250, 204, 21, 0.72);
-    box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.25), 0 0 0 1px rgba(250, 204, 21, 0.35), 0 8px 20px rgba(245, 158, 11, 0.20);
+    background-color: #FFFDF7;
+    border-color: #26211D;
+    box-shadow: 0 0 0 2px #F2B93B, 0 4px 0 #BA7F14;
     transform: none;
+  }
+  .duck-card.is-void-card {
+    background-color: #342449;
+    border-color: #C99D4E;
+    color: #F7F0FF;
   }
   .selected-badge {
     top: 9px;
     right: 8px;
-    border: none;
-    background: rgba(250, 204, 21, 0.20);
-    color: #FDE047;
+    border: 1.2px solid #26211D;
+    background: #F2B93B;
+    color: #26211D;
     font-size: 9.5px;
-    padding: 2px 7px;
+    padding: 1.5px 7px;
   }
   .duck-mini-canvas, .equip-slot-box {
     width: 50px;
     height: 50px;
-    background: radial-gradient(circle at 50% 45%, var(--rarity-glow, rgba(148,184,255,0.14)) 0%, #0F182D 76%);
-    border: 1px solid var(--ui-border-hi);
-    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.35);
-    border-radius: 12px;
+    background-color: var(--rarity-tint, #EFE6D5);
+    background-image: var(--paper-grain);
+    border: 1.5px solid var(--ink);
+    box-shadow: inset 0 2px 0 rgba(38, 33, 29, 0.06);
+    border-radius: 10px;
   }
+  .rarity-MYTHIC .duck-mini-canvas { background-color: #261938; border-color: #C99D4E; }
   .duck-stat-bars {
-    background: #0F182D;
-    border: 1px solid rgba(148, 184, 255, 0.10);
-    border-radius: 9px;
-    padding: 5px 2px;
+    background-color: #F2EAD9;
+    border: 1.2px solid #DDD1BC;
+    border-radius: 8px;
+    padding: 4.5px 2px;
   }
-  .mini-stat { color: #E2E8F0; border-right-color: rgba(148, 184, 255, 0.12); font-size: 10.5px; }
-  .duck-card-desc { color: #94A3B8; border-top-color: rgba(148, 184, 255, 0.10); font-size: 10.5px; }
-  .duck-stars-txt { color: #FACC15; }
-  .duck-shard-txt { color: #94A3B8; }
-  .duck-watermark { opacity: 0.06; }
+  .mini-stat { color: var(--text-ink); border-right-color: #D8CBB3; font-size: 10.5px; }
+  .duck-card-desc { color: var(--text-muted); border-top-color: #E3D7C3; font-size: 10.5px; }
+  .duck-stars-txt { color: #D98E14; }
+  .duck-shard-txt { color: var(--text-muted); }
+  .duck-watermark { opacity: 0.07; }
+  .rarity-MYTHIC .duck-stat-bars { background-color: #241736; border-color: rgba(201, 157, 78, 0.35); }
+  .rarity-MYTHIC .mini-stat { color: #F7F0FF; border-right-color: rgba(201, 157, 78, 0.25); }
+  .rarity-MYTHIC .duck-card-desc { color: #E2D1F9; border-top-color: rgba(201, 157, 78, 0.25); }
+  .rarity-MYTHIC .duck-shard-txt { color: #DFC6FF; }
 
-  /* Mythic Void Banner (Sleek Cosmic Card) */
+  /* Mythic Void Banner — Dyed Handmade Mulberry Cardstock + Gold-Foil Border */
   .void-banner {
     padding: 11px 12px;
     gap: 8px;
     margin-bottom: 10px;
-    background: linear-gradient(135deg, #2B1452 0%, #190C33 100%);
-    border: 1px solid rgba(217, 70, 239, 0.42);
-    box-shadow: inset 0 1px 0 rgba(245, 208, 254, 0.18), 0 8px 22px rgba(24, 6, 52, 0.45);
+    background-color: #342449;
+    background-image: var(--paper-grain);
+    border: 2px solid #C99D4E;
+    box-shadow: 0 3px 0 #1F142E, 0 6px 16px rgba(31, 20, 46, 0.20);
   }
   .resonance-box {
-    background: rgba(15, 7, 32, 0.65);
-    border: 1px solid rgba(217, 70, 239, 0.25);
-    border-radius: 10px;
+    background-color: #241736;
+    border: 1.2px solid rgba(201, 157, 78, 0.40);
+    border-radius: 9px;
     padding: 6px 8px;
   }
   .res-pip {
     height: 20px;
     border-radius: 6px;
-    background: rgba(59, 25, 107, 0.55);
-    border: 1px solid rgba(217, 70, 239, 0.22);
+    background: #392754;
+    border: 1px solid rgba(201, 157, 78, 0.28);
   }
+  .res-pip.active { background: #5B3C87; border-color: #E8C984; box-shadow: none; }
   .void-unlock-gauge > div {
-    background: rgba(15, 7, 32, 0.65);
-    border: 1px solid rgba(217, 70, 239, 0.24);
-    border-radius: 10px;
+    background-color: #241736;
+    border: 1.2px solid rgba(201, 157, 78, 0.35);
+    border-radius: 9px;
     padding: 6px 9px;
   }
-  .void-prog-bar { height: 5px; background: rgba(15, 23, 42, 0.85); border: none; }
+  .void-prog-bar { height: 5px; background: #190F26; border: none; }
+  .void-prog-fill { background: #D4A453; }
 
-  /* Shop, Challenge, Leaderboard, Talent & All Modals Unified to Dark Slate */
+  /* Shop, Challenge, Leaderboard, Talent & All Modals Unified to Warm Cotton Stationery */
   .deal-card, .chest-card, .trophy-banner, .codex-strip, .free-supply-card,
   .rank-row, .rank-empty, .quest-card, .equip-set-banner {
-    background: linear-gradient(180deg, #1E2C4C 0%, #16213B 100%);
-    border: 1px solid var(--ui-border);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 6px 16px rgba(4, 8, 20, 0.28);
+    background-color: #FAF6ED;
+    background-image: var(--paper-grain);
+    border: 1.8px solid var(--ink);
+    box-shadow: 0 3px 0 #CFC1A7;
     color: var(--text-ink);
   }
-  .deal-ribbon { border: none; font-size: 9.5px; padding: 2px 7px; }
+  .deal-ribbon { border: 1.2px solid var(--ink); font-size: 9.5px; padding: 1.5px 7px; background: #D64C4C; color: #FAF6ED; }
+  .deal-ribbon.is-done { background: #4C9B55; color: #FAF6ED; }
   .mini-seg-bar {
-    background: #0F182D;
-    border: 1px solid var(--ui-border);
+    background-color: #E4D8C3;
+    border: 1.5px solid var(--ink);
     box-shadow: none;
-    border-radius: 12px;
+    border-radius: 10px;
   }
-  .mini-seg-btn { border: none; color: #94A3B8; font-weight: 700; }
+  .mini-seg-btn { border: 1.5px solid transparent; color: var(--text-muted); font-weight: 800; }
   .mini-seg-btn.active {
-    background: linear-gradient(180deg, #FDE047 0%, #F59E0B 100%);
-    color: #1A1205;
-    border: none;
-    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+    background-color: #FAF6ED;
+    color: var(--text-ink);
+    border-color: var(--ink);
+    box-shadow: 0 2px 0 #CBBBA0;
   }
   .rank-my-card {
-    background: linear-gradient(135deg, rgba(250, 204, 21, 0.16), rgba(30, 44, 76, 0.92));
-    border: 1px solid rgba(250, 204, 21, 0.42);
-    box-shadow: 0 6px 16px rgba(4, 8, 20, 0.30);
-    color: #F8FAFC;
+    background-color: #FCF0D0;
+    background-image: var(--paper-grain);
+    border: 1.8px solid var(--ink);
+    box-shadow: 0 3px 0 #D1B57A;
+    color: var(--text-ink);
   }
-  .rank-row.is-top1 { background: linear-gradient(90deg, rgba(250, 204, 21, 0.16), #18233F 55%); border-color: rgba(250, 204, 21, 0.38); }
-  .rank-row.is-top2 { background: linear-gradient(90deg, rgba(148, 163, 184, 0.18), #18233F 55%); border-color: rgba(148, 163, 184, 0.35); }
-  .rank-row.is-top3 { background: linear-gradient(90deg, rgba(251, 146, 60, 0.18), #18233F 55%); border-color: rgba(251, 146, 60, 0.35); }
-  .rank-row.is-me { border-color: rgba(56, 189, 248, 0.65); background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), #18233F 60%); box-shadow: none; }
-  .rank-pos { border: none; background: #0F182D; color: #CBD5E1; }
-  .rank-pos.p1 { background: #FACC15; color: #1A1205; }
-  .rank-pos.p2 { background: #CBD5E1; color: #0F172A; }
-  .rank-pos.p3 { background: #FB923C; color: #1A1205; }
-  .rank-name, .rank-val { color: #F8FAFC; }
-  .rank-sub { color: #94A3B8; }
+  .rank-row.is-top1 { background-color: #FDF4D7; border-color: #26211D; }
+  .rank-row.is-top2 { background-color: #F4F1EA; border-color: #26211D; }
+  .rank-row.is-top3 { background-color: #FBECE0; border-color: #26211D; }
+  .rank-row.is-me { border-color: #3D7FBF; background-color: #EAF3FA; box-shadow: 0 3px 0 #9BBFDF; }
+  .rank-pos { border: 1.5px solid var(--ink); background: #EFE6D5; color: var(--text-ink); }
+  .rank-pos.p1 { background: #F2B93B; color: #26211D; }
+  .rank-pos.p2 { background: #D9D5CD; color: #26211D; }
+  .rank-pos.p3 { background: #E3A06B; color: #26211D; }
+  .rank-name, .rank-val { color: var(--text-ink); }
+  .rank-sub { color: var(--text-muted); }
 
   .talent-res-chip {
-    background: #16223D;
-    border: 1px solid var(--ui-border);
-    color: #FDE047;
-    box-shadow: none;
+    background-color: #FAF6ED;
+    border: 1.5px solid var(--ink);
+    color: var(--text-ink);
+    box-shadow: 0 2px 0 #CFC1A7;
   }
   .talent-node, .talent-tooltip {
-    background: #1A2644;
-    border: 1px solid var(--ui-border-hi);
-    color: #F8FAFC;
-    box-shadow: 0 6px 16px rgba(4, 8, 20, 0.32);
+    background-color: #FAF6ED;
+    background-image: var(--paper-grain);
+    border: 1.8px solid var(--ink);
+    color: var(--text-ink);
+    box-shadow: 0 3px 0 #CFC1A7;
   }
   .cloud-box, .save-code-box, .setting-row, .patrol-time-bar, .patrol-reward-tile,
   .chap-chest-row, .result-cell, .recipe-row, .dps-row, .guide-card, .codex-stats-bar, .codex-card {
-    background: #16223D;
-    border: 1px solid var(--ui-border);
+    background-color: #F3ECDD;
+    border: 1.5px solid #CFC1A7;
     box-shadow: none;
-    color: #F8FAFC;
+    color: var(--text-ink);
   }
   .chap-chest-row.is-ready, .checkin-card-day7, .recipe-row.is-near {
-    background: rgba(250, 204, 21, 0.14);
-    border-color: rgba(250, 204, 21, 0.45);
+    background-color: #FCF0D0;
+    border-color: #26211D;
   }
   .save-code-input {
-    background: #0F182D;
-    border: 1px solid var(--ui-border-hi);
-    color: #F8FAFC;
+    background-color: #FAF6ED;
+    border: 1.5px solid var(--ink);
+    color: var(--text-ink);
   }
-  .save-code-input:focus { border-color: #38BDF8; background: #131F3A; }
-  .cloud-pill { border: none; color: #F8FAFC; background: #26365B; }
-  .cloud-pill.is-guest { background: rgba(52, 211, 153, 0.22); color: #6EE7B7; }
-  .cloud-pill.is-google { background: rgba(250, 204, 21, 0.24); color: #FDE047; }
-  .cloud-pill.is-syncing { background: rgba(56, 189, 248, 0.22); color: #7DD3FC; }
+  .save-code-input:focus { border-color: #3D7FBF; background-color: #FFFFFF; }
+  .cloud-pill { border: 1.2px solid var(--ink); color: var(--text-ink); background: #EFE6D5; }
+  .cloud-pill.is-guest { background: #E3F2E1; color: #2A6331; }
+  .cloud-pill.is-google { background: #F2B93B; color: #26211D; }
+  .cloud-pill.is-syncing { background: #E3EFF9; color: #1E558A; }
 
-  /* Unified Sleek Dark-Slate Modals & Hades-Style Level-Up Draft Cards */
-  .modal-backdrop { background: rgba(6, 10, 22, 0.74); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  /* Artisanal Cut-Paper Modals & Tinted-Stock Level-Up Draft Cards */
+  .modal-backdrop { background: rgba(30, 24, 19, 0.56); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .modal-box {
-    background: linear-gradient(180deg, #182442 0%, #10192E 100%);
-    border: 1px solid var(--ui-border-hi);
+    background-color: #FAF6ED;
+    background-image: var(--paper-grain);
+    border: 2px solid var(--ink);
     border-radius: var(--r-modal);
-    color: #F8FAFC;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 22px 54px rgba(2, 6, 18, 0.68);
+    color: var(--text-ink);
+    box-shadow: 0 5px 0 #26211D, 0 18px 40px rgba(30, 24, 19, 0.28);
   }
+  .modal-box.rarity-MYTHIC { background-color: #342449; border-color: #C99D4E; color: #F7F0FF; }
   .modal-title {
     background: transparent;
     border: none;
-    border-bottom: 1px solid rgba(148, 184, 255, 0.14);
+    border-bottom: 1.5px solid #DDD1BC;
     border-radius: 0;
     box-shadow: none;
-    color: #F8FAFC;
+    color: var(--text-ink);
     padding: 4px 36px 10px;
     margin-bottom: 12px;
     font-size: 17.5px;
   }
+  .modal-box.rarity-MYTHIC .modal-title { border-bottom-color: rgba(201, 157, 78, 0.35); color: #F7F0FF; }
   .modal-close-x {
-    top: 16px;
-    right: 16px;
+    top: 15px;
+    right: 15px;
     width: 30px;
     height: 30px;
-    border: 1px solid var(--ui-border);
-    background: #1E2C4C;
-    color: #CBD5E1;
-    box-shadow: none;
+    border: 1.5px solid var(--ink);
+    background-color: #EFE6D5;
+    color: var(--text-ink);
+    box-shadow: 0 2px 0 #CFC1A7;
   }
   .choice-card {
-    border: 1.5px solid var(--ui-border-hi);
-    border-radius: 16px;
-    background: linear-gradient(180deg, #1F2E52 0%, #15203B 100%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 20px rgba(4, 8, 20, 0.42);
-    color: #F8FAFC;
-  }
-  .choice-cat-weapon { border-color: rgba(56, 189, 248, 0.42); background: linear-gradient(180deg, #183054 0%, #12213B 100%); }
-  .choice-cat-passive { border-color: rgba(52, 211, 153, 0.42); background: linear-gradient(180deg, #14363C 0%, #10242E 100%); }
-  .choice-cat-evo { border-color: rgba(250, 204, 21, 0.65); background: linear-gradient(180deg, #3A2C16 0%, #241A0E 100%); }
-  .choice-cat-colormix { border-color: rgba(217, 70, 239, 0.72); background: linear-gradient(180deg, #35165E 0%, #1E0D3B 100%); }
-  .choice-cat-corn { border-color: rgba(250, 204, 21, 0.48); background: linear-gradient(180deg, #332917 0%, #21190F 100%); }
-  .choice-icon-burst {
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    background: rgba(15, 23, 42, 0.55) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    border: 1.8px solid var(--ink);
     border-radius: 14px;
+    background-color: #FAF6ED;
+    background-image: var(--paper-grain);
+    box-shadow: 0 3px 0 #CBBBA0;
+    color: var(--text-ink);
   }
-  .choice-ribbon { border: none; background: rgba(250, 204, 21, 0.22); color: #FDE047; }
-  .choice-name { color: #F8FAFC; }
-  .choice-desc { color: #CBD5E1; }
-  .choice-key-hint { border: 1px solid var(--ui-border); background: #0F182D; color: #94A3B8; box-shadow: none; }
-  .choice-synergy { background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(148, 184, 255, 0.16); }
-  .choice-synergy.is-ready { background: rgba(250, 204, 21, 0.22); border-color: #FACC15; }
-  .choice-synergy-lbl { color: #E2E8F0; }
-  .choice-delta-chip { background: rgba(52, 211, 153, 0.20); border: none; color: #6EE7B7; }
-  .levelup-loadout { background: #0F182D; border: 1px solid var(--ui-border); }
-  .lu-mini-slot { background: #1B2847; border: 1px solid var(--ui-border-hi); }
+  .choice-cat-weapon { background-color: #EAF3FA; border-color: #26211D; }
+  .choice-cat-passive { background-color: #EAF5EB; border-color: #26211D; }
+  .choice-cat-evo { background-color: #FCF1D2; border-color: #26211D; box-shadow: 0 3px 0 #C99D4E; }
+  .choice-cat-colormix { background-color: #342449; border-color: #C99D4E; color: #F7F0FF; box-shadow: 0 3px 0 #1F142E; }
+  .choice-cat-corn { background-color: #FCF1D2; border-color: #26211D; }
+  .choice-icon-burst {
+    border: 1.5px solid var(--ink);
+    background-color: #FAF6ED !important;
+    box-shadow: 0 2px 0 #CFC1A7;
+    border-radius: 12px;
+  }
+  .choice-cat-colormix .choice-icon-burst { background-color: #241736 !important; border-color: #C99D4E; box-shadow: none; }
+  .choice-ribbon { border: 1.2px solid var(--ink); background: #26211D; color: #F2B93B; }
+  .choice-name { color: var(--text-ink); }
+  .choice-cat-colormix .choice-name { color: #F7F0FF; }
+  .choice-desc { color: var(--text-body); }
+  .choice-cat-colormix .choice-desc { color: #E2D1F9; }
+  .choice-key-hint { border: 1.2px solid var(--ink); background: #FAF6ED; color: var(--text-ink); box-shadow: 0 1.5px 0 #CFC1A7; }
+  .choice-synergy { background: #FAF6ED; border: 1.2px solid #CFC1A7; }
+  .choice-synergy.is-ready { background: #F2B93B; border-color: var(--ink); }
+  .choice-synergy-lbl { color: var(--text-ink); }
+  .choice-delta-chip { background: #E3F2E1; border: 1px solid #98C995; color: #2A6331; }
+  .choice-cat-colormix .choice-delta-chip { background: #C99D4E; border-color: #E8C984; color: #211530; }
+  .levelup-loadout { background-color: #EFE6D5; border: 1.5px solid #CFC1A7; }
+  .lu-mini-slot { background-color: #FAF6ED; border: 1.5px solid var(--ink); }
   .mini-duck-chip {
-    background: #16223D;
-    border: 1px solid var(--ui-border);
+    background-color: #F3ECDD;
+    border: 1.5px solid #CFC1A7;
     box-shadow: none;
   }
-  .mini-duck-chip.selected { background: rgba(250, 204, 21, 0.20); border-color: #FACC15; transform: none; }
-  .mini-duck-chip-name { color: #E2E8F0; }
-  .picker-stats-pill { background: #0F182D; border: 1px solid var(--ui-border); color: #E2E8F0; }
-  .roulette-window { background: #0F182D; border: 1.5px solid var(--ui-border-hi); box-shadow: none; }
-  .roulette-item { background: #1A2644; border: 1px solid var(--ui-border); box-shadow: none; color: #F8FAFC; }
-  .roulette-item.win { background: rgba(250, 204, 21, 0.22); border-color: #FACC15; box-shadow: 0 0 14px rgba(250, 204, 21, 0.35); }
+  .mini-duck-chip.selected { background-color: #FCF0D0; border-color: var(--ink); box-shadow: 0 2px 0 #C99D4E; transform: none; }
+  .mini-duck-chip-name { color: var(--text-ink); }
+  .picker-stats-pill { background-color: #EFE6D5; border: 1.5px solid #CFC1A7; color: var(--text-ink); }
+  .roulette-window { background-color: #EFE6D5; border: 2px solid var(--ink); box-shadow: none; }
+  .roulette-item { background-color: #FAF6ED; border: 1.5px solid var(--ink); box-shadow: 0 2px 0 #CFC1A7; color: var(--text-ink); }
+  .roulette-item.win { background-color: #F2B93B; border-color: var(--ink); box-shadow: 0 2px 0 #BA7F14; }
   .game-toast {
-    background: rgba(15, 23, 42, 0.94);
-    border: 1px solid var(--ui-border-hi);
-    color: #F8FAFC;
-    box-shadow: 0 10px 28px rgba(2, 6, 18, 0.55);
+    background-color: #FAF6ED;
+    background-image: var(--paper-grain);
+    border: 1.8px solid var(--ink);
+    color: var(--text-ink);
+    box-shadow: 0 3px 0 #CBBBA0, 0 8px 18px rgba(38, 33, 29, 0.16);
   }
-  .game-toast::before { border: none; }
-  .game-toast.tone-warn { background: rgba(66, 15, 28, 0.95); border-color: rgba(251, 113, 133, 0.5); box-shadow: 0 10px 28px rgba(2, 6, 18, 0.55); }
-  .game-toast.tone-good { background: rgba(12, 46, 36, 0.95); border-color: rgba(52, 211, 153, 0.5); box-shadow: 0 10px 28px rgba(2, 6, 18, 0.55); }
+  .game-toast::before { border: 1.2px solid var(--ink); }
+  .game-toast.tone-warn { background-color: #FBEAEA; border-color: #A12F2F; box-shadow: 0 3px 0 #D8A4A4; }
+  .game-toast.tone-good { background-color: #E8F5E8; border-color: #32703A; box-shadow: 0 3px 0 #A5CFA8; }
 
   /* =========================================================
-     ULTRA-CLEAN IN-GAME BATTLE HUD (Edge XP Bar + Sleek Single-Row Console)
+     MATTE PAPER-CRAFT IN-GAME BATTLE HUD (Clean Single-Row Stationery Console)
      ========================================================= */
   .hud-xp-edge {
     position: fixed;
@@ -3857,14 +3897,15 @@
     left: 0;
     right: 0;
     height: 6px;
-    background: rgba(11, 17, 32, 0.78);
+    background: #E2D5BE;
+    border-bottom: 1.2px solid var(--ink);
     z-index: 16;
     overflow: hidden;
   }
   .hud-xp-edge .xp-bar-fill {
     height: 100%;
-    background: linear-gradient(90deg, #0EA5E9 0%, #38BDF8 65%, #BAE6FD 100%);
-    box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+    background: #3D7FBF;
+    box-shadow: none;
     transition: width 0.12s linear;
   }
   .hud-top {
@@ -3878,27 +3919,29 @@
     align-items: center;
     gap: 8px;
     padding: 6px 10px;
-    background: rgba(13, 20, 38, 0.80);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(148, 184, 255, 0.18);
-    border-radius: 14px;
-    box-shadow: 0 8px 24px rgba(4, 8, 20, 0.36);
+    background-color: #FAF6ED;
+    background-image: var(--paper-grain);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 1.8px solid var(--ink);
+    border-radius: 13px;
+    box-shadow: 0 3px 0 rgba(38, 33, 29, 0.24), 0 6px 14px rgba(38, 33, 29, 0.12);
   }
   .hud-left-cluster {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
     min-width: 0;
   }
   .hud-lv-chip {
     display: inline-flex;
     align-items: center;
     gap: 3px;
-    padding: 3px 8px;
-    border-radius: 8px;
-    background: linear-gradient(180deg, #FDE047, #F59E0B);
-    color: #1A1205;
+    padding: 2.5px 8px;
+    border-radius: 7px;
+    background: #F2B93B;
+    border: 1.5px solid var(--ink);
+    color: #26211D;
     font-family: var(--font-display);
     font-size: 11px;
     font-weight: 900;
@@ -3910,7 +3953,7 @@
     gap: 7px;
     font-size: 11.5px;
     font-weight: 800;
-    color: #E2E8F0;
+    color: var(--text-ink);
   }
   .hud-mini-stat { display: inline-flex; align-items: center; gap: 3px; }
   .hud-timer {
@@ -3920,17 +3963,17 @@
     background: transparent;
     border: none;
     box-shadow: none;
-    color: #FFFFFF;
+    color: var(--text-ink);
     font-size: 20px;
     font-weight: 900;
-    letter-spacing: 0.02em;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    letter-spacing: 0.01em;
+    text-shadow: none;
   }
   .hud-timer.boss-soon {
-    background: rgba(225, 29, 72, 0.25);
-    border: 1px solid rgba(251, 113, 133, 0.65);
+    background: #D64C4C;
+    border: 1.5px solid var(--ink);
     border-radius: 8px;
-    color: #FDA4AF;
+    color: #FAF6ED;
     -webkit-text-stroke: 0;
     text-shadow: none;
   }
@@ -3944,121 +3987,125 @@
     position: relative;
     width: 78px;
     height: 22px;
-    border-radius: 8px;
-    background: rgba(15, 23, 42, 0.85);
-    border: 1px solid rgba(251, 113, 133, 0.32);
+    border-radius: 7px;
+    background: #3B2E29;
+    border: 1.5px solid var(--ink);
     overflow: hidden;
   }
-  .hud-hp-compact .hp-bar-trail { background: #FACC15; }
-  .hud-hp-compact .hp-bar-inner { background: linear-gradient(90deg, #E11D48, #FB7185); box-shadow: none; }
-  .hud-hp-compact .hp-text { font-size: 10px; font-weight: 800; }
+  .hud-hp-compact .hp-bar-trail { background: #F2B93B; }
+  .hud-hp-compact .hp-bar-inner { background: #D64C4C; box-shadow: none; }
+  .hud-hp-compact .hp-text { font-size: 10px; font-weight: 800; color: #FAF6ED; text-shadow: 0 1px 1px rgba(38, 33, 29, 0.75); }
   .hud-pause-btn {
     width: 32px;
     height: 32px;
     min-height: 32px;
-    border-radius: 9px;
-    background: rgba(30, 44, 76, 0.85);
-    border: 1px solid var(--ui-border);
-    box-shadow: none;
+    border-radius: 8px;
+    background-color: #EFE6D5;
+    border: 1.5px solid var(--ink);
+    box-shadow: 0 2px 0 #CBBBA0;
   }
-  .hud-cond-row {
-    justify-content: center;
-    min-height: 0;
-    padding: 0;
-  }
+  .hud-cond-row { justify-content: center; min-height: 0; padding: 0; }
   .hud-gauges-right { justify-content: center; }
   .hud-combo-pill, .hud-fury-pill, .hud-zone-pill {
     height: 24px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    box-shadow: 0 4px 12px rgba(4, 8, 20, 0.35);
+    border: 1.5px solid var(--ink);
+    box-shadow: 0 2px 0 rgba(38, 33, 29, 0.25);
     -webkit-text-stroke: 0;
     text-shadow: none;
     font-size: 11px;
   }
-  .hud-combo-pill { background: rgba(15, 23, 42, 0.82); color: #F8FAFC; }
-  .hud-combo-pill.is-fever { background: linear-gradient(90deg, #F59E0B, #FACC15); color: #1A1205; border-color: #FEF08A; }
-  .hud-fury-pill { background: rgba(234, 88, 12, 0.90); color: #FFFFFF; }
-  .hud-zone-pill { background: rgba(225, 29, 72, 0.92); color: #FFFFFF; }
-  .void-gauge-wrap, .giant-gauge-wrap { border: 1px solid rgba(255, 255, 255, 0.22); box-shadow: 0 4px 12px rgba(4, 8, 20, 0.35); }
+  .hud-combo-pill { background: #FAF6ED; color: var(--text-ink); }
+  .hud-combo-pill.is-fever { background: #F2B93B; color: #26211D; border-color: var(--ink); }
+  .hud-fury-pill { background: #DF6B2C; color: #FAF6ED; }
+  .hud-zone-pill { background: #D64C4C; color: #FAF6ED; }
+  .void-gauge-wrap, .giant-gauge-wrap { border: 1.5px solid var(--ink); box-shadow: 0 2px 0 rgba(38, 33, 29, 0.24); }
   .wave-event-banner {
-    background: rgba(15, 23, 42, 0.90);
-    border: 1px solid rgba(250, 204, 21, 0.55);
-    box-shadow: 0 8px 22px rgba(4, 8, 20, 0.45);
-    color: #FDE047;
+    background-color: #FCF0D0;
+    background-image: var(--paper-grain);
+    border: 1.8px solid var(--ink);
+    box-shadow: 0 3px 0 rgba(38, 33, 29, 0.25);
+    color: var(--text-ink);
   }
-  .boss-hp-outer { border: 1.5px solid rgba(251, 113, 133, 0.55); background: rgba(15, 23, 42, 0.88); box-shadow: 0 6px 18px rgba(4, 8, 20, 0.45); }
-  .boss-skull-badge { border: 1.5px solid rgba(251, 113, 133, 0.65); background: #2D1120; box-shadow: none; }
+  .boss-hp-outer { border: 2px solid var(--ink); background: #342429; box-shadow: 0 3px 0 rgba(38, 33, 29, 0.28); }
+  .boss-hp-inner { background: #D64C4C; box-shadow: none; }
+  .boss-skull-badge { border: 1.8px solid var(--ink); background: #FAF6ED; box-shadow: 0 2px 0 rgba(38, 33, 29, 0.25); }
   .boss-warning-banner {
-    background: rgba(159, 18, 57, 0.94);
-    border: 1.5px solid #FDA4AF;
-    box-shadow: 0 10px 26px rgba(159, 18, 57, 0.55);
+    background: #D64C4C;
+    border: 2px solid var(--ink);
+    color: #FAF6ED;
+    box-shadow: 0 3px 0 #7E2020;
   }
   .tut-banner {
-    background: rgba(15, 23, 42, 0.86);
-    border: 1px solid rgba(148, 184, 255, 0.22);
-    color: #E2E8F0;
-    box-shadow: 0 6px 18px rgba(4, 8, 20, 0.35);
+    background-color: #FAF6ED;
+    background-image: var(--paper-grain);
+    border: 1.5px solid var(--ink);
+    color: var(--text-ink);
+    box-shadow: 0 2.5px 0 rgba(38, 33, 29, 0.22);
   }
 
-  /* Refined Translucent Glass Skill Medallions (Bottom-Left) */
+  /* Tactile Paper Tile Skill Slots (Bottom-Left) */
   .hud-bottom-loadout { left: 12px; bottom: calc(16px + env(safe-area-inset-bottom)); gap: 5px; }
   .hud-slot {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    background: rgba(15, 23, 42, 0.82);
-    backdrop-filter: blur(8px);
-    border: 1.5px solid rgba(250, 204, 21, 0.65);
-    box-shadow: 0 4px 12px rgba(4, 8, 20, 0.35);
+    width: 35px;
+    height: 35px;
+    border-radius: 9px;
+    background-color: #FAF6ED;
+    background-image: var(--paper-grain);
+    backdrop-filter: none;
+    border: 1.8px solid var(--ink);
+    box-shadow: 0 2.5px 0 #CBBBA0, inset 0 -3px 0 #F2B93B;
   }
-  .hud-slot.passive { border-color: rgba(56, 189, 248, 0.65); background: rgba(15, 23, 42, 0.82); box-shadow: 0 4px 12px rgba(4, 8, 20, 0.35); }
-  .hud-slot.evolved { border-color: #F59E0B; background: linear-gradient(180deg, rgba(245, 158, 11, 0.34), rgba(15, 23, 42, 0.9)); box-shadow: 0 0 12px rgba(245, 158, 11, 0.45); }
-  .hud-slot.colormix { border-color: #D946EF; background: linear-gradient(180deg, rgba(217, 70, 239, 0.36), rgba(15, 23, 42, 0.9)); box-shadow: 0 0 12px rgba(217, 70, 239, 0.45); }
+  .hud-slot.passive { background-color: #FAF6ED; box-shadow: 0 2.5px 0 #CBBBA0, inset 0 -3px 0 #3D7FBF; }
+  .hud-slot.evolved { background-color: #FCF0D0; border-color: var(--ink); box-shadow: 0 2.5px 0 #BA7F14, inset 0 -3px 0 #DF6B2C; }
+  .hud-slot.colormix { background-color: #342449; border-color: #C99D4E; box-shadow: 0 2.5px 0 #1F142E; }
   .hud-slot-lv {
     right: -4px;
     bottom: -4px;
-    background: #0F172A;
-    color: #FDE047;
-    border: 1px solid rgba(250, 204, 21, 0.55);
+    background: #26211D;
+    color: #FAF6ED;
+    border: 1.2px solid #FAF6ED;
     font-size: 9px;
     padding: 0 4px;
   }
 
-  /* Sculpted Jewel-Like QUACK! Ultimate Orb (No Cheesy Detached Sticker) */
+  /* Stamped Paper-Craft Circular QUACK! Seal Medallion (ZERO Glossy Radial Orb) */
   #quackSkillBtn {
     width: 78px;
     height: 78px;
     right: 14px;
     bottom: calc(16px + env(safe-area-inset-bottom));
-    border: 2px solid rgba(254, 240, 138, 0.78);
-    background: radial-gradient(circle at 32% 26%, #FEF08A 0%, #F59E0B 56%, #B45309 100%);
-    box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.55), 0 6px 22px rgba(245, 158, 11, 0.48), 0 0 0 3px rgba(15, 23, 42, 0.65);
+    border: 2.2px solid var(--ink);
+    background-color: #F2B93B;
+    background-image: var(--paper-grain);
+    box-shadow: 0 4px 0 #26211D, 0 8px 16px rgba(38, 33, 29, 0.22);
   }
-  #quackSkillBtn::before, #quackSkillBtn::after { display: none; }
+  #quackSkillBtn::before, #quackSkillBtn::after { display: none !important; }
   #quackSkillBtn.is-void {
-    border-color: rgba(240, 171, 252, 0.78);
-    background: radial-gradient(circle at 32% 26%, #F0ABFC 0%, #9333EA 56%, #4C1D95 100%);
-    box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.45), 0 6px 22px rgba(147, 51, 234, 0.52), 0 0 0 3px rgba(15, 23, 42, 0.65);
+    border-color: #C99D4E;
+    background-color: #342449;
+    background-image: var(--paper-grain);
+    box-shadow: 0 4px 0 #1A1026, 0 8px 16px rgba(26, 16, 38, 0.30);
   }
+  #quackSkillBtn:active { transform: translateY(3px); box-shadow: 0 1px 0 #26211D; }
   .quack-btn-icon { margin-bottom: 10px; }
   .quack-ribbon {
     bottom: 6px;
-    background: rgba(15, 23, 42, 0.82);
-    color: #FDE047;
-    border: 1px solid rgba(254, 240, 138, 0.42);
+    background: #FAF6ED;
+    color: #26211D;
+    border: 1.5px solid var(--ink);
     padding: 1px 7px;
     font-size: 9.5px;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
     box-shadow: none;
   }
-  #quackSkillBtn.is-void .quack-ribbon { background: rgba(24, 9, 54, 0.86); color: #F5D0FE; border-color: rgba(240, 171, 252, 0.45); }
-  .quack-cd-num { background: rgba(11, 17, 32, 0.78); font-size: 22px; }
+  #quackSkillBtn.is-void .quack-ribbon { background: #C99D4E; color: #211530; border-color: #E8C984; }
+  .quack-cd-num { background: rgba(38, 33, 29, 0.78); color: #FAF6ED; font-size: 22px; }
 
   @media (max-width: 600px) {
     #quackSkillBtn { right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); width: 74px; height: 74px; }
   }
   @media (max-width: 380px) {
-    .hud-slot { width: 30px; height: 30px; }
+    .hud-slot { width: 31px; height: 31px; }
     .hud-hp-compact { width: 66px; }
     .curr-pill { font-size: 10.5px; padding: 0 6px 0 5px; }
   }
@@ -4659,7 +4706,7 @@
     <div id="sandboxSettingRow" class="setting-row" style="background:#DFBAFF;">
       <div>
         <div class="txt-hud" style="display:inline-flex;align-items:center;gap:6px;"><span class="ico" data-ico="flask" data-size="16"></span><span>샌드박스 체험 모드</span></div>
-        <div class="txt-body" style="font-size:11px;color:#CBD5E1;">전체 15종 오리 즉시 해금 (해제 시 원본 세이브 복구)</div>
+        <div class="txt-body" style="font-size:11px;color:#4A423A;">전체 15종 오리 즉시 해금 (해제 시 원본 세이브 복구)</div>
       </div>
       <button id="sandboxToggleBtn" class="tactile-md btn-gray toggle-switch">OFF</button>
     </div>
@@ -4680,7 +4727,7 @@
         <button id="cloudGoogleBtn" class="tactile-sm btn-yellow"><span class="ico" data-ico="google" data-size="15"></span><span id="cloudGoogleBtnText">Google 로그인 · 연동</span></button>
         <button id="cloudSyncNowBtn" class="tactile-sm btn-green">지금 동기화</button>
       </div>
-      <div id="cloudNoticeText" class="txt-body" style="font-size:10.5px;color:#7DD3FC;">Google 계정을 연동하면 다른 기기에서도 세이브가 자동 병합되며 글로벌 랭킹에 인증 배지가 표시됩니다.</div>
+      <div id="cloudNoticeText" class="txt-body" style="font-size:10.5px;color:#2F6CA3;">Google 계정을 연동하면 다른 기기에서도 세이브가 자동 병합되며 글로벌 랭킹에 인증 배지가 표시됩니다.</div>
     </div>
     <div class="save-code-box">
       <div class="txt-hud" style="font-size:12.5px;">세이브 백업 코드 (복사 / 복원)</div>
@@ -4689,7 +4736,7 @@
         <button id="exportSaveBtn" class="tactile-sm btn-blue">추출</button>
         <button id="importSaveBtn" class="tactile-sm btn-yellow">복원</button>
       </div>
-      <div id="saveCodeStatus" class="txt-body" style="font-size:11px;color:#7DD3FC;"></div>
+      <div id="saveCodeStatus" class="txt-body" style="font-size:11px;color:#2F6CA3;"></div>
     </div>
     <div class="setting-row">
       <div>
@@ -4790,7 +4837,7 @@
     <div class="result-grid">
       <div class="result-cell"><div class="txt-body" style="font-size:11px;">생존 시간</div><div id="resTime" class="txt-hud" style="font-size:19px;">00:00</div></div>
       <div class="result-cell"><div class="txt-body" style="font-size:11px;">처치 수</div><div id="resKills" class="txt-hud" style="font-size:19px;">0</div></div>
-      <div class="result-cell"><div class="txt-body" style="font-size:11px;">획득 옥수수 / 보석</div><div id="resCoins" class="txt-hud" style="font-size:17px;color:#FDE047;">+0</div></div>
+      <div class="result-cell"><div class="txt-body" style="font-size:11px;">획득 옥수수 / 보석</div><div id="resCoins" class="txt-hud" style="font-size:17px;color:#B87810;">+0</div></div>
       <div class="result-cell"><div class="txt-body" style="font-size:11px;">트로피 / 계정 XP</div><div id="resTrophies" class="txt-hud" style="font-size:17px;color:#4EA32D;">+0</div></div>
     </div>
     <div id="resDpsMount" class="dps-list"></div>
@@ -4834,8 +4881,8 @@
    ============================================================================ */
 
 const THEME = {
-  ink: '#191E38',
-  inkShadow: 'rgba(25, 30, 56, 0.34)',
+  ink: '#26211D',
+  inkShadow: 'rgba(38, 33, 29, 0.28)',
   r: { modal: 28, card: 20, btn: 16, slot: 12, pill: 9999 },
   fontDisplay: "'Outfit', 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif",
   fontBody: "'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif",
@@ -4962,7 +5009,7 @@ const ICONS = {
   heart: `<path d="M16 27S5 19.8 5 11.5A6 6 0 0 1 16 8a6 6 0 0 1 11 3.5C27 19.8 16 27 16 27z" fill="#FF6B78" stroke="#242933" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="11.5" cy="10.5" rx="2.6" ry="1.4" transform="rotate(-28 11.5 10.5)" fill="#FFFDF5"/>`,
   swords: `<path d="M7 25l12-12 3-7-7 3L3 21z" fill="#DDE2EA" stroke="#242933" stroke-width="2.6" stroke-linejoin="round"/><path d="M25 25L13 13l-3-7 7 3 12 12z" fill="#9BD3FF" stroke="#242933" stroke-width="2.6" stroke-linejoin="round"/><path d="M6 19l5 5M21 24l5-5" stroke="#FF9F2E" stroke-width="3" stroke-linecap="round"/>`,
   bolt: `<path d="M18 3L7 17h7l-2 12 13-15h-7z" fill="#FFD447" stroke="#242933" stroke-width="2.6" stroke-linejoin="round"/>`,
-  gear: `<circle cx="16" cy="16" r="10.2" fill="none" stroke="#CBD5E1" stroke-width="4.2" stroke-dasharray="4.2 3.8"/><circle cx="16" cy="16" r="7.4" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.8"/><circle cx="16" cy="16" r="3.4" fill="#1E293B" stroke="#0F172A" stroke-width="1.4"/>`,
+  gear: `<circle cx="16" cy="16" r="10" fill="none" stroke="#26211D" stroke-width="4.2" stroke-dasharray="4.2 3.8"/><circle cx="16" cy="16" r="7.4" fill="#8C8073" stroke="#26211D" stroke-width="2.2"/><circle cx="16" cy="16" r="3.4" fill="#FAF6ED" stroke="#26211D" stroke-width="1.8"/>`,
   flask: `<path d="M12 5h8v5l6 12a3 3 0 0 1-2.7 4.3H8.7A3 3 0 0 1 6 22l6-12V5z" fill="#B57BFF" stroke="#242933" stroke-width="2.6" stroke-linejoin="round"/><path d="M10 17h12l3 5.5a1.5 1.5 0 0 1-1.3 2.2H8.3a1.5 1.5 0 0 1-1.3-2.2z" fill="#E879F9"/><rect x="10.5" y="3.5" width="11" height="3" rx="1.5" fill="#FFFDF5" stroke="#242933" stroke-width="2.2"/>`,
   sun: `<circle cx="16" cy="16" r="6.8" fill="#FFD447" stroke="#242933" stroke-width="2.6"/><path d="M16 3v3.5M16 25.5V29M3 16h3.5M25.5 16H29M6.8 6.8l2.5 2.5M22.7 22.7l2.5 2.5M25.2 6.8l-2.5 2.5M9.3 22.7l-2.5 2.5" stroke="#FF9F2E" stroke-width="2.8" stroke-linecap="round"/>`,
   moon: `<path d="M21.5 22.5A9.5 9.5 0 0 1 11.5 6a9.5 9.5 0 1 0 14.5 12.2 7.5 7.5 0 0 1-4.5 4.3z" fill="#B57BFF" stroke="#242933" stroke-width="2.6" stroke-linejoin="round"/><circle cx="22" cy="9" r="1.5" fill="#FFD447"/>`,
@@ -6612,19 +6659,11 @@ function drawDuck(ctx, x, y, opts = {}) {
   };
   drawCleanFoot(5.8, 12.8 + f2 * 0.48, isGhost ? '#a855f7' : '#e07a00');
 
-  // Plump sculpted oval body with vinyl-toy volume shading
+  // Plump matte gouache body (tactile storybook cel look, zero glossy plastic gradient)
   ctx.beginPath();
   ctx.ellipse(-1, 3.6, 14.8, 11.4, 0, 0, Math.PI * 2);
   ctx.fillStyle = bodyCol;
   ctx.fill();
-  if (!isGhost && hitFlash <= 0 && typeof ctx.createRadialGradient === 'function') {
-    const bGrad = ctx.createRadialGradient(-5.5, -1.8, 2, -1, 4.5, 16);
-    bGrad.addColorStop(0, 'rgba(255, 255, 255, 0.30)');
-    bGrad.addColorStop(0.58, 'rgba(255, 255, 255, 0)');
-    bGrad.addColorStop(1, 'rgba(15, 23, 48, 0.22)');
-    ctx.fillStyle = bGrad;
-    ctx.fill();
-  }
   ctx.lineWidth = outerW;
   ctx.strokeStyle = outline;
   ctx.stroke();
@@ -6632,35 +6671,23 @@ function drawDuck(ctx, x, y, opts = {}) {
   // Front/near foot cleanly below lower belly
   drawCleanFoot(-5.2, 13.4 + f1 * 0.48, isGhost ? '#c084fc' : '#ff961a');
 
-  // Clean two-tone cel belly shade, warm cream chest patch & sunlit back rim
+  // Crisp flat-cel warm belly shade & cream chest patch
   if (!isGhost && hitFlash <= 0) {
     ctx.beginPath();
     ctx.ellipse(-0.8, 7.8, 11.8, 5.4, 0, 0, Math.PI);
-    ctx.fillStyle = 'rgba(15, 23, 48, 0.16)';
+    ctx.fillStyle = 'rgba(38, 33, 29, 0.13)';
     ctx.fill();
     ctx.beginPath();
-    ctx.ellipse(5.2, 2.8, 7.0, 5.4, -0.18, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255, 253, 245, 0.32)';
-    ctx.fill();
-    ctx.beginPath();
-    ctx.ellipse(-5.4, -2.2, 5.2, 2.0, -0.22, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.40)';
+    ctx.ellipse(5.2, 2.8, 6.8, 5.2, -0.18, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(250, 246, 237, 0.34)';
     ctx.fill();
   }
 
-  // Round sculpted chibi head with glossy top-left light falloff
+  // Round matte chibi head
   ctx.beginPath();
   ctx.arc(2.5, -10.2, 11.4, 0, Math.PI * 2);
   ctx.fillStyle = bodyCol;
   ctx.fill();
-  if (!isGhost && hitFlash <= 0 && typeof ctx.createRadialGradient === 'function') {
-    const hGrad = ctx.createRadialGradient(-1.8, -14.8, 1.5, 2.5, -9.5, 13);
-    hGrad.addColorStop(0, 'rgba(255, 255, 255, 0.34)');
-    hGrad.addColorStop(0.55, 'rgba(255, 255, 255, 0)');
-    hGrad.addColorStop(1, 'rgba(15, 23, 48, 0.18)');
-    ctx.fillStyle = hGrad;
-    ctx.fill();
-  }
   ctx.lineWidth = outerW;
   ctx.strokeStyle = outline;
   ctx.stroke();
@@ -7829,66 +7856,57 @@ function drawChapterDiorama(ctx, w, h, chapId, duckId, t) {
 
 function drawScientistShopHeader(ctx, w, h, t) {
   ctx.clearRect(0, 0, w, h);
-  // Sleek Dark-Slate Tactical Supply Lab Backdrop (100% Unified with Design System v3)
-  const bgG = ctx.createLinearGradient(0, 0, w, h);
-  bgG.addColorStop(0, '#13203E');
-  bgG.addColorStop(0.55, '#1B2D57');
-  bgG.addColorStop(1, '#101B36');
-  ctx.fillStyle = bgG;
+  // Warm Artisanal Paper-Craft Apothecary Lab (100% Unified with Warm Cotton Paper v4)
+  ctx.fillStyle = '#EFE6D5';
   ctx.fillRect(0, 0, w, h);
+  // Subtle stationery wallpaper stripes (matte linen tone)
+  ctx.fillStyle = 'rgba(207, 193, 167, 0.24)';
+  for (let sx = 0; sx < w; sx += 28) ctx.fillRect(sx, 0, 12, h);
 
-  // Subtle cyan technical blueprint grid
-  ctx.strokeStyle = 'rgba(56, 189, 248, 0.09)';
-  ctx.lineWidth = 1;
-  for (let gx = 24; gx < w; gx += 32) {
-    ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
-  }
-  for (let gy = 24; gy < h; gy += 32) {
-    ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
-  }
+  // Wall shelf with handcrafted apothecary jars on top-left
+  drawRoundBox(ctx, 18, 30, 84, 7, 3.5, '#C4935A', THEME.ink, 1.8);
+  drawRoundBox(ctx, 26, 15, 15, 15, 4, '#D64C4C', THEME.ink, 1.6);
+  drawRoundBox(ctx, 47, 12, 14, 18, 4, '#F2B93B', THEME.ink, 1.6);
+  drawRoundBox(ctx, 68, 16, 16, 14, 4, '#7851AE', THEME.ink, 1.6);
 
-  // Warm spotlight behind Alchemist Duck
-  const spotG = ctx.createRadialGradient(w * 0.17, h * 0.52, 8, w * 0.17, h * 0.52, 110);
-  spotG.addColorStop(0, 'rgba(56, 189, 248, 0.28)');
-  spotG.addColorStop(1, 'rgba(56, 189, 248, 0)');
-  ctx.fillStyle = spotG;
-  ctx.fillRect(0, 0, w * 0.45, h);
+  // Matte Honey-Oak Apothecary Counter
+  ctx.fillStyle = '#D5AE78';
+  ctx.fillRect(0, h - 24, w, 24);
+  ctx.fillStyle = '#E8C998';
+  ctx.fillRect(0, h - 24, w, 5);
+  ctx.fillStyle = THEME.ink;
+  ctx.fillRect(0, h - 25, w, 2);
 
-  // Dark Obsidian Lab Counter with luminous rim
-  ctx.fillStyle = '#0B1224';
-  ctx.fillRect(0, h - 22, w, 22);
-  ctx.fillStyle = 'rgba(148, 184, 255, 0.22)';
-  ctx.fillRect(0, h - 22, w, 2);
+  // Framed Espresso Chalkboard Plaque on Right
+  drawRoundBox(ctx, w * 0.46, 12, w * 0.50, h - 42, 12, '#C99D4E', THEME.ink, 2);
+  drawRoundBox(ctx, w * 0.46 + 5, 17, w * 0.50 - 10, h - 52, 8, '#2C2622', THEME.ink, 1.6);
+  drawGameText(ctx, 'QUACK LAB', w * 0.71, 44, { size: 21, color: '#FAF6ED', stroke: '#1E1A17', strokeWidth: 2.5, shadowY: 1.5 });
+  drawGameText(ctx, '보급 상자 · DNA · 일일 특가', w * 0.71, 72, { size: 11.5, color: '#E8C984', stroke: '#1E1A17', strokeWidth: 2, shadowY: 0 });
+  drawFourPointStar(ctx, w * 0.50, 31 + Math.sin(t * 2.8) * 2, 4.8, 1.8, '#F2B93B', null);
+  drawFourPointStar(ctx, w * 0.92, 66 - Math.sin(t * 2.4) * 2, 4.2, 1.6, '#8AC98E', null);
 
-  // Sleek Illuminated Display Panel on Right
-  drawRoundBox(ctx, w * 0.46, 14, w * 0.50, h - 42, 14, 'rgba(11, 17, 32, 0.72)', 'rgba(148, 184, 255, 0.24)', 1.5);
-  drawGameText(ctx, 'QUACK SUPPLY LAB', w * 0.71, 44, { size: 20, color: '#FDE047', stroke: '#0B1120', strokeWidth: 3.5, shadowY: 2 });
-  drawGameText(ctx, '보급 상자 · DNA · 일일 특가', w * 0.71, 74, { size: 12, color: '#7DD3FC', stroke: '#0B1120', strokeWidth: 2.5, shadowY: 0 });
-  drawFourPointStar(ctx, w * 0.50, 32 + Math.sin(t * 3) * 2.5, 5.5, 2.0, '#FDE047', null);
-  drawFourPointStar(ctx, w * 0.92, 68 - Math.sin(t * 2.6) * 2.5, 4.8, 1.8, '#34D399', null);
-
-  // Glowing Twin Alchemist Flasks (Sky Gem + Emerald DNA)
-  const bx1 = w * 0.31, by1 = h - 38;
-  drawRoundBox(ctx, bx1 - 5, by1 - 13, 10, 13, 3, '#BAE6FD', '#0B1120', 1.8);
-  drawRoundBox(ctx, bx1 - 14, by1 - 3, 28, 23, 10, '#0EA5E9', '#0B1120', 2);
-  const bUp1 = (t * 26) % 22;
+  // Matte Gouache Alchemist Flasks (Cerulean + Botanical Green)
+  const bx1 = w * 0.31, by1 = h - 40;
+  drawRoundBox(ctx, bx1 - 5, by1 - 13, 10, 13, 3, '#DCECF7', THEME.ink, 1.8);
+  drawRoundBox(ctx, bx1 - 14, by1 - 3, 28, 23, 10, '#3D7FBF', THEME.ink, 2);
+  const bUp1 = (t * 24) % 22;
   ctx.beginPath();
-  ctx.arc(bx1 - 2, by1 + 10 - bUp1 * 0.45, 2.8, 0, Math.PI * 2);
-  ctx.arc(bx1 + 5, by1 + 15 - bUp1 * 0.55, 2.2, 0, Math.PI * 2);
-  ctx.fillStyle = '#E0F2FE';
+  ctx.arc(bx1 - 2, by1 + 10 - bUp1 * 0.45, 2.6, 0, Math.PI * 2);
+  ctx.arc(bx1 + 5, by1 + 15 - bUp1 * 0.55, 2.0, 0, Math.PI * 2);
+  ctx.fillStyle = '#FAF6ED';
   ctx.fill();
 
-  const bx2 = w * 0.39, by2 = h - 35;
-  drawRoundBox(ctx, bx2 - 4.5, by2 - 11, 9, 11, 3, '#BBF7D0', '#0B1120', 1.8);
-  drawRoundBox(ctx, bx2 - 11, by2 - 2, 22, 19, 8, '#10B981', '#0B1120', 2);
-  const bUp2 = ((t * 22) + 11) % 20;
+  const bx2 = w * 0.39, by2 = h - 37;
+  drawRoundBox(ctx, bx2 - 4.5, by2 - 11, 9, 11, 3, '#E3F2E1', THEME.ink, 1.8);
+  drawRoundBox(ctx, bx2 - 11, by2 - 2, 22, 19, 8, '#4C9B55', THEME.ink, 2);
+  const bUp2 = ((t * 20) + 11) % 20;
   ctx.beginPath();
-  ctx.arc(bx2, by2 + 8 - bUp2 * 0.45, 2.4, 0, Math.PI * 2);
-  ctx.fillStyle = '#DCFCE7';
+  ctx.arc(bx2, by2 + 8 - bUp2 * 0.45, 2.2, 0, Math.PI * 2);
+  ctx.fillStyle = '#FAF6ED';
   ctx.fill();
 
   // Duck Scientist (Mint Alchemist Duck with cheerful idle bounce)
-  const bob = Math.abs(Math.sin(t * 3.0)) * 3.2;
+  const bob = Math.abs(Math.sin(t * 2.8)) * 3.0;
   drawDuck(ctx, w * 0.16, h * 0.57 - bob, { duck: DUCKS[9], scale: 1.55, facing: 1, time: t, speed: 0 });
 }
 
@@ -8165,8 +8183,8 @@ const Terrain = {
         tctx.fill();
       }
     } else {
-      // Handcrafted Seamless Painterly Meadow (Calmer figure-ground value so hero & VFX pop!)
-      tctx.fillStyle = '#5BB24A';
+      // Handcrafted Seamless Botanical Gouache Meadow (Warm Storybook Paper Palette)
+      tctx.fillStyle = '#73B35C';
       tctx.fillRect(0, 0, 512, 512);
       const drawWrapEllipse = (ex, ey, erx, ery, erot, efill) => {
         tctx.fillStyle = efill;
@@ -8457,21 +8475,21 @@ const Terrain = {
         ], 3, '#8A5632', THEME.ink, 2.5);
         drawRoundBox(ctx, x + 0.5 * s, y - 22 * s, 4 * s, 22 * s, 2, 'rgba(25, 30, 56, 0.22)', null, 0);
         if (fadeCanopy) ctx.globalAlpha = 0.55;
-        // 2-Pass Silhouette Canopy — ZERO internal intersecting strokes!
+        // 2-Pass Silhouette Canopy — Warm Botanical Gouache Palette
         drawCanopyCluster(ctx, [
           { x: x - 14 * s + sway * 0.35, y: y - 29 * s, r: 15 * s },
           { x: x + 14 * s + sway * 0.35, y: y - 29 * s, r: 15 * s },
           { x: x - 6 * s + sway * 0.5, y: y - 43 * s, r: 17 * s },
           { x: x + 8 * s + sway * 0.48, y: y - 41 * s, r: 15 * s }
-        ], '#4BD449', '#2A8F38', '#9FF26B', THEME.ink, 2.7);
-        // Charming bright blossoms/apples nestled on canopy
+        ], '#5EB05D', '#3B7E41', '#A3DA82', '#26211D', 2.2);
+        // Subtle warm berries/blossoms
         ctx.beginPath();
-        ctx.arc(x + 9 * s + sway * 0.42, y - 31 * s, 3.6 * s, 0, Math.PI * 2);
-        ctx.fillStyle = '#FF5C77'; ctx.fill();
-        ctx.lineWidth = 1.6; ctx.strokeStyle = THEME.ink; ctx.stroke();
+        ctx.arc(x + 9 * s + sway * 0.42, y - 31 * s, 3.2 * s, 0, Math.PI * 2);
+        ctx.fillStyle = '#E06464'; ctx.fill();
+        ctx.lineWidth = 1.4; ctx.strokeStyle = '#26211D'; ctx.stroke();
         ctx.beginPath();
-        ctx.arc(x - 10 * s + sway * 0.4, y - 35 * s, 3.0 * s, 0, Math.PI * 2);
-        ctx.fillStyle = '#FFCA28'; ctx.fill();
+        ctx.arc(x - 10 * s + sway * 0.4, y - 35 * s, 2.8 * s, 0, Math.PI * 2);
+        ctx.fillStyle = '#F2C14E'; ctx.fill();
         ctx.stroke();
       } else {
         // Handcrafted Wooden Slatted Park Bench with Iron Legs & Armrests
@@ -8549,7 +8567,7 @@ const Terrain = {
   draw(ctx, camX, camY, viewW, viewH, time, playerX, playerY) {
     const b = this.biome;
     const biomeCfg = {
-      park:    { bg: '#6DC951', stone: '#DFCBA0', bank: '#C4A874', edge: '#5AD6FF', water: '#2FA7F5', deep: '#1A73C8', pad: '#6BE058', bush: '#39B542', star: '#FFCA28', tuft: '#4AA83A' },
+      park:    { bg: '#73B35C', stone: '#E6D8BC', bank: '#CBB896', edge: '#7EC4DF', water: '#529EC6', deep: '#3578A1', pad: '#70B864', bush: '#4E9852', star: '#F2C14E', tuft: '#569A4C' },
       city:    { bg: '#a3b8c8', stone: '#e2e8f0', bank: '#94a3b8', edge: '#0ea5e9', water: '#38bdf8', deep: '#0284c7', pad: '#4ade80', bush: '#22c55e', star: '#ffe047', tuft: '#15803d' },
       beach:   { bg: '#f4d58d', stone: '#fef3c7', bank: '#fde68a', edge: '#06b6d4', water: '#22d3ee', deep: '#0891b2', pad: '#84cc16', bush: '#16a34a', star: '#fb7185', tuft: '#ca8a04' },
       desert:  { bg: '#e6a95c', stone: '#fde68a', bank: '#d97706', edge: '#14b8a6', water: '#2dd4bf', deep: '#0f766e', pad: '#4ade80', bush: '#15803d', star: '#fef08a', tuft: '#b45309' },
@@ -12054,14 +12072,14 @@ const GameEngine = {
       }
     }
 
-    // Sleek World-Space Player HP Bar (clean rounded dark-slate capsule)
+    // Sleek World-Space Player HP Bar (warm espresso capsule matching paper craft)
     const hpW = 44, hpH = 6;
     const hpX = p.x - hpW / 2, hpY = p.y + 24;
-    drawRoundBox(ctx, hpX, hpY, hpW, hpH, 3, 'rgba(11, 17, 32, 0.86)', 'rgba(255, 255, 255, 0.22)', 1);
+    drawRoundBox(ctx, hpX, hpY, hpW, hpH, 3, '#26211D', '#FAF6ED', 1.2);
     const hpPct = Math.max(0, Math.min(1, p.hp / p.maxHp));
     if (hpPct > 0) {
-      const fillW = Math.max(3, (hpW - 2) * hpPct);
-      drawRoundBox(ctx, hpX + 1, hpY + 1, fillW, hpH - 2, 2, hpPct > 0.35 ? '#22C55E' : '#FB7185', null, 0);
+      const fillW = Math.max(3, (hpW - 2.4) * hpPct);
+      drawRoundBox(ctx, hpX + 1.2, hpY + 1.2, fillW, hpH - 2.4, 1.8, hpPct > 0.35 ? '#58B35E' : '#D64C4C', null, 0);
     }
 
     // Orbiting Baguettes
@@ -12309,13 +12327,13 @@ const GameEngine = {
 
     ctx.restore();
 
-    // Subtle Screen-Space Atmospheric Vignette (adds instant studio depth & frames glass HUD)
+    // Subtle Warm Paper-Book Edge Vignette (harmonizes battle canvas with cotton-paper HUD)
     if (typeof ctx.createRadialGradient === 'function') {
       ctx.save();
-      const vigR = Math.max(w, h) * 0.78;
-      const vig = ctx.createRadialGradient(w * 0.5, h * 0.48, vigR * 0.48, w * 0.5, h * 0.5, vigR);
-      vig.addColorStop(0, 'rgba(8, 13, 28, 0)');
-      vig.addColorStop(1, 'rgba(8, 13, 28, 0.28)');
+      const vigR = Math.max(w, h) * 0.80;
+      const vig = ctx.createRadialGradient(w * 0.5, h * 0.48, vigR * 0.52, w * 0.5, h * 0.5, vigR);
+      vig.addColorStop(0, 'rgba(42, 34, 24, 0)');
+      vig.addColorStop(1, 'rgba(42, 34, 24, 0.16)');
       ctx.fillStyle = vig;
       ctx.fillRect(0, 0, w, h);
       ctx.restore();
@@ -12589,7 +12607,7 @@ const AppController = {
       <div class="reward-fx-toast">
         <div class="reward-fx-head">
           <span class="notice-ico-ring is-gold">${svgIcon('star', 13)}</span>
-          <span class="txt-action" style="font-size:13.5px;color:#F8FAFC;">${title}</span>
+          <span class="txt-action" style="font-size:13.5px;color:#26211D;">${title}</span>
         </div>
         ${pills ? `<div class="reward-fx-pills">${pills}</div>` : ''}
       </div>`;
@@ -13380,7 +13398,7 @@ const AppController = {
             <div class="free-supply-ico">${svgIcon('gift', 28)}</div>
             <div style="min-width:0;">
               <div class="txt-hud" style="font-size:14px;">10분 무료 긴급 보급</div>
-              <div class="txt-body" style="font-size:10.5px;color:#7DD3FC;white-space:nowrap;">옥수수 +150 · 보석 +20 · 조각 +2 · +20XP</div>
+              <div class="txt-body" style="font-size:10.5px;color:#2F6CA3;white-space:nowrap;">옥수수 +150 · 보석 +20 · 조각 +2 · +20XP</div>
             </div>
           </div>
           <button id="claimFreeSupplyBtn" class="tactile-sm ${ready ? 'btn-green quest-claim-bounce' : 'btn-gray'}" style="min-height:38px;flex-shrink:0;" ${ready ? '' : 'disabled'}>
@@ -13422,7 +13440,7 @@ const AppController = {
         <div class="deal-ribbon${claimed ? ' is-done' : ''}">${claimed ? '완료' : (dl.tag || '특가')}</div>
         <div class="deal-ico-pad">${svgIcon(dl.icon, 28)}</div>
         <div class="txt-hud" style="font-size:13px;">${dl.name}</div>
-        <div class="txt-body" style="font-size:10.5px;color:#7DD3FC;">${dl.sub}</div>
+        <div class="txt-body" style="font-size:10.5px;color:#2F6CA3;">${dl.sub}</div>
         <button class="tactile-sm ${claimed ? 'btn-gray' : 'btn-green'}" style="width:100%;min-height:36px;" ${claimed ? 'disabled' : ''}>
           ${claimed ? svgIcon('check', 14) : svgIcon(priceIco, 14)} <span>${priceText}</span>
         </button>`;
@@ -13678,11 +13696,11 @@ const AppController = {
             <div style="min-width:0;flex:1;">
               <span class="rarity-pill pill-${d.rarity}" style="font-size:9.5px;padding:1px 6px;">${RARITY_LABEL[d.rarity]}</span>
               <div class="txt-hud" style="font-size:14px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.name}</div>
-              <div class="txt-body" style="font-size:10px;color:${isMyth ? '#F5D0FE' : '#94A3B8'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${w ? w.name : ''}</div>
+              <div class="txt-body" style="font-size:10px;color:${isMyth ? '#DFC6FF' : '#70665B'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${w ? w.name : ''}</div>
             </div>
           </div>
           <div class="duck-star-row txt-hud">
-            <span class="duck-stars-txt">${'★'.repeat(star)}<span style="color:rgba(148,163,184,0.28);">${'★'.repeat(5 - star)}</span></span>
+            <span class="duck-stars-txt">${'★'.repeat(star)}<span style="color:${isMyth ? 'rgba(247,240,255,0.22)' : 'rgba(112,102,91,0.26)'};">${'★'.repeat(5 - star)}</span></span>
             <span class="duck-shard-txt">${star >= 5 ? 'MAX' : `조각 ${shards}/${needShards}`}</span>
           </div>
           <div class="duck-stat-bars">
@@ -13760,14 +13778,14 @@ const AppController = {
           const reached = minEqLv >= t.minLv;
           return `<div class="equip-set-chip${reached ? ' active' : ''}">
             <div class="txt-hud" style="font-size:11px;">${t.name}</div>
-            <div class="txt-body" style="font-size:9.5px;color:#94A3B8;line-height:1.2;">${t.desc}</div>
+            <div class="txt-body" style="font-size:9.5px;color:#70665B;line-height:1.2;">${t.desc}</div>
           </div>`;
         }).join('');
         setBanner.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
             <div>
               <div class="txt-hud" style="font-size:13.5px;">장비 세트 공명 (최소 LV.${minEqLv})</div>
-              <div class="txt-body" style="font-size:11px;color:#94A3B8;">모든 슬롯을 균일하게 강화하면 추가 세트 보너스 발동!</div>
+              <div class="txt-body" style="font-size:11px;color:#70665B;">모든 슬롯을 균일하게 강화하면 추가 세트 보너스 발동!</div>
             </div>
             <button id="equipUpgradeAllBtn" class="tactile-sm btn-green" style="min-height:36px;flex-shrink:0;">
               ${svgIcon('corn', 14)}<span>일괄 강화</span>
@@ -13912,7 +13930,7 @@ const AppController = {
     this.$('duckDetailStarTable').innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;" class="txt-hud">
         <span style="font-size:12.5px;">성급 성장 능력치</span>
-        <span style="font-size:11px;color:#7DD3FC;">${star >= 5 ? 'MAX ★5' : `조각 ${shards}/${needShards}`}</span>
+        <span style="font-size:11px;color:#2F6CA3;">${star >= 5 ? 'MAX ★5' : `조각 ${shards}/${needShards}`}</span>
       </div>
       <div class="star-compare-grid">
         <div class="star-compare-cell">
@@ -13998,7 +14016,7 @@ const AppController = {
       const seen = new Set(s.codexMobs || []);
       const foundCnt = showAll ? MOB_CODEX_INFO.length : MOB_CODEX_INFO.filter(m => seen.has(m.kind)).length;
       if (bar) {
-        bar.innerHTML = `<span>몬스터·보스 발견: ${foundCnt} / ${MOB_CODEX_INFO.length}종</span><span style="color:#7DD3FC;">${showAll ? '체험모드 전체 열람' : '전투 처치 시 자동 등록'}</span>`;
+        bar.innerHTML = `<span>몬스터·보스 발견: ${foundCnt} / ${MOB_CODEX_INFO.length}종</span><span style="color:#2F6CA3;">${showAll ? '체험모드 전체 열람' : '전투 처치 시 자동 등록'}</span>`;
       }
       MOB_CODEX_INFO.forEach(m => {
         const unlocked = showAll || seen.has(m.kind);
@@ -14029,7 +14047,7 @@ const AppController = {
       const foundW = showAll ? allW.length : allW.filter(w => seenW.has(w.id)).length;
       const elemMap = { PHYSICAL: '물리', WATER: '물', NATURE: '자연', FIRE: '화염', ELECTRIC: '번개', ICE: '빙결', VOID: '공허' };
       if (bar) {
-        bar.innerHTML = `<span>무기 수집: ${foundW} / ${allW.length}종</span><span style="color:#7DD3FC;">${showAll ? '체험모드 전체 열람' : '전투 획득 시 자동 등록'}</span>`;
+        bar.innerHTML = `<span>무기 수집: ${foundW} / ${allW.length}종</span><span style="color:#2F6CA3;">${showAll ? '체험모드 전체 열람' : '전투 획득 시 자동 등록'}</span>`;
       }
       allW.forEach(w => {
         const unlocked = showAll || seenW.has(w.id);
@@ -14091,7 +14109,7 @@ const AppController = {
       codexMount.innerHTML = `
         <div class="txt-hud" style="font-size:13px;display:flex;justify-content:space-between;align-items:center;">
           <span style="display:inline-flex;align-items:center;gap:5px;">${svgIcon('book', 16)} <span>전투 도감 수집 현황</span></span>
-          <span style="color:#7DD3FC;">최고 콤보 ${s.maxComboEver || 0}</span>
+          <span style="color:#2F6CA3;">최고 콤보 ${s.maxComboEver || 0}</span>
         </div>
         <div class="codex-bars">
           <div>
@@ -14337,7 +14355,7 @@ const AppController = {
         notice.style.color = '#D94150';
         notice.textContent = st.errorMsg;
       } else {
-        notice.style.color = '#7DD3FC';
+        notice.style.color = '#2F6CA3';
         notice.textContent = 'Google 계정을 연동하면 다른 기기에서도 세이브가 자동 병합되며 글로벌 랭킹에 인증 배지가 표시됩니다.';
       }
     }
@@ -14458,7 +14476,7 @@ const AppController = {
 
   refreshTalentTab() {
     const s = this.save;
-    this.$('talentSummaryText').innerHTML = `${svgIcon('dna', 14)} <span style="color:#6EE7B7;">${s.dna}</span> · ${svgIcon('corn', 14)} <span style="color:#FDE047;">${s.coins.toLocaleString()}</span>`;
+    this.$('talentSummaryText').innerHTML = `${svgIcon('dna', 14)} <span style="color:#35783C;">${s.dna}</span> · ${svgIcon('corn', 14)} <span style="color:#B87810;">${s.coins.toLocaleString()}</span>`;
 
     const left = this.$('talentLeftTrack');
     const mid = this.$('talentMidCol');
@@ -14588,7 +14606,7 @@ const AppController = {
         <div class="patrol-time-bar">
           <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;" class="txt-hud">
             <span style="display:inline-flex;align-items:center;gap:5px;">${svgIcon('clock', 14)}<span>순찰 경과 시간</span></span>
-            <span class="num-tabular" style="color:#7DD3FC;">${timeLabel} / 최대 12시간</span>
+            <span class="num-tabular" style="color:#2F6CA3;">${timeLabel} / 최대 12시간</span>
           </div>
           <div class="quest-bar"><div class="quest-bar-fill" style="width:${Math.max(4, capPct)}%;background:var(--pond);"></div></div>
         </div>
@@ -14596,7 +14614,7 @@ const AppController = {
           <div class="patrol-reward-tile">
             <div class="deal-ico-pad" style="margin:0;">${svgIcon('corn', 26)}</div>
             <div class="txt-body" style="font-size:10.5px;">누적 옥수수</div>
-            <div class="txt-hud num-tabular" style="font-size:16px;color:#FDE047;">+${coins.toLocaleString()}</div>
+            <div class="txt-hud num-tabular" style="font-size:16px;color:#B87810;">+${coins.toLocaleString()}</div>
           </div>
           <div class="patrol-reward-tile">
             <div class="deal-ico-pad" style="margin:0;">${svgIcon('star', 26)}</div>
@@ -14647,8 +14665,8 @@ const AppController = {
           <div class="deal-ico-pad" style="margin:0;flex-shrink:0;">${svgIcon(m.icon, 28)}</div>
           <div style="min-width:0;">
             <div class="txt-hud" style="font-size:13.5px;">${this.fmtTime(m.sec)} 생존 보물상자</div>
-            <div class="txt-body num-tabular" style="font-size:11px;color:#FDE047;">옥수수 +${m.coins} · 보석 +${m.gems}</div>
-            <div class="txt-body num-tabular" style="font-size:10px;color:${ready ? '#6EE7B7' : '#94A3B8'};">${progTxt}</div>
+            <div class="txt-body num-tabular" style="font-size:11px;color:#B87810;">옥수수 +${m.coins} · 보석 +${m.gems}</div>
+            <div class="txt-body num-tabular" style="font-size:10px;color:${ready ? '#35783C' : '#70665B'};">${progTxt}</div>
           </div>
         </div>
         <button class="tactile-sm ${done ? 'btn-gray' : ready ? 'btn-green quest-claim-bounce' : 'btn-gray'}" style="min-width:74px;min-height:38px;flex-shrink:0;" ${ready ? '' : 'disabled'}>${done ? '수령완료' : ready ? '열기!' : '미달성'}</button>`;
@@ -15238,7 +15256,7 @@ const AppController = {
       strip.appendChild(cell);
     }
 
-    this.$('rouletteResult').innerHTML = '<div class="txt-hud" style="color:#7DD3FC;font-size:16px;">행운의 룰렛 회전중...</div>';
+    this.$('rouletteResult').innerHTML = '<div class="txt-hud" style="color:#2F6CA3;font-size:16px;">행운의 룰렛 회전중...</div>';
     this.$('rouletteClaimBtn').disabled = true;
     this.$('rouletteClaimBtn').style.display = 'none';
     this.$('rouletteModal').classList.add('open');
@@ -15304,7 +15322,7 @@ const AppController = {
         const near = !!(GameEngine.weapons && (GameEngine.weapons[w.id] || GameEngine.weapons[evo.id]));
         const row = document.createElement('div');
         row.className = `recipe-row${near ? ' is-near' : ''}`;
-        row.innerHTML = `<span>${svgIcon(w.icon, 16)} ${w.name} + ${svgIcon(pa.icon, 16)} ${pa.name}</span><span style="color:#7DD3FC;">-&gt; ${svgIcon(evo.icon, 16)} ${evo.name}</span>`;
+        row.innerHTML = `<span>${svgIcon(w.icon, 16)} ${w.name} + ${svgIcon(pa.icon, 16)} ${pa.name}</span><span style="color:#2F6CA3;">-&gt; ${svgIcon(evo.icon, 16)} ${evo.name}</span>`;
         list.appendChild(row);
       });
     }
@@ -15402,13 +15420,13 @@ const AppController = {
 
     const SCENE_PAL = {
       park: {
-        sky: ['#1488FF', '#56C8FF', '#D8F8FF'],
-        sun: '#FFF5B8', sunGlow: 'rgba(255, 244, 170, 0.34)',
-        hillFar: '#46B87A', hillMid: '#37AD52', hillMidHi: '#59CE5D',
-        ground: ['#68DB56', '#3CA944', '#267835'],
-        path: '#F5E7C6', pathEdge: '#D4B982',
-        podiumBase: '#52628F', podiumTop: '#FFF6DE', podiumRim: '#FFCA28', podiumCore: '#7BE86A',
-        particle: 'rgba(255, 250, 224, 0.85)', night: false
+        sky: ['#7BBCE0', '#BCE0F0', '#F3EDE0'],
+        sun: '#FFF2C4', sunGlow: 'rgba(255, 244, 196, 0.40)',
+        hillFar: '#7CB574', hillMid: '#619D5A', hillMidHi: '#82BD72',
+        ground: ['#84BF6B', '#6FA858', '#5C9148'],
+        path: '#EFE5D1', pathEdge: '#CBBBA0',
+        podiumBase: '#B5A58C', podiumTop: '#FAF6ED', podiumRim: '#E8B849', podiumCore: '#8BC274',
+        particle: 'rgba(250, 246, 234, 0.85)', night: false
       },
       city: {
         sky: ['#2563EB', '#60A5FA', '#FFE7BA'],
@@ -15762,12 +15780,12 @@ const AppController = {
         ctx.beginPath();
         ctx.ellipse(tx + 3 * ts, ty + 4 * ts, 18 * ts, 6 * ts, 0, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(14, 34, 24, 0.22)'; ctx.fill();
-        drawRoundBox(ctx, tx - 5 * ts, ty - 22 * ts, 10 * ts, 24 * ts, 4, '#8A5632', treeEdge, 2.0);
+        drawRoundBox(ctx, tx - 5 * ts, ty - 22 * ts, 10 * ts, 24 * ts, 4, '#8B6242', '#26211D', 1.8);
         drawCanopyCluster(ctx, [
           { x: tx - 13 * ts + sw * 0.5, y: ty - 26 * ts, r: 14 * ts },
           { x: tx + 13 * ts + sw * 0.5, y: ty - 26 * ts, r: 14 * ts },
           { x: tx + sw * 0.7, y: ty - 40 * ts, r: 18 * ts }
-        ], '#48C94D', '#278236', '#94EE6A', treeEdge, 2.1);
+        ], '#5EB05D', '#3B7E41', '#A3DA82', '#26211D', 1.9);
       } else if (bio === 'beach') {
         ctx.beginPath();
         ctx.moveTo(tx, ty + 2);
@@ -15996,20 +16014,13 @@ const AppController = {
       drawGameText(ctx, txt, bx, by, { size: 12.5, color: THEME.ink, stroke: '#FFFDF5', shadowY: 0 });
     }
 
-    // Subtle Top & Bottom Atmospheric Slate Vignette so Glass UI Bars Integrate Seamlessly
+    // Soft Warm Paper-Tint Lower Edge Cushion behind Cotton Stationery Dock (ZERO dark navy overlay)
     ctx.save();
-    const topVig = ctx.createLinearGradient(0, 0, 0, 120);
-    topVig.addColorStop(0, 'rgba(11, 17, 32, 0.56)');
-    topVig.addColorStop(1, 'rgba(11, 17, 32, 0)');
-    ctx.fillStyle = topVig;
-    ctx.fillRect(0, 0, w, 120);
-
-    const botVig = ctx.createLinearGradient(0, h - 240, 0, h);
-    botVig.addColorStop(0, 'rgba(11, 17, 32, 0)');
-    botVig.addColorStop(0.68, 'rgba(11, 17, 32, 0.45)');
-    botVig.addColorStop(1, 'rgba(11, 17, 32, 0.88)');
-    ctx.fillStyle = botVig;
-    ctx.fillRect(0, h - 240, w, 240);
+    const botWarm = ctx.createLinearGradient(0, h - 180, 0, h);
+    botWarm.addColorStop(0, 'rgba(234, 224, 206, 0)');
+    botWarm.addColorStop(1, 'rgba(42, 34, 24, 0.14)');
+    ctx.fillStyle = botWarm;
+    ctx.fillRect(0, h - 180, w, 180);
     ctx.restore();
   },
 
