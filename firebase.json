@@ -1,0 +1,22 @@
+{
+  "auth": {
+    "providers": {
+      "anonymous": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "Quack Commando",
+        "supportEmail": "thre3ric1013@gmail.com",
+        "authorizedRedirectUris": [
+          "https://quack-commando-thre3ric.firebaseapp.com/__/auth/handler",
+          "https://eric1013-pro.github.io/quack-commando/",
+          "http://localhost:8080"
+        ]
+      }
+    }
+  },
+  "firestore": {
+    "database": "(default)",
+    "location": "asia-northeast3",
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  }
+}

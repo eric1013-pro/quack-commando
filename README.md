@@ -15,6 +15,7 @@
   - **무한 생존** (끝없는 웨이브 & 스코어 어택)
 - **생동감 있는 전장 연출:** 원형 경계 울타리(`MAP_RADIUS`), 순방향 포위 스폰, 3단 패럴랙스, 힘의 성소(광폭/치유/황금), 황금 도둑, 보스 컷인 및 페이즈 2 광폭화.
 - **장기 성장 & 편의 시스템:** 시즌 1 꽥꽥 패스(15티어), 6슬롯 장비 세트 보너스(LV.3/5/10), 10분 무료 보급, 7일 출석, 오프라인 순찰, 유전자 진화 트리(옥수수/DNA), 세이브 백업 코드(`QS1_`) 지원.
+- **Firebase 클라우드 세이브 & 글로벌 랭킹:** Firebase Auth(익명 자동 저장 + Google 계정 연동)와 Cloud Firestore(`asia-northeast3` 서울 리전)를 통해 기기 간 세이브 자동 병합 및 **트로피 · 무한 생존 · 누적 처치 TOP 20 글로벌 랭킹**을 지원합니다. (로컬 `file://`·오프라인 환경에서는 로컬 저장소로 자동 폴백됩니다.)
 - **커스텀 2D 아트 & Web Audio:** 그라데이션·블러 없는 플랫 셀 셰이딩 UI, 15종 오리 개별 표정/눈 깜빡임/액세서리 애니메이션, 로비·전투·보스 전용 32스텝 BGM 및 효과음 내장.
 
 ## 조작 방법
@@ -23,6 +24,8 @@
 - **일시정지 및 진화 조합표:** `ESC` 또는 상단 HUD 일시정지 버튼 (`1x` / `1.5x` 전투 배속 전환 지원)
 
 ## 구성 파일
-- `index.html` — 게임 전체 HTML/CSS/Canvas/Web Audio 엔진 단일 파일
-- `.gitignore` — OS/임시 파일 제외 설정
+- `index.html` — 게임 전체 HTML/CSS/Canvas/Web Audio 엔진 + Firebase Modular SDK(v13.5.1) 단일 파일
+- `firebase.json` / `.firebaserc` — Firebase 프로젝트(`quack-commando-thre3ric`) Auth & Firestore 배포 설정
+- `firestore.rules` / `firestore.indexes.json` — Cloud Firestore 보안 규칙(`saves`, `leaderboard`) 및 인덱스 설정
+- `.gitignore` — OS/임시/Firebase 캐시 파일 제외 설정
 - `README.md` — 프로젝트 안내 문서

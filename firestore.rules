@@ -1,0 +1,223 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model — Quack Commando (Cloud Firestore Standard)
+// ===============================================================
+//
+// This security rules file assumes the following data structures:
+//
+// Collection: saves
+// Document ID: {userId} (matches Firebase Auth request.auth.uid)
+// Access: Private per-user cloud save (Google or Anonymous Auth).
+//         Owner-only get/create/update/delete; collection list denied.
+// Fields (all required; no extra fields allowed; client uses setDoc):
+//   - schemaVersion: int (required, == 2) - save schema version
+//   - updatedAt: int (required, > 0 && <= 9999999999999) - client epoch ms
+//   - serverUpdatedAt: timestamp (required, == request.time) - server timestamp
+//   - nickname: string (required, length 1..20, non-blank) - display name
+//   - selectedDuck: string (required, enum of 15 valid duck IDs) - active duck
+//   - trophies: int (required, 0..1000000) - total trophies
+//   - accountLv: int (required, 1..999) - account level
+//   - saveJson: string (required, length 2..32768) - serialized game save JSON
+//
+// Collection: leaderboard
+// Document ID: {userId} (matches Firebase Auth request.auth.uid)
+// Access: Public non-PII global ranking (1 doc per player).
+//         Public get; public list capped at query limit 1..50;
+//         owner-only create/update/delete.
+// Fields (all required; no extra fields allowed; strictly no PII):
+//   - uid: string (required, immutable, == userId == request.auth.uid)
+//   - nickname: string (required, length 1..20, non-blank) - display name
+//   - selectedDuck: string (required, enum of 15 valid duck IDs) - active duck
+//   - accountLv: int (required, 1..999) - account level
+//   - trophies: int (required, 0..1000000) - total trophies
+//   - bestEndlessSec: int (required, 0..86400) - best endless survival seconds
+//   - bossRushClears: int (required, 0..100000) - boss rush clear count
+//   - totalKills: int (required, 0..100000000) - cumulative enemy kills
+//   - isGoogle: bool (required, must match auth token sign_in_provider == 'google.com')
+//   - updatedAt: timestamp (required, == request.time) - server timestamp
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the request is made by an authenticated Firebase user
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user owns the document path {userId}
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Verify uid field matches authenticated user on create
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == request.auth.uid;
+    }
+
+    // Ensure uid field is not modified on update
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == resource.data.uid;
+    }
+
+    // Verify whether the authenticated user signed in via Google Auth
+    function isGoogleUser() {
+      return isAuthenticated() &&
+        'firebase' in request.auth.token &&
+        'sign_in_provider' in request.auth.token.firebase &&
+        request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+
+    // Validate that the document contains only the allowed fields
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    // Validate that all required fields are present
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    // Validate that immutable fields did not change during an update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate strict integer within inclusive bounds [minVal, maxVal]
+    function isIntInRange(val, minVal, maxVal) {
+      return val is int && val >= minVal && val <= maxVal;
+    }
+
+    // Validate string length within inclusive bounds [minLen, maxLen]
+    function isValidString(val, minLen, maxLen) {
+      return val is string &&
+        val.size() >= minLen &&
+        val.size() <= maxLen;
+    }
+
+    // Validate player nickname (1..20 chars, not whitespace-only)
+    function isValidNickname(val) {
+      return isValidString(val, 1, 20) &&
+        val.trim().size() >= 1;
+    }
+
+    // Validate selected duck ID against the 15 game ducks
+    function isValidDuck(val) {
+      return val is string &&
+        val in [
+          'yellow', 'white', 'skyblue', 'green', 'red',
+          'blue', 'brown', 'black', 'orange', 'mint',
+          'pink', 'gray', 'gold', 'rainbow', 'purple'
+        ];
+    }
+
+    // Validate paginated list query cap to prevent full-collection scraping
+    function isValidLeaderboardListQuery() {
+      return request.query.limit != null &&
+        request.query.limit is int &&
+        request.query.limit > 0 &&
+        request.query.limit <= 50;
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update rules)
+    // ===============================================================
+
+    function isValidSave(data) {
+      let allowedFields = [
+        'schemaVersion',
+        'updatedAt',
+        'serverUpdatedAt',
+        'nickname',
+        'selectedDuck',
+        'trophies',
+        'accountLv',
+        'saveJson'
+      ];
+      return hasOnlyAllowedFields(data, allowedFields) &&
+        hasRequiredFields(data, allowedFields) &&
+        data.schemaVersion is int && data.schemaVersion == 2 &&
+        isIntInRange(data.updatedAt, 1, 9999999999999) &&
+        data.serverUpdatedAt is timestamp &&
+        data.serverUpdatedAt == request.time &&
+        isValidNickname(data.nickname) &&
+        isValidDuck(data.selectedDuck) &&
+        isIntInRange(data.trophies, 0, 1000000) &&
+        isIntInRange(data.accountLv, 1, 999) &&
+        isValidString(data.saveJson, 2, 32768);
+    }
+
+    function isValidLeaderboardEntry(data, userId) {
+      let allowedFields = [
+        'uid',
+        'nickname',
+        'selectedDuck',
+        'accountLv',
+        'trophies',
+        'bestEndlessSec',
+        'bossRushClears',
+        'totalKills',
+        'isGoogle',
+        'updatedAt'
+      ];
+      return hasOnlyAllowedFields(data, allowedFields) &&
+        hasRequiredFields(data, allowedFields) &&
+        data.uid is string &&
+        data.uid == userId &&
+        data.uid == request.auth.uid &&
+        isValidNickname(data.nickname) &&
+        isValidDuck(data.selectedDuck) &&
+        isIntInRange(data.accountLv, 1, 999) &&
+        isIntInRange(data.trophies, 0, 1000000) &&
+        isIntInRange(data.bestEndlessSec, 0, 86400) &&
+        isIntInRange(data.bossRushClears, 0, 100000) &&
+        isIntInRange(data.totalKills, 0, 100000000) &&
+        data.isGoogle is bool &&
+        data.isGoogle == isGoogleUser() &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Private per-user cloud saves (strictly isolated to owner; no list)
+    match /saves/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) &&
+        isValidSave(request.resource.data);
+      allow update: if isOwner(userId) &&
+        isValidSave(request.resource.data);
+      allow delete: if isOwner(userId);
+    }
+
+    // Public global leaderboard (no PII; paginated list; owner-only writes)
+    match /leaderboard/{userId} {
+      allow get: if true;
+      allow list: if isValidLeaderboardListQuery();
+      allow create: if isOwner(userId) &&
+        uidUnchanged() &&
+        isValidLeaderboardEntry(request.resource.data, userId);
+      allow update: if isOwner(userId) &&
+        uidNotModified() &&
+        areImmutableFieldsUnchanged(['uid']) &&
+        isValidLeaderboardEntry(request.resource.data, userId);
+      allow delete: if isOwner(userId);
+    }
+
+    // Default deny-all fallback for any other document or subcollection
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
