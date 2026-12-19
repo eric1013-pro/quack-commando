@@ -1939,7 +1939,8 @@
     z-index: 2;
     pointer-events: none;
   }
-  .boss-hp-inner { height: 100%; width: 100%; background: #FF5468; box-shadow: inset 0 4px 0 #FF9CA5, inset 0 -3px 0 #B82334; transition: width 0.08s linear; }
+  .boss-hp-trail { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: var(--cta); transition: width 0.42s ease-out; }
+  .boss-hp-inner { position: relative; height: 100%; width: 100%; background: #FF5468; box-shadow: inset 0 4px 0 #FF9CA5, inset 0 -3px 0 #B82334; transition: width 0.08s linear; }
   .boss-hp-pct { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; z-index: 3; }
 
   .boss-warning-banner {
@@ -2104,6 +2105,8 @@
   /* Level-Up Modal: 3-Col Desktop / Full-Width 3-Row Horizontal Tactile Cards on Mobile */
   .choice-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .choice-card {
+    position: relative;
+    overflow: hidden;
     width: 100%;
     padding: 12px 10px;
     display: flex;
@@ -2125,6 +2128,27 @@
   @keyframes cardSpringPop { 0% { opacity: 0; transform: scale(0.84) translateY(14px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
   .choice-card:hover { transform: translateY(-2px); }
   .choice-card:active { transform: translateY(3px); box-shadow: inset 0 2px 0 rgba(255,255,255,0.35), 0 2px 0 var(--ink); }
+  .choice-key-hint {
+    position: absolute;
+    top: 7px;
+    left: 7px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 6px;
+    border: 2px solid var(--ink);
+    background: var(--cream);
+    color: var(--text-ink);
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 0 var(--ink);
+    z-index: 2;
+  }
+  @media (hover: none) and (pointer: coarse) { .choice-key-hint { display: none; } }
   .choice-cat-weapon { background: var(--cat-weapon); }
   .choice-cat-passive { background: var(--cat-passive); }
   .choice-cat-evo { background: var(--cat-evo); }
@@ -3356,6 +3380,7 @@
       <div class="boss-bar-row">
         <span class="boss-skull-badge ico" data-ico="skull" data-size="18"></span>
         <div class="boss-hp-outer">
+          <div id="bossHpTrail" class="boss-hp-trail"></div>
           <div id="bossHpFill" class="boss-hp-inner"></div>
           <div id="bossHpPct" class="boss-hp-pct txt-hud-stroke">100%</div>
         </div>
@@ -3838,6 +3863,7 @@ const ICONS = {
   dna: `<path d="M9 5c0 6 14 6 14 11s-14 5-14 11M23 5c0 6-14 6-14 11s14 5 14 11" fill="none" stroke="#84CC62" stroke-width="3.2" stroke-linecap="round"/><path d="M11 8h10M11 24h10M12 16h8" stroke="#FFD447" stroke-width="2.5" stroke-linecap="round"/>`,
   chest: `<rect x="5" y="11" width="22" height="16" rx="4" fill="#FF9F2E" stroke="#242933" stroke-width="2.6"/><rect x="5" y="14" width="22" height="4" rx="1" fill="#FFD447" stroke="#242933" stroke-width="2.2"/><rect x="13" y="13" width="6" height="7" rx="1.5" fill="#FFFDF5" stroke="#242933" stroke-width="2.2"/>`,
   chest_epic: `<rect x="5" y="11" width="22" height="16" rx="4" fill="#8748E0" stroke="#242933" stroke-width="2.6"/><rect x="5" y="14" width="22" height="4" rx="1" fill="#E879F9" stroke="#242933" stroke-width="2.2"/><rect x="13" y="13" width="6" height="7" rx="1.5" fill="#FFD447" stroke="#242933" stroke-width="2.2"/>`,
+  chest_edf: `<rect x="5" y="11" width="22" height="16" rx="4" fill="#2563EB" stroke="#242933" stroke-width="2.6"/><rect x="5" y="14" width="22" height="4" rx="1" fill="#93C5FD" stroke="#242933" stroke-width="2.2"/><rect x="13" y="13" width="6" height="7" rx="1.5" fill="#FFD447" stroke="#242933" stroke-width="2.2"/>`,
   chest_s: `<rect x="4" y="10" width="24" height="17" rx="4" fill="#341E4E" stroke="#242933" stroke-width="2.6"/><rect x="4" y="14" width="24" height="4" rx="1" fill="#FFD447" stroke="#242933" stroke-width="2.2"/><circle cx="16" cy="16" r="3.5" fill="#E879F9" stroke="#242933" stroke-width="2"/>`,
   calendar: `<rect x="5" y="7" width="22" height="20" rx="4" fill="#FFFDF5" stroke="#242933" stroke-width="2.6"/><rect x="5" y="7" width="22" height="6" rx="2" fill="#FF6B78" stroke="#242933" stroke-width="2.2"/><path d="M11 4v5M21 4v5" stroke="#242933" stroke-width="2.6" stroke-linecap="round"/><path d="M11 19l3 3 7-6" fill="none" stroke="#5EA83E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,
   vest: `<path d="M9 5h5l2 4 2-4h5l3 6-3 3v13H9V14l-3-3z" fill="#6BB0F0" stroke="#242933" stroke-width="2.6" stroke-linejoin="round"/><path d="M16 9v18" stroke="#242933" stroke-width="2.4" stroke-linecap="round"/>`,
@@ -3861,6 +3887,7 @@ const ICONS = {
   replay: `<path d="M24 12a9 9 0 1 0 1.5 9M25 6v7h-7" fill="none" stroke="#242933" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`,
   warning: `<path d="M16 4L3 26h26z" fill="#FFD447" stroke="#242933" stroke-width="2.6" stroke-linejoin="round"/><path d="M16 12v7" stroke="#242933" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="22.5" r="1.6" fill="#242933"/>`,
   sound_on: `<path d="M5 12h6l7-5v18l-7-5H5z" fill="#6BB0F0" stroke="#242933" stroke-width="2.6" stroke-linejoin="round"/><path d="M22 11a6 6 0 0 1 0 10M25 8a10 10 0 0 1 0 16" fill="none" stroke="#FF9F2E" stroke-width="2.6" stroke-linecap="round"/>`,
+  sound_off: `<path d="M5 12h6l7-5v18l-7-5H5z" fill="#9DA7B8" stroke="#242933" stroke-width="2.6" stroke-linejoin="round"/><path d="M22 12l6 8M28 12l-6 8" fill="none" stroke="#FF4757" stroke-width="2.8" stroke-linecap="round"/>`,
   volume: `<rect x="4" y="13" width="24" height="6" rx="3" fill="#DDE2EA" stroke="#242933" stroke-width="2.5"/><rect x="4" y="13" width="15" height="6" rx="3" fill="#FFD447" stroke="#242933" stroke-width="2.2"/><circle cx="19" cy="16" r="4.5" fill="#FFFDF5" stroke="#242933" stroke-width="2.5"/>`,
   trash: `<path d="M7 10h18l-1.5 16H8.5z" fill="#FF6B78" stroke="#242933" stroke-width="2.6" stroke-linejoin="round"/><path d="M5 9h22M12 6h8" stroke="#242933" stroke-width="3" stroke-linecap="round"/>`,
   star: `<path d="M16 3l3.9 7.9 8.7 1.3-6.3 6.1 1.5 8.7L16 22.9 8.2 27l1.5-8.7-6.3-6.1 8.7-1.3z" fill="#FFD447" stroke="#242933" stroke-width="2.6" stroke-linejoin="round"/>`,
@@ -4156,7 +4183,7 @@ const DUCKS = [
     accent: '#ff6b78',
     startWeapon: 'fire_spray',
     passiveName: '열혈 투지',
-    passiveDesc: '모든 공격력 +22%, 처치 시 5% 확률로 폭발 화염구',
+    passiveDesc: '모든 공격력 +22%, 처치 시 12% 확률로 화염구 폭발',
     stats: { maxHp: 125, speed: 214, atkMult: 1.22, pickupRadius: 80, quackCdMult: 1.0, xpMult: 1.0 },
     resTitle: '진홍 폭발 공명',
     resDesc: 'X자 차원 참격 피해 +28% & 화상 도트 추가'
@@ -4251,7 +4278,7 @@ const DUCKS = [
     accent: '#5eead4',
     startWeapon: 'ice_shard',
     passiveName: '영하의 오라',
-    passiveDesc: '피격 적 이동속도 -35%, 경험치 자석 범위 +40%',
+    passiveDesc: '피격 적 빙결 감속(-35%) + 빙결 대상 추가 피해 +18% · 자석 +40%',
     stats: { maxHp: 122, speed: 215, atkMult: 1.08, pickupRadius: 120, quackCdMult: 0.95, xpMult: 1.08 },
     resTitle: '서리 정지 공명',
     resDesc: '보이드 타임 감속 60% -> 75% 강화 및 빙결 쇄빙'
@@ -4367,64 +4394,65 @@ const PASSIVES = {
 };
 
 const WEAPONS = {
-  // 14 Signature Starting Weapons + 14 Standard Evolutions
-  feather_dart: { id: 'feather_dart', name: '깃털 다트', icon: 'feather', element: 'PHYSICAL', dmg: 26, cd: 0.48, count: 1, spd: 540, range: 460, maxLv: 5, evo: 'wing_storm', evoPassive: 'chili', desc: '가장 가까운 적에게 날카로운 황금 깃털을 연사' },
-  wing_storm: { id: 'wing_storm', name: '날개 폭풍', icon: 'wing_storm', element: 'PHYSICAL', isEvo: true, dmg: 56, cd: 0.24, count: 3, spd: 680, range: 540, pierce: 3, desc: '진화! 무한 황금 깃털 폭풍을 고속 난사' },
+  // 15 Signature Starting Weapons + 15 Standard Evolutions (Tightly Rebalanced Tier Curve)
+  feather_dart: { id: 'feather_dart', name: '깃털 다트', icon: 'feather', element: 'PHYSICAL', dmg: 30, cd: 0.45, count: 1, spd: 570, range: 470, maxLv: 5, evo: 'wing_storm', evoPassive: 'chili', desc: '가장 가까운 적에게 날카로운 황금 깃털을 고속 연사' },
+  wing_storm: { id: 'wing_storm', name: '날개 폭풍', icon: 'wing_storm', element: 'PHYSICAL', isEvo: true, dmg: 52, cd: 0.25, count: 3, spd: 700, range: 560, pierce: 3, desc: '진화! 무한 황금 깃털 폭풍을 초고속 관통 난사' },
 
-  wing_wind: { id: 'wing_wind', name: '날개 강풍', icon: 'wind_gust', element: 'PHYSICAL', dmg: 32, cd: 0.92, count: 2, spd: 460, range: 380, maxLv: 5, evo: 'hurricane_blade', evoPassive: 'feather_shoes', desc: '전방 부채꼴로 관통 돌풍 칼날을 발사' },
-  hurricane_blade: { id: 'hurricane_blade', name: '허리케인 칼날', icon: 'wing_storm', element: 'PHYSICAL', isEvo: true, dmg: 72, cd: 0.52, count: 5, spd: 600, range: 520, pierce: 6, desc: '진화! 사방을 베어 가르는 초고속 바람 참격' },
+  wing_wind: { id: 'wing_wind', name: '날개 강풍', icon: 'wind_gust', element: 'PHYSICAL', dmg: 32, cd: 0.88, count: 2, spd: 470, range: 400, pierce: 3, maxLv: 5, evo: 'hurricane_blade', evoPassive: 'feather_shoes', desc: '전방 부채꼴로 적을 밀쳐내는 관통 돌풍 칼날 발사' },
+  hurricane_blade: { id: 'hurricane_blade', name: '허리케인 칼날', icon: 'wing_storm', element: 'PHYSICAL', isEvo: true, dmg: 64, cd: 0.56, count: 5, spd: 620, range: 540, pierce: 7, desc: '진화! 사방을 베어 가르며 강하게 밀쳐내는 태풍 참격' },
 
-  bubble_pop: { id: 'bubble_pop', name: '버블 팝', icon: 'bubble', element: 'WATER', dmg: 28, cd: 0.85, count: 2, spd: 340, range: 400, maxLv: 5, evo: 'hydro_bomb', evoPassive: 'garlic_corn', desc: '적에게 닿으면 맑게 터지는 탄성 물방울' },
-  hydro_bomb: { id: 'hydro_bomb', name: '하이드로 버블봄', icon: 'water', element: 'WATER', isEvo: true, dmg: 76, cd: 0.5, count: 4, spd: 420, range: 480, desc: '진화! 광역 연쇄 폭발을 일으키는 거대 수압 버블' },
+  bubble_pop: { id: 'bubble_pop', name: '버블 팝', icon: 'bubble', element: 'WATER', dmg: 29, cd: 0.82, count: 2, spd: 360, range: 420, maxLv: 5, evo: 'hydro_bomb', evoPassive: 'garlic_corn', desc: '적에게 닿으면 광역으로 터지는 탄성 물방울' },
+  hydro_bomb: { id: 'hydro_bomb', name: '하이드로 버블봄', icon: 'water', element: 'WATER', isEvo: true, dmg: 78, cd: 0.54, count: 4, spd: 430, range: 500, desc: '진화! 거대한 연쇄 수압 폭발을 일으키는 초대형 버블' },
 
-  leaf_boomerang: { id: 'leaf_boomerang', name: '나뭇잎 부메랑', icon: 'leaf', element: 'NATURE', dmg: 30, cd: 1.05, count: 2, spd: 410, range: 360, maxLv: 5, evo: 'forest_scythe', evoPassive: 'garlic_corn', desc: '돌아오며 적을 두 번 베는 순환 잎사귀' },
-  forest_scythe: { id: 'forest_scythe', name: '숲의 회전낫', icon: 'leaf', element: 'NATURE', isEvo: true, dmg: 70, cd: 0.6, count: 4, spd: 520, range: 480, pierce: 99, desc: '진화! 거대한 에메랄드 회전 잎낫 4연타' },
+  leaf_boomerang: { id: 'leaf_boomerang', name: '나뭇잎 부메랑', icon: 'leaf', element: 'NATURE', dmg: 31, cd: 0.96, count: 2, spd: 430, range: 380, pierce: 99, maxLv: 5, evo: 'forest_scythe', evoPassive: 'garlic_corn', desc: '왕복하며 적을 두 번 베어내는 관통 순환 잎사귀' },
+  forest_scythe: { id: 'forest_scythe', name: '숲의 회전낫', icon: 'leaf', element: 'NATURE', isEvo: true, dmg: 82, cd: 0.58, count: 4, spd: 540, range: 500, pierce: 99, desc: '진화! 거대한 에메랄드 회전 잎낫 4연타 왕복 참격' },
 
-  fire_spray: { id: 'fire_spray', name: '화염 방사', icon: 'fire', element: 'FIRE', dmg: 16, cd: 0.52, count: 3, spd: 420, range: 260, maxLv: 5, evo: 'inferno_breath', evoPassive: 'chili', desc: '전방에 뜨거운 불꽃 브레스를 쏟아부음' },
-  inferno_breath: { id: 'inferno_breath', name: '인페르노 브레스', icon: 'fire', element: 'FIRE', isEvo: true, dmg: 38, cd: 0.27, count: 6, spd: 520, range: 350, pierce: 4, desc: '진화! 화면을 붉게 태우는 지옥불 연속 방사' },
+  fire_spray: { id: 'fire_spray', name: '화염 방사', icon: 'fire', element: 'FIRE', dmg: 16, cd: 0.58, count: 3, spd: 430, range: 280, pierce: 2, maxLv: 5, evo: 'inferno_breath', evoPassive: 'chili', desc: '전방 부채꼴에 관통 불꽃 브레스를 쏟아부음' },
+  inferno_breath: { id: 'inferno_breath', name: '인페르노 브레스', icon: 'fire', element: 'FIRE', isEvo: true, dmg: 36, cd: 0.34, count: 5, spd: 540, range: 365, pierce: 4, desc: '진화! 전방을 화염 바다로 태우는 지옥불 연속 방사' },
 
-  water_cannon: { id: 'water_cannon', name: '물대포', icon: 'water', element: 'WATER', dmg: 40, cd: 0.78, count: 1, spd: 560, range: 460, pierce: 2, maxLv: 5, evo: 'hydro_laser', evoPassive: 'stopwatch', desc: '강력한 넉백을 가진 고압 물대포 직격' },
-  hydro_laser: { id: 'hydro_laser', name: '해일 캐논', icon: 'tsunami', element: 'WATER', isEvo: true, dmg: 92, cd: 0.45, count: 3, spd: 720, range: 580, pierce: 8, desc: '진화! 적 무리를 밀어내며 꿰뚫는 3연장 수압포' },
+  water_cannon: { id: 'water_cannon', name: '물대포', icon: 'water', element: 'WATER', dmg: 52, cd: 0.76, count: 1, spd: 600, range: 480, pierce: 3, maxLv: 5, evo: 'hydro_laser', evoPassive: 'stopwatch', desc: '강력한 넉백과 관통력을 지닌 고압 물대포 직격' },
+  hydro_laser: { id: 'hydro_laser', name: '해일 캐논', icon: 'tsunami', element: 'WATER', isEvo: true, dmg: 94, cd: 0.50, count: 3, spd: 740, range: 580, pierce: 8, desc: '진화! 적 무리를 밀어내며 꿰뚫는 3연장 초고압 수압포' },
 
-  beak_whip: { id: 'beak_whip', name: '부리 채찍', icon: 'whip', element: 'PHYSICAL', dmg: 42, cd: 0.98, count: 2, spd: 0, range: 175, maxLv: 5, evo: 'crimson_lash', evoPassive: 'iron_feather', desc: '좌우 전방 넓은 호를 그려 적을 휩씀' },
-  crimson_lash: { id: 'crimson_lash', name: '진홍 대지 채찍', icon: 'whip', element: 'PHYSICAL', isEvo: true, dmg: 105, cd: 0.56, count: 4, spd: 0, range: 240, desc: '진화! 양방향 충격파를 일으키며 적을 분쇄' },
+  beak_whip: { id: 'beak_whip', name: '부리 채찍', icon: 'whip', element: 'PHYSICAL', dmg: 44, cd: 0.92, count: 2, spd: 0, range: 185, maxLv: 5, evo: 'crimson_lash', evoPassive: 'iron_feather', desc: '좌우 전방 넓은 호를 그려 적을 휩쓸고 밀쳐냄' },
+  crimson_lash: { id: 'crimson_lash', name: '진홍 대지 채찍', icon: 'whip', element: 'PHYSICAL', isEvo: true, dmg: 112, cd: 0.58, count: 4, spd: 0, range: 245, desc: '진화! 사방 충격파를 일으키며 적을 분쇄하는 4방향 강타' },
 
-  ninja_shuriken: { id: 'ninja_shuriken', name: '닌자 표창', icon: 'shuriken', element: 'PHYSICAL', dmg: 25, cd: 0.62, count: 2, spd: 620, range: 480, maxLv: 5, evo: 'shadow_kunai', evoPassive: 'clover', desc: '초고속 암흑 수리검을 2발 연속 투척' },
-  shadow_kunai: { id: 'shadow_kunai', name: '칠흑 유성 쿠나이', icon: 'shuriken', element: 'PHYSICAL', isEvo: true, dmg: 50, cd: 0.26, count: 4, spd: 760, range: 560, pierce: 4, desc: '진화! 치명타가 터지는 관통 쿠나이 폭우' },
+  ninja_shuriken: { id: 'ninja_shuriken', name: '닌자 표창', icon: 'shuriken', element: 'PHYSICAL', dmg: 25, cd: 0.62, count: 2, spd: 640, range: 490, pierce: 2, maxLv: 5, evo: 'shadow_kunai', evoPassive: 'clover', desc: '초고속 암흑 수리검을 2발 연속 관통 투척' },
+  shadow_kunai: { id: 'shadow_kunai', name: '칠흑 유성 쿠나이', icon: 'shuriken', element: 'PHYSICAL', isEvo: true, dmg: 46, cd: 0.29, count: 4, spd: 780, range: 570, pierce: 4, desc: '진화! 치명타가 터지는 초고속 관통 쿠나이 폭우' },
 
-  storm_cloud: { id: 'storm_cloud', name: '번개 구름', icon: 'cloud', element: 'ELECTRIC', dmg: 44, cd: 1.2, count: 2, spd: 0, range: 420, maxLv: 5, evo: 'thunder_god', evoPassive: 'stopwatch', desc: '무작위 적 머리 위에 벼락을 내리꽂음' },
-  thunder_god: { id: 'thunder_god', name: '뇌신 심판', icon: 'bolt', element: 'ELECTRIC', isEvo: true, dmg: 108, cd: 0.65, count: 5, spd: 0, range: 520, desc: '진화! 연쇄 감전과 광역 번개 5연타 심판' },
+  storm_cloud: { id: 'storm_cloud', name: '번개 구름', icon: 'cloud', element: 'ELECTRIC', dmg: 46, cd: 1.12, count: 2, spd: 0, range: 440, maxLv: 5, evo: 'thunder_god', evoPassive: 'stopwatch', desc: '적 머리 위에 벼락을 내리꽂고 주변으로 연쇄 감전' },
+  thunder_god: { id: 'thunder_god', name: '뇌신 심판', icon: 'bolt', element: 'ELECTRIC', isEvo: true, dmg: 92, cd: 0.68, count: 5, spd: 0, range: 540, desc: '진화! 다중 연쇄 감전을 일으키는 광역 벼락 5연타 심판' },
 
-  ice_shard: { id: 'ice_shard', name: '얼음 결정', icon: 'ice', element: 'ICE', dmg: 30, cd: 0.78, count: 2, spd: 490, range: 460, maxLv: 5, evo: 'blizzard_nova', evoPassive: 'magnet_beak', desc: '적을 1.5초 빙결 감속시키는 날카로운 고드름' },
-  blizzard_nova: { id: 'blizzard_nova', name: '블리자드 노바', icon: 'ice', element: 'ICE', isEvo: true, dmg: 64, cd: 0.44, count: 6, spd: 580, range: 540, pierce: 4, desc: '진화! 사방으로 흩날리는 영하 100도 서리 폭풍' },
+  ice_shard: { id: 'ice_shard', name: '얼음 결정', icon: 'ice', element: 'ICE', dmg: 30, cd: 0.78, count: 2, spd: 510, range: 470, pierce: 2, maxLv: 5, evo: 'blizzard_nova', evoPassive: 'magnet_beak', desc: '적을 1.8초 빙결 감속시키는 날카로운 서리 고드름' },
+  blizzard_nova: { id: 'blizzard_nova', name: '블리자드 노바', icon: 'ice', element: 'ICE', isEvo: true, dmg: 52, cd: 0.48, count: 6, spd: 600, range: 550, pierce: 4, desc: '진화! 사방으로 흩날려 적을 얼려 깨뜨리는 서리 폭풍' },
 
-  duckling_whistle: { id: 'duckling_whistle', name: '아기오리 호루라기', icon: 'whistle', element: 'PHYSICAL', dmg: 25, cd: 0.8, count: 2, spd: 450, range: 420, maxLv: 5, evo: 'waddle_armada', evoPassive: 'golden_egg', desc: '뒤뚱 소대 아기 오리들을 소환해 함께 사격' },
-  waddle_armada: { id: 'waddle_armada', name: '로열 뒤뚱 함대', icon: 'crown', element: 'PHYSICAL', isEvo: true, dmg: 54, cd: 0.42, count: 6, spd: 540, range: 520, desc: '진화! 무적의 아기 오리 특공대가 황금탄 일제 사격' },
+  duckling_whistle: { id: 'duckling_whistle', name: '아기오리 호루라기', icon: 'whistle', element: 'PHYSICAL', dmg: 30, cd: 0.92, count: 2, spd: 490, range: 450, maxLv: 5, evo: 'waddle_armada', evoPassive: 'golden_egg', desc: '호루라기 지휘로 아기 오리 소대가 일제 유도 사격!' },
+  waddle_armada: { id: 'waddle_armada', name: '로열 뒤뚱 함대', icon: 'crown', element: 'PHYSICAL', isEvo: true, dmg: 56, cd: 0.48, count: 6, spd: 580, range: 540, desc: '진화! 6마리 정예 아기 오리 함대가 황금 관통탄 일제 폭격' },
 
-  corn_missile: { id: 'corn_missile', name: '옥수수 미사일', icon: 'missile', element: 'FIRE', dmg: 56, cd: 1.05, count: 1, spd: 370, range: 480, maxLv: 5, evo: 'popcorn_barrage', evoPassive: 'garlic_corn', desc: '착탄 시 팝콘처럼 폭발하는 유도 옥수수 로켓' },
-  popcorn_barrage: { id: 'popcorn_barrage', name: '팝콘 융단폭격', icon: 'missile', element: 'FIRE', isEvo: true, dmg: 112, cd: 0.65, count: 4, spd: 440, range: 560, desc: '진화! 화면을 뒤흔드는 4발 연속 고폭 팝콘 미사일' },
+  corn_missile: { id: 'corn_missile', name: '옥수수 미사일', icon: 'missile', element: 'FIRE', dmg: 64, cd: 0.98, count: 1, spd: 390, range: 500, maxLv: 5, evo: 'popcorn_barrage', evoPassive: 'garlic_corn', desc: '착탄 시 팝콘처럼 폭발하는 유도 고폭 옥수수 로켓' },
+  popcorn_barrage: { id: 'popcorn_barrage', name: '팝콘 융단폭격', icon: 'missile', element: 'FIRE', isEvo: true, dmg: 98, cd: 0.64, count: 4, spd: 460, range: 570, desc: '진화! 화면을 뒤흔드는 4발 연속 유도 고폭 팝콘 미사일' },
 
-  baguette_orbit: { id: 'baguette_orbit', name: '바게트 수호자', icon: 'baguette', element: 'PHYSICAL', dmg: 28, cd: 0.1, count: 2, spd: 3.1, range: 96, maxLv: 5, evo: 'golden_bakery', evoPassive: 'iron_feather', desc: '오리 주위를 빠르게 공전하며 적을 쳐내는 황금 빵' },
-  golden_bakery: { id: 'golden_bakery', name: '무한 황금 링', icon: 'ring', element: 'PHYSICAL', isEvo: true, dmg: 58, cd: 0.1, count: 5, spd: 4.5, range: 132, desc: '진화! 5개의 불타는 황금 바게트 링이 쉴 새 없이 회전' },
+  baguette_orbit: { id: 'baguette_orbit', name: '바게트 수호자', icon: 'baguette', element: 'PHYSICAL', dmg: 26, cd: 0.34, count: 2, spd: 3.3, range: 98, maxLv: 5, evo: 'golden_bakery', evoPassive: 'iron_feather', desc: '오리 주위를 빠르게 공전하며 접근하는 적을 쳐내는 황금 빵' },
+  golden_bakery: { id: 'golden_bakery', name: '무한 황금 링', icon: 'ring', element: 'PHYSICAL', isEvo: true, dmg: 52, cd: 0.28, count: 6, spd: 4.8, range: 136, desc: '진화! 6개의 불타는 황금 바게트가 고속 회전하며 적을 분쇄' },
 
-  void_orb: { id: 'void_orb', name: '공허 구체', icon: 'void_orb', element: 'VOID', dmg: 36, cd: 0.82, count: 2, spd: 390, range: 470, maxLv: 5, evo: 'void_chain', evoPassive: 'void_prism', desc: '적을 추적 관통하며 소형 중력 왜곡을 일으킴' },
-  void_chain: { id: 'void_chain', name: '공허의 사슬 빔', icon: 'void_hole', element: 'VOID', isEvo: true, dmg: 94, cd: 0.42, count: 4, spd: 640, range: 580, pierce: 99, desc: '진화! 거대한 보라 차원 빔과 추적 공허 사슬 동시 방출' },
+  void_orb: { id: 'void_orb', name: '공허 구체', icon: 'void_orb', element: 'VOID', dmg: 35, cd: 0.84, count: 2, spd: 410, range: 480, pierce: 2, maxLv: 5, evo: 'void_chain', evoPassive: 'void_prism', desc: '적을 추적 관통하며 소형 중력 왜곡을 일으키는 공허 탄체' },
+  void_chain: { id: 'void_chain', name: '공허의 사슬 빔', icon: 'void_hole', element: 'VOID', isEvo: true, dmg: 138, cd: 0.54, count: 3, spd: 660, range: 590, pierce: 99, desc: '진화! 거대한 보라 차원 빔과 추적 공허 사슬 구체 동시 방출' },
 
-  prism_beam: { id: 'prism_beam', name: '프리즘 레이저', icon: 'star', element: 'ELECTRIC', dmg: 26, cd: 0.82, count: 3, spd: 580, range: 500, pierce: 2, maxLv: 5, evo: 'rainbow_nova', evoPassive: 'clover', desc: '7색 프리즘 광선을 부채꼴로 연사하며 적을 관통' },
-  rainbow_nova: { id: 'rainbow_nova', name: '레인보우 노바', icon: 'sun', element: 'ELECTRIC', isEvo: true, dmg: 76, cd: 0.36, count: 7, spd: 680, range: 580, pierce: 6, desc: '진화! 7방향 무지개 관통 광선이 전장을 화려하게 수놓음' },
+  prism_beam: { id: 'prism_beam', name: '프리즘 레이저', icon: 'star', element: 'ELECTRIC', dmg: 24, cd: 0.82, count: 3, spd: 600, range: 510, pierce: 2, maxLv: 5, evo: 'rainbow_nova', evoPassive: 'clover', desc: '7색 프리즘 광선을 부채꼴로 연사하며 적을 관통' },
+  rainbow_nova: { id: 'rainbow_nova', name: '레인보우 노바', icon: 'sun', element: 'ELECTRIC', isEvo: true, dmg: 44, cd: 0.48, count: 7, spd: 700, range: 580, pierce: 6, desc: '진화! 7방향 무지개 관통 광선이 전장을 화려하게 수놓음' },
 
-  // Additional Shared Weapons (6 base + 2 color-mix special evolutions = 38 total)
-  bread_drone: { id: 'bread_drone', name: '식빵 드론', icon: 'bread', element: 'PHYSICAL', dmg: 22, cd: 0.72, count: 2, spd: 480, range: 420, maxLv: 5, evo: 'destroyer_drone', evoPassive: 'stopwatch', desc: '자동 조준하며 호밍 미사일 빵 부스러기를 발사' },
-  destroyer_drone: { id: 'destroyer_drone', name: '파괴자 식빵 드론', icon: 'plane', element: 'PHYSICAL', isEvo: true, dmg: 52, cd: 0.28, count: 5, spd: 590, range: 540, desc: '진화! 쉴 새 없이 유도탄을 퍼붓는 중무장 드론' },
+  // Additional Shared Weapons (3 base + 3 evo + 2 color-mix special evolutions = 38 total)
+  bread_drone: { id: 'bread_drone', name: '식빵 드론', icon: 'bread', element: 'PHYSICAL', dmg: 24, cd: 0.72, count: 2, spd: 500, range: 440, maxLv: 5, evo: 'destroyer_drone', evoPassive: 'stopwatch', desc: '자동 조준하며 유도 미사일 빵 부스러기를 발사' },
+  destroyer_drone: { id: 'destroyer_drone', name: '파괴자 식빵 드론', icon: 'plane', element: 'PHYSICAL', isEvo: true, dmg: 46, cd: 0.36, count: 5, spd: 610, range: 550, desc: '진화! 쉴 새 없이 유도탄을 퍼붓는 중무장 드론 편대' },
 
-  paper_plane: { id: 'paper_plane', name: '종이 비행기', icon: 'plane', element: 'PHYSICAL', dmg: 28, cd: 0.92, count: 2, spd: 470, range: 480, maxLv: 5, evo: 'sky_bomber', evoPassive: 'feather_shoes', desc: '화면 벽을 튕기며 다수의 적을 관통' },
-  sky_bomber: { id: 'sky_bomber', name: '스카이 젯 편대', icon: 'plane', element: 'PHYSICAL', isEvo: true, dmg: 68, cd: 0.45, count: 5, spd: 620, range: 560, pierce: 7, desc: '진화! 초음속 편대가 화면을 가르며 일제 관통 폭격' },
-  croissant_field: { id: 'croissant_field', name: '크루아상 자기장', icon: 'croissant', element: 'FIRE', dmg: 22, cd: 0.42, count: 1, spd: 0, range: 118, maxLv: 5, evo: 'inferno_aura', evoPassive: 'chili', desc: '오리 발밑에 버터 열기 오라를 펼쳐 접근하는 적 지속 피해' },
-  inferno_aura: { id: 'inferno_aura', name: '황금 오븐 오라', icon: 'fire', element: 'FIRE', isEvo: true, dmg: 46, cd: 0.24, count: 1, spd: 0, range: 178, desc: '진화! 주변 모든 적을 굽고 밀쳐내는 황금 화염 영역' },
+  paper_plane: { id: 'paper_plane', name: '종이 비행기', icon: 'plane', element: 'PHYSICAL', dmg: 30, cd: 0.88, count: 2, spd: 490, range: 490, pierce: 4, maxLv: 5, evo: 'sky_bomber', evoPassive: 'feather_shoes', desc: '화면 벽을 튕기며 다수의 적을 관통하는 종이 비행기' },
+  sky_bomber: { id: 'sky_bomber', name: '스카이 젯 편대', icon: 'plane', element: 'PHYSICAL', isEvo: true, dmg: 58, cd: 0.48, count: 5, spd: 640, range: 570, pierce: 8, desc: '진화! 초음속 편대가 화면을 반사하며 일제 관통 폭격' },
+
+  croissant_field: { id: 'croissant_field', name: '크루아상 자기장', icon: 'croissant', element: 'FIRE', dmg: 28, cd: 0.40, count: 1, spd: 0, range: 126, maxLv: 5, evo: 'inferno_aura', evoPassive: 'chili', desc: '오리 발밑에 버터 열기 오라를 펼쳐 접근하는 적 지속 피해' },
+  inferno_aura: { id: 'inferno_aura', name: '황금 오븐 오라', icon: 'fire', element: 'FIRE', isEvo: true, dmg: 76, cd: 0.26, count: 1, spd: 0, range: 188, desc: '진화! 주변 모든 적을 굽고 밀쳐내는 황금 화염 결계' },
 
   // Color-Mix Dual Element Evolutions (Top Supremacy Tier)
-  steam_blast: { id: 'steam_blast', name: '초고열 스팀 폭발', icon: 'steam', element: 'FIRE', isEvo: true, isColorMix: true, dmg: 145, cd: 0.52, count: 4, spd: 540, range: 540, desc: '색채 조합 진화(화염+물)! 적을 녹이는 고압 증기 파동' },
-  void_tsunami: { id: 'void_tsunami', name: '보이드 쓰나미', icon: 'tsunami', element: 'VOID', isEvo: true, isColorMix: true, dmg: 160, cd: 0.56, count: 4, spd: 600, range: 590, pierce: 99, desc: '색채 조합 진화(물+공허)! 모든 적을 삼키는 차원 해일' }
+  steam_blast: { id: 'steam_blast', name: '초고열 스팀 폭발', icon: 'steam', element: 'FIRE', isEvo: true, isColorMix: true, dmg: 108, cd: 0.56, count: 4, spd: 540, range: 540, pierce: 3, desc: '색채 조합 진화(화염+물)! 고압 증기 파동이 연쇄 폭발' },
+  void_tsunami: { id: 'void_tsunami', name: '보이드 쓰나미', icon: 'tsunami', element: 'VOID', isEvo: true, isColorMix: true, dmg: 118, cd: 0.60, count: 4, spd: 600, range: 600, pierce: 99, desc: '색채 조합 진화(물+공허)! 모든 적을 삼키고 밀어내는 차원 해일' }
 };
 
 const TALENT_LEFT = [
@@ -4457,6 +4485,7 @@ const TALENT_RIGHT = [
   { id: 'dna_apex', lv: 17, type: 'dna', cost: 8, name: '초월 오리 각성', desc: '전체 공격력 +30% & 보스 추가 피해 +25%', icon: 'crown' }
 ];
 
+const MAX_EQUIP_LV = 20;
 const EQUIPMENT_SLOTS = [
   { id: 'weapon', name: '주무기 코어', icon: 'swords', rarity: 'EPIC', statText: '공격력 +18%', atkPct: 0.18, baseCost: 150 },
   { id: 'necklace', name: '에메랄드 목걸이', icon: 'necklace', rarity: 'RARE', statText: '경험치 +14%', xpPct: 0.14, baseCost: 120 },
@@ -4866,6 +4895,7 @@ const SoundEngine = {
   bgmTimer: 0,
   bgmStep: 0,
   lastHitAt: 0,
+  lastShotAt: 0,
   pickupStreak: 0,
   lastPickupAt: 0,
   customTracks: {
@@ -5282,6 +5312,35 @@ const SoundEngine = {
     [587.33, 739.99, 880.0, 1174.66].forEach((f, i) => {
       this.synthTone(f, f * 1.03, 0.14, { type: 'sine', vol: 0.17, delay: i * 0.052 });
     });
+  },
+
+  playWeaponShot(kind = 'dart') {
+    if (this.muted || !this.ctx || this.volume <= 0.01) return;
+    const t = performance.now();
+    if (t - this.lastShotAt < 75) return;
+    this.lastShotAt = t;
+    const j = 0.94 + Math.random() * 0.12;
+    if (kind === 'zap') {
+      this.synthTone(980 * j, 320, 0.055, { type: 'sawtooth', vol: 0.065, cutoff: 2600, atk: 0.002 });
+    } else if (kind === 'bubble' || kind === 'hydro' || kind === 'steam') {
+      this.synthTone(360 * j, 620 * j, 0.055, { type: 'sine', vol: 0.068, atk: 0.003 });
+      if (kind === 'steam') this.playNoise(0.06, 0.045, 'highpass', 2800);
+    } else if (kind === 'fire' || kind === 'missile') {
+      this.synthTone(190 * j, 95, 0.07, { type: 'triangle', vol: 0.07, cutoff: 900, atk: 0.003 });
+      this.playNoise(0.055, 0.04, 'bandpass', 720);
+    } else if (kind === 'ice') {
+      this.synthTone(1240 * j, 1680 * j, 0.05, { type: 'sine', vol: 0.055, atk: 0.002 });
+    } else if (kind === 'void' || kind === 'void_orb' || kind === 'tsunami') {
+      this.synthTone(260 * j, 120 * j, 0.09, { type: 'sine', vol: 0.075, atk: 0.004 });
+    } else if (kind === 'prism') {
+      this.synthTone(740 * j, 1180 * j, 0.06, { type: 'triangle', vol: 0.058, atk: 0.002 });
+    } else if (kind === 'whistle') {
+      this.synthTone(1120 * j, 1480 * j, 0.075, { type: 'sine', vol: 0.075, atk: 0.003 });
+    } else if (kind === 'wind') {
+      this.playNoise(0.065, 0.055, 'bandpass', 1500);
+    } else {
+      this.synthTone(520 * j, 340 * j, 0.036, { type: 'triangle', vol: 0.052, cutoff: 1800, atk: 0.002 });
+    }
   },
 
   playGoblin() {
@@ -5785,8 +5844,43 @@ function drawEnemy(ctx, e, t) {
     ctx.setLineDash([]);
   }
 
+  // Sniper Owl true directional laser sight & Bomber Bug blast fuse ring (world-aligned before facing flip)
+  if (e.kind === 'sniper_owl' && (e.aimTimer || 0) > 0 && Number.isFinite(e.aimAng)) {
+    const chargeProg = Math.max(0, Math.min(1, 1 - e.aimTimer / 0.72));
+    ctx.save();
+    ctx.rotate(e.aimAng);
+    ctx.beginPath();
+    ctx.moveTo(r * 0.4, 0);
+    ctx.lineTo(360, 0);
+    ctx.strokeStyle = chargeProg > 0.75 ? '#FFD447' : 'rgba(255, 46, 76, 0.78)';
+    ctx.lineWidth = 1.8 + chargeProg * 2.4;
+    ctx.setLineDash([8, 6]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+  }
+  if (e.kind === 'bomber_bug' && (e.fuseTimer || 0) > 0) {
+    const fProg = Math.max(0.08, Math.min(1, 1 - e.fuseTimer / 0.50));
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(0, 0, 78, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255, 71, 87, 0.14)';
+    ctx.fill();
+    ctx.lineWidth = 2.6;
+    ctx.strokeStyle = '#ff4757';
+    ctx.setLineDash([7, 5]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.beginPath();
+    ctx.arc(0, 0, 78 * fProg, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255, 159, 46, 0.28)';
+    ctx.fill();
+    ctx.restore();
+  }
+
   ctx.translate(0, hoverY + hopY);
-  ctx.scale((e.vx < -5 ? -1 : 1) * sx, sy);
+  const fusePulse = (e.kind === 'bomber_bug' && (e.fuseTimer || 0) > 0) ? (1 + Math.sin(t * 42) * 0.16) : 1;
+  ctx.scale((e.vx < -5 ? -1 : 1) * sx * fusePulse, sy * fusePulse);
   ctx.rotate(wobble);
 
   const strokeCol = chill ? '#38bdf8' : THEME.ink;
@@ -5951,10 +6045,6 @@ function drawEnemy(ctx, e, t) {
     drawEye(4.2, -2, 2.7, THEME.ink, 0);
   } else if (e.kind === 'sniper_owl') {
     drawFeet('#fbbf24', r * 0.2, r * 0.78);
-    if ((e.aimTimer || 0) > 0) {
-      ctx.save(); ctx.setLineDash([5, 5]); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(140, 0);
-      ctx.strokeStyle = 'rgba(255, 71, 87, 0.72)'; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
-    }
     ctx.beginPath(); ctx.ellipse(0, 1, r * 0.86, r * 0.95, 0, 0, Math.PI * 2);
     ctx.fillStyle = fillMod('#7c3aed'); ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = strokeCol; ctx.stroke();
     ctx.beginPath(); ctx.arc(0, -3, r * 0.48, 0, Math.PI * 2); ctx.fillStyle = '#fde047'; ctx.fill(); ctx.stroke();
@@ -6077,6 +6167,10 @@ function drawEnemy(ctx, e, t) {
   if (chill) {
     const ca = t * 4.5 + seed;
     drawFourPointStar(ctx, e.x + Math.cos(ca) * (r * 0.78), e.y + Math.sin(ca) * (r * 0.5), 4.5, 1.7, '#BAE6FD', THEME.ink);
+  }
+  if ((e.burnTimer || 0) > 0) {
+    const ba = t * 7 + seed;
+    drawFourPointStar(ctx, e.x + Math.sin(ba) * (r * 0.45), e.y - r * 0.55 - Math.abs(Math.cos(ba)) * 5, 4.4, 1.8, '#FF9F2E', THEME.ink);
   }
 
   // In-world rounded mini HP bar for damaged elites/regulars
@@ -6323,9 +6417,55 @@ function drawProjectile(ctx, p, t) {
   if (p.kind === 'void_beam') {
     const len = p.len || 380;
     const bw = p.bw || 26;
-    drawRoundBox(ctx, -4, -bw * 0.62, len + 4, bw * 1.24, bw * 0.6, 'rgba(168, 85, 247, 0.28)', null, 0);
-    drawRoundBox(ctx, 0, -bw * 0.5, len, bw, bw * 0.48, 'rgba(168, 85, 247, 0.55)', '#e879f9', 2.4);
+    drawRoundBox(ctx, -4, -bw * 0.68, len + 4, bw * 1.36, bw * 0.62, 'rgba(168, 85, 247, 0.28)', null, 0);
+    drawRoundBox(ctx, 0, -bw * 0.5, len, bw, bw * 0.48, 'rgba(168, 85, 247, 0.62)', '#e879f9', 2.6);
     drawRoundBox(ctx, 4, -bw * 0.24, len - 8, bw * 0.48, bw * 0.24, '#f5d0fe', null, 0);
+    // Crackling dimensional rings along beam
+    const step = 64;
+    const off = (t * 420) % step;
+    for (let bx = off; bx < len - 18; bx += step) {
+      ctx.beginPath();
+      ctx.ellipse(bx, 0, 5, bw * 0.64, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = '#FFFDF5';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+  } else if (p.kind === 'tsunami') {
+    const tr = p.r || 24;
+    // Sweeping Dimensional Void Tsunami Crescent Wave
+    ctx.beginPath();
+    ctx.arc(-tr * 0.35, 0, tr * 1.25, -Math.PI * 0.48, Math.PI * 0.48);
+    ctx.lineWidth = 11; ctx.lineCap = 'round'; ctx.strokeStyle = THEME.ink; ctx.stroke();
+    ctx.lineWidth = 7.5; ctx.strokeStyle = '#7c3aed'; ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(-tr * 0.22, 0, tr * 1.12, -Math.PI * 0.44, Math.PI * 0.44);
+    ctx.lineWidth = 4.6; ctx.strokeStyle = '#38bdf8'; ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(-tr * 0.12, 0, tr * 0.98, -Math.PI * 0.38, Math.PI * 0.38);
+    ctx.lineWidth = 2.4; ctx.strokeStyle = '#FFFDF5'; ctx.stroke();
+    drawFourPointStar(ctx, tr * 0.72, -tr * 0.55, 5.2, 2, '#f5d0fe', THEME.ink);
+    drawFourPointStar(ctx, tr * 0.72, tr * 0.55, 5.2, 2, '#bae6fd', THEME.ink);
+  } else if (p.kind === 'steam') {
+    const sr = p.r || 17;
+    // Pressurized Superheated Steam Cloud with Scalding Orange Core
+    ctx.beginPath();
+    ctx.arc(-sr * 0.55, -sr * 0.22, sr * 0.62, 0, Math.PI * 2);
+    ctx.arc(-sr * 0.45, sr * 0.28, sr * 0.58, 0, Math.PI * 2);
+    ctx.arc(sr * 0.15, 0, sr * 0.78, 0, Math.PI * 2);
+    ctx.fillStyle = '#FFFDF5'; ctx.fill();
+    ctx.lineWidth = 2.5; ctx.strokeStyle = THEME.ink; ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(sr * 0.12, 0, sr * 0.42, 0, Math.PI * 2);
+    ctx.fillStyle = '#FF9F2E'; ctx.fill();
+    ctx.beginPath();
+    ctx.arc(sr * 0.22, -sr * 0.1, sr * 0.18, 0, Math.PI * 2);
+    ctx.fillStyle = '#FFF6BF'; ctx.fill();
+  } else if (p.kind === 'hydro') {
+    const hr = p.r || 12;
+    // High-Pressure Foaming Hydro Lance
+    drawRoundBox(ctx, -hr * 2.2, -hr * 0.38, hr * 1.5, hr * 0.76, hr * 0.38, 'rgba(125, 211, 252, 0.55)', null, 0);
+    drawRoundedPoly(ctx, [{ x: hr * 1.55, y: 0 }, { x: hr * 0.2, y: -hr * 0.74 }, { x: -hr * 1.1, y: -hr * 0.46 }, { x: -hr * 1.1, y: hr * 0.46 }, { x: hr * 0.2, y: hr * 0.74 }], 2.5, '#38bdf8', THEME.ink, 2.4);
+    drawRoundBox(ctx, -hr * 0.5, -hr * 0.22, hr * 1.35, hr * 0.36, hr * 0.18, '#e0f2fe', null, 0);
   } else if (p.kind === 'void_orb') {
     const r = p.r || 12;
     // Swirling comet tail + translucent void halo
@@ -8051,6 +8191,9 @@ const GameEngine = {
   coinsEarned: 0,
   bossesDown: 0,
   pendingLevelUps: 0,
+  _dmgNumResetAt: 0,
+  _dmgNumCount: 0,
+  _targetEnemy: null,
   onHudUpdate: null,
   onLevelUpReady: null,
   onRouletteReady: null,
@@ -8069,8 +8212,8 @@ const GameEngine = {
       if (n.type === 'crit') mods.critChance += n.val;
     });
     EQUIPMENT_SLOTS.forEach(eq => {
-      const lv = (saveData.equipLevels && saveData.equipLevels[eq.id]) || 1;
-      const scale = 1 + (lv - 1) * 0.25;
+      const lv = Math.min(MAX_EQUIP_LV, (saveData.equipLevels && saveData.equipLevels[eq.id]) || 1);
+      const scale = 1 + (lv - 1) * 0.20;
       if (eq.atkPct) mods.atkPct += eq.atkPct * scale;
       if (eq.xpPct) mods.xpPct += eq.xpPct * scale;
       if (eq.critPct) mods.critChance += eq.critPct * scale;
@@ -8252,7 +8395,7 @@ const GameEngine = {
     this.time = 0;
     this.xp = 0;
     this.lv = this.mode === 'boss_rush' ? 5 : 1;
-    this.xpNeed = Math.round(10 + this.lv * 9 + Math.pow(this.lv, 1.32) * 1.8);
+    this.xpNeed = Math.round(9 + this.lv * 7.2 + Math.pow(this.lv, 1.24) * 1.35);
     this.kills = 0;
     this.combo = 0;
     this.comboTimer = 0;
@@ -8385,6 +8528,15 @@ const GameEngine = {
     });
   },
 
+  applyKnockback(e, dirX, dirY, force = 180) {
+    if (!e || e.dead) return;
+    const resist = e.isBoss ? 0.14 : e.kind === 'shield_turtle' ? 0.34 : e.isElite ? 0.55 : 1.0;
+    const len = Math.hypot(dirX, dirY) || 1;
+    const imp = Math.min(540, force * resist);
+    e.kbVx = Math.max(-540, Math.min(540, (e.kbVx || 0) + (dirX / len) * imp));
+    e.kbVy = Math.max(-540, Math.min(540, (e.kbVy || 0) + (dirY / len) * imp));
+  },
+
   triggerQuack() {
     if (!this.active || this.paused || this.gameOver || !this.player) return false;
     const p = this.player;
@@ -8443,9 +8595,7 @@ const GameEngine = {
           this.damageEnemy(e, baseDmg, true, false, 'quack');
           const nx = d > 1 ? dx / d : 1;
           const ny = d > 1 ? dy / d : 0;
-          const kb = e.isBoss ? 14 : 65 * p.knockbackMult;
-          e.x += nx * kb;
-          e.y += ny * kb;
+          this.applyKnockback(e, nx, ny, 380 * p.knockbackMult);
         }
       }
       this.spawnShockwave(p.x, p.y, rad, '#FFD447', 0.36, 6);
@@ -8473,21 +8623,22 @@ const GameEngine = {
     return true;
   },
 
-  damageEnemy(e, rawDmg, canCrit = true, isVoidSkill = false, srcId = '') {
+  damageEnemy(e, rawDmg, canCrit = true, isVoidSkill = false, srcId = '', opts = null) {
     if (!e || e.dead) return;
     const p = this.player;
     let dmg = rawDmg;
-    let crit = false;
-    if (canCrit && Math.random() < p.critChance) {
+    let crit = !!(opts && opts.forceCrit);
+    if (!crit && canCrit && Math.random() < p.critChance) {
       crit = true;
-      dmg *= p.critMult;
     }
+    if (crit) dmg *= p.critMult;
     if (e.isBoss) dmg *= p.bossMult;
     if (isVoidSkill && this.passives.void_prism) dmg *= (1 + this.passives.void_prism * 0.18);
+    if (this.duck.id === 'mint' && e.chillTimer > 0) dmg *= 1.18;
 
     const finalDmg = Math.max(1, Math.round(dmg));
     e.hp -= finalDmg;
-    e.hitFlash = 0.08;
+    e.hitFlash = 0.085;
     e.hitSquash = 1.0;
     if (srcId) this.weaponDamage[srcId] = (this.weaponDamage[srcId] || 0) + finalDmg;
     SoundEngine.playHit(crit);
@@ -8496,10 +8647,24 @@ const GameEngine = {
       this.spawnParticles(e.x, e.y - 4, '#FFD447', 4, 195, 'spark');
       this.spawnParticles(e.x, e.y - 6, '#FFF6BF', 1, 130, 'star');
       if (e.isBoss) this.hitstopTimer = Math.max(this.hitstopTimer, 0.022);
+    } else if (Math.random() < 0.45) {
+      this.spawnParticles(e.x, e.y - 2, isVoidSkill ? '#f0abfc' : '#FFFDF5', 2, 115, 'spark');
     }
 
-    if ((crit || finalDmg >= 90) && (!this.saveData || this.saveData.showDmgNums !== false)) {
-      this.addDmgText(e.x + (Math.random() - 0.5) * 14, e.y - e.r - 6, crit ? finalDmg + '!' : finalDmg, crit ? '#ffe047' : '#ffffff', crit ? 17 : 14, crit);
+    if (!this.saveData || this.saveData.showDmgNums !== false) {
+      const nowMs = performance.now();
+      if (nowMs - this._dmgNumResetAt > 250) {
+        this._dmgNumResetAt = nowMs;
+        this._dmgNumCount = 0;
+      }
+      const isBurn = !!(opts && opts.isBurn);
+      const mustShow = crit || finalDmg >= 110 || e.isBoss || isBurn;
+      if (mustShow || this._dmgNumCount < 8) {
+        this._dmgNumCount += 1;
+        const txtCol = isBurn ? '#fb923c' : crit ? '#ffe047' : isVoidSkill ? '#f5d0fe' : (this.duck.id === 'mint' && e.chillTimer > 0) ? '#7dd3fc' : '#FFFDF5';
+        const txtSize = crit ? 17.5 : isBurn ? 11.5 : finalDmg >= 110 ? 14.5 : 12.5;
+        this.addDmgText(e.x + (Math.random() - 0.5) * 18, e.y - e.r - 6, crit ? finalDmg + '!' : finalDmg, txtCol, txtSize, crit);
+      }
     }
 
     if (e.isBoss && !e.phase2 && e.hp > 0 && e.hp <= e.maxHp * 0.5) {
@@ -8579,9 +8744,22 @@ const GameEngine = {
     this.xpGems.push({ x: e.x, y: e.y, tier, val, magnet: false });
     if (this.xpGems.length > 140) this.mergeXpGems();
 
-    // Red duck flame death explosion (5% chance AOE)
-    if (this.duck.id === 'red' && Math.random() < 0.05) {
-      this.triggerExplosion(e.x, e.y, 88 * p.areaMult, (24 + this.lv * 5 + p.atkFlat) * p.atkMult, '#fb923c');
+    // Red duck flame death explosion (12% chance AOE)
+    if (this.duck.id === 'red' && Math.random() < 0.12) {
+      this.triggerExplosion(e.x, e.y, 92 * p.areaMult, (26 + this.lv * 4.5 + p.atkFlat * 0.45) * p.atkMult, '#fb923c', 'fire_spray');
+    }
+    // Mint duck frost shatter on chilled kill (or Purple + Mint resonance!)
+    if ((this.duck.id === 'mint' || (this.duck.id === 'purple' && this.resMap.mint)) && e.chillTimer > 0 && !e.isBoss) {
+      this.spawnShockwave(e.x, e.y, 58, '#67e8f9', 0.24, 3.2);
+      this.spawnParticles(e.x, e.y, '#bae6fd', 5, 165, 'star');
+      const nearIce = this.hash.query(e.x, e.y, 64, this.queryBuf);
+      for (let k = 0; k < nearIce.length; k++) {
+        const ne = nearIce[k];
+        if (ne !== e && !ne.dead && Math.hypot(ne.x - e.x, ne.y - e.y) <= 58 + ne.r) {
+          ne.chillTimer = Math.max(ne.chillTimer, 1.5);
+          this.damageEnemy(ne, (14 + this.lv * 2.5) * p.atkMult, false, false, 'ice_shard');
+        }
+      }
     }
 
     // Monster-specific death mechanics
@@ -8679,10 +8857,25 @@ const GameEngine = {
     }
   },
 
-  onPlayerDamaged(taken) {
+  onPlayerDamaged(taken, fromBoss = false) {
     const p = this.player;
-    p.hp -= taken;
-    p.invuln = 0.42;
+    // White Duck pond evasion (25% dodge while in pond!)
+    if (this.duck.id === 'white' && p.isInPond && Math.random() < 0.25) {
+      p.invuln = 0.30;
+      p.squashX = 0.82;
+      p.squashY = 1.24;
+      this.spawnShockwave(p.x, p.y, 54, '#7dd3fc', 0.24, 3);
+      this.spawnParticles(p.x, p.y, '#e0f2fe', 5, 150, 'spark');
+      this.addDmgText(p.x, p.y - 26, 'DODGE!', '#7dd3fc', 16, true);
+      SoundEngine.playWeaponShot('wind');
+      return false;
+    }
+    let finalTaken = taken;
+    if (fromBoss && this.duck.id === 'purple' && this.resMap.brown) {
+      finalTaken = Math.max(1, Math.round(finalTaken * 0.85));
+    }
+    p.hp -= finalTaken;
+    p.invuln = 0.46;
     p.hitFlash = 0.14;
     p.squashX = 1.24;
     p.squashY = 0.78;
@@ -8691,17 +8884,17 @@ const GameEngine = {
     if (this.saveData && this.saveData.screenShakeEnabled !== false) this.screenShake = Math.max(this.screenShake, 7);
     SoundEngine.vibrate([22]);
     this.spawnParticles(p.x, p.y, this.duck.color || '#FFD447', 6, 160, 'feather');
-    this.addDmgText(p.x, p.y - 24, '-' + taken, '#ff4757', 16);
+    this.addDmgText(p.x, p.y - 24, '-' + finalTaken, '#ff4757', 16);
     if (this.duck.id === 'skyblue') {
       // Skyblue Duck defensive bubble knockback ring on hit
-      this.explosions.push({ x: p.x, y: p.y, r: 135, color: '#38bdf8', life: 0.26, maxLife: 0.26 });
+      this.explosions.push({ x: p.x, y: p.y, r: 145, color: '#38bdf8', life: 0.26, maxLife: 0.26 });
+      this.spawnShockwave(p.x, p.y, 150, '#38bdf8', 0.32, 4.5);
       for (let i = 0; i < this.enemies.length; i++) {
         const en = this.enemies[i];
         const ex = en.x - p.x, ey = en.y - p.y;
         const ed = Math.hypot(ex, ey) || 1;
-        if (ed < 135 + en.r && !en.isBoss) {
-          en.x += (ex / ed) * 75;
-          en.y += (ey / ed) * 75;
+        if (ed < 145 + en.r && !en.isBoss) {
+          this.applyKnockback(en, ex, ey, 420);
         }
       }
     }
@@ -8745,38 +8938,49 @@ const GameEngine = {
     const dist = this.arenaLocked ? Math.min(this.arenaR - 30, 320) : Math.max(this.viewW, this.viewH) * 0.56 + 60;
     let x = p.x + Math.cos(ang) * dist;
     let y = p.y + Math.sin(ang) * dist;
-    const md = Math.hypot(x, y);
-    if (md > this.MAP_RADIUS - 24) {
-      x = (x / md) * (this.MAP_RADIUS - 24);
-      y = (y / md) * (this.MAP_RADIUS - 24);
+    if (this.arenaLocked) {
+      const aAng = Math.random() * Math.PI * 2;
+      x = this.arenaX + Math.cos(aAng) * (this.arenaR - 28);
+      y = this.arenaY + Math.sin(aAng) * (this.arenaR - 28);
+    } else {
+      const md = Math.hypot(x, y);
+      if (md > this.MAP_RADIUS - 24) {
+        x = (x / md) * (this.MAP_RADIUS - 24);
+        y = (y / md) * (this.MAP_RADIUS - 24);
+      }
     }
 
     const minT = this.time / 60;
     const cPool = this.chapter.mobPool || ['rat', 'worm', 'crow', 'crab', 'robo_duck'];
-    const sliceMax = minT < 0.7 ? Math.min(2, cPool.length) : minT < 1.6 ? Math.min(3, cPool.length) : cPool.length;
+    const sliceMax = minT < 0.65 ? Math.min(2, cPool.length) : minT < 1.5 ? Math.min(4, cPool.length) : cPool.length;
     const kind = isElite ? 'robo_duck' : cPool[Math.floor(Math.random() * sliceMax)];
-    const hpMult = kind === 'shield_turtle' ? 2.2 : kind === 'bomber_bug' ? 0.78 : kind === 'slime_splitter' ? 1.25 : 1.0;
-    const endlessScale = (this.mode === 'endless' && this.time > 240) ? Math.pow(1.16, (this.time - 240) / 30) : 1.0;
-    const hpBase = (24 + this.time * 1.32) * this.chapter.hpMult * (isElite ? 6.0 : 1) * hpMult * endlessScale;
-    const baseKindSpd = (kind === 'crow' || kind === 'neon_drone' || kind === 'magnet_bat') ? 128
-      : kind === 'bomber_bug' ? 136
+    const hpMult = kind === 'shield_turtle' ? 2.15 : kind === 'bomber_bug' ? 0.82 : kind === 'slime_splitter' ? 1.25 : 1.0;
+    const endlessScale = (this.mode === 'endless' && this.time > 210) ? Math.pow(1.18, (this.time - 210) / 30) : 1.0;
+    const hpBase = (22 + this.time * 1.48 + Math.pow(minT, 2) * 14) * this.chapter.hpMult * (isElite ? 6.2 : 1) * hpMult * endlessScale;
+    const chapDmgMult = 1 + ((this.chapter.num || 1) - 1) * 0.14;
+    const baseKindSpd = (kind === 'crow' || kind === 'neon_drone' || kind === 'magnet_bat') ? 126
+      : kind === 'bomber_bug' ? 132
       : (kind === 'crab' || kind === 'cactus' || kind === 'shield_turtle') ? 82
       : kind === 'sniper_owl' ? 88
       : 96;
     const spdBase = baseKindSpd * this.chapter.spdMult * spdBoost;
 
     this.enemies.push({
-      x, y, vx: 0, vy: 0,
+      x, y, vx: 0, vy: 0, kbVx: 0, kbVy: 0,
       r: isElite ? 26 : (kind === 'robo_duck' || kind === 'shield_turtle' || kind === 'slime_splitter') ? 20 : 15,
       hp: hpBase, maxHp: hpBase,
       speed: spdBase,
-      dmg: 9 + Math.floor(this.time * 0.13),
+      dmg: Math.round((9 + this.time * 0.11) * chapDmgMult * (isElite ? 1.35 : 1)),
       kind,
       isElite,
       isBoss: false,
       shootCd: kind === 'neon_drone' ? 2.4 + Math.random() * 1.5 : kind === 'sniper_owl' ? 2.8 + Math.random() : 0,
       aimTimer: 0,
       aimAng: 0,
+      fuseTimer: 0,
+      burnTimer: 0,
+      burnTick: 0,
+      burnDmg: 0,
       seed: Math.random() * 10,
       spawnAnim: 0.3,
       hitFlash: 0,
@@ -8841,17 +9045,25 @@ const GameEngine = {
       crimson: '진홍 공허 괴조',
       mech_hydra: '삼두 메카 히드라'
     };
-    const endlessMult = this.mode === 'endless' ? (1 + this.bossesDown * 0.45) : 1;
-    const rushMult = this.mode === 'boss_rush' ? 0.85 : 1;
-    const hp = (980 + stepIdx * 1150) * this.chapter.hpMult * endlessMult * rushMult;
+    const chapDmgMult = 1 + ((this.chapter.num || 1) - 1) * 0.14;
+    const normalBossHps = [1450, 3200, 5800];
+    const rushBossHps = [1250, 2100, 3200, 4500, 6200];
+    let hp;
+    if (this.mode === 'endless') {
+      hp = Math.round(1500 * Math.pow(1.48, this.bossesDown) * this.chapter.hpMult);
+    } else if (this.mode === 'boss_rush') {
+      hp = Math.round((rushBossHps[stepIdx] || (1250 + stepIdx * 1250)) * this.chapter.hpMult * 0.88);
+    } else {
+      hp = Math.round((normalBossHps[stepIdx] || (1450 + stepIdx * 2150)) * this.chapter.hpMult);
+    }
     const boss = {
       x: p.x + 240,
       y: p.y - 120,
-      vx: 0, vy: 0,
+      vx: 0, vy: 0, kbVx: 0, kbVy: 0,
       r: 44,
       hp, maxHp: hp,
-      speed: (kind === 'crimson' || kind === 'mech_hydra' ? 142 : 118) * this.chapter.spdMult,
-      dmg: 20 + stepIdx * 7,
+      speed: (kind === 'crimson' || kind === 'mech_hydra' ? 138 : 116) * this.chapter.spdMult,
+      dmg: Math.round((18 + stepIdx * 6) * chapDmgMult),
       kind,
       name: names[kind] || '보스',
       isBoss: true,
@@ -8863,6 +9075,9 @@ const GameEngine = {
       dashTimer: 0,
       dashVx: 0,
       dashVy: 0,
+      burnTimer: 0,
+      burnTick: 0,
+      burnDmg: 0,
       seed: 0,
       hitFlash: 0,
       chillTimer: 0,
@@ -8895,43 +9110,79 @@ const GameEngine = {
 
     const pondAtkMult = p.isInPond && this.duck.id === 'blue' ? 1.25 : 1.0;
     const furyMult = (p.furyTimer || 0) > 0 ? 1.5 : 1.0;
-    const dmg = (w.dmg + (lv - 1) * (w.dmg * 0.28) + p.atkFlat) * p.atkMult * pondAtkMult * furyMult;
-    const count = (w.count || 1) + Math.floor((lv - 1) / 2);
+    // Normalized weapon damage formula: Evo weapons use their true evolved base stats (no lv=6 double-dip!)
+    const flatScale = Math.min(1.8, Math.max(0.4, (w.dmg || 32) / 34));
+    const baseW = w.isEvo ? w.dmg : w.dmg * (1 + (lv - 1) * 0.22);
+    const dmg = (baseW + p.atkFlat * flatScale * 0.55) * p.atkMult * pondAtkMult * furyMult;
+    const count = w.isEvo ? (w.count || 1) : ((w.count || 1) + Math.floor((lv - 1) / 2));
+    const blueResKb = (this.duck.id === 'purple' && this.resMap.blue && (w.element === 'WATER' || w.element === 'VOID')) ? 2.0 : 1.0;
 
     if (id === 'baguette_orbit' || id === 'golden_bakery') return; // Handled continuously in orbit pass
 
     if (id === 'croissant_field' || id === 'inferno_aura') {
-      const rad = w.range * p.areaMult;
+      const lvRadMult = w.isEvo ? 1 : (1 + (lv - 1) * 0.09);
+      const rad = w.range * lvRadMult * p.areaMult;
       for (let i = this.enemies.length - 1; i >= 0; i--) {
         const e = this.enemies[i];
-        if (Math.hypot(e.x - p.x, e.y - p.y) <= rad + e.r) {
+        const dx = e.x - p.x, dy = e.y - p.y;
+        const d = Math.hypot(dx, dy);
+        if (d <= rad + e.r) {
           this.damageEnemy(e, dmg, true, false, id);
+          if (id === 'inferno_aura' && d > 1) this.applyKnockback(e, dx, dy, 130 * p.knockbackMult);
         }
       }
       return;
     }
 
+    if (id === 'duckling_whistle' || id === 'waddle_armada') {
+      const isArmada = id === 'waddle_armada';
+      this.spawnShockwave(p.x, p.y, isArmada ? 135 : 95, isArmada ? '#FFD447' : '#f472b6', 0.28, 3.6);
+      SoundEngine.playWeaponShot('whistle');
+      const shooters = this.ducklings.length ? this.ducklings : [{ x: p.x, y: p.y, duck: this.duck }];
+      const shotCount = Math.max(count, shooters.length);
+      for (let i = 0; i < shotCount; i++) {
+        const dl = shooters[i % shooters.length];
+        const tgt = this.findNearestEnemy(dl.x, dl.y, w.range || 500);
+        const a = tgt ? Math.atan2(tgt.y - dl.y, tgt.x - dl.x) + (Math.random() - 0.5) * 0.14 : (p.facing >= 0 ? 0 : Math.PI);
+        const pr = this.projPool.acquire();
+        pr.x = dl.x; pr.y = dl.y;
+        pr.tx1 = dl.x; pr.ty1 = dl.y; pr.tx2 = dl.x; pr.ty2 = dl.y;
+        pr.vx = Math.cos(a) * (w.spd || 520); pr.vy = Math.sin(a) * (w.spd || 520);
+        pr.r = (isArmada ? 10 : 8) * p.areaMult;
+        pr.dmg = dmg * (this.duck.stats.minionDmgMult || 1) * (isArmada ? 0.92 : 0.85);
+        pr.pierce = isArmada ? 3 : 1;
+        pr.life = (w.range || 460) / Math.max(180, w.spd || 520);
+        pr.maxLife = pr.life;
+        pr.kind = (this.duck.id === 'purple' && this.resMap.pink) ? 'void_orb' : 'dart';
+        pr.color = isArmada ? '#FFD447' : (dl.duck && dl.duck.color) || '#f472b6';
+        pr.homing = true;
+        pr.spin = false; pr.boomerang = false; pr.returning = false; pr.bounce = 0;
+        pr.chill = 0; pr.knockback = 0; pr.splashR = 0;
+        pr.srcId = id; pr.fromEnemy = false; pr.hitIds = new Set();
+        this.projs.push(pr);
+      }
+      return;
+    }
+
     if (id === 'beak_whip' || id === 'crimson_lash') {
-      const rad = (w.range || 175) * p.areaMult;
+      const rad = (w.range || 185) * p.areaMult;
       const sides = id === 'crimson_lash' ? [0, Math.PI, Math.PI * 0.5, -Math.PI * 0.5] : [p.facing >= 0 ? 0 : Math.PI, p.facing >= 0 ? Math.PI : 0];
       sides.slice(0, count > 2 ? 4 : 2).forEach(ang => {
         this.slashArcs.push({
           x: p.x, y: p.y, ang, rad,
           color: id === 'crimson_lash' ? '#ff4757' : '#fde047',
-          life: 0.2, maxLife: 0.2
+          life: 0.22, maxLife: 0.22
         });
       });
+      SoundEngine.playWeaponShot('wind');
       const near = this.hash.query(p.x, p.y, rad + 36, this.queryBuf);
       for (let i = 0; i < near.length; i++) {
         const e = near[i];
         const dx = e.x - p.x, dy = e.y - p.y;
         const d = Math.hypot(dx, dy) || 1;
         if (d <= rad + e.r && !e.dead) {
-          this.damageEnemy(e, dmg * 1.1, true, false, id);
-          if (!e.isBoss) {
-            e.x += (dx / d) * 42 * p.knockbackMult;
-            e.y += (dy / d) * 42 * p.knockbackMult;
-          }
+          this.damageEnemy(e, dmg * 1.08, true, false, id);
+          this.applyKnockback(e, dx, dy, (id === 'crimson_lash' ? 320 : 240) * p.knockbackMult);
         }
       }
       return;
@@ -8939,38 +9190,49 @@ const GameEngine = {
 
     if (id === 'storm_cloud' || id === 'thunder_god') {
       const strikes = count;
-      const chainCount = id === 'thunder_god' ? 2 : (this.resMap.orange ? 2 : 0);
+      const chainCount = id === 'thunder_god' ? 3 : ((this.resMap.orange || this.duck.id === 'orange') ? 2 : 1);
       const pool = this.enemies.filter(e => !e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= (w.range || 460));
+      if (pool.length > 0) SoundEngine.playWeaponShot('zap');
       for (let s = 0; s < strikes && pool.length > 0; s++) {
         const tgt = pool[Math.floor(Math.random() * pool.length)];
-        this.lightnings.push({ x1: tgt.x + (Math.random() - 0.5) * 18, y1: tgt.y - 170, x2: tgt.x, y2: tgt.y, color: '#ffe047', life: 0.18, maxLife: 0.18 });
+        this.lightnings.push({ x1: tgt.x + (Math.random() - 0.5) * 18, y1: tgt.y - 175, x2: tgt.x, y2: tgt.y, color: '#ffe047', life: 0.20, maxLife: 0.20 });
         this.spawnDecal(tgt.x, tgt.y, 24, 'scorch');
-        this.spawnParticles(tgt.x, tgt.y, '#ffe047', 4, 170, 'spark');
-        this.damageEnemy(tgt, dmg * 1.15, true, false, id);
-        if (chainCount > 0) {
-          const next = this.findNearestEnemy(tgt.x, tgt.y, 175);
-          if (next && next !== tgt) {
-            this.lightnings.push({ x1: tgt.x, y1: tgt.y, x2: next.x, y2: next.y, color: '#7dd3fc', life: 0.18, maxLife: 0.18 });
-            this.damageEnemy(next, dmg * 0.75, true, false, id);
+        this.spawnParticles(tgt.x, tgt.y, '#ffe047', 4, 175, 'spark');
+        this.damageEnemy(tgt, dmg * 1.12, true, false, id);
+        let curTgt = tgt;
+        const visited = new Set([tgt]);
+        for (let cStep = 0; cStep < chainCount; cStep++) {
+          let next = null;
+          let bestD2 = 185 * 185;
+          for (let ei = 0; ei < this.enemies.length; ei++) {
+            const cand = this.enemies[ei];
+            if (cand.dead || visited.has(cand)) continue;
+            const d2 = (cand.x - curTgt.x) * (cand.x - curTgt.x) + (cand.y - curTgt.y) * (cand.y - curTgt.y);
+            if (d2 < bestD2) { bestD2 = d2; next = cand; }
           }
+          if (!next) break;
+          visited.add(next);
+          this.lightnings.push({ x1: curTgt.x, y1: curTgt.y, x2: next.x, y2: next.y, color: '#7dd3fc', life: 0.19, maxLife: 0.19 });
+          this.damageEnemy(next, dmg * (0.68 - cStep * 0.1), true, false, id);
+          curTgt = next;
         }
       }
       return;
     }
 
     if (id === 'void_chain') {
-      // Fires Void Quack Beam toward nearest enemy!
+      // Fires Void Quack Beam + 2 tracking Void Chain Orbs!
       const target = this.findNearestEnemy(p.x, p.y, 580);
       const ang = target ? Math.atan2(target.y - p.y, target.x - p.x) : (p.facing >= 0 ? 0 : Math.PI);
-      const beamW = (this.resMap.gray ? 38 : 28) * p.areaMult;
-      const beamLen = 520;
+      const beamW = (this.resMap.gray ? 40 : 30) * p.areaMult;
+      const beamLen = 540;
       const bx = p.x + Math.cos(ang) * 20;
       const by = p.y + Math.sin(ang) * 20;
+      SoundEngine.playWeaponShot('void');
       this.projs.push({
         x: bx, y: by, vx: Math.cos(ang), vy: Math.sin(ang),
-        kind: 'void_beam', len: beamLen, bw: beamW, life: 0.24, maxLife: 0.24, dmg: dmg * 1.35, pierce: 99, fromEnemy: false, srcId: id
+        kind: 'void_beam', len: beamLen, bw: beamW, life: 0.28, maxLife: 0.28, dmg: dmg * 1.4, pierce: 99, fromEnemy: false, srcId: id
       });
-      // Instant beam hit check
       const cosA = Math.cos(-ang), sinA = Math.sin(-ang);
       for (let i = this.enemies.length - 1; i >= 0; i--) {
         const e = this.enemies[i];
@@ -8978,19 +9240,40 @@ const GameEngine = {
         const ly = (e.x - bx) * sinA + (e.y - by) * cosA;
         if (lx >= -10 && lx <= beamLen && Math.abs(ly) <= beamW * 0.65 + e.r) {
           this.damageEnemy(e, dmg * 1.4, true, true, id);
+          this.applyKnockback(e, Math.cos(ang), Math.sin(ang), 140 * p.knockbackMult * blueResKb);
         }
+      }
+      for (let oi = 0; oi < 2; oi++) {
+        const oa = ang + (oi === 0 ? -0.45 : 0.45);
+        const pr = this.projPool.acquire();
+        pr.x = p.x; pr.y = p.y;
+        pr.tx1 = p.x; pr.ty1 = p.y; pr.tx2 = p.x; pr.ty2 = p.y;
+        pr.vx = Math.cos(oa) * 440; pr.vy = Math.sin(oa) * 440;
+        pr.r = 11 * p.areaMult; pr.dmg = dmg * 0.52; pr.pierce = 3;
+        pr.life = 1.05; pr.maxLife = 1.05; pr.kind = 'void_orb';
+        pr.color = '#e879f9'; pr.homing = true; pr.spin = false;
+        pr.boomerang = false; pr.returning = false; pr.bounce = 0;
+        pr.chill = 0; pr.knockback = 120 * blueResKb; pr.splashR = 0;
+        pr.srcId = id; pr.fromEnemy = false; pr.hitIds = new Set();
+        this.projs.push(pr);
       }
       return;
     }
 
     // Standard & specialized targeted projectiles
-    const target = this.findNearestEnemy(p.x, p.y, w.range || 500);
+    const target = this.findNearestEnemy(p.x, p.y, w.range || 520);
     const baseAng = target ? Math.atan2(target.y - p.y, target.x - p.x) : (p.facing >= 0 ? 0 : Math.PI);
     const isLeaf = id === 'leaf_boomerang' || id === 'forest_scythe';
     const isWind = id === 'wing_wind' || id === 'hurricane_blade';
     const isPlane = id === 'paper_plane' || id === 'sky_bomber';
     const isMissile = id === 'corn_missile' || id === 'popcorn_barrage';
-    const pKind = (id === 'prism_beam' || id === 'rainbow_nova') ? 'prism'
+    const isHydro = id === 'water_cannon' || id === 'hydro_laser';
+    const isSteam = id === 'steam_blast';
+    const isTsunami = id === 'void_tsunami';
+    const pKind = isTsunami ? 'tsunami'
+      : isSteam ? 'steam'
+      : isHydro ? 'hydro'
+      : (id === 'prism_beam' || id === 'rainbow_nova') ? 'prism'
       : isLeaf ? 'leaf'
       : isWind ? 'wind'
       : isPlane ? 'plane'
@@ -9002,8 +9285,15 @@ const GameEngine = {
       : id.includes('shuriken') || id.includes('kunai') ? 'shuriken'
       : 'dart';
 
+    SoundEngine.playWeaponShot(pKind);
+    // Subtle muzzle flash sparkle toward fire direction
+    if (this.particles.length < 240) {
+      this.spawnParticles(p.x + Math.cos(baseAng) * 16, p.y + Math.sin(baseAng) * 16, ELEMENTS[w.element] ? ELEMENTS[w.element].color : '#FFF6BF', 2, 95, 'spark');
+    }
+
     for (let i = 0; i < count; i++) {
-      const spread = count === 1 ? 0 : (i - (count - 1) / 2) * (isWind ? 0.26 : 0.19);
+      const spreadStep = isTsunami ? 0.32 : isWind ? 0.25 : pKind === 'prism' ? 0.22 : 0.18;
+      const spread = count === 1 ? 0 : (i - (count - 1) / 2) * spreadStep;
       const a = baseAng + spread;
       const spd = w.spd || 460;
       const pr = this.projPool.acquire();
@@ -9013,22 +9303,22 @@ const GameEngine = {
       pr.tx2 = p.x; pr.ty2 = p.y;
       pr.vx = Math.cos(a) * spd;
       pr.vy = Math.sin(a) * spd;
-      pr.r = (w.isEvo ? 13 : 10) * p.areaMult;
+      pr.r = (isTsunami ? 24 : isSteam ? 17 : w.isEvo ? 13 : 10) * p.areaMult;
       pr.dmg = dmg * (id === 'void_orb' && this.resMap.yellow ? 1.2 : 1);
-      pr.pierce = isLeaf ? 99 : isWind ? (w.pierce || 4) : isPlane ? (w.pierce || 5) : (w.pierce || 1);
+      pr.pierce = isLeaf || isTsunami ? 99 : isWind ? (w.pierce || 4) : isPlane ? (w.pierce || 5) : (w.pierce || 1);
       pr.life = isLeaf ? 1.45 : isPlane ? 2.1 : (w.range || 460) / Math.max(120, spd);
       pr.maxLife = pr.life;
       pr.kind = pKind;
       pr.hueIdx = i;
-      pr.color = ELEMENTS[w.element] ? ELEMENTS[w.element].color : '#ffe047';
-      pr.chill = w.element === 'ICE' ? 1.5 : 0;
+      pr.color = isSteam ? '#FFFDF5' : isTsunami ? '#c084fc' : (ELEMENTS[w.element] ? ELEMENTS[w.element].color : '#ffe047');
+      pr.chill = w.element === 'ICE' ? 1.8 : 0;
       pr.homing = isMissile || id === 'void_orb' || id === 'bread_drone' || id === 'destroyer_drone';
       pr.spin = pKind === 'shuriken' || isLeaf;
       pr.boomerang = isLeaf;
       pr.returning = false;
       pr.bounce = isPlane ? 2 : 0;
-      pr.knockback = isWind ? 36 : id === 'water_cannon' || id === 'hydro_laser' ? 48 : 0;
-      pr.splashR = isMissile ? 72 * p.areaMult : (id === 'bubble_pop' || id === 'hydro_bomb' || id === 'steam_blast') ? 58 * p.areaMult : 0;
+      pr.knockback = (isTsunami ? 440 : isSteam ? 260 : isHydro ? 320 : isWind ? 220 : 0) * blueResKb;
+      pr.splashR = isSteam ? 88 * p.areaMult : isMissile ? 76 * p.areaMult : (id === 'bubble_pop' || id === 'hydro_bomb') ? (id === 'hydro_bomb' ? 76 : 56) * p.areaMult : 0;
       pr.srcId = id;
       pr.fromEnemy = false;
       pr.hitIds = new Set();
@@ -9094,19 +9384,75 @@ const GameEngine = {
       }
     });
 
-    // Shuffle and pick up to 3 (prioritizing evolutions + Boss Rush evo pairs!)
+    // Smart Weighted Draft: Guarantee 1 progression/synergy slot + weighted synergy & discovery slots
     const evos = candidates.filter(c => c.kind === 'evo' || c.kind === 'colormix');
-    const needPairIds = new Set(ownedW.map(id => WEAPONS[id] && WEAPONS[id].evoPassive).filter(Boolean));
-    const pairPriority = this.mode === 'boss_rush'
-      ? candidates.filter(c => c.kind === 'passive' && needPairIds.has(c.id))
-      : [];
-    const usedKeys = new Set([...evos, ...pairPriority].map(c => c.kind + ':' + c.id));
-    const rest = candidates.filter(c => !usedKeys.has(c.kind + ':' + c.id));
-    for (let i = rest.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [rest[i], rest[j]] = [rest[j], rest[i]];
+    const needPairIds = new Set(
+      ownedW
+        .filter(id => WEAPONS[id] && !WEAPONS[id].isEvo && WEAPONS[id].evoPassive)
+        .map(id => WEAPONS[id].evoPassive)
+    );
+    const highLvPairIds = new Set(
+      ownedW
+        .filter(id => (this.weapons[id] || 0) >= 3 && WEAPONS[id] && !WEAPONS[id].isEvo && WEAPONS[id].evoPassive)
+        .map(id => WEAPONS[id].evoPassive)
+    );
+    const picked = [...evos.slice(0, 3)];
+    const usedKeys = new Set(picked.map(c => c.kind + ':' + c.id));
+
+    // Slot Guarantee: ensure at least 1 core build progression card (missing evoPassive for Lv.3+ weapon OR owned weapon upgrade)
+    if (picked.length < 3) {
+      const corePool = candidates.filter(c => !usedKeys.has(c.kind + ':' + c.id) && (
+        (c.kind === 'passive' && !this.passives[c.id] && highLvPairIds.has(c.id)) ||
+        (c.kind === 'weapon' && (this.weapons[c.id] || 0) >= 1)
+      ));
+      if (corePool.length > 0) {
+        const weightedCore = corePool.map(c => {
+          let w = 2.0;
+          if (c.kind === 'passive' && highLvPairIds.has(c.id)) w = 5.0;
+          else if (c.kind === 'weapon') w = 1.5 + (this.weapons[c.id] || 1) * 1.1;
+          return { c, w };
+        });
+        let totC = weightedCore.reduce((acc, x) => acc + x.w, 0);
+        let rC = Math.random() * totC;
+        let pickCore = weightedCore[0].c;
+        for (let i = 0; i < weightedCore.length; i++) {
+          rC -= weightedCore[i].w;
+          if (rC <= 0) { pickCore = weightedCore[i].c; break; }
+        }
+        picked.push(pickCore);
+        usedKeys.add(pickCore.kind + ':' + pickCore.id);
+      }
     }
-    const picked = [...evos, ...pairPriority, ...rest].slice(0, 3);
+
+    const pool = candidates.filter(c => !usedKeys.has(c.kind + ':' + c.id)).map(c => {
+      let weight = 1.0;
+      if (c.kind === 'weapon') {
+        const curLv = this.weapons[c.id] || 0;
+        if (curLv >= 3) weight = 6.5;
+        else if (curLv >= 1) weight = 4.2;
+        else weight = ownedW.length >= 3 ? 0.55 : 1.35;
+      } else if (c.kind === 'passive') {
+        const curLv = this.passives[c.id] || 0;
+        if (curLv === 0 && highLvPairIds.has(c.id)) weight = 8.0;
+        else if (curLv === 0 && needPairIds.has(c.id)) weight = this.mode === 'boss_rush' ? 8.5 : 5.0;
+        else if (curLv >= 1) weight = 2.4;
+        else weight = ownedP.length >= 3 ? 0.55 : 0.9;
+      }
+      return { c, weight };
+    });
+
+    while (picked.length < 3 && pool.length > 0) {
+      let totalW = 0;
+      for (let i = 0; i < pool.length; i++) totalW += pool[i].weight;
+      let roll = Math.random() * totalW;
+      let chosenIdx = 0;
+      for (let i = 0; i < pool.length; i++) {
+        roll -= pool[i].weight;
+        if (roll <= 0) { chosenIdx = i; break; }
+      }
+      picked.push(pool[chosenIdx].c);
+      pool.splice(chosenIdx, 1);
+    }
     if (!picked.length) {
       picked.push({ kind: 'corn', id: 'corn_bonus', item: { name: '황금 옥수수 보급', icon: 'corn', desc: '옥수수 +80 및 HP 35 회복' }, rarity: 'LEGENDARY', label: '만렙 보너스' });
     }
@@ -9317,8 +9663,13 @@ const GameEngine = {
           p.voidSlashTimer = 0.2; // 5 per second X-slashes!
           const tgt = this.enemies[Math.floor(Math.random() * this.enemies.length)];
           if (tgt && !tgt.dead) {
-            const xDmg = (48 + this.lv * 9 + p.atkFlat) * p.atkMult * (this.resMap.red ? 1.28 : 1);
+            const xDmg = (44 + this.lv * 7 + p.atkFlat * 0.5) * p.atkMult * (this.resMap.red ? 1.28 : 1);
             this.damageEnemy(tgt, xDmg, true, true, 'void_orb');
+            if (this.resMap.red) {
+              tgt.burnTimer = 2.4;
+              tgt.burnTick = 0.55;
+              tgt.burnDmg = Math.max(4, Math.round(xDmg * 0.24));
+            }
             this.xSlashes.push({ x: tgt.x, y: tgt.y, life: 0.22, maxLife: 0.22 });
           }
         }
@@ -9330,14 +9681,15 @@ const GameEngine = {
       const cl = this.clones[i];
       cl.timer -= dt;
       if (cl.timer <= 0) {
-        const echoDmg = (34 + this.lv * 7 + p.atkFlat) * p.atkMult * (this.resMap.black ? 1.8 : 1);
+        const echoDmg = (32 + this.lv * 6 + p.atkFlat * 0.45) * p.atkMult * (this.resMap.black ? 1.8 : 1);
+        const echoOpts = this.resMap.black ? { forceCrit: true } : null;
         for (let j = this.enemies.length - 1; j >= 0; j--) {
           const e = this.enemies[j];
-          if (Math.hypot(e.x - cl.x, e.y - cl.y) <= 82 + e.r) {
-            this.damageEnemy(e, echoDmg, true, true, 'void_orb');
+          if (Math.hypot(e.x - cl.x, e.y - cl.y) <= 84 + e.r) {
+            this.damageEnemy(e, echoDmg, true, true, 'void_orb', echoOpts);
           }
         }
-        this.spawnParticles(cl.x, cl.y, '#c084fc', 6, 120);
+        this.spawnParticles(cl.x, cl.y, '#c084fc', 6, 125, 'spark');
         this.clones.splice(i, 1);
       }
     }
@@ -9397,13 +9749,20 @@ const GameEngine = {
         const tgt = this.findNearestEnemy(dl.x, dl.y, 400);
         if (tgt) {
           const a = Math.atan2(tgt.y - dl.y, tgt.x - dl.x);
+          const isPinkVoid = this.duck.id === 'purple' && this.resMap.pink;
           const pr = this.projPool.acquire();
           pr.x = dl.x; pr.y = dl.y;
           pr.tx1 = dl.x; pr.ty1 = dl.y; pr.tx2 = dl.x; pr.ty2 = dl.y;
-          pr.vx = Math.cos(a) * 440; pr.vy = Math.sin(a) * 440;
-          pr.r = 7; pr.dmg = (16 + this.lv * 3) * p.atkMult * (this.duck.stats.minionDmgMult || 1);
-          pr.pierce = 1; pr.life = 0.9; pr.maxLife = 0.9;
-          pr.kind = 'dart'; pr.color = dl.duck.color; pr.fromEnemy = false;
+          pr.vx = Math.cos(a) * (isPinkVoid ? 470 : 440); pr.vy = Math.sin(a) * (isPinkVoid ? 470 : 440);
+          pr.r = isPinkVoid ? 8.5 : 7;
+          pr.dmg = (16 + this.lv * 2.8 + p.atkFlat * 0.25) * p.atkMult * (this.duck.stats.minionDmgMult || 1) * (isPinkVoid ? 1.25 : 1);
+          pr.pierce = isPinkVoid ? 2 : 1; pr.life = 0.95; pr.maxLife = 0.95;
+          pr.kind = isPinkVoid ? 'void_orb' : 'dart';
+          pr.color = isPinkVoid ? '#e879f9' : dl.duck.color;
+          pr.homing = isPinkVoid;
+          pr.spin = false; pr.boomerang = false; pr.returning = false; pr.bounce = 0;
+          pr.chill = 0; pr.knockback = 0; pr.splashR = 0;
+          pr.fromEnemy = false;
           pr.srcId = this.weapons.waddle_armada ? 'waddle_armada' : 'duckling_whistle';
           pr.hitIds = new Set();
           this.projs.push(pr);
@@ -9412,23 +9771,31 @@ const GameEngine = {
     }
 
     // Weapons Cooldowns & Orbiting Baguettes
-    this.orbitAngle += dt * 3.8;
+    const bagSpd = this.weapons.golden_bakery ? 4.8 : 3.5;
+    this.orbitAngle += dt * bagSpd;
     Object.keys(this.weapons).forEach(wid => {
       const w = WEAPONS[wid];
       if (!w) return;
       if (wid === 'baguette_orbit' || wid === 'golden_bakery') {
-        const count = (w.count || 2) + (this.weapons[wid] - 1);
+        const wLv = this.weapons[wid] || 1;
+        const count = w.isEvo ? (w.count || 6) : Math.min(5, (w.count || 2) + Math.floor((wLv - 1) * 0.75));
         const rad = w.range * p.areaMult;
+        const pondAtkMult = p.isInPond && this.duck.id === 'blue' ? 1.25 : 1.0;
+        const furyMult = (p.furyTimer || 0) > 0 ? 1.5 : 1.0;
+        const flatScale = Math.min(1.8, Math.max(0.4, (w.dmg || 26) / 34));
+        const baseW = w.isEvo ? w.dmg : w.dmg * (1 + (wLv - 1) * 0.22);
+        const orbDmg = (baseW + p.atkFlat * flatScale * 0.55) * p.atkMult * pondAtkMult * furyMult;
         for (let b = 0; b < count; b++) {
           const ba = this.orbitAngle + (b * Math.PI * 2) / count;
           const bx = p.x + Math.cos(ba) * rad;
           const by = p.y + Math.sin(ba) * rad;
           for (let j = this.enemies.length - 1; j >= 0; j--) {
             const e = this.enemies[j];
-            if (Math.hypot(e.x - bx, e.y - by) <= 18 + e.r) {
+            if (Math.hypot(e.x - bx, e.y - by) <= 20 + e.r) {
               if ((e.orbitCd || 0) <= 0) {
-                e.orbitCd = 0.28;
-                this.damageEnemy(e, (w.dmg + this.lv * 3) * p.atkMult, true, false, wid);
+                e.orbitCd = w.cd || 0.34;
+                this.damageEnemy(e, orbDmg, true, false, wid);
+                this.applyKnockback(e, e.x - p.x, e.y - p.y, (w.isEvo ? 230 : 155) * p.knockbackMult);
               }
             }
           }
@@ -9468,10 +9835,12 @@ const GameEngine = {
     // Enemy, Crate, Shrine & Treasure Goblin Spawning
     this.spawnTimer -= dt;
     if (this.spawnTimer <= 0) {
-      const waveRate = Math.max(0.18, 0.72 - this.time * 0.0022);
-      this.spawnTimer = this.arenaLocked ? 1.4 : waveRate;
-      const batch = this.arenaLocked ? 1 : (this.time > 90 ? 2 : 1);
-      for (let b = 0; b < batch; b++) this.spawnWaveEnemy(false);
+      const waveRate = Math.max(0.18, 0.68 - this.time * 0.0021);
+      this.spawnTimer = this.arenaLocked ? 1.75 : waveRate;
+      if (!this.arenaLocked || this.enemies.length < 13) {
+        const batch = this.arenaLocked ? 1 : (this.time > 85 ? 2 : 1);
+        for (let b = 0; b < batch; b++) this.spawnWaveEnemy(false);
+      }
     }
     this.eliteTimer -= dt;
     if (this.eliteTimer <= 0 && !this.arenaLocked) {
@@ -9525,7 +9894,7 @@ const GameEngine = {
         SoundEngine.playExplosion();
         if (Math.hypot(p.x - hz.x, p.y - hz.y) <= hz.r + p.r * 0.6 && p.invuln <= 0 && p.giantTimer <= 0) {
           const taken = Math.max(1, hz.dmg - p.armor);
-          if (this.onPlayerDamaged(taken)) return;
+          if (this.onPlayerDamaged(taken, true)) return;
         }
         this.hazards.splice(i, 1);
       }
@@ -9572,6 +9941,8 @@ const GameEngine = {
 
     // Update Enemies & Bosses
     const voidSlowMult = p.voidTime > 0 ? (this.resMap.mint ? 0.25 : 0.40) : 1.0;
+    const kbDecay = Math.exp(-10 * dt);
+    this._targetEnemy = this.findNearestEnemy(p.x, p.y, 480);
     for (let i = this.enemies.length - 1; i >= 0; i--) {
       const e = this.enemies[i];
       if (e.dead) { this.enemies.splice(i, 1); continue; }
@@ -9580,6 +9951,16 @@ const GameEngine = {
       if (e.hitSquash > 0) e.hitSquash = Math.max(0, e.hitSquash - dt * 8);
       if (e.chillTimer > 0) e.chillTimer -= dt;
       if (e.orbitCd > 0) e.orbitCd -= dt;
+      if ((e.burnTimer || 0) > 0) {
+        e.burnTimer -= dt;
+        e.burnTick = (e.burnTick || 0) - dt;
+        if (e.burnTick <= 0) {
+          e.burnTick = 0.55;
+          this.spawnParticles(e.x, e.y - 4, '#fb923c', 2, 75, 'spark');
+          this.damageEnemy(e, e.burnDmg || 12, false, true, 'void_orb', { isBurn: true });
+          if (e.dead) { this.enemies.splice(i, 1); continue; }
+        }
+      }
       e.walkPhase = (e.walkPhase || 0) + dt * Math.max(4, Math.hypot(e.vx || 0, e.vy || 0) * 0.085);
 
       const dx = p.x - e.x, dy = p.y - e.y;
@@ -9597,7 +9978,34 @@ const GameEngine = {
 
       const chillMult = e.chillTimer > 0 ? 0.65 : 1.0;
       const spd = e.speed * chillMult * (e.isBoss ? 1.0 : voidSlowMult);
-      if (e.isBoss && (e.dashTimer || 0) > 0) {
+      if (e.kind === 'bomber_bug' && (e.fuseTimer || 0) > 0) {
+        e.vx = 0;
+        e.vy = 0;
+        e.fuseTimer -= dt;
+        if (e.fuseTimer <= 0) {
+          e.selfExploded = true;
+          e.dead = true;
+          this.spawnParticles(e.x, e.y, '#fb923c', 14, 220, 'spark');
+          this.explosions.push({ x: e.x, y: e.y, r: 78, color: '#fb923c', life: 0.28, maxLife: 0.28 });
+          this.spawnShockwave(e.x, e.y, 82, '#ff4757', 0.26, 4);
+          this.spawnDecal(e.x, e.y, 44, 'scorch');
+          SoundEngine.playExplosion();
+          // Collateral blast damages nearby monsters too!
+          const nearB = this.hash.query(e.x, e.y, 88, this.queryBuf);
+          for (let bi = 0; bi < nearB.length; bi++) {
+            const nb = nearB[bi];
+            if (nb !== e && !nb.dead && Math.hypot(nb.x - e.x, nb.y - e.y) <= 78 + nb.r) {
+              this.damageEnemy(nb, (28 + this.lv * 4) * p.atkMult, false, false, 'bomber_bug');
+            }
+          }
+          if (Math.hypot(p.x - e.x, p.y - e.y) <= 78 + p.r * 0.5 && p.invuln <= 0 && p.giantTimer <= 0) {
+            const taken = Math.max(2, Math.round(e.dmg * 1.45) - p.armor);
+            if (this.onPlayerDamaged(taken, false)) return;
+          }
+          this.enemies.splice(i, 1);
+          continue;
+        }
+      } else if (e.isBoss && (e.dashTimer || 0) > 0) {
         e.dashTimer -= dt;
         e.vx = e.dashVx;
         e.vy = e.dashVy;
@@ -9617,6 +10025,14 @@ const GameEngine = {
       } else {
         e.vx = (dx / d) * spd;
         e.vy = (dy / d) * spd;
+      }
+      if (e.kbVx || e.kbVy) {
+        e.x += (e.kbVx || 0) * dt;
+        e.y += (e.kbVy || 0) * dt;
+        e.kbVx *= kbDecay;
+        e.kbVy *= kbDecay;
+        if (Math.abs(e.kbVx) < 2) e.kbVx = 0;
+        if (Math.abs(e.kbVy) < 2) e.kbVy = 0;
       }
       e.x += e.vx * dt;
       e.y += e.vy * dt;
@@ -9687,7 +10103,7 @@ const GameEngine = {
               bp.x = e.x; bp.y = e.y;
               bp.tx1 = e.x; bp.ty1 = e.y; bp.tx2 = e.x; bp.ty2 = e.y;
               bp.vx = Math.cos(ang) * spd; bp.vy = Math.sin(ang) * spd;
-              bp.r = r; bp.dmg = e.dmg; bp.fromEnemy = true;
+              bp.r = r; bp.dmg = e.dmg; bp.fromEnemy = true; bp.fromBoss = true;
               bp.life = 3.2; bp.maxLife = 3.2; bp.pierce = 1;
               this.projs.push(bp);
             };
@@ -9735,28 +10151,24 @@ const GameEngine = {
           e.actionCd -= dt;
           if (e.actionCd <= 0) {
             e.actionCd = (e.kind === 'crimson' ? 2.1 : 2.7) * (e.phase2 ? 0.78 : 1.0);
-            e.telegraph = 0.58;
+            e.telegraph = 0.62;
             e.telegraphAng = Math.atan2(dy, dx);
+            const nextPat = e.patternStep % 3;
+            const callout = nextPat === 2 ? '돌진 주의!' : (nextPat === 1 && (e.kind === 'pharaoh' || e.kind === 'frost_titan' || e.kind === 'robo')) ? '폭격 예고!' : '탄막 전개!';
+            this.addDmgText(e.x, e.y - e.r - 22, callout, '#FFD447', 14, false);
           }
         }
       }
 
-      // Player Contact Damage & Bomber Bug Self-Destruct
-      if (e.kind === 'bomber_bug' && d <= p.r + e.r + 4) {
-        e.selfExploded = true;
-        e.dead = true;
-        this.spawnParticles(e.x, e.y, '#fb923c', 14, 210);
-        this.explosions.push({ x: e.x, y: e.y, r: 70, color: '#fb923c', life: 0.24, maxLife: 0.24 });
-        SoundEngine.playExplosion();
-        if (p.invuln <= 0 && p.giantTimer <= 0) {
-          const taken = Math.max(2, Math.round(e.dmg * 1.4) - p.armor);
-          if (this.onPlayerDamaged(taken)) return;
-        }
-      } else if (e.kind !== 'treasure_goblin' && d <= p.r + e.r - 3 && p.invuln <= 0 && p.giantTimer <= 0) {
+      // Player Contact Damage & Bomber Bug Fair Fuse Priming
+      if (e.kind === 'bomber_bug' && !e.fuseTimer && d <= 62) {
+        e.fuseTimer = 0.50;
+        SoundEngine.playClick();
+      } else if (e.kind !== 'treasure_goblin' && e.kind !== 'bomber_bug' && d <= p.r + e.r - 3 && p.invuln <= 0 && p.giantTimer <= 0) {
         const taken = Math.max(1, e.dmg - p.armor);
-        if (this.onPlayerDamaged(taken)) return;
+        if (this.onPlayerDamaged(taken, !!e.isBoss)) return;
       } else if (p.giantTimer > 0 && d <= p.r * 1.55 + e.r) {
-        this.damageEnemy(e, 45 * p.atkMult, false);
+        this.damageEnemy(e, 45 * p.atkMult, false, false, 'quack');
       }
     }
 
@@ -9812,7 +10224,7 @@ const GameEngine = {
         if (Math.hypot(pr.x - p.x, pr.y - p.y) <= pr.r + p.r - 2 && p.invuln <= 0 && p.giantTimer <= 0) {
           const taken = Math.max(1, pr.dmg - p.armor);
           pr.life = 0;
-          if (this.onPlayerDamaged(taken)) return;
+          if (this.onPlayerDamaged(taken, !!pr.fromBoss)) return;
         }
       } else {
         const hits = this.hash.query(pr.x, pr.y, pr.r + 36, this.queryBuf);
@@ -9821,13 +10233,10 @@ const GameEngine = {
           if (e.dead || (pr.hitIds && pr.hitIds.has(e))) continue;
           if (Math.hypot(pr.x - e.x, pr.y - e.y) <= pr.r + e.r) {
             if (pr.hitIds) pr.hitIds.add(e);
-            if (pr.chill > 0 || this.duck.id === 'mint') e.chillTimer = Math.max(e.chillTimer, 1.5);
-            this.damageEnemy(e, pr.dmg, true, pr.kind === 'void_orb', pr.srcId || '');
-            if (pr.knockback && !e.isBoss) {
-              const kd = Math.hypot(pr.vx, pr.vy) || 1;
-              const kbResist = e.kind === 'shield_turtle' ? 0.3 : 1.0;
-              e.x += (pr.vx / kd) * pr.knockback * p.knockbackMult * kbResist;
-              e.y += (pr.vy / kd) * pr.knockback * p.knockbackMult * kbResist;
+            if (pr.chill > 0 || this.duck.id === 'mint') e.chillTimer = Math.max(e.chillTimer, 1.8);
+            this.damageEnemy(e, pr.dmg, true, pr.kind === 'void_orb' || pr.kind === 'tsunami', pr.srcId || '');
+            if (pr.knockback) {
+              this.applyKnockback(e, pr.vx, pr.vy, pr.knockback * p.knockbackMult);
             }
             if (pr.splashR > 0) {
               this.triggerExplosion(pr.x, pr.y, pr.splashR, pr.dmg * 0.65, pr.color || '#fb923c', pr.srcId || '');
@@ -9871,7 +10280,7 @@ const GameEngine = {
         while (this.xp >= this.xpNeed) {
           this.xp -= this.xpNeed;
           this.lv += 1;
-          this.xpNeed = Math.round(10 + this.lv * 9 + Math.pow(this.lv, 1.32) * 1.8);
+          this.xpNeed = Math.round(9 + this.lv * 7.2 + Math.pow(this.lv, 1.24) * 1.35);
           this.pendingLevelUps += 1;
           this.spawnShockwave(p.x, p.y, 175, '#4DA8FF', 0.42, 5.5);
           this.spawnShockwave(p.x, p.y, 120, '#FFD447', 0.3, 4);
@@ -10143,17 +10552,18 @@ const GameEngine = {
       drawGameText(ctx, '!', hz.x, hz.y, { size: 18, color: '#FFFDF5', shadowY: 2 });
     }
 
-    // 3. Croissant Aura / Blackholes / Void Time Overlay
+    // 3. Croissant Aura / Blackholes / Void Time Overlay + Subtle Target Lock Reticle
     if (this.weapons.croissant_field || this.weapons.inferno_aura) {
       const isInf = !!this.weapons.inferno_aura;
-      const aRad = (isInf ? 178 : 118) * p.areaMult;
+      const cfLv = this.weapons.croissant_field || 1;
+      const aRad = (isInf ? 185 : 124 * (1 + (cfLv - 1) * 0.09)) * p.areaMult;
       ctx.save();
       ctx.beginPath();
       ctx.arc(p.x, p.y, aRad, 0, Math.PI * 2);
-      ctx.fillStyle = isInf ? 'rgba(255, 84, 104, 0.16)' : 'rgba(251, 146, 60, 0.16)';
+      ctx.fillStyle = isInf ? 'rgba(255, 84, 104, 0.16)' : 'rgba(251, 146, 60, 0.15)';
       ctx.fill();
       ctx.translate(p.x, p.y);
-      ctx.rotate(this.time * 0.9);
+      ctx.rotate(this.time * (isInf ? 1.35 : 0.95));
       ctx.beginPath();
       ctx.arc(0, 0, aRad, 0, Math.PI * 2);
       ctx.lineWidth = 3;
@@ -10161,9 +10571,39 @@ const GameEngine = {
       ctx.setLineDash([14, 10]);
       ctx.stroke();
       ctx.setLineDash([]);
-      for (let eIdx = 0; eIdx < 4; eIdx++) {
-        const ea = (eIdx * Math.PI) / 2;
-        drawFourPointStar(ctx, Math.cos(ea) * aRad, Math.sin(ea) * aRad, 5.2, 2.0, isInf ? '#FFD447' : '#FFF6BF', THEME.ink);
+      const emblemN = isInf ? 6 : 4;
+      for (let eIdx = 0; eIdx < emblemN; eIdx++) {
+        const ea = (eIdx * Math.PI * 2) / emblemN;
+        const ex = Math.cos(ea) * (aRad - 6);
+        const ey = Math.sin(ea) * (aRad - 6);
+        if (isInf) {
+          drawFourPointStar(ctx, ex, ey, 6.2, 2.4, '#FFD447', THEME.ink);
+        } else {
+          ctx.save();
+          ctx.translate(ex, ey);
+          ctx.rotate(ea + Math.PI * 0.5);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 7.5, 4.2, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#FF9F2E'; ctx.fill();
+          ctx.lineWidth = 1.8; ctx.strokeStyle = THEME.ink; ctx.stroke();
+          ctx.restore();
+        }
+      }
+      ctx.restore();
+    }
+    if (this._targetEnemy && !this._targetEnemy.dead) {
+      const te = this._targetEnemy;
+      const tr = (te.r || 16) + 7 + Math.sin(this.time * 10) * 1.8;
+      ctx.save();
+      ctx.translate(te.x, te.y);
+      ctx.strokeStyle = te.isBoss ? '#FFD447' : 'rgba(255, 212, 71, 0.72)';
+      ctx.lineWidth = 2.4;
+      ctx.lineCap = 'round';
+      for (let c = 0; c < 4; c++) {
+        const a0 = c * Math.PI * 0.5 + 0.35;
+        ctx.beginPath();
+        ctx.arc(0, 0, tr, a0, a0 + 0.55);
+        ctx.stroke();
       }
       ctx.restore();
     }
@@ -10407,7 +10847,8 @@ const GameEngine = {
     const bagId = this.weapons.golden_bakery ? 'golden_bakery' : this.weapons.baguette_orbit ? 'baguette_orbit' : null;
     if (bagId) {
       const bw = WEAPONS[bagId];
-      const count = (bw.count || 2) + (this.weapons[bagId] - 1);
+      const bLv = this.weapons[bagId] || 1;
+      const count = bw.isEvo ? (bw.count || 6) : Math.min(5, (bw.count || 2) + Math.floor((bLv - 1) * 0.75));
       const rad = bw.range * p.areaMult;
       for (let b = 0; b < count; b++) {
         const ba = this.orbitAngle + (b * Math.PI * 2) / count;
@@ -11355,13 +11796,33 @@ const AppController = {
     };
 
     // Keyboard & Touch Controls
+    window.addEventListener('blur', () => {
+      GameEngine.keys = {};
+      GameEngine.joy.active = false;
+    });
     window.addEventListener('keydown', e => {
       GameEngine.keys[e.code] = true;
+      const lvMod = this.$('levelUpModal');
+      if (lvMod && lvMod.classList.contains('open')) {
+        if (e.code === 'Digit1' || e.code === 'Digit2' || e.code === 'Digit3') {
+          const idx = Number(e.code.slice(5)) - 1;
+          const cards = this.$('levelUpChoices') ? this.$('levelUpChoices').querySelectorAll('.choice-card') : [];
+          if (cards[idx]) { e.preventDefault(); cards[idx].click(); }
+          return;
+        }
+        if (e.code === 'KeyR') {
+          const rr = this.$('levelUpRerollBtn');
+          if (rr && !rr.disabled) { e.preventDefault(); rr.click(); }
+          return;
+        }
+      }
       if (e.code === 'Space' && GameEngine.active && !GameEngine.paused) {
         e.preventDefault();
         GameEngine.triggerQuack();
       }
       if (e.code === 'Escape') {
+        const rlMod = this.$('rouletteModal');
+        if ((lvMod && lvMod.classList.contains('open')) || (rlMod && rlMod.classList.contains('open'))) return;
         if (GameEngine.active && !GameEngine.gameOver) {
           this.togglePause();
         } else if (!GameEngine.active) {
@@ -12085,23 +12546,25 @@ const AppController = {
       const eGrid = this.$('equipLoadoutGrid');
       eGrid.innerHTML = '';
       EQUIPMENT_SLOTS.forEach(eq => {
-        const lv = (this.save.equipLevels && this.save.equipLevels[eq.id]) || 1;
-        const cost = eq.baseCost * lv;
+        const lv = Math.min(MAX_EQUIP_LV, (this.save.equipLevels && this.save.equipLevels[eq.id]) || 1);
+        const isMax = lv >= MAX_EQUIP_LV;
+        const cost = Math.round(eq.baseCost * Math.pow(lv, 1.28));
         const card = document.createElement('div');
         card.className = `tactile-card equip-card rarity-${eq.rarity}`;
         card.innerHTML = `
           <div class="equip-top">
             <div class="equip-slot-box">${svgIcon(eq.icon, 30)}</div>
             <div style="min-width:0;flex:1;">
-              <span class="rarity-pill pill-${eq.rarity}" style="font-size:9.5px;padding:1px 6px;">LV.${lv}</span>
+              <span class="rarity-pill pill-${eq.rarity}" style="font-size:9.5px;padding:1px 6px;">${isMax ? 'MAX LV.20' : `LV.${lv}`}</span>
               <div class="txt-hud" style="font-size:13.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${eq.name}</div>
             </div>
           </div>
-          <div class="duck-card-desc txt-body">${eq.statText} (배수 ${(1 + (lv - 1) * 0.25).toFixed(2)}x)</div>
-          <button class="tactile-sm ${this.save.coins >= cost ? 'btn-yellow' : 'btn-gray'}" style="width:100%;min-height:36px;">
-            ${svgIcon('corn', 14)} <span>${cost} 강화</span>
+          <div class="duck-card-desc txt-body">${eq.statText} (배수 ${(1 + (lv - 1) * 0.20).toFixed(2)}x)</div>
+          <button class="tactile-sm ${isMax ? 'btn-gray' : this.save.coins >= cost ? 'btn-yellow' : 'btn-gray'}" style="width:100%;min-height:36px;" ${isMax ? 'disabled' : ''}>
+            ${isMax ? `${svgIcon('check', 14)} <span>최대 강화</span>` : `${svgIcon('corn', 14)} <span>${cost.toLocaleString()} 강화</span>`}
           </button>`;
         card.querySelector('button').onclick = () => {
+          if (isMax) return;
           if (this.save.coins < cost) {
             SoundEngine.playDenied();
             this.showToast(`강화에 옥수수 ${(cost - this.save.coins).toLocaleString()}개가 더 필요합니다.`, 'warn');
@@ -12129,7 +12592,8 @@ const AppController = {
       let bestLv = Infinity;
       EQUIPMENT_SLOTS.forEach(eq => {
         const lv = s.equipLevels[eq.id] || 1;
-        const cost = eq.baseCost * lv;
+        if (lv >= MAX_EQUIP_LV) return;
+        const cost = Math.round(eq.baseCost * Math.pow(lv, 1.28));
         if (cost < bestCost || (cost === bestCost && lv < bestLv)) {
           bestCost = cost;
           bestLv = lv;
@@ -13368,6 +13832,7 @@ const AppController = {
       const bossPct = Math.max(0, Math.min(100, (ge.currentBoss.hp / ge.currentBoss.maxHp) * 100));
       this.$('bossHpName').textContent = ge.currentBoss.name;
       this.$('bossHpFill').style.width = bossPct + '%';
+      if (this.$('bossHpTrail')) this.$('bossHpTrail').style.width = bossPct + '%';
       if (this.$('bossHpPct')) this.$('bossHpPct').textContent = `${Math.max(0, Math.ceil(bossPct))}%`;
     }
     const cutin = this.$('bossCutinBanner');
@@ -13414,7 +13879,7 @@ const AppController = {
       greed: '보상/XP +15%', magnet: '자석 +35%', cd: '쿨타임 -9%',
       armor: '최대 HP +25', crit: '치명타 +8%', void: '특수피해 +18%'
     };
-    choices.forEach(c => {
+    choices.forEach((c, cIdx) => {
       const catCls = c.kind === 'colormix' ? 'choice-cat-colormix'
         : c.kind === 'evo' ? 'choice-cat-evo'
         : c.kind === 'passive' ? 'choice-cat-passive'
@@ -13424,7 +13889,7 @@ const AppController = {
       const deltaText = (c.kind === 'evo' || c.kind === 'colormix')
         ? '초월 화력 UP!'
         : c.kind === 'weapon'
-          ? (c.nextLv === 1 ? '신규 장착' : (c.nextLv % 2 === 1 ? '피해 +28% · 탄수 +1' : '피해 +28%'))
+          ? (c.nextLv === 1 ? '신규 장착' : (c.id === 'croissant_field' ? '피해 +22% · 범위 +9%' : c.nextLv % 2 === 1 ? '피해 +22% · 탄수 +1' : '피해 +22%'))
           : c.kind === 'passive'
             ? (passiveDelta[c.item && c.item.stat] || '능력치 상승')
             : '옥수수 +80 & 회복';
@@ -13455,6 +13920,7 @@ const AppController = {
         ? `<svg class="choice-sunburst" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,50 40,0 60,0" fill="#FFD447"/><polygon points="50,50 100,40 100,60" fill="#FFD447"/><polygon points="50,50 60,100 40,100" fill="#FFD447"/><polygon points="50,50 0,60 0,40" fill="#FFD447"/><polygon points="50,50 85,5 95,15" fill="#FF9F2E"/><polygon points="50,50 95,85 85,95" fill="#FF9F2E"/><polygon points="50,50 15,95 5,85" fill="#FF9F2E"/><polygon points="50,50 5,15 15,5" fill="#FF9F2E"/></svg>`
         : '';
       card.innerHTML = `
+        <span class="choice-key-hint">${cIdx + 1}</span>
         ${rayBg}
         <div class="choice-icon-burst">${svgIcon(c.item.icon, 32)}</div>
         <div class="choice-mid">
