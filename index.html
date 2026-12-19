@@ -12,44 +12,47 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <style>
   :root {
-    /* Strict 2D Flat Cartoon Ink & Text */
-    --ink: #242933;
-    --text-ink: #242933;
-    --text-muted: #5C6470;
+    /* Rich Supercell-Inspired Deep Navy Ink & High-Contrast Palette */
+    --ink: #191E38;
+    --text-ink: #191E38;
+    --text-muted: #525B76;
 
-    /* In-Game Extracted Solid Palette (Zero Gradients) */
-    --grass: #84CC62;
-    --grass-tile: #92D670;
-    --grass-shade: #5EA83E;
-    --cream: #FFFDF5;
-    --sand: #F2E7CF;
-    --sand-dark: #E2D2B0;
-    --surface-soft: #F4EBD6;
-    --divider: rgba(36, 41, 51, 0.14);
-    --xp-sky: #4DA8FF;
-    --xp-sky-hi: #8CCAFF;
-    --cat-weapon: #EAF5FF;
-    --cat-passive: #E6F9E2;
-    --cat-evo: #FFF0A6;
-    --pond: #6BB0F0;
-    --pond-shade: #5082C4;
-    --cta: #FFD447;
-    --cta-accent: #FF9F2E;
-    --green: #7ED957;
-    --green-shade: #4EA32D;
-    --red: #FF6B78;
-    --red-shade: #D94150;
-    --purple: #B57BFF;
-    --purple-shade: #8748E0;
-    --gray: #DDE2EA;
-    --gray-shade: #9DA7B8;
+    /* Lush Arcade Palette */
+    --grass: #4DB848;
+    --grass-tile: #63CF56;
+    --grass-shade: #358C36;
+    --navy-hi: #2B3978;
+    --navy-mid: #1D2757;
+    --navy-deep: #13193B;
+    --cream: #FFFDF7;
+    --sand: #F3EAD6;
+    --sand-dark: #DECFA9;
+    --surface-soft: #F3F6FD;
+    --divider: rgba(25, 30, 56, 0.13);
+    --xp-sky: #2EB5FF;
+    --xp-sky-hi: #8EE0FF;
+    --cat-weapon: #E6F4FF;
+    --cat-passive: #E3FCE3;
+    --cat-evo: #FFF1B0;
+    --pond: #34A5FF;
+    --pond-shade: #166CD6;
+    --cta: #FFCA28;
+    --cta-accent: #EB7800;
+    --green: #4EE354;
+    --green-shade: #1E9C30;
+    --red: #FF4D6A;
+    --red-shade: #C61D3D;
+    --purple: #A75CFF;
+    --purple-shade: #6E29D9;
+    --gray: #DCE3F0;
+    --gray-shade: #95A1BC;
 
-    /* Rarity Solid Pastel Surfaces */
-    --common-bg: #B8EB9D;
-    --rare-bg: #9BD3FF;
-    --epic-bg: #DFBAFF;
-    --legendary-bg: #FFE680;
-    --mythic-bg: #341E4E;
+    /* Rarity Accent Surfaces */
+    --common-bg: #DDF7D5;
+    --rare-bg: #D6EEFF;
+    --epic-bg: #F0DDFF;
+    --legendary-bg: #FFF1B5;
+    --mythic-bg: #2B154A;
     --mythic-border: #E879F9;
 
     /* Strict 5-Tier Curvature Hierarchy */
@@ -174,18 +177,18 @@
     font-family: var(--font-display);
     font-weight: 900;
     line-height: 1.15;
-    background: var(--btn-bg, var(--pond));
-    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.1s ease, background-color 0.1s ease;
+    background: linear-gradient(180deg, var(--btn-top, var(--btn-bg, var(--pond))) 0%, var(--btn-bg, var(--pond)) 58%, var(--btn-bot, var(--btn-bg, var(--pond))) 100%);
+    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.1s ease, filter 0.1s ease;
   }
 
   .tactile-lg {
     border: 3px solid var(--ink);
     border-radius: var(--r-btn);
     padding: 13px 22px;
-    font-size: 20px;
-    box-shadow: inset 0 4px 0 var(--btn-hi, rgba(255, 255, 255, 0.52)), inset 0 -5px 0 var(--btn-shade, var(--pond-shade)), 0 5px 0 var(--ink);
+    font-size: 21px;
+    box-shadow: inset 0 4px 0 var(--btn-hi, rgba(255, 255, 255, 0.56)), inset 0 -5px 0 var(--btn-shade, var(--pond-shade)), 0 6px 0 var(--ink), 0 10px 18px rgba(15, 20, 48, 0.28);
   }
-  .tactile-lg:hover:not(:disabled) { transform: translateY(-1px); }
+  .tactile-lg:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.04); }
   .tactile-lg:active:not(:disabled) {
     transform: translateY(3px);
     box-shadow: inset 0 2px 0 var(--btn-hi, rgba(255, 255, 255, 0.35)), inset 0 -2px 0 var(--btn-shade, var(--pond-shade)), 0 2px 0 var(--ink);
@@ -196,59 +199,82 @@
     border-radius: var(--r-btn);
     padding: 9px 14px;
     font-size: 14px;
-    box-shadow: inset 0 3px 0 var(--btn-hi, rgba(255, 255, 255, 0.48)), inset 0 -3px 0 var(--btn-shade, var(--pond-shade)), 0 4px 0 var(--ink);
+    box-shadow: inset 0 3px 0 var(--btn-hi, rgba(255, 255, 255, 0.5)), inset 0 -3.5px 0 var(--btn-shade, var(--pond-shade)), 0 4px 0 var(--ink);
   }
-  .tactile-md:hover:not(:disabled), .tactile-btn:hover:not(:disabled) { transform: translateY(-1px); }
+  .tactile-md:hover:not(:disabled), .tactile-btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.03); }
   .tactile-md:active:not(:disabled), .tactile-btn:active:not(:disabled) {
     transform: translateY(3px);
     box-shadow: inset 0 2px 0 var(--btn-hi, rgba(255, 255, 255, 0.3)), inset 0 -1px 0 var(--btn-shade, var(--pond-shade)), 0 1px 0 var(--ink);
   }
 
   .tactile-sm {
-    border: 3px solid var(--ink);
+    border: 2.5px solid var(--ink);
     border-radius: var(--r-slot);
     padding: 6px 10px;
     font-size: 12.5px;
-    box-shadow: inset 0 2.5px 0 var(--btn-hi, rgba(255, 255, 255, 0.48)), inset 0 -2.5px 0 var(--btn-shade, var(--pond-shade)), 0 3px 0 var(--ink);
+    box-shadow: inset 0 2.5px 0 var(--btn-hi, rgba(255, 255, 255, 0.48)), inset 0 -3px 0 var(--btn-shade, var(--pond-shade)), 0 3px 0 var(--ink);
   }
   .tactile-sm:active:not(:disabled) {
     transform: translateY(2px);
     box-shadow: inset 0 1.5px 0 var(--btn-hi, rgba(255, 255, 255, 0.3)), 0 1px 0 var(--ink);
   }
 
-  /* Twin comic specular gleam on lg/md buttons; single clean gleam on small buttons */
+  /* Crisp top gloss pills + animated shine sweep on Hero CTA */
   .tactile-btn::before, .tactile-lg::before, .tactile-md::before, .tactile-sm::before {
     content: '';
     position: absolute;
-    left: 9px;
+    left: 10px;
     top: 4px;
-    width: 14px;
+    width: 18px;
     height: 4.5px;
     border-radius: var(--r-pill);
-    background: rgba(255, 253, 245, 0.85);
+    background: rgba(255, 255, 255, 0.72);
     pointer-events: none;
   }
   .tactile-btn::after, .tactile-lg::after, .tactile-md::after {
     content: '';
     position: absolute;
-    left: 26px;
+    left: 32px;
     top: 4px;
-    width: 4.5px;
+    width: 5px;
     height: 4.5px;
     border-radius: var(--r-pill);
-    background: rgba(255, 253, 245, 0.85);
+    background: rgba(255, 255, 255, 0.72);
     pointer-events: none;
   }
   .tactile-sm::after, .top-util-btn::after, .chap-arrow::after, .hud-pause-btn::after, .seg-btn::after, .btn-quiet::before, .btn-quiet::after { display: none; }
   .btn-hero-cta {
-    box-shadow: inset 0 0 0 2px #FFF8D6, inset 0 -5px 0 #E07E10, 0 6px 0 var(--ink);
+    --btn-top: #FFE761;
+    --btn-bg: #FFB918;
+    --btn-bot: #FF9000;
+    --btn-hi: #FFF9C4;
+    --btn-shade: #CC5E00;
+    --btn-text: #191E38;
+    text-shadow: 0 1.5px 0 rgba(255, 253, 224, 0.75);
+    box-shadow: inset 0 4px 0 #FFF8C4, inset 0 -6px 0 #CC5E00, 0 6px 0 var(--ink), 0 12px 24px rgba(245, 130, 0, 0.38);
     animation: heroCtaFloat 2.4s ease-in-out infinite;
   }
+  .btn-hero-cta::after {
+    display: block;
+    left: -40%;
+    top: -20%;
+    width: 34%;
+    height: 150%;
+    border-radius: 0;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%);
+    transform: skewX(-24deg);
+    animation: heroCtaSweep 3.2s ease-in-out infinite;
+  }
+  @keyframes heroCtaSweep {
+    0%, 55% { left: -45%; }
+    100% { left: 135%; }
+  }
   .btn-hero-cta:disabled { animation: none; }
+  .btn-hero-cta:disabled::after { display: none; }
   .btn-hero-cta:active:not(:disabled) {
     animation: none;
     transform: translateY(4px);
-    box-shadow: inset 0 0 0 2px #FFF8D6, inset 0 -2px 0 #E07E10, 0 2px 0 var(--ink);
+    box-shadow: inset 0 2px 0 #FFF8C4, inset 0 -2px 0 #CC5E00, 0 2px 0 var(--ink);
   }
   @keyframes heroCtaFloat {
     0%, 100% { transform: translateY(0) scale(1); }
@@ -266,57 +292,59 @@
     opacity: 0.78;
     cursor: not-allowed;
     transform: none;
-    --btn-bg: #DFD8C8;
-    --btn-hi: #F4EFE4;
-    --btn-shade: #B8AF9C;
+    --btn-top: #E7E3D9;
+    --btn-bg: #D4CEC1;
+    --btn-bot: #C5BEB0;
+    --btn-hi: #F6F3EB;
+    --btn-shade: #A8A08E;
     --btn-text: #5C6470;
   }
 
-  .btn-yellow { --btn-bg: var(--cta); --btn-hi: #FFF6BF; --btn-shade: #E68616; --btn-text: var(--text-ink); }
-  .btn-gold   { --btn-bg: #FFE066; --btn-hi: #FFF7D1; --btn-shade: #E69519; --btn-text: var(--text-ink); }
-  .btn-green  { --btn-bg: var(--green); --btn-hi: #C8F7B0; --btn-shade: var(--green-shade); --btn-text: var(--text-ink); }
-  .btn-blue   { --btn-bg: var(--pond); --btn-hi: #B8DEFF; --btn-shade: var(--pond-shade); --btn-text: var(--text-ink); }
-  .btn-cream  { --btn-bg: var(--cream); --btn-hi: #FFFFFF; --btn-shade: var(--sand); --btn-text: var(--text-ink); }
-  .btn-sand   { --btn-bg: var(--sand); --btn-hi: #FFF9EB; --btn-shade: var(--sand-dark); --btn-text: var(--text-ink); }
-  .btn-purple { --btn-bg: var(--purple); --btn-hi: #E3C7FF; --btn-shade: var(--purple-shade); --btn-text: #FFFDF5; }
-  .btn-red    { --btn-bg: var(--red); --btn-hi: #FFB3BA; --btn-shade: var(--red-shade); --btn-text: #FFFDF5; }
-  .btn-gray   { --btn-bg: var(--gray); --btn-hi: #F4F6FA; --btn-shade: var(--gray-shade); --btn-text: var(--text-ink); }
-  .btn-mythic { --btn-bg: var(--mythic-bg); --btn-hi: #5E3A8A; --btn-shade: #1D0E30; --btn-text: #FFFDF5; border-color: var(--mythic-border); }
+  .btn-yellow { --btn-top: #FFE359; --btn-bg: #FFC424; --btn-bot: #FFA210; --btn-hi: #FFF7BF; --btn-shade: #D46C00; --btn-text: var(--text-ink); }
+  .btn-gold   { --btn-top: #FFEC75; --btn-bg: #FFD036; --btn-bot: #FFA614; --btn-hi: #FFF9D6; --btn-shade: #D17500; --btn-text: var(--text-ink); }
+  .btn-green  { --btn-top: #6DF26E; --btn-bg: #45D94E; --btn-bot: #2CC23B; --btn-hi: #C5FFC4; --btn-shade: #188B2B; --btn-text: var(--text-ink); }
+  .btn-blue   { --btn-top: #62C2FF; --btn-bg: #2D9EFF; --btn-bot: #1A83EC; --btn-hi: #C2E7FF; --btn-shade: #1258B8; --btn-text: #FFFDF7; text-shadow: 0 1.5px 0 rgba(18, 38, 92, 0.72); }
+  .btn-cream  { --btn-top: #FFFFFF; --btn-bg: #FFFDF7; --btn-bot: #F3ECDC; --btn-hi: #FFFFFF; --btn-shade: #D8CAAA; --btn-text: var(--text-ink); }
+  .btn-sand   { --btn-top: #FAF2DF; --btn-bg: #F0E4C8; --btn-bot: #E3D3AE; --btn-hi: #FFFBF0; --btn-shade: #CBB78E; --btn-text: var(--text-ink); }
+  .btn-purple { --btn-top: #C388FF; --btn-bg: #9C4DFF; --btn-bot: #7F30EE; --btn-hi: #EAD4FF; --btn-shade: #551AB8; --btn-text: #FFFDF7; text-shadow: 0 1.5px 0 rgba(36, 12, 74, 0.75); }
+  .btn-red    { --btn-top: #FF788E; --btn-bg: #FF4867; --btn-bot: #EA2C4D; --btn-hi: #FFC2CC; --btn-shade: #AD1432; --btn-text: #FFFDF7; text-shadow: 0 1.5px 0 rgba(88, 10, 26, 0.72); }
+  .btn-gray   { --btn-top: #E9EEF7; --btn-bg: #D5DDEC; --btn-bot: #C0CBE0; --btn-hi: #FFFFFF; --btn-shade: #8C99B5; --btn-text: var(--text-ink); }
+  .btn-mythic { --btn-top: #4B2380; --btn-bg: #2E1552; --btn-bot: #1F0D3B; --btn-hi: #7340B8; --btn-shade: #130726; --btn-text: #FFFDF7; border-color: var(--mythic-border); }
 
-  /* Unified 2D Flat Card Container */
+  /* Crisp Collectible Arcade Card Container */
   .tactile-card {
     position: relative;
     border: 3px solid var(--ink);
     border-radius: var(--r-card);
     background: var(--card-bg, var(--cream));
     color: var(--text-ink);
-    box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.5), 0 6px 0 var(--ink);
+    box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.75), inset 0 -4px 0 rgba(25, 30, 56, 0.08), 0 6px 0 var(--ink), 0 10px 18px rgba(13, 19, 52, 0.22);
     overflow: hidden;
   }
 
-  .rarity-COMMON    { --card-bg: var(--common-bg); }
-  .rarity-RARE      { --card-bg: var(--rare-bg); }
-  .rarity-EPIC      { --card-bg: var(--epic-bg); }
-  .rarity-LEGENDARY { --card-bg: var(--legendary-bg); }
-  .rarity-MYTHIC    { --card-bg: var(--mythic-bg); color: #FFFDF5; border-color: var(--mythic-border); }
-  .rarity-MYTHIC .txt-body, .rarity-MYTHIC .txt-hud, .rarity-MYTHIC .txt-action { color: #FFFDF5; }
+  .rarity-COMMON    { --card-bg: #FFFDF7; --rarity-stripe: linear-gradient(90deg, #49D657, #7CF07D); }
+  .rarity-RARE      { --card-bg: #FFFDF7; --rarity-stripe: linear-gradient(90deg, #2B9AFF, #6AD0FF); }
+  .rarity-EPIC      { --card-bg: #FFFDF7; --rarity-stripe: linear-gradient(90deg, #9A4DFF, #D191FF); }
+  .rarity-LEGENDARY { --card-bg: #FFFBF0; --rarity-stripe: linear-gradient(90deg, #FF9900, #FFE047); }
+  .rarity-MYTHIC    { --card-bg: linear-gradient(180deg, #3C1C6B 0%, #230F42 100%); --rarity-stripe: linear-gradient(90deg, #A855F7, #F472B6); color: #FFFDF7; border-color: var(--mythic-border); }
+  .rarity-MYTHIC .txt-body, .rarity-MYTHIC .txt-hud, .rarity-MYTHIC .txt-action { color: #FFFDF7; }
 
   .rarity-pill {
     display: inline-block;
-    padding: 2px 9px;
+    padding: 2px 8px;
     border-radius: var(--r-pill);
-    border: 2.5px solid var(--ink);
+    border: 2px solid var(--ink);
     font-family: var(--font-display);
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 900;
     color: var(--text-ink);
     background: var(--cream);
   }
-  .pill-COMMON    { background: var(--common-bg); }
-  .pill-RARE      { background: var(--rare-bg); }
-  .pill-EPIC      { background: var(--epic-bg); }
-  .pill-LEGENDARY { background: var(--cta); }
-  .pill-MYTHIC    { background: var(--purple); color: #FFFDF5; border-color: var(--ink); }
+  .pill-COMMON    { background: linear-gradient(180deg, #9BF69D, #5CE066); }
+  .pill-RARE      { background: linear-gradient(180deg, #8CD8FF, #38A8FF); color: #FFFDF7; text-shadow: 0 1px 0 var(--ink); }
+  .pill-EPIC      { background: linear-gradient(180deg, #DCA8FF, #A457FF); color: #FFFDF7; text-shadow: 0 1px 0 var(--ink); }
+  .pill-LEGENDARY { background: linear-gradient(180deg, #FFE86E, #FFA817); }
+  .pill-MYTHIC    { background: linear-gradient(180deg, #E879F9, #9333EA); color: #FFFDF7; text-shadow: 0 1px 0 var(--ink); border-color: var(--ink); }
 
   #gameCanvas {
     position: fixed;
@@ -345,19 +373,25 @@
     background: transparent;
   }
   #lobbyScreen.is-subpage {
-    background-color: var(--grass);
+    background:
+      repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.035) 0 18px, transparent 18px 36px),
+      radial-gradient(circle at 50% 0%, #3966D6 0%, #1F3582 56%, #141F54 100%);
   }
-  #lobbyScreen.is-subpage.void-mode { background-color: #4C2882; }
+  #lobbyScreen.is-subpage.void-mode {
+    background:
+      repeating-linear-gradient(-45deg, rgba(232, 121, 249, 0.05) 0 18px, transparent 18px 36px),
+      radial-gradient(circle at 50% 0%, #6D28D9 0%, #2F1266 56%, #170838 100%);
+  }
   #lobbyScreen.hidden { display: none; }
 
-  /* Compact Single-Row Top Header (Transparent on Play, Solid Safe Bar on Subtabs) */
+  /* Compact Single-Row Top Header (Floating Arcade Pills on Play, Deep Navy Deck on Subtabs) */
   .lobby-topbar {
     width: 100%;
-    max-width: 440px;
+    max-width: 448px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    padding: calc(6px + env(safe-area-inset-top)) 8px 6px;
+    padding: calc(8px + env(safe-area-inset-top)) 10px 7px;
     background: transparent;
     border-bottom: none;
     box-shadow: none;
@@ -366,12 +400,15 @@
     flex-shrink: 0;
   }
   #lobbyScreen.is-subpage .lobby-topbar {
-    background: var(--sand);
+    background: linear-gradient(180deg, #27377A 0%, #1A2454 100%);
     border-bottom: 3px solid var(--ink);
-    box-shadow: 0 3px 0 var(--ink);
+    border-left: 3px solid var(--ink);
+    border-right: 3px solid var(--ink);
+    border-radius: 0 0 var(--r-card) var(--r-card);
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25), 0 4px 0 var(--ink);
   }
   #lobbyScreen.is-subpage.void-mode .lobby-topbar {
-    background: #26153A;
+    background: linear-gradient(180deg, #3D1A75 0%, #240D4A 100%);
     border-bottom-color: var(--mythic-border);
   }
 
@@ -554,11 +591,11 @@
   }
   .chapter-bar {
     width: 100%;
-    padding: 6px 8px;
-    background: var(--cream);
+    padding: 7px 8px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFF8E8 100%);
     border: 3px solid var(--ink);
     border-radius: var(--r-card);
-    box-shadow: inset 0 4px 0 #FFFFFF, inset 0 -4px 0 var(--sand), 0 5px 0 var(--ink);
+    box-shadow: inset 0 3px 0 #FFFFFF, inset 0 -4px 0 #E5D5B2, 0 5px 0 var(--ink), 0 10px 18px rgba(15, 22, 54, 0.24);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1188,11 +1225,11 @@
     z-index: 5;
   }
   .hero-dock-card {
-    background: rgba(255, 253, 245, 0.96);
-    border: 2.5px solid var(--ink);
+    background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FF 100%);
+    border: 3px solid var(--ink);
     border-radius: var(--r-card);
-    box-shadow: inset 0 3px 0 #FFFFFF, inset 0 -3px 0 var(--sand), 0 4px 0 var(--ink);
-    padding: 6px 7px 6px 10px;
+    box-shadow: inset 0 3px 0 #FFFFFF, inset 0 -4px 0 #DCE4F5, 0 5px 0 var(--ink), 0 10px 18px rgba(15, 22, 54, 0.24);
+    padding: 8px 9px 8px 11px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1204,10 +1241,12 @@
   .hero-dock-sub {
     font-size: 10.5px;
     color: var(--text-muted);
-    white-space: nowrap;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
     overflow: hidden;
-    text-overflow: ellipsis;
-    margin-top: 1px;
+    margin-top: 2px;
   }
   .hero-pick-btn { min-height: 38px; padding: 5px 10px; font-size: 12px; flex-shrink: 0; }
   .resonance-strip {
@@ -1290,21 +1329,28 @@
   .scientist-card { padding: 0; border-radius: var(--r-card); overflow: hidden; flex-shrink: 0; }
   #shopScientistCanvas { width: 100%; height: 98px; display: block; object-fit: cover; }
 
-  /* Clean Flat Section Title (Zero Double-Boxing) */
+  /* Clean Arcade Section Title (High Contrast White-on-Navy on Subpages) */
   .section-hdr {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    font-size: 16px;
+    font-size: 16.5px;
     color: var(--text-ink);
     background: transparent;
     border: none;
     box-shadow: none;
-    padding: 2px 2px 0;
+    padding: 3px 2px 0;
   }
   .section-hdr-title { display: inline-flex; align-items: center; gap: 6px; }
-  #lobbyScreen.is-subpage.void-mode .section-hdr { color: #FFFDF5; }
+  #lobbyScreen.is-subpage .section-hdr,
+  #lobbyScreen.is-subpage .talent-header-bar > .txt-action {
+    color: #FFFDF7;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 2.8px var(--ink);
+    text-shadow: 0 2.5px 0 var(--ink);
+  }
+  #lobbyScreen.is-subpage.void-mode .section-hdr { color: #FFFDF7; }
 
   .chest-grid { display: flex; flex-direction: column; gap: 8px; }
   .chest-card {
@@ -1351,18 +1397,38 @@
   .subtab-btn { min-height: 44px; padding: 8px 10px; font-size: 13.5px; }
   .subtab-btn.active { --btn-bg: var(--cta); --btn-shade: var(--cta-accent); border-color: var(--ink); }
 
-  .equip-grid, .duck-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-  .equip-card, .duck-card { padding: 9px; display: flex; flex-direction: column; gap: 6px; }
-  .duck-card.selected { border-color: var(--cta-accent); box-shadow: inset 0 3px 0 #FFFFFF, 0 5px 0 var(--cta-accent); transform: translateY(-2px); }
-  .duck-card.is-void-card.selected { border-color: var(--mythic-border); box-shadow: inset 0 3px 0 rgba(232,121,249,0.35), 0 5px 0 var(--purple-shade); }
+  .equip-grid, .duck-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+  .equip-card, .duck-card {
+    padding: 13px 9px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .equip-card::before, .duck-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 7px;
+    background: var(--rarity-stripe, linear-gradient(90deg, #49D657, #7CF07D));
+    border-bottom: 2px solid var(--ink);
+    z-index: 3;
+  }
+  .duck-card.selected {
+    border-color: #FFB918;
+    box-shadow: inset 0 3px 0 #FFFFFF, 0 0 0 2px var(--ink), 0 6px 0 #CC5E00, 0 10px 20px rgba(255, 185, 24, 0.32);
+    transform: translateY(-2px);
+  }
+  .duck-card.is-void-card.selected { border-color: var(--mythic-border); box-shadow: inset 0 3px 0 rgba(232,121,249,0.35), 0 6px 0 var(--purple-shade); }
   .selected-badge {
     position: absolute;
-    top: 6px;
-    right: 6px;
-    padding: 1px 6px;
+    top: 10px;
+    right: 7px;
+    padding: 1px 7px;
     border-radius: var(--r-pill);
     border: 2px solid var(--ink);
-    background: var(--cta);
+    background: linear-gradient(180deg, #FFE86E, #FFA817);
     color: var(--text-ink);
     font-family: var(--font-display);
     font-size: 9.5px;
@@ -1448,33 +1514,34 @@
   .duck-shard-txt { font-size: 10px; color: var(--text-muted); }
   .rarity-MYTHIC .duck-shard-txt { color: #F5D0FE; }
 
-  /* Compact Mythic Void Banner + 7x2 Resonance Grid */
-  .void-banner { padding: 10px 11px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px; }
-  .void-top-row { display: flex; align-items: center; gap: 10px; }
-  .void-preview-wrap { display: flex; flex-direction: column; align-items: center; gap: 3px; flex-shrink: 0; }
+  /* Compact Sleek Mythic Void Banner (Leaves Plenty of Room for Duck Cards!) */
+  .void-banner { padding: 9px 10px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .void-top-row { display: flex; align-items: center; gap: 9px; }
+  .void-preview-wrap { display: flex; flex-direction: column; align-items: center; gap: 2px; flex-shrink: 0; }
   .void-info { flex: 1; min-width: 0; }
   .void-head-line { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-  .resonance-box { background: #26153A; border: 2px solid var(--mythic-border); border-radius: var(--r-slot); padding: 7px 8px; }
-  .resonance-pips { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 6px; }
+  .resonance-box { background: #1D0D36; border: 2px solid rgba(232, 121, 249, 0.55); border-radius: var(--r-slot); padding: 5px 7px; }
+  .resonance-pips { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 4px; }
   .res-pip {
     width: 100%;
-    aspect-ratio: 1;
-    border-radius: calc(var(--r-slot) - 4px);
-    border: 2px solid rgba(245, 208, 254, 0.45);
+    height: 22px;
+    border-radius: 7px;
+    border: 1.5px solid rgba(245, 208, 254, 0.35);
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #47286D;
-    opacity: 0.68;
+    background: #35195E;
+    opacity: 0.62;
   }
-  .res-pip.active { opacity: 1; background: #6D35B0; border-color: #FFFDF5; }
+  .res-pip.active { opacity: 1; background: #6D35B0; border-color: #FFFDF7; box-shadow: 0 0 8px rgba(232, 121, 249, 0.55); }
   .void-unlock-gauge {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    background: #26153A;
+    gap: 12px;
+    background: #1D0D36;
+    border: 1.5px solid rgba(232, 121, 249, 0.35);
     border-radius: var(--r-slot);
-    padding: 6px 8px;
+    padding: 6px 9px;
   }
   .void-prog-bar { height: 7px; background: #1D1030; border: 1.5px solid var(--ink); border-radius: var(--r-pill); overflow: hidden; margin-top: 3px; }
   .void-prog-fill { height: 100%; background: var(--mythic-border); }
@@ -1592,18 +1659,18 @@
   .talent-tip-head { background: var(--cta); color: var(--ink); padding: 5px 12px; font-family: var(--font-display); font-weight: 900; font-size: 13.5px; border-bottom: 2.5px solid var(--ink); display: flex; justify-content: space-between; align-items: center; }
   .talent-tip-body { padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: nowrap; }
 
-  /* 5-Tab Bottom Dock */
+  /* 5-Tab Royal Navy Arcade Bottom Dock */
   .lobby-nav {
     width: 100%;
-    max-width: 430px;
+    max-width: 448px;
     margin: 0 auto;
-    padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
-    background: var(--sand);
+    padding: 7px 9px calc(9px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, #2B397A 0%, #19224E 100%);
     border-top: 3px solid var(--ink);
     border-left: 3px solid var(--ink);
     border-right: 3px solid var(--ink);
-    border-radius: var(--r-card) var(--r-card) 0 0;
-    box-shadow: inset 0 4px 0 #FFFDF5;
+    border-radius: 24px 24px 0 0;
+    box-shadow: inset 0 3px 0 rgba(130, 170, 255, 0.35), 0 -4px 18px rgba(10, 14, 38, 0.34);
     display: flex;
     justify-content: center;
     align-items: flex-end;
@@ -1611,8 +1678,32 @@
     z-index: 25;
     flex-shrink: 0;
   }
-  .nav-tab-btn { position: relative; flex: 1; min-height: 48px; padding: 6px 2px; font-size: 11px; flex-direction: column; gap: 2px; overflow: visible; --btn-bg: var(--cream); --btn-hi: #FFFFFF; --btn-shade: var(--sand-dark); }
-  .nav-tab-btn.active { --btn-bg: var(--cta); --btn-hi: #FFF6BF; --btn-shade: var(--cta-accent); transform: translateY(-6px); box-shadow: inset 0 3px 0 #FFF6BF, inset 0 -4px 0 var(--cta-accent), 0 5px 0 var(--ink); }
+  .nav-tab-btn {
+    position: relative;
+    flex: 1;
+    min-height: 49px;
+    padding: 6px 2px;
+    font-size: 11px;
+    flex-direction: column;
+    gap: 2px;
+    overflow: visible;
+    --btn-top: #374A9A;
+    --btn-bg: #263473;
+    --btn-bot: #1D285B;
+    --btn-hi: rgba(155, 195, 255, 0.32);
+    --btn-shade: #121A3D;
+    --btn-text: #D7E2FF;
+  }
+  .nav-tab-btn.active {
+    --btn-top: #FFE761;
+    --btn-bg: #FFC322;
+    --btn-bot: #FF9C0A;
+    --btn-hi: #FFF9C4;
+    --btn-shade: #CC6300;
+    --btn-text: #191E38;
+    transform: translateY(-8px) scale(1.04);
+    box-shadow: inset 0 3px 0 #FFF8C4, inset 0 -4px 0 #CC6300, 0 5px 0 var(--ink), 0 8px 16px rgba(255, 185, 24, 0.35);
+  }
   .nav-dot { position: absolute; top: -5px; right: 3px; width: 13px; height: 13px; border-radius: var(--r-pill); background: var(--red); border: 2px solid var(--ink); display: none; z-index: 6; }
   .nav-dot.show { display: block; }
 
@@ -1637,16 +1728,16 @@
     gap: 5px;
   }
 
-  /* Row 1: Unified Single-Plate Battle Console (Fused Twin LV+HP Bars | Timer | Gear Button) */
+  /* Row 1: Deep Navy Glossy Arcade Battle Console (10/10 Contrast on Every Biome!) */
   .hud-dash-bar {
     display: flex;
     align-items: center;
     gap: 7px;
-    padding: 6px 8px;
-    background: var(--cream);
-    border: 2.5px solid var(--ink);
+    padding: 7px 9px;
+    background: linear-gradient(180deg, #273573 0%, #19224E 100%);
+    border: 3px solid var(--ink);
     border-radius: var(--r-card);
-    box-shadow: inset 0 2.5px 0 #FFFFFF, inset 0 -3px 0 var(--sand), 0 4px 0 var(--ink);
+    box-shadow: inset 0 2.5px 0 rgba(145, 185, 255, 0.34), inset 0 -3px 0 rgba(0, 0, 0, 0.28), 0 5px 0 var(--ink), 0 10px 20px rgba(10, 14, 38, 0.36);
     pointer-events: auto;
   }
   .hud-bars-stack {
@@ -1725,19 +1816,19 @@
 
   .hud-timer {
     height: 40px;
-    min-width: 72px;
+    min-width: 74px;
     padding: 0 10px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    background: var(--surface-soft);
+    background: linear-gradient(180deg, #FFFDF7 0%, #F2E8D0 100%);
     border: 2.5px solid var(--ink);
     border-radius: var(--r-btn);
     font-size: 17px;
     line-height: 1;
     color: var(--text-ink);
-    box-shadow: inset 0 2px 0 #FFFFFF, inset 0 -2px 0 var(--sand-dark);
+    box-shadow: inset 0 2px 0 #FFFFFF, inset 0 -2px 0 var(--sand-dark), 0 2px 0 var(--ink);
   }
   .hud-timer.boss-soon {
     background: #FF5468;
@@ -1800,15 +1891,15 @@
     flex-wrap: wrap;
     min-width: 0;
   }
-  /* 26x26px Compact Mini Sticker Skill Slots (Bottom-Left Tray) */
-  .slot-strip { display: flex; gap: 4px; flex-wrap: wrap; }
+  /* 36x36px Bold Glossy Arcade Skill Medallions (Bottom-Left Tray) */
+  .slot-strip { display: flex; gap: 6px; flex-wrap: wrap; }
   .hud-slot {
-    width: 26px;
-    height: 26px;
-    border-radius: calc(var(--r-slot) - 4px);
-    border: 2px solid var(--ink);
-    background: var(--cta);
-    box-shadow: inset 0 2px 0 rgba(255,255,255,0.45), 0 2px 0 var(--ink);
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 2.5px solid var(--ink);
+    background: linear-gradient(180deg, #FFE463 0%, #FFB81C 100%);
+    box-shadow: inset 0 2.5px 0 rgba(255,255,255,0.65), inset 0 -3px 0 #CC6C00, 0 3px 0 var(--ink);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1816,10 +1907,10 @@
     animation: slotPopIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   @keyframes slotPopIn { from { transform: scale(0.55); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-  .hud-slot.passive { background: var(--pond); }
-  .hud-slot.evolved { background: var(--cta-accent); border-color: var(--ink); }
-  .hud-slot.colormix { background: var(--purple); }
-  .hud-slot-lv { position: absolute; right: -4px; bottom: -4px; background: var(--ink); color: var(--cta); border: 1.5px solid var(--cream); font-family: var(--font-display); font-size: 8.5px; padding: 0 3px; border-radius: var(--r-pill); font-weight: 900; line-height: 1.2; }
+  .hud-slot.passive { background: linear-gradient(180deg, #74D2FF 0%, #2492FF 100%); box-shadow: inset 0 2.5px 0 rgba(255,255,255,0.55), inset 0 -3px 0 #1055B5, 0 3px 0 var(--ink); }
+  .hud-slot.evolved { background: linear-gradient(180deg, #FFB830 0%, #FF6B1A 100%); border-color: var(--ink); box-shadow: inset 0 2.5px 0 #FFF3B0, inset 0 -3px 0 #B83500, 0 3px 0 var(--ink); }
+  .hud-slot.colormix { background: linear-gradient(180deg, #E879F9 0%, #8B35F2 100%); box-shadow: inset 0 2.5px 0 #FCE7FF, inset 0 -3px 0 #5514A8, 0 3px 0 var(--ink); }
+  .hud-slot-lv { position: absolute; right: -4px; bottom: -5px; background: var(--ink); color: #FFE359; border: 1.5px solid #FFFDF7; font-family: var(--font-display); font-size: 9.5px; padding: 0 4px; border-radius: var(--r-pill); font-weight: 900; line-height: 1.25; }
 
   .void-gauge-wrap { width: 124px; height: 22px; background: var(--mythic-bg); border: 2px solid var(--ink); border-radius: var(--r-pill); overflow: hidden; position: relative; display: none; box-shadow: 0 2px 0 var(--ink); }
   .void-gauge-wrap.active { display: block; }
@@ -1966,17 +2057,17 @@
   .boss-warning-banner.active { display: inline-flex; }
   @keyframes warnPulse { from { transform: translateX(-50%) scale(0.97); } to { transform: translateX(-50%) scale(1.04); } }
 
-  /* 90px Circular 2D Sticker QUACK! Medallion */
+  /* 92px Vibrant Glossy Radial Arcade Ultimate Medallion */
   #quackSkillBtn {
     position: fixed;
     right: var(--sp-2);
     bottom: calc(16px + env(safe-area-inset-bottom));
-    width: 90px;
-    height: 90px;
+    width: 92px;
+    height: 92px;
     border-radius: var(--r-pill);
-    border: 3px solid var(--ink);
-    box-shadow: inset 0 5px 0 rgba(255,255,255,0.58), inset 0 -6px 0 var(--cta-accent), 0 6px 0 var(--ink);
-    background: var(--cta);
+    border: 3.5px solid var(--ink);
+    box-shadow: inset 0 5px 0 rgba(255, 255, 255, 0.65), inset 0 -7px 0 #CC5E00, 0 6px 0 var(--ink), 0 10px 24px rgba(255, 138, 0, 0.45);
+    background: radial-gradient(circle at 34% 26%, #FFF5A8 0%, #FFC924 46%, #FF8400 100%);
     color: var(--text-ink);
     font-family: var(--font-display);
     font-weight: 900;
@@ -2014,9 +2105,9 @@
     z-index: 3;
   }
   #quackSkillBtn.is-void {
-    background: var(--purple);
-    color: #FFFDF5;
-    box-shadow: inset 0 5px 0 rgba(255,255,255,0.35), inset 0 -6px 0 var(--purple-shade), 0 6px 0 var(--ink);
+    background: radial-gradient(circle at 34% 26%, #F5C2FF 0%, #A855F7 48%, #5B19B8 100%);
+    color: #FFFDF7;
+    box-shadow: inset 0 5px 0 rgba(255,255,255,0.45), inset 0 -7px 0 #3B0D80, 0 6px 0 var(--ink), 0 10px 24px rgba(168, 85, 247, 0.48);
   }
   #quackSkillBtn:active { transform: translateY(3px); box-shadow: inset 0 3px 0 rgba(255,255,255,0.4), 0 2px 0 var(--ink); }
   @keyframes quackBreath { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.045); } }
@@ -2026,7 +2117,7 @@
   .quack-ring-svg { position: absolute; inset: -4px; width: calc(100% + 8px); height: calc(100% + 8px); transform: rotate(-90deg); pointer-events: none; z-index: 4; }
   .quack-btn-icon { position: relative; z-index: 2; margin-bottom: 10px; }
   #quackSkillBtn.is-cooldown .quack-btn-icon { opacity: 0.25; margin-bottom: 0; }
-  .quack-ribbon { position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%); background: var(--cream); color: var(--ink); border: 2.5px solid var(--ink); border-radius: var(--r-pill); padding: 1px 10px; font-family: var(--font-display); font-size: 11px; font-weight: 900; box-shadow: 0 2px 0 var(--ink); z-index: 5; white-space: nowrap; }
+  .quack-ribbon { position: absolute; bottom: -7px; left: 50%; transform: translateX(-50%); background: linear-gradient(180deg, #FFFFFF, #FFF3D1); color: var(--ink); border: 2.5px solid var(--ink); border-radius: var(--r-pill); padding: 2px 11px; font-family: var(--font-display); font-size: 11.5px; font-weight: 900; box-shadow: 0 2.5px 0 var(--ink); z-index: 5; white-space: nowrap; }
   #quackSkillBtn.is-void .quack-ribbon { background: #F5D0FE; }
   #quackSkillBtn.is-cooldown .quack-ribbon { display: none; }
   .quack-cd-num { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; font-size: 24px; color: #FFFDF5; z-index: 6; background: rgba(36, 41, 51, 0.72); border-radius: var(--r-pill); }
@@ -3800,8 +3891,8 @@
    ============================================================================ */
 
 const THEME = {
-  ink: '#242933',
-  inkShadow: 'rgba(36, 41, 51, 0.34)',
+  ink: '#191E38',
+  inkShadow: 'rgba(25, 30, 56, 0.34)',
   r: { modal: 28, card: 20, btn: 16, slot: 12, pill: 9999 },
   fontDisplay: "'Jua', 'CookieRun', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif",
   fontBody: "'Pretendard', 'Jua', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif",
@@ -3855,6 +3946,58 @@ function drawRoundBox(ctx, x, y, w, h, r, fill, stroke = THEME.ink, lw = 2.6) {
   }
 }
 
+/**
+ * 2-Pass Silhouette Cartoon Cluster (Trees, Bushes, Clouds) — ZERO internal intersecting lines
+ */
+function drawCanopyCluster(ctx, circles, fillCol, shadeCol, hiCol, outlineCol = THEME.ink, lw = 2.6) {
+  if (!circles || !circles.length) return;
+  // Pass 1: Unified outer silhouette outline
+  if (outlineCol && lw > 0) {
+    ctx.fillStyle = outlineCol;
+    ctx.beginPath();
+    for (let i = 0; i < circles.length; i++) {
+      const c = circles[i];
+      ctx.moveTo(c.x + c.r + lw, c.y);
+      ctx.arc(c.x, c.y, c.r + lw, 0, Math.PI * 2);
+    }
+    ctx.fill();
+  }
+  // Pass 2: Cel shadow base fill
+  ctx.fillStyle = shadeCol || fillCol;
+  ctx.beginPath();
+  for (let i = 0; i < circles.length; i++) {
+    const c = circles[i];
+    ctx.moveTo(c.x + c.r, c.y);
+    ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+  }
+  ctx.fill();
+  // Pass 3: Sunlit upper-left body volume (strictly inside outer silhouette)
+  if (shadeCol && fillCol) {
+    ctx.fillStyle = fillCol;
+    ctx.beginPath();
+    for (let i = 0; i < circles.length; i++) {
+      const c = circles[i];
+      const nr = c.r * 0.86;
+      const nx = c.x - c.r * 0.07;
+      const ny = c.y - c.r * 0.11;
+      ctx.moveTo(nx + nr, ny);
+      ctx.arc(nx, ny, nr, 0, Math.PI * 2);
+    }
+    ctx.fill();
+  }
+  // Pass 4: Top-left cel highlight crescents
+  if (hiCol) {
+    ctx.fillStyle = hiCol;
+    for (let i = 0; i < circles.length; i++) {
+      const c = circles[i];
+      if (c.noHi) continue;
+      ctx.beginPath();
+      ctx.ellipse(c.x - c.r * 0.24, c.y - c.r * 0.30, c.r * 0.34, c.r * 0.21, -0.36, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+}
+
 const ICONS = {
   duck: `<ellipse cx="15" cy="19" rx="10" ry="8" fill="#FFD447" stroke="#242933" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="11" r="6.5" fill="#FFD447" stroke="#242933" stroke-width="2.6"/><ellipse cx="25" cy="12" rx="4.5" ry="2.4" fill="#FF9F2E" stroke="#242933" stroke-width="2.4"/><circle cx="20" cy="9.5" r="1.6" fill="#242933"/><circle cx="20.6" cy="9" r="0.6" fill="#FFFDF5"/><path d="M9 17c3-1 6 1 5 4-2 2-6 1-5-4z" fill="#FF9F2E" stroke="#242933" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`,
   corn: `<ellipse cx="16" cy="16" rx="6.5" ry="10.5" transform="rotate(-18 16 16)" fill="#FFD447" stroke="#242933" stroke-width="2.6"/><path d="M12 10l8 5M10 15l8 5M14 7l6 4" stroke="#D97706" stroke-width="1.8" stroke-linecap="round"/><path d="M8 18c1 5 6 9 11 8-2-3-5-6-11-8z" fill="#84CC62" stroke="#242933" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 14c0 5-3 10-7 12 0-4 2-8 7-12z" fill="#5EA83E" stroke="#242933" stroke-width="2.2" stroke-linejoin="round"/>`,
@@ -3899,7 +4042,7 @@ const ICONS = {
   question: `<circle cx="16" cy="16" r="11" fill="#6BB0F0" stroke="#242933" stroke-width="2.6"/><path d="M12.5 12.2a3.6 3.6 0 0 1 6.7 1.8c0 2.1-2.8 2.6-2.8 4.4" fill="none" stroke="#FFFDF5" stroke-width="3" stroke-linecap="round"/><circle cx="16.2" cy="22.8" r="1.7" fill="#FFFDF5"/>`,
   wind_gust: `<path d="M4 12h15a3.5 3.5 0 1 0-2.5-6M3 17h21a3.5 3.5 0 1 1-2.5 6M6 22h11" fill="none" stroke="#242933" stroke-width="4.4" stroke-linecap="round"/><path d="M4 12h15a3.5 3.5 0 1 0-2.5-6M3 17h21a3.5 3.5 0 1 1-2.5 6M6 22h11" fill="none" stroke="#9BD3FF" stroke-width="2.4" stroke-linecap="round"/>`,
   boot: `<path d="M10 6h8v12h6a3 3 0 0 1 3 3v4H8V6z" fill="#6BB0F0" stroke="#242933" stroke-width="2.6" stroke-linejoin="round"/><rect x="7" y="23" width="20" height="3.5" rx="1.5" fill="#FFD447" stroke="#242933" stroke-width="2"/>`,
-  quack: `<path d="M6 13h7l9-6v18l-9-6H6z" fill="#FFFDF5" stroke="#242933" stroke-width="2.6" stroke-linejoin="round"/><path d="M25 11l4-2M25 16h5M25 21l4 2" stroke="#242933" stroke-width="3" stroke-linecap="round"/>`,
+  quack: `<path d="M5 14c0-5 5-8 11-7 4 .6 7 2.8 7 5.2 0 1.6-2.5 2.4-6 2.8 4 .8 6 2.2 6 4 0 2.5-3.4 4.2-8.2 4.2C8.6 23.2 5 19.6 5 14z" fill="#FFCA28" stroke="#191E38" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 15.5c3.5.3 7.5 0 10.5-1.2" stroke="#191E38" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="11" cy="10.5" rx="2.6" ry="1.3" fill="#FFFDF5"/><path d="M23.5 9.5l5-3.5M25 15.5h5.2M23.5 21.5l5 3.5" stroke="#FFFDF5" stroke-width="4.4" stroke-linecap="round"/><path d="M23.5 9.5l5-3.5M25 15.5h5.2M23.5 21.5l5 3.5" stroke="#191E38" stroke-width="2.3" stroke-linecap="round"/>`,
   void_hole: `<circle cx="16" cy="16" r="11" fill="#341E4E" stroke="#242933" stroke-width="2.6"/><circle cx="16" cy="16" r="5" fill="#242933" stroke="#E879F9" stroke-width="2"/><path d="M7 10c3-4 14-4 18 0M25 22c-3 4-14 4-18 0" fill="none" stroke="#F5D0FE" stroke-width="2" stroke-linecap="round"/>`,
   void_orb: `<circle cx="16" cy="16" r="11" fill="#8748E0" stroke="#242933" stroke-width="2.6"/><circle cx="13" cy="12" r="3.2" fill="#E879F9"/><path d="M5 16c4 4 18 4 22 0" fill="none" stroke="#FFFDF5" stroke-width="2.2" stroke-linecap="round"/>`,
   crown: `<path d="M5 23L7 9l6 6 3-8 3 8 6-6 2 14z" fill="#FFD447" stroke="#242933" stroke-width="2.6" stroke-linejoin="round"/><circle cx="16" cy="17" r="2.2" fill="#FF6B78" stroke="#242933" stroke-width="1.6"/>`,
@@ -4909,7 +5052,7 @@ const SoundEngine = {
   _customProbed: false,
 
   probeCustomBgm() {
-    if (this._customProbed || typeof Audio === 'undefined') return;
+    if (this._customProbed || typeof Audio === 'undefined' || !RELEASE_CONFIG.enableCustomAudio) return;
     this._customProbed = true;
     Object.entries(this.customTracks).forEach(([mode, src]) => {
       try {
@@ -5538,15 +5681,19 @@ function drawDuck(ctx, x, y, opts = {}) {
   // Front/near foot cleanly below lower belly
   drawCleanFoot(-5.2, 13.4 + f1 * 0.48, isGhost ? '#c084fc' : '#ff961a');
 
-  // Clean two-tone cel belly shade & warm cream chest patch
+  // Clean two-tone cel belly shade, warm cream chest patch & sunlit back rim
   if (!isGhost && hitFlash <= 0) {
     ctx.beginPath();
-    ctx.ellipse(-0.5, 7.6, 11.2, 5.2, 0, 0, Math.PI);
-    ctx.fillStyle = 'rgba(36, 41, 51, 0.13)';
+    ctx.ellipse(-0.8, 7.8, 11.8, 5.4, 0, 0, Math.PI);
+    ctx.fillStyle = 'rgba(25, 30, 56, 0.16)';
     ctx.fill();
     ctx.beginPath();
-    ctx.ellipse(5.0, 3.0, 6.8, 5.2, -0.18, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255, 253, 245, 0.28)';
+    ctx.ellipse(5.2, 2.8, 7.0, 5.4, -0.18, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255, 253, 245, 0.34)';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(-5.4, -2.2, 5.2, 2.0, -0.22, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.36)';
     ctx.fill();
   }
 
@@ -6841,127 +6988,118 @@ const Terrain = {
     if (!tctx) return null;
 
     if (biome === 'city') {
-      // Cozy Survivor.io Style Urban Plaza + Clean Road & Crosswalk
-      tctx.fillStyle = '#a3b8c8';
+      // Sunlit Urban Plaza + Clean Asphalt Boulevard & Crosswalk
+      tctx.fillStyle = '#9FB5CA';
       tctx.fillRect(0, 0, 512, 512);
-      // Warm sidewalk square paving blocks with rounded joints
+      // Soft architectural sidewalk paving tiles (subtle low-contrast joints)
       for (let gx = 0; gx < 512; gx += 64) {
         for (let gy = 0; gy < 512; gy += 64) {
           const alt = ((gx + gy) / 64) % 2 === 0;
           tctx.beginPath();
-          tctx.roundRect(gx + 3, gy + 3, 58, 58, 8);
-          tctx.fillStyle = alt ? '#b8cad9' : '#aebfce';
+          tctx.roundRect(gx + 2, gy + 2, 60, 60, 6);
+          tctx.fillStyle = alt ? '#B5C8DA' : '#AAC0D4';
           tctx.fill();
         }
       }
-      // Horizontal clean asphalt boulevard across y = 176..336
-      tctx.beginPath();
-      tctx.roundRect(0, 176, 512, 160, 0);
-      tctx.fillStyle = '#475569';
-      tctx.fill();
-      // Top & bottom curbs
-      tctx.beginPath();
-      tctx.roundRect(0, 172, 512, 10, 4);
-      tctx.roundRect(0, 330, 512, 10, 4);
-      tctx.fillStyle = '#e2e8f0';
-      tctx.fill();
-      // Dashed yellow center lines
+      // Asphalt boulevard across y = 176..336
+      tctx.fillStyle = '#3F4E66';
+      tctx.fillRect(0, 176, 512, 160);
+      tctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+      tctx.fillRect(0, 186, 512, 18);
+      // Curbs with subtle drop shadow
+      tctx.fillStyle = 'rgba(25, 30, 56, 0.18)';
+      tctx.fillRect(0, 182, 512, 5);
+      tctx.fillRect(0, 326, 512, 5);
+      tctx.fillStyle = '#E5EDF5';
+      tctx.fillRect(0, 171, 512, 11);
+      tctx.fillRect(0, 330, 512, 11);
+      // Dashed golden road divider
       for (let dx = 18; dx < 512; dx += 64) {
         tctx.beginPath();
         tctx.roundRect(dx, 252, 34, 8, 4);
-        tctx.fillStyle = '#fde047';
+        tctx.fillStyle = '#FFCA28';
         tctx.fill();
       }
-      // Crisp Zebra Crosswalk on right band
+      // Crisp Zebra Crosswalk
       for (let zy = 188; zy < 320; zy += 26) {
         tctx.beginPath();
         tctx.roundRect(382, zy, 54, 15, 5);
-        tctx.fillStyle = '#f8fafc';
+        tctx.fillStyle = '#F8FAFC';
         tctx.fill();
       }
     } else if (biome === 'beach') {
-      // Sunlit Tropical Beach Sand + Gentle Ripples
-      tctx.fillStyle = '#f4d58d';
+      // Sunlit Tropical Beach Sand + Sweeping Wind-Sculpted Dune Ribbons
+      tctx.fillStyle = '#F5D37E';
       tctx.fillRect(0, 0, 512, 512);
-      for (let i = 0; i < 38; i++) {
-        const px = this.hash(i, 11, 5) * 460 + 20;
-        const py = this.hash(i, 12, 5) * 460 + 20;
+      for (let i = 0; i < 16; i++) {
+        const px = this.hash(i, 11, 5) * 440 + 30;
+        const py = this.hash(i, 12, 5) * 440 + 30;
         tctx.beginPath();
-        tctx.roundRect(px, py, 38, 12, 6);
-        tctx.fillStyle = i % 2 === 0 ? 'rgba(255, 255, 255, 0.26)' : 'rgba(217, 119, 6, 0.14)';
+        tctx.ellipse(px, py, 56 + this.hash(i, 15, 5) * 44, 18 + this.hash(i, 16, 5) * 14, -0.22, 0, Math.PI * 2);
+        tctx.fillStyle = i % 2 === 0 ? 'rgba(255, 246, 206, 0.34)' : 'rgba(217, 134, 34, 0.12)';
         tctx.fill();
       }
-      for (let i = 0; i < 22; i++) {
-        const sx = this.hash(i, 13, 5) * 480 + 16;
-        const sy = this.hash(i, 14, 5) * 480 + 16;
-        tctx.beginPath();
-        tctx.arc(sx, sy, 4 + this.hash(i, 15, 5) * 4, 0, Math.PI * 2);
-        tctx.fillStyle = i % 2 === 0 ? '#fde68a' : '#fda4af';
-        tctx.fill();
-      }
-      // Subtle stylized wave ripples in sand
-      tctx.strokeStyle = 'rgba(255, 253, 245, 0.34)';
+      // Delicate stylized sand wave ripples
+      tctx.strokeStyle = 'rgba(255, 253, 245, 0.42)';
       tctx.lineWidth = 3;
       tctx.lineCap = 'round';
-      for (let i = 0; i < 8; i++) {
+      for (let i = 0; i < 10; i++) {
         const wx = this.hash(i, 41, 5) * 420 + 30;
         const wy = this.hash(i, 42, 5) * 440 + 30;
         tctx.beginPath();
         tctx.moveTo(wx, wy);
-        tctx.quadraticCurveTo(wx + 18, wy - 7, wx + 36, wy);
+        tctx.quadraticCurveTo(wx + 20, wy - 7, wx + 40, wy);
         tctx.stroke();
       }
-    } else if (biome === 'desert') {
-      // Amber Dune Sand + Sandstone Ruins
-      tctx.fillStyle = '#e6a95c';
-      tctx.fillRect(0, 0, 512, 512);
-      for (let gx = 0; gx < 512; gx += 128) {
-        for (let gy = 0; gy < 512; gy += 128) {
-          if (((gx + gy) / 128) % 2 === 0) {
-            tctx.beginPath();
-            tctx.roundRect(gx + 10, gy + 10, 108, 108, 14);
-            tctx.fillStyle = 'rgba(254, 240, 138, 0.15)';
-            tctx.fill();
-          }
-        }
-      }
-      for (let i = 0; i < 28; i++) {
-        const px = this.hash(i, 16, 7) * 450 + 24;
-        const py = this.hash(i, 17, 7) * 450 + 24;
+      for (let i = 0; i < 14; i++) {
+        const sx = this.hash(i, 13, 5) * 480 + 16;
+        const sy = this.hash(i, 14, 5) * 480 + 16;
         tctx.beginPath();
-        tctx.roundRect(px, py, 32, 16, 8);
-        tctx.fillStyle = 'rgba(146, 64, 14, 0.16)';
+        tctx.arc(sx, sy, 2.8 + this.hash(i, 15, 5) * 2.5, 0, Math.PI * 2);
+        tctx.fillStyle = i % 2 === 0 ? '#FFF7D6' : '#FDA4AF';
         tctx.fill();
+      }
+    } else if (biome === 'desert') {
+      // Sweeping Amber Dunes + Soft Wind Ridges (NO square checkerboard)
+      tctx.fillStyle = '#E6A654';
+      tctx.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 14; i++) {
+        const dx = this.hash(i, 16, 7) * 440 + 36;
+        const dy = this.hash(i, 17, 7) * 440 + 36;
+        tctx.beginPath();
+        tctx.ellipse(dx, dy, 68 + this.hash(i, 18, 7) * 46, 24 + this.hash(i, 19, 7) * 16, -0.25, 0, Math.PI * 2);
+        tctx.fillStyle = i % 2 === 0 ? 'rgba(254, 238, 162, 0.24)' : 'rgba(176, 90, 20, 0.14)';
+        tctx.fill();
+      }
+      tctx.strokeStyle = 'rgba(154, 74, 16, 0.22)';
+      tctx.lineWidth = 2.6;
+      tctx.lineCap = 'round';
+      for (let i = 0; i < 10; i++) {
+        const rx = this.hash(i, 21, 7) * 410 + 30;
+        const ry = this.hash(i, 22, 7) * 440 + 30;
+        tctx.beginPath();
+        tctx.moveTo(rx, ry);
+        tctx.quadraticCurveTo(rx + 28, ry - 9, rx + 58, ry + 2);
+        tctx.stroke();
       }
     } else if (biome === 'glacier') {
-      // Frost Snow + Translucent Ice Tiles
-      tctx.fillStyle = '#d6f1ff';
+      // Luminous Snow Drifts + Crystalline Ice Sheen (NO square checkerboard)
+      tctx.fillStyle = '#D7F1FF';
       tctx.fillRect(0, 0, 512, 512);
-      for (let gx = 0; gx < 512; gx += 64) {
-        for (let gy = 0; gy < 512; gy += 64) {
-          if (((gx + gy) / 64) % 2 === 0) {
-            tctx.beginPath();
-            tctx.roundRect(gx + 4, gy + 4, 56, 56, 12);
-            tctx.fillStyle = 'rgba(125, 211, 252, 0.25)';
-            tctx.fill();
-          }
-        }
-      }
-      for (let i = 0; i < 30; i++) {
-        const sx = this.hash(i, 18, 11) * 480 + 16;
-        const sy = this.hash(i, 19, 11) * 480 + 16;
+      for (let i = 0; i < 16; i++) {
+        const sx = this.hash(i, 18, 11) * 440 + 36;
+        const sy = this.hash(i, 19, 11) * 440 + 36;
         tctx.beginPath();
-        tctx.arc(sx, sy, 6 + this.hash(i, 20, 11) * 9, 0, Math.PI * 2);
-        tctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+        tctx.ellipse(sx, sy, 58 + this.hash(i, 20, 11) * 42, 26 + this.hash(i, 21, 11) * 18, 0.18, 0, Math.PI * 2);
+        tctx.fillStyle = i % 2 === 0 ? 'rgba(255, 255, 255, 0.56)' : 'rgba(125, 211, 252, 0.26)';
         tctx.fill();
       }
-      // Crisp geometric glacier sheen fractures
-      tctx.strokeStyle = 'rgba(56, 189, 248, 0.28)';
+      tctx.strokeStyle = 'rgba(56, 189, 248, 0.30)';
       tctx.lineWidth = 2.2;
       tctx.lineCap = 'round';
-      for (let i = 0; i < 7; i++) {
-        const ix = this.hash(i, 51, 11) * 430 + 30;
-        const iy = this.hash(i, 52, 11) * 430 + 30;
+      for (let i = 0; i < 9; i++) {
+        const ix = this.hash(i, 51, 11) * 420 + 30;
+        const iy = this.hash(i, 52, 11) * 420 + 30;
         tctx.beginPath();
         tctx.moveTo(ix, iy);
         tctx.lineTo(ix + 18, iy + 8);
@@ -6969,97 +7107,108 @@ const Terrain = {
         tctx.stroke();
       }
     } else if (biome === 'volcano') {
-      // Volcanic Basalt + Obsidian Tiles + Twin-Tone Magma Seams
-      tctx.fillStyle = '#3b2c35';
+      // Organic Volcanic Basalt Plates + Glowing Molten Cracks
+      tctx.fillStyle = '#36252F';
       tctx.fillRect(0, 0, 512, 512);
-      for (let gx = 0; gx < 512; gx += 64) {
-        for (let gy = 0; gy < 512; gy += 64) {
-          tctx.beginPath();
-          tctx.roundRect(gx + 4, gy + 4, 56, 56, 10);
-          tctx.fillStyle = ((gx + gy) / 64) % 2 === 0 ? '#4a3542' : '#32242d';
-          tctx.fill();
-        }
+      for (let i = 0; i < 18; i++) {
+        const vx = this.hash(i, 21, 13) * 440 + 36;
+        const vy = this.hash(i, 22, 13) * 440 + 36;
+        tctx.beginPath();
+        tctx.ellipse(vx, vy, 46 + this.hash(i, 23, 13) * 38, 28 + this.hash(i, 24, 13) * 20, this.hash(i, 25, 13) * 3, 0, Math.PI * 2);
+        tctx.fillStyle = i % 2 === 0 ? '#442E3B' : '#2B1C25';
+        tctx.fill();
       }
-      for (let i = 0; i < 24; i++) {
-        const mx = this.hash(i, 21, 13) * 460 + 20;
-        const my = this.hash(i, 22, 13) * 460 + 20;
+      tctx.lineCap = 'round';
+      for (let i = 0; i < 12; i++) {
+        const mx = this.hash(i, 26, 13) * 430 + 30;
+        const my = this.hash(i, 27, 13) * 430 + 30;
         tctx.beginPath();
-        tctx.roundRect(mx, my, 30, 8, 4);
-        tctx.fillStyle = i % 2 === 0 ? 'rgba(251, 146, 60, 0.36)' : 'rgba(239, 68, 68, 0.32)';
-        tctx.fill();
-        tctx.beginPath();
-        tctx.roundRect(mx + 6, my + 2.5, 18, 3, 1.5);
-        tctx.fillStyle = 'rgba(254, 240, 138, 0.45)';
-        tctx.fill();
+        tctx.moveTo(mx, my);
+        tctx.lineTo(mx + 16, my + 8);
+        tctx.lineTo(mx + 32, my + 2);
+        tctx.lineWidth = 5;
+        tctx.strokeStyle = 'rgba(234, 88, 12, 0.34)';
+        tctx.stroke();
+        tctx.lineWidth = 2;
+        tctx.strokeStyle = 'rgba(254, 240, 138, 0.55)';
+        tctx.stroke();
       }
     } else if (biome === 'night') {
-      tctx.fillStyle = '#1e2642';
+      tctx.fillStyle = '#16203E';
       tctx.fillRect(0, 0, 512, 512);
-      // Subtle cyber circuit grid lines & glowing cyan junctions
       tctx.strokeStyle = 'rgba(56, 189, 248, 0.14)';
       tctx.lineWidth = 2;
       for (let g = 64; g < 512; g += 128) {
         tctx.beginPath(); tctx.moveTo(g, 0); tctx.lineTo(g, 512); tctx.stroke();
         tctx.beginPath(); tctx.moveTo(0, g); tctx.lineTo(512, g); tctx.stroke();
+        for (let k = 64; k < 512; k += 128) {
+          tctx.beginPath(); tctx.arc(g, k, 3.5, 0, Math.PI * 2);
+          tctx.fillStyle = 'rgba(56, 189, 248, 0.28)'; tctx.fill();
+        }
       }
-      for (let i = 0; i < 42; i++) {
-        const px = this.hash(i, 1, 9) * 470 + 16;
-        const py = this.hash(i, 2, 9) * 470 + 16;
+      for (let i = 0; i < 24; i++) {
+        const px = this.hash(i, 1, 9) * 460 + 20;
+        const py = this.hash(i, 2, 9) * 460 + 20;
         tctx.beginPath();
-        tctx.roundRect(px, py, 28, 16, 6);
-        tctx.fillStyle = i % 3 === 0 ? 'rgba(99, 102, 241, 0.24)' : 'rgba(56, 189, 248, 0.16)';
+        tctx.roundRect(px, py, 32, 18, 6);
+        tctx.fillStyle = i % 3 === 0 ? 'rgba(99, 102, 241, 0.20)' : 'rgba(56, 189, 248, 0.12)';
         tctx.fill();
       }
     } else if (biome === 'void') {
-      tctx.fillStyle = '#251042';
+      tctx.fillStyle = '#200D3E';
       tctx.fillRect(0, 0, 512, 512);
-      // Faint etched arcane rune circles
       tctx.strokeStyle = 'rgba(232, 121, 249, 0.16)';
       tctx.lineWidth = 2;
       for (let i = 0; i < 4; i++) {
         const rx = 128 + (i % 2) * 256;
         const ry = 128 + Math.floor(i / 2) * 256;
-        tctx.beginPath();
-        tctx.arc(rx, ry, 48, 0, Math.PI * 2);
-        tctx.stroke();
-        tctx.beginPath();
-        tctx.arc(rx, ry, 32, 0, Math.PI * 2);
-        tctx.stroke();
+        tctx.beginPath(); tctx.arc(rx, ry, 50, 0, Math.PI * 2); tctx.stroke();
+        tctx.beginPath(); tctx.arc(rx, ry, 30, 0, Math.PI * 2); tctx.stroke();
       }
-      for (let i = 0; i < 36; i++) {
-        const px = this.hash(i, 3, 17) * 460 + 20;
-        const py = this.hash(i, 4, 17) * 460 + 20;
-        const rw = 26 + this.hash(i, 5, 17) * 34;
+      for (let i = 0; i < 20; i++) {
+        const px = this.hash(i, 3, 17) * 450 + 30;
+        const py = this.hash(i, 4, 17) * 450 + 30;
         tctx.beginPath();
-        tctx.roundRect(px, py, rw, rw * 0.65, 10);
-        tctx.fillStyle = i % 2 === 0 ? 'rgba(168, 85, 247, 0.2)' : 'rgba(232, 121, 249, 0.13)';
+        tctx.ellipse(px, py, 34 + this.hash(i, 5, 17) * 28, 22 + this.hash(i, 6, 17) * 18, 0.4, 0, Math.PI * 2);
+        tctx.fillStyle = i % 2 === 0 ? 'rgba(168, 85, 247, 0.18)' : 'rgba(232, 121, 249, 0.10)';
         tctx.fill();
       }
     } else {
-      // Clean Calmer 2D Flat Cartoon Meadow Grass (#84CC62) + Soft Mosaic Tiles + Sunlit Clover Spots
-      tctx.fillStyle = '#84CC62';
+      // Handcrafted Organic Sunlit Meadow (NO ugly square checkerboard!)
+      tctx.fillStyle = '#6DC951';
       tctx.fillRect(0, 0, 512, 512);
-      for (let gx = 0; gx < 512; gx += 64) {
-        for (let gy = 0; gy < 512; gy += 64) {
-          if (((gx + gy) / 64) % 2 === 0) {
-            tctx.beginPath();
-            tctx.roundRect(gx + 5, gy + 5, 54, 54, 12);
-            tctx.fillStyle = '#8ED46C';
-            tctx.fill();
-            tctx.beginPath();
-            tctx.roundRect(gx + 10, gy + 9, 20, 7, 3.5);
-            tctx.fillStyle = 'rgba(255, 253, 245, 0.14)';
-            tctx.fill();
-          }
-        }
-      }
-      for (let i = 0; i < 12; i++) {
-        const bx = this.hash(i, 7, 3) * 460 + 26;
-        const by = this.hash(i, 8, 3) * 460 + 26;
+      // Soft sweeping sunlit & shaded grass patches
+      for (let i = 0; i < 16; i++) {
+        const mx = this.hash(i, 1, 3) * 440 + 36;
+        const my = this.hash(i, 2, 3) * 440 + 36;
+        const rx = 46 + this.hash(i, 3, 3) * 52;
+        const ry = 28 + this.hash(i, 4, 3) * 32;
+        const rot = (this.hash(i, 5, 3) - 0.5) * 1.6;
         tctx.beginPath();
-        tctx.arc(bx, by, 4 + this.hash(i, 9, 3) * 4, 0, Math.PI * 2);
-        tctx.fillStyle = i % 2 === 0 ? 'rgba(255, 253, 245, 0.22)' : 'rgba(94, 168, 62, 0.22)';
+        tctx.ellipse(mx, my, rx, ry, rot, 0, Math.PI * 2);
+        tctx.fillStyle = i % 2 === 0 ? 'rgba(138, 224, 96, 0.48)' : 'rgba(72, 166, 56, 0.28)';
         tctx.fill();
+      }
+      // Crisp 3-blade stylized grass tufts
+      tctx.lineCap = 'round';
+      for (let i = 0; i < 26; i++) {
+        const gx = this.hash(i, 7, 3) * 476 + 18;
+        const gy = this.hash(i, 8, 3) * 476 + 18;
+        tctx.strokeStyle = i % 3 === 0 ? '#97E872' : '#4E9E3B';
+        tctx.lineWidth = 2.4;
+        tctx.beginPath();
+        tctx.moveTo(gx, gy); tctx.quadraticCurveTo(gx - 4, gy - 6, gx - 7, gy - 9);
+        tctx.moveTo(gx, gy); tctx.quadraticCurveTo(gx, gy - 7, gx + 1, gy - 11);
+        tctx.moveTo(gx, gy); tctx.quadraticCurveTo(gx + 4, gy - 5, gx + 7, gy - 8);
+        tctx.stroke();
+      }
+      // Subtle tiny wildflower specks scattered organically
+      const flCols = ['#FFF7C2', '#FFC4D4', '#FFE159'];
+      for (let i = 0; i < 14; i++) {
+        const fx = this.hash(i, 15, 3) * 476 + 18;
+        const fy = this.hash(i, 16, 3) * 476 + 18;
+        tctx.fillStyle = flCols[i % flCols.length];
+        tctx.beginPath(); tctx.arc(fx, fy, 2.6, 0, Math.PI * 2); tctx.fill();
       }
     }
 
@@ -7211,16 +7360,14 @@ const Terrain = {
         ctx.fillStyle = 'rgba(255, 212, 71, 0.20)';
         ctx.fill();
       } else {
-        drawRoundBox(ctx, x - 12 * s, y - 8 * s, 24 * s, 12 * s, 4, '#CBD5E1', THEME.ink, 2);
-        drawRoundBox(ctx, x - 4 * s, y - 26 * s, 8 * s, 20 * s, 3, '#8B5A2B', THEME.ink, 2);
+        drawRoundBox(ctx, x - 13 * s, y - 9 * s, 26 * s, 13 * s, 5, '#CBD5E1', THEME.ink, 2.2);
+        drawRoundBox(ctx, x - 4.5 * s, y - 27 * s, 9 * s, 21 * s, 3.5, '#8A5632', THEME.ink, 2.2);
         if (fadeCanopy) ctx.globalAlpha = 0.55;
-        ctx.beginPath();
-        ctx.arc(x + sway * 0.4, y - 34 * s, 19 * s, 0, Math.PI * 2);
-        ctx.fillStyle = '#4ADE80'; ctx.fill();
-        ctx.lineWidth = 2.6; ctx.strokeStyle = THEME.ink; ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(x - 5 * s + sway * 0.4, y - 39 * s, 7 * s, 0, Math.PI * 2);
-        ctx.fillStyle = '#BBF7D0'; ctx.fill();
+        drawCanopyCluster(ctx, [
+          { x: x - 10 * s + sway * 0.35, y: y - 31 * s, r: 12 * s },
+          { x: x + 10 * s + sway * 0.35, y: y - 31 * s, r: 12 * s },
+          { x: x + sway * 0.45, y: y - 41 * s, r: 16 * s }
+        ], '#4CE062', '#269440', '#A3F79B', THEME.ink, 2.5);
       }
     } else if (biome === 'beach') {
       if (lm.kind === 0) {
@@ -7300,23 +7447,46 @@ const Terrain = {
       ], 3, '#6B21A8', THEME.ink, 2.6);
       drawFourPointStar(ctx, x, y - 32 * s + floatY, 6 * s, 2.4 * s, '#F0ABFC', THEME.ink);
     } else {
-      // Park: Handcrafted 2-tier Cartoon Oak Tree or Cozy Park Bench
+      // Park: Handcrafted 2-Pass Silhouette Cartoon Oak Tree or Slatted Wooden Park Bench
       if (lm.kind === 0) {
-        drawRoundBox(ctx, x - 5.5 * s, y - 24 * s, 11 * s, 26 * s, 4, '#8B5A2B', THEME.ink, 2.4);
+        // Tapered trunk with bark shadow & subtle root flare
+        drawRoundedPoly(ctx, [
+          { x: x - 7.5 * s, y: y + 3 * s },
+          { x: x - 5 * s, y: y - 26 * s },
+          { x: x + 5 * s, y: y - 26 * s },
+          { x: x + 7.5 * s, y: y + 3 * s }
+        ], 3, '#8A5632', THEME.ink, 2.5);
+        drawRoundBox(ctx, x + 0.5 * s, y - 22 * s, 4 * s, 22 * s, 2, 'rgba(25, 30, 56, 0.22)', null, 0);
         if (fadeCanopy) ctx.globalAlpha = 0.55;
+        // 2-Pass Silhouette Canopy — ZERO internal intersecting strokes!
+        drawCanopyCluster(ctx, [
+          { x: x - 14 * s + sway * 0.35, y: y - 29 * s, r: 15 * s },
+          { x: x + 14 * s + sway * 0.35, y: y - 29 * s, r: 15 * s },
+          { x: x - 6 * s + sway * 0.5, y: y - 43 * s, r: 17 * s },
+          { x: x + 8 * s + sway * 0.48, y: y - 41 * s, r: 15 * s }
+        ], '#4BD449', '#2A8F38', '#9FF26B', THEME.ink, 2.7);
+        // Charming bright blossoms/apples nestled on canopy
         ctx.beginPath();
-        ctx.arc(x - 10 * s + sway * 0.4, y - 28 * s, 15 * s, 0, Math.PI * 2);
-        ctx.arc(x + 10 * s + sway * 0.4, y - 28 * s, 15 * s, 0, Math.PI * 2);
-        ctx.arc(x + sway * 0.5, y - 40 * s, 19 * s, 0, Math.PI * 2);
-        ctx.fillStyle = '#4CA638'; ctx.fill();
-        ctx.lineWidth = 2.6; ctx.strokeStyle = THEME.ink; ctx.stroke();
+        ctx.arc(x + 9 * s + sway * 0.42, y - 31 * s, 3.6 * s, 0, Math.PI * 2);
+        ctx.fillStyle = '#FF5C77'; ctx.fill();
+        ctx.lineWidth = 1.6; ctx.strokeStyle = THEME.ink; ctx.stroke();
         ctx.beginPath();
-        ctx.arc(x - 4 * s + sway * 0.5, y - 44 * s, 10 * s, 0, Math.PI * 2);
-        ctx.fillStyle = '#84CC62'; ctx.fill();
-        drawFourPointStar(ctx, x + 7 * s + sway * 0.4, y - 32 * s, 4 * s, 1.8 * s, '#FF6B78', THEME.ink);
+        ctx.arc(x - 10 * s + sway * 0.4, y - 35 * s, 3.0 * s, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFCA28'; ctx.fill();
+        ctx.stroke();
       } else {
-        drawRoundBox(ctx, x - 18 * s, y - 18 * s, 36 * s, 12 * s, 4, '#D97706', THEME.ink, 2.2);
-        drawRoundBox(ctx, x - 20 * s, y - 8 * s, 40 * s, 9 * s, 3, '#F59E0B', THEME.ink, 2.2);
+        // Handcrafted Wooden Slatted Park Bench with Iron Legs & Armrests
+        drawRoundBox(ctx, x - 16 * s, y - 5 * s, 4.5 * s, 9 * s, 1.5, '#334155', THEME.ink, 1.9);
+        drawRoundBox(ctx, x + 11.5 * s, y - 5 * s, 4.5 * s, 9 * s, 1.5, '#334155', THEME.ink, 1.9);
+        // Backrest twin wooden slats
+        drawRoundBox(ctx, x - 19 * s, y - 20 * s, 38 * s, 5.5 * s, 2.5, '#C27430', THEME.ink, 2.1);
+        drawRoundBox(ctx, x - 19 * s, y - 13.5 * s, 38 * s, 5.5 * s, 2.5, '#D98B3B', THEME.ink, 2.1);
+        // Seat plank with warm sunlit top edge
+        drawRoundBox(ctx, x - 21 * s, y - 7 * s, 42 * s, 6.8 * s, 2.8, '#EDA04A', THEME.ink, 2.2);
+        drawRoundBox(ctx, x - 17 * s, y - 5.5 * s, 34 * s, 2 * s, 1, 'rgba(255, 248, 220, 0.45)', null, 0);
+        // Cast-iron armrests
+        drawRoundBox(ctx, x - 20 * s, y - 13 * s, 3.5 * s, 8 * s, 1.5, '#475569', THEME.ink, 1.7);
+        drawRoundBox(ctx, x + 16.5 * s, y - 13 * s, 3.5 * s, 8 * s, 1.5, '#475569', THEME.ink, 1.7);
       }
     }
     ctx.restore();
@@ -7380,7 +7550,7 @@ const Terrain = {
   draw(ctx, camX, camY, viewW, viewH, time, playerX, playerY) {
     const b = this.biome;
     const biomeCfg = {
-      park:    { bg: '#84CC62', stone: '#F2E7CF', bank: '#D4B483', edge: '#5082C4', water: '#6BB0F0', deep: '#3B6CB0', pad: '#92D670', bush: '#5EA83E', star: '#FFD447', tuft: '#5EA83E' },
+      park:    { bg: '#6DC951', stone: '#DFCBA0', bank: '#C4A874', edge: '#5AD6FF', water: '#2FA7F5', deep: '#1A73C8', pad: '#6BE058', bush: '#39B542', star: '#FFCA28', tuft: '#4AA83A' },
       city:    { bg: '#a3b8c8', stone: '#e2e8f0', bank: '#94a3b8', edge: '#0ea5e9', water: '#38bdf8', deep: '#0284c7', pad: '#4ade80', bush: '#22c55e', star: '#ffe047', tuft: '#15803d' },
       beach:   { bg: '#f4d58d', stone: '#fef3c7', bank: '#fde68a', edge: '#06b6d4', water: '#22d3ee', deep: '#0891b2', pad: '#84cc16', bush: '#16a34a', star: '#fb7185', tuft: '#ca8a04' },
       desert:  { bg: '#e6a95c', stone: '#fde68a', bank: '#d97706', edge: '#14b8a6', water: '#2dd4bf', deep: '#0f766e', pad: '#4ade80', bush: '#15803d', star: '#fef08a', tuft: '#b45309' },
@@ -7425,89 +7595,117 @@ const Terrain = {
           }
         }
 
-        // 1. Beveled 3D-feel Stepping Stones (for non-city biomes)
+        // 1. Natural Embedded Footpath Pebbles (flush with ground, zero floating tofu boxes)
         if (b !== 'city') {
           for (let i = 0; i < chunk.stones.length; i++) {
             const st = chunk.stones[i];
             ctx.save();
             ctx.translate(st.x, st.y);
             ctx.rotate(st.rot);
+            // Soft earthy trail bed halo
             ctx.beginPath();
-            ctx.ellipse(1.5, 4.5, st.w * 0.52, st.h * 0.48, 0, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(36, 41, 51, 0.18)';
+            ctx.ellipse(0, 1, st.w * 0.72, st.h * 0.72, 0, 0, Math.PI * 2);
+            ctx.fillStyle = biomeCfg.bank;
+            ctx.globalAlpha = 0.24;
             ctx.fill();
-            drawRoundBox(ctx, -st.w / 2, -st.h / 2 + 2.2, st.w, st.h, 8, biomeCfg.bank, THEME.ink, 2);
-            drawRoundBox(ctx, -st.w / 2, -st.h / 2, st.w, st.h - 2, 7.5, biomeCfg.stone, THEME.ink, 2);
-            drawRoundBox(ctx, -st.w * 0.34, -st.h * 0.34, st.w * 0.5, 4, 2, 'rgba(255, 253, 245, 0.52)', null, 0);
+            // Smooth flush oval stepping stone
+            ctx.globalAlpha = 0.76;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, st.w * 0.48, st.h * 0.46, 0, 0, Math.PI * 2);
+            ctx.fillStyle = biomeCfg.stone;
+            ctx.fill();
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = 'rgba(25, 30, 56, 0.26)';
+            ctx.stroke();
+            // Companion mini pebble for organic cluster feel
+            ctx.beginPath();
+            ctx.ellipse(st.w * 0.42, st.h * 0.24, 5.2, 3.6, 0.3, 0, Math.PI * 2);
+            ctx.fillStyle = biomeCfg.bank;
+            ctx.fill();
             ctx.restore();
           }
         }
 
-        // 2. 5-Layer Organic Cel-Shaded Ponds / Oasis / Ice Pool / Lava Pool
+        // 2. Organic 2-Lobe Sculpted Cel Ponds / Oasis / Ice Pool / Lava Pool
         for (let i = 0; i < chunk.ponds.length; i++) {
           const p = chunk.ponds[i];
+          const c2x = p.rx * 0.46;
+          const c2y = p.ry * 0.24;
+          const c2rx = p.rx * 0.56;
+          const c2ry = p.ry * 0.56;
+          const fillTwinEllipse = (dx, dy, scaleRx, scaleRy, pad = 0) => {
+            ctx.beginPath();
+            ctx.ellipse(dx, dy, p.rx * scaleRx + pad, p.ry * scaleRy + pad, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.ellipse(c2x + dx, c2y + dy, c2rx * scaleRx + pad * 0.85, c2ry * scaleRy + pad * 0.85, 0.25, 0, Math.PI * 2);
+            ctx.fill();
+          };
           ctx.save();
           ctx.translate(p.x, p.y);
           ctx.rotate(p.rot);
 
-          // Layer 1: Outer bank with ink border
-          ctx.beginPath();
-          ctx.ellipse(0, 0, p.rx + 12, p.ry + 10, 0, 0, Math.PI * 2);
+          // Layer 1: Soft sunlit shore bank (clean ground transition, no heavy outer black border)
           ctx.fillStyle = biomeCfg.bank;
-          ctx.fill();
-          ctx.lineWidth = 2.8;
-          ctx.strokeStyle = THEME.ink;
-          ctx.stroke();
+          ctx.globalAlpha = 0.78;
+          fillTwinEllipse(0, 2, 1.0, 1.0, 11);
+          ctx.globalAlpha = 1;
 
-          // Layer 2: Shallow rim
-          ctx.beginPath();
-          ctx.ellipse(0, 0, p.rx, p.ry, 0, 0, Math.PI * 2);
+          // Layer 2: Unified crisp cartoon ink silhouette around water basin
+          ctx.fillStyle = THEME.ink;
+          fillTwinEllipse(0, 0, 1.0, 1.0, 2.6);
+
+          // Layer 3: Bright shallow sunlit water rim
           ctx.fillStyle = biomeCfg.edge;
-          ctx.fill();
-          ctx.lineWidth = 2.4;
-          ctx.strokeStyle = THEME.ink;
-          ctx.stroke();
+          fillTwinEllipse(0, 0, 1.0, 1.0, 0);
 
-          // Layer 3: Mid water / lava
-          ctx.beginPath();
-          ctx.ellipse(2, 2, p.rx * 0.85, p.ry * 0.82, 0, 0, Math.PI * 2);
+          // Layer 4: Luminous mid-water shifted down-right so top-left reads as shallow sunlit ledge
           ctx.fillStyle = biomeCfg.water;
-          ctx.fill();
+          fillTwinEllipse(2.5, 3.5, 0.90, 0.88, 0);
 
-          // Layer 4: Deep core
-          ctx.beginPath();
-          ctx.ellipse(4, 4, p.rx * 0.54, p.ry * 0.5, 0, 0, Math.PI * 2);
+          // Layer 5: Deep serene core
           ctx.fillStyle = biomeCfg.deep;
-          ctx.fill();
+          fillTwinEllipse(5, 6, 0.62, 0.58, 0);
 
-          // Layer 5: Animated shimmering ripples + floating pad & lotus/ember
+          // Layer 6: Animated shimmering surface highlights + detailed lily pads & pink lotus
           const rip = 1 + Math.sin(time * 2.4 + p.x) * 0.05;
           ctx.beginPath();
-          ctx.ellipse(-p.rx * 0.25, -p.ry * 0.22, p.rx * 0.28 * rip, p.ry * 0.14 * rip, -0.3, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.36)';
+          ctx.ellipse(-p.rx * 0.26, -p.ry * 0.22, p.rx * 0.26 * rip, p.ry * 0.12 * rip, -0.32, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.42)';
           ctx.fill();
           ctx.beginPath();
-          ctx.arc(-p.rx * 0.12, p.ry * 0.22, p.ry * 0.28 * rip, -0.4, 1.4);
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
-          ctx.lineWidth = 2;
+          ctx.arc(-p.rx * 0.10, p.ry * 0.20, p.ry * 0.26 * rip, -0.3, 1.4);
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.48)';
+          ctx.lineWidth = 2.2;
           ctx.lineCap = 'round';
           ctx.stroke();
 
+          // Primary notched lily pad
           ctx.beginPath();
-          ctx.arc(p.rx * 0.36, -p.ry * 0.15, 11, 0.3, Math.PI * 1.9);
-          ctx.lineTo(p.rx * 0.36, -p.ry * 0.15);
+          ctx.arc(p.rx * 0.44, -p.ry * 0.12, 12, 0.35, Math.PI * 1.9);
+          ctx.lineTo(p.rx * 0.44, -p.ry * 0.12);
           ctx.closePath();
           ctx.fillStyle = biomeCfg.pad;
           ctx.fill();
           ctx.lineWidth = 2;
           ctx.strokeStyle = THEME.ink;
           ctx.stroke();
+          // Secondary mini lily pad in cove
+          ctx.beginPath();
+          ctx.arc(c2x + 4, c2y + 4, 7.5, 1.2, Math.PI * 2.75);
+          ctx.lineTo(c2x + 4, c2y + 4);
+          ctx.closePath();
+          ctx.fillStyle = biomeCfg.pad;
+          ctx.fill();
+          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = THEME.ink;
+          ctx.stroke();
+
           if (b === 'park' || b === 'beach') {
-            drawFourPointStar(ctx, p.rx * 0.36 + 1, -p.ry * 0.18, 4.5, 1.8, '#fda4af', THEME.ink);
+            drawFourPointStar(ctx, p.rx * 0.45, -p.ry * 0.15, 5.2, 2.2, '#FF8FAB', THEME.ink);
             ctx.beginPath();
-            ctx.arc(-p.rx * 0.42, p.ry * 0.12, 3.5, 0, Math.PI * 2);
-            ctx.arc(-p.rx * 0.34, p.ry * 0.18, 2.5, 0, Math.PI * 2);
-            ctx.fillStyle = biomeCfg.pad;
+            ctx.arc(p.rx * 0.45, -p.ry * 0.15, 1.8, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFCA28';
             ctx.fill();
           } else if (b === 'volcano') {
             const bub = Math.abs(Math.sin(time * 3.2 + p.x));
@@ -7519,12 +7717,11 @@ const Terrain = {
             ctx.strokeStyle = THEME.ink;
             ctx.stroke();
           } else if (b === 'void' || b === 'glacier') {
-            const gl = 3.2 + Math.sin(time * 4 + p.y) * 1.4;
+            const gl = 3.4 + Math.sin(time * 4 + p.y) * 1.4;
             drawFourPointStar(ctx, -p.rx * 0.22, p.ry * 0.12, gl, gl * 0.4, b === 'void' ? '#F5D0FE' : '#FFFDF5', null);
           }
-          // Subtle animated water sparkle glint
           if (Math.sin(time * 3.4 + p.x * 0.1) > 0.15) {
-            drawFourPointStar(ctx, p.rx * 0.08, -p.ry * 0.26, 3.8, 1.4, '#FFFDF5', null);
+            drawFourPointStar(ctx, p.rx * 0.08, -p.ry * 0.26, 4.2, 1.5, '#FFFDF5', null);
           }
 
           ctx.restore();
@@ -7570,33 +7767,31 @@ const Terrain = {
               drawRoundBox(ctx, pr.x - 6, pr.y - 8, 12, 16, 5, '#312e81', THEME.ink, 2.2);
               ctx.beginPath(); ctx.arc(pr.x, pr.y - 2, 3.5, 0, Math.PI * 2); ctx.fillStyle = '#38bdf8'; ctx.fill();
             } else {
-              // Lush layered cartoon shrub
-              ctx.beginPath(); ctx.arc(pr.x - 5 + sway * 0.25, pr.y + 2, pr.size * 0.68, 0, Math.PI * 2);
-              ctx.arc(pr.x + 5 + sway * 0.25, pr.y + 2, pr.size * 0.68, 0, Math.PI * 2);
-              ctx.arc(pr.x + sway * 0.35, pr.y - 3, pr.size * 0.78, 0, Math.PI * 2);
-              ctx.fillStyle = biomeCfg.bush; ctx.fill();
-              ctx.lineWidth = 2.2; ctx.strokeStyle = THEME.ink; ctx.stroke();
-              ctx.beginPath(); ctx.arc(pr.x - 2 + sway * 0.35, pr.y - 6, pr.size * 0.3, 0, Math.PI * 2);
-              ctx.fillStyle = '#92D670'; ctx.fill();
+              // 2-Pass Silhouette Cartoon Shrub (ZERO internal intersecting strokes!)
+              drawCanopyCluster(ctx, [
+                { x: pr.x - 5.5 + sway * 0.25, y: pr.y + 2, r: pr.size * 0.66, noHi: true },
+                { x: pr.x + 5.5 + sway * 0.25, y: pr.y + 2, r: pr.size * 0.66, noHi: true },
+                { x: pr.x + sway * 0.35, y: pr.y - 3, r: pr.size * 0.78 }
+              ], '#4BD449', '#2A8F38', '#9CF26B', THEME.ink, 2.2);
+              if (pr.variant === 0) {
+                ctx.beginPath();
+                ctx.arc(pr.x + 3.5 + sway * 0.3, pr.y - 1, 2.4, 0, Math.PI * 2);
+                ctx.fillStyle = '#FF5C77'; ctx.fill();
+              }
             }
           } else if (pr.kind === 'flower') {
-            drawFourPointStar(ctx, pr.x + sway * 0.55, pr.y, 6, 2.5, pr.variant === 1 && b === 'park' ? '#fda4af' : biomeCfg.star, THEME.ink);
+            drawFourPointStar(ctx, pr.x + sway * 0.55, pr.y, 6.2, 2.6, pr.variant === 1 && b === 'park' ? '#FF8FAB' : biomeCfg.star, THEME.ink);
+            ctx.beginPath();
+            ctx.arc(pr.x + sway * 0.55, pr.y, 1.8, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFFDF5'; ctx.fill();
           } else {
-            // Crisp 3-leaf cel-shaded clover / biome pebble cluster (replaces zigzag scratches)
+            // Crisp 2-Pass Silhouette 3-leaf Clover (no overlapping internal stroke clutter)
             const cx = pr.x + sway * 0.45, cy = pr.y;
-            ctx.beginPath();
-            ctx.arc(cx - 3.6, cy + 1.5, 3.6, 0, Math.PI * 2);
-            ctx.arc(cx + 3.6, cy + 1.5, 3.6, 0, Math.PI * 2);
-            ctx.arc(cx, cy - 2.6, 3.8, 0, Math.PI * 2);
-            ctx.fillStyle = biomeCfg.tuft;
-            ctx.fill();
-            ctx.lineWidth = 1.6;
-            ctx.strokeStyle = 'rgba(36, 41, 51, 0.45)';
-            ctx.stroke();
-            ctx.beginPath();
-            ctx.arc(cx - 0.8, cy - 3.4, 1.3, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(255, 253, 245, 0.55)';
-            ctx.fill();
+            drawCanopyCluster(ctx, [
+              { x: cx - 3.6, y: cy + 1.5, r: 3.6, noHi: true },
+              { x: cx + 3.6, y: cy + 1.5, r: 3.6, noHi: true },
+              { x: cx, y: cy - 2.6, r: 3.8 }
+            ], biomeCfg.tuft, null, 'rgba(255, 253, 245, 0.45)', 'rgba(25, 30, 56, 0.32)', 1.2);
           }
         }
       }
@@ -7907,24 +8102,16 @@ function drawBiomeBoundary(ctx, cx, cy, rad, biome, t, focusX, focusY, w, h, isB
 
     if (biome === 'park') {
       if (i % 3 === 0) {
-        // Plush park bush + occasional flower dot
-        ctx.beginPath();
-        ctx.arc(px - 8, py + 2, 11, 0, Math.PI * 2);
-        ctx.arc(px + 8, py + 2, 11, 0, Math.PI * 2);
-        ctx.arc(px, py - 5, 13, 0, Math.PI * 2);
-        ctx.fillStyle = '#4A9C38';
-        ctx.fill();
-        ctx.lineWidth = 2.2;
-        ctx.strokeStyle = THEME.ink;
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(px - 2, py - 8, 6.5, 0, Math.PI * 2);
-        ctx.fillStyle = '#6DC454';
-        ctx.fill();
+        // 2-Pass Silhouette Plush Park Hedge Bush
+        drawCanopyCluster(ctx, [
+          { x: px - 8, y: py + 2, r: 11, noHi: true },
+          { x: px + 8, y: py + 2, r: 11, noHi: true },
+          { x: px, y: py - 5, r: 13 }
+        ], '#47C94A', '#2B8E38', '#9BF06B', THEME.ink, 2.4);
         if (i % 6 === 0) {
           ctx.beginPath();
           ctx.arc(px + 4, py - 3, 2.8, 0, Math.PI * 2);
-          ctx.fillStyle = '#FFD447';
+          ctx.fillStyle = '#FFCA28';
           ctx.fill();
         }
       } else {
@@ -8377,8 +8564,9 @@ const GameEngine = {
     this.decals = [];
     this.particles = [];
     this.dmgTexts = [];
-    this.camZoom = 1;
-    this.targetZoom = 1;
+    const initZoom = this.viewW > 560 ? 1.15 : 1.08;
+    this.camZoom = initZoom;
+    this.targetZoom = initZoom;
     this.feverAnnounced = false;
     this.motes = [];
     for (let i = 0; i < 28; i++) {
@@ -8435,6 +8623,17 @@ const GameEngine = {
     this.active = true;
 
     this.syncPassivesToPlayer();
+    // Immediate opening wave ring so combat action starts right away (no barren 3-second empty start)
+    for (let oi = 0; oi < 5; oi++) {
+      const oAng = (oi * Math.PI * 2) / 5 + 0.35;
+      this.spawnWaveEnemy(false, oAng, 1.0);
+      const lastE = this.enemies[this.enemies.length - 1];
+      if (lastE) {
+        const oDist = 230 + (oi % 2) * 48;
+        lastE.x = Math.cos(oAng) * oDist;
+        lastE.y = Math.sin(oAng) * oDist;
+      }
+    }
     if (this.onHudUpdate) this.onHudUpdate();
   },
 
@@ -8663,7 +8862,7 @@ const GameEngine = {
         this._dmgNumCount += 1;
         const txtCol = isBurn ? '#fb923c' : crit ? '#ffe047' : isVoidSkill ? '#f5d0fe' : (this.duck.id === 'mint' && e.chillTimer > 0) ? '#7dd3fc' : '#FFFDF5';
         const txtSize = crit ? 17.5 : isBurn ? 11.5 : finalDmg >= 110 ? 14.5 : 12.5;
-        this.addDmgText(e.x + (Math.random() - 0.5) * 18, e.y - e.r - 6, crit ? finalDmg + '!' : finalDmg, txtCol, txtSize, crit);
+        this.addDmgText(e.x + (Math.random() - 0.5) * 18, e.y - e.r - 18, crit ? finalDmg + '!' : finalDmg, txtCol, txtSize, crit);
       }
     }
 
@@ -10414,7 +10613,8 @@ const GameEngine = {
     const camLerp = 1 - Math.exp(-7.8 * dt);
     this.camFocusX += (p.x + lookX - this.camFocusX) * camLerp;
     this.camFocusY += (p.y + lookY - this.camFocusY) * camLerp;
-    const baseTargetZoom = (this.bossCutinTimer > 0.35 || this.slowMoTimer > 0) ? 1.07 : (p.giantTimer > 0 ? 0.94 : 1.0);
+    const baseZoom = this.viewW > 560 ? 1.15 : 1.08;
+    const baseTargetZoom = (this.bossCutinTimer > 0.35 || this.slowMoTimer > 0) ? baseZoom + 0.06 : (p.giantTimer > 0 ? baseZoom - 0.08 : baseZoom);
     this.targetZoom += (baseTargetZoom - this.targetZoom) * Math.min(1, rawStep * 6.5);
     this.camZoom += (this.targetZoom - this.camZoom) * Math.min(1, rawStep * 9);
     this.camX = this.camFocusX - this.viewW / 2;
@@ -10457,7 +10657,7 @@ const GameEngine = {
     const sy = this.screenShake > 0 ? (Math.random() - 0.5) * this.screenShake : 0;
     const focusX = Number.isFinite(this.camFocusX) ? this.camFocusX : p.x;
     const focusY = Number.isFinite(this.camFocusY) ? this.camFocusY : p.y;
-    const zoom = Math.max(0.88, Math.min(1.14, this.camZoom || 1));
+    const zoom = Math.max(0.88, Math.min(1.22, this.camZoom || 1));
     const camX = focusX - w / 2 + sx;
     const camY = focusY - h / 2 + sy;
     if (Math.abs(zoom - 1) > 0.002) {
@@ -12083,7 +12283,7 @@ const AppController = {
 
     // Badges
     const patrolMins = Math.floor((Date.now() - (s.lastPatrolTime || Date.now())) / 60000);
-    this.$('patrolRailBadge').classList.toggle('show', patrolMins >= 1);
+    this.$('patrolRailBadge').classList.toggle('show', patrolMins >= 10);
     const canCheck = Date.now() - (s.lastCheckInTime || 0) >= 3600000;
     this.$('checkInRailBadge').classList.toggle('show', canCheck);
     const hasChapChest = [60, 120, 180].some(sec => bestSec >= sec && !s.claimedChapterChests.includes(`${chap.id}_${sec}`));
@@ -12376,7 +12576,7 @@ const AppController = {
         <div class="tactile-card rarity-MYTHIC void-banner">
           <div class="void-top-row">
             <div class="void-preview-wrap">
-              <canvas id="voidBannerCanvas" width="74" height="74"></canvas>
+              <canvas id="voidBannerCanvas" width="60" height="60"></canvas>
               <span class="rarity-pill pill-MYTHIC" style="font-size:9.5px;padding:1px 7px;">MYTHIC</span>
             </div>
             <div class="void-info">
@@ -12397,7 +12597,7 @@ const AppController = {
           ${bottomActionHtml}
         </div>`;
       const vCv = this.$('voidBannerCanvas');
-      if (vCv && vCv.getContext) drawDuck(vCv.getContext('2d'), 37, 45, { duck: voidDuck, scale: 1.15, facing: 1 });
+      if (vCv && vCv.getContext) drawDuck(vCv.getContext('2d'), 30, 36, { duck: voidDuck, scale: 0.96, facing: 1 });
       this.$('voidResDetailBtn').onclick = () => this.openResonanceModal();
       if (this.$('voidSelectBtn')) {
         this.$('voidSelectBtn').onclick = () => {
@@ -12441,7 +12641,7 @@ const AppController = {
           ${sel ? '<span class="selected-badge">선택됨</span>' : ''}
           <span class="duck-watermark">${svgIcon(w ? w.icon : 'star', 56)}</span>
           <div class="duck-card-top">
-            <canvas class="duck-mini-canvas" width="52" height="52"></canvas>
+            <canvas class="duck-mini-canvas" width="56" height="56"></canvas>
             <div style="min-width:0;flex:1;">
               <span class="rarity-pill pill-${d.rarity}" style="font-size:9.5px;padding:1px 6px;">${RARITY_LABEL[d.rarity]}</span>
               <div class="txt-hud" style="font-size:14px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.name}</div>
@@ -12459,7 +12659,7 @@ const AppController = {
           </div>
           <div class="duck-card-desc txt-body">${d.passiveDesc}</div>`;
         const dCv = card.querySelector('canvas');
-        if (dCv && dCv.getContext) drawDuck(dCv.getContext('2d'), 26, 32, { duck: d, scale: 0.78, facing: 1 });
+        if (dCv && dCv.getContext) drawDuck(dCv.getContext('2d'), 28, 34, { duck: d, scale: 0.86, facing: 1 });
         const actionsRow = document.createElement('div');
         actionsRow.className = 'duck-card-actions';
         const mainBtn = document.createElement('button');
@@ -13764,7 +13964,7 @@ const AppController = {
         const w = WEAPONS[id];
         if (!w) return '';
         const cls = w.isColorMix ? 'hud-slot colormix' : w.isEvo ? 'hud-slot evolved' : 'hud-slot';
-        return `<div class="${cls}" title="${w.name}">${svgIcon(w.icon, 18)}<span class="hud-slot-lv">${w.isEvo ? 'M' : lv}</span></div>`;
+        return `<div class="${cls}" title="${w.name}">${svgIcon(w.icon, 23)}<span class="hud-slot-lv">${w.isEvo ? 'M' : lv}</span></div>`;
       }).join('');
     }
 
@@ -13775,7 +13975,7 @@ const AppController = {
       pWrap.innerHTML = Object.entries(ge.passives).map(([id, lv]) => {
         const pa = PASSIVES[id];
         if (!pa) return '';
-        return `<div class="hud-slot passive" title="${pa.name}">${svgIcon(pa.icon, 17)}<span class="hud-slot-lv">${lv}</span></div>`;
+        return `<div class="hud-slot passive" title="${pa.name}">${svgIcon(pa.icon, 21)}<span class="hud-slot-lv">${lv}</span></div>`;
       }).join('');
     }
 
@@ -14161,207 +14361,574 @@ const AppController = {
     const h = this.viewH;
     const chap = CHAPTERS.find(c => c.id === this.save.selectedChapter) || CHAPTERS[0];
     const duck = DUCKS.find(d => d.id === this.save.selectedDuck) || DUCKS[0];
-
-    Terrain.setBiome(chap.biome);
-    const camX = -w / 2 + Math.sin(tSec * 0.22) * 36;
-    const camY = -h / 2 + tSec * 14;
-    ctx.save();
-    ctx.translate(-camX, -camY);
-    Terrain.draw(ctx, camX, camY, w, h, tSec);
-    ctx.restore();
+    const bio = chap.biome || 'park';
 
     const cx = w * 0.5;
-    const cy = h * 0.46;
-    const podiumCols = {
-      void: ['#4C2882', '#E879F9'],
-      glacier: ['#BAE6FD', '#FFFDF5'],
-      volcano: ['#57534E', '#FF9F2E'],
-      desert: ['#FDE68A', '#D97706'],
-      beach: ['#FEF08A', '#6BB0F0'],
-      night: ['#334155', '#38BDF8'],
-      city: ['#CBD5E1', '#64748B']
-    }[chap.biome] || ['#F2E7CF', '#84CC62'];
+    const cy = Math.max(288, Math.min(h * 0.46, h - 318));
+    const horizonY = cy + 6;
 
-    // Soft Hero Focus Spotlight Halo behind Pedestal (makes silhouette pop on every biome)
+    const SCENE_PAL = {
+      park: {
+        sky: ['#1488FF', '#56C8FF', '#D8F8FF'],
+        sun: '#FFF5B8', sunGlow: 'rgba(255, 244, 170, 0.34)',
+        hillFar: '#46B87A', hillMid: '#37AD52', hillMidHi: '#59CE5D',
+        ground: ['#68DB56', '#3CA944', '#267835'],
+        path: '#F5E7C6', pathEdge: '#D4B982',
+        podiumBase: '#52628F', podiumTop: '#FFF6DE', podiumRim: '#FFCA28', podiumCore: '#7BE86A',
+        particle: 'rgba(255, 250, 224, 0.85)', night: false
+      },
+      city: {
+        sky: ['#2563EB', '#60A5FA', '#FFE7BA'],
+        sun: '#FFE8A3', sunGlow: 'rgba(255, 226, 148, 0.32)',
+        hillFar: '#4D6594', hillMid: '#384D7A', hillMidHi: '#5A73A8',
+        ground: ['#8EA4BD', '#657C96', '#455973'],
+        path: '#E2EBF5', pathEdge: '#9EB1C7',
+        podiumBase: '#3C4B6E', podiumTop: '#EBF3FA', podiumRim: '#38BDF8', podiumCore: '#60A5FA',
+        particle: 'rgba(255, 245, 200, 0.78)', night: false
+      },
+      beach: {
+        sky: ['#008EF5', '#3CD8FF', '#FFF3BE'],
+        sun: '#FFF2A6', sunGlow: 'rgba(255, 240, 150, 0.38)',
+        hillFar: '#0EA5E9', hillMid: '#00B4D8', hillMidHi: '#48CAE4',
+        ground: ['#FFE394', '#F2BE5C', '#D99432'],
+        path: '#FFF6D6', pathEdge: '#E0AC50',
+        podiumBase: '#1F6A8C', podiumTop: '#FFF5D1', podiumRim: '#22D3EE', podiumCore: '#38BDF8',
+        particle: 'rgba(255, 252, 220, 0.82)', night: false
+      },
+      desert: {
+        sky: ['#D44B27', '#FF9938', '#FFF0A6'],
+        sun: '#FFF2B2', sunGlow: 'rgba(255, 215, 110, 0.38)',
+        hillFar: '#C96D2E', hillMid: '#DF8A37', hillMidHi: '#F4B150',
+        ground: ['#F3B65F', '#D98C36', '#A85F1D'],
+        path: '#FCE29F', pathEdge: '#C77A28',
+        podiumBase: '#783B1A', podiumTop: '#FDE8B0', podiumRim: '#FFB703', podiumCore: '#FB8500',
+        particle: 'rgba(255, 236, 160, 0.74)', night: false
+      },
+      glacier: {
+        sky: ['#0C3C78', '#2A9AD9', '#D9F7FF'],
+        sun: '#E8FBFF', sunGlow: 'rgba(186, 242, 255, 0.36)',
+        hillFar: '#5FAAD8', hillMid: '#8AD0F5', hillMidHi: '#C8EDFF',
+        ground: ['#E2F6FF', '#9EDAF8', '#5CAAD8'],
+        path: '#FFFFFF', pathEdge: '#89CBEF',
+        podiumBase: '#27598A', podiumTop: '#EBF9FF', podiumRim: '#7DD3FC', podiumCore: '#38BDF8',
+        particle: 'rgba(255, 255, 255, 0.92)', night: false
+      },
+      volcano: {
+        sky: ['#1F091A', '#6E1822', '#F26419'],
+        sun: '#FF9E3D', sunGlow: 'rgba(255, 120, 40, 0.32)',
+        hillFar: '#3B1822', hillMid: '#2D141C', hillMidHi: '#59232C',
+        ground: ['#4A323A', '#321E28', '#1F111A'],
+        path: '#694A54', pathEdge: '#FF6B2B',
+        podiumBase: '#29171E', podiumTop: '#57434B', podiumRim: '#FF7A28', podiumCore: '#FB923C',
+        particle: 'rgba(255, 168, 64, 0.88)', night: true
+      },
+      night: {
+        sky: ['#090E24', '#16285A', '#245299'],
+        sun: '#C7F2FF', sunGlow: 'rgba(72, 214, 255, 0.28)',
+        hillFar: '#16234D', hillMid: '#111B3E', hillMidHi: '#243C7D',
+        ground: ['#1F305C', '#162347', '#0D1530'],
+        path: '#2C447A', pathEdge: '#38BDF8',
+        podiumBase: '#111B3A', podiumTop: '#243B6B', podiumRim: '#38BDF8', podiumCore: '#22D3EE',
+        particle: 'rgba(94, 234, 255, 0.85)', night: true
+      },
+      void: {
+        sky: ['#120529', '#381072', '#7E22CE'],
+        sun: '#F5D0FE', sunGlow: 'rgba(232, 121, 249, 0.34)',
+        hillFar: '#2B0D5C', hillMid: '#200947', hillMidHi: '#4C1D95',
+        ground: ['#2E125E', '#1E0B42', '#12062B'],
+        path: '#441B82', pathEdge: '#E879F9',
+        podiumBase: '#1A0838', podiumTop: '#4A1E85', podiumRim: '#F0ABFC', podiumCore: '#C084FC',
+        particle: 'rgba(240, 171, 252, 0.88)', night: true
+      }
+    };
+    const pal = SCENE_PAL[bio] || SCENE_PAL.park;
+
+    // 1. Vibrant Illustrated Sky Gradient
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY + 18);
+    skyGrad.addColorStop(0, pal.sky[0]);
+    skyGrad.addColorStop(0.56, pal.sky[1]);
+    skyGrad.addColorStop(1, pal.sky[2]);
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, w, horizonY + 24);
+
+    // 2. Celestial Sun / Moon + Subtle Sunbeams / Aurora
+    ctx.save();
+    const sunX = w * 0.78;
+    const sunY = Math.max(92, horizonY * 0.34);
+    const sunRad = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, 130);
+    sunRad.addColorStop(0, pal.sunGlow);
+    sunRad.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = sunRad;
+    ctx.beginPath();
+    ctx.arc(sunX, sunY, 130, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (pal.night) {
+      // Twinkling stars
+      for (let i = 0; i < 24; i++) {
+        const sx = ((i * 137.5) % w);
+        const sy = 24 + ((i * 73.1) % Math.max(80, horizonY - 52));
+        const tw = 0.45 + 0.55 * Math.sin(tSec * 2.4 + i * 1.7);
+        ctx.globalAlpha = tw * 0.85;
+        drawFourPointStar(ctx, sx, sy, 2.2 + (i % 3) * 1.3, 0.9, i % 3 === 0 ? pal.podiumRim : '#FFFDF5', null);
+      }
+      ctx.globalAlpha = 1;
+      if (bio === 'night' || bio === 'void') {
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, 22, 0, Math.PI * 2);
+        ctx.fillStyle = pal.sun;
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(sunX + 8, sunY - 5, 18, 0, Math.PI * 2);
+        ctx.fillStyle = pal.sky[1];
+        ctx.fill();
+      }
+    } else {
+      // Warm comic sun disc
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, 24, 0, Math.PI * 2);
+      ctx.fillStyle = pal.sun;
+      ctx.fill();
+      // Diagonal sunlit sky rays
+      ctx.fillStyle = 'rgba(255, 253, 232, 0.10)';
+      for (let r = 0; r < 3; r++) {
+        const rx = w * (0.15 + r * 0.32) + Math.sin(tSec * 0.35 + r) * 16;
+        ctx.beginPath();
+        ctx.moveTo(rx, 0);
+        ctx.lineTo(rx + 46, 0);
+        ctx.lineTo(rx - 52, horizonY + 12);
+        ctx.lineTo(rx - 98, horizonY + 12);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+    if (bio === 'glacier') {
+      // Polar aurora ribbons
+      ctx.beginPath();
+      ctx.moveTo(0, horizonY * 0.44);
+      for (let ax = 0; ax <= w; ax += 40) {
+        ctx.lineTo(ax, horizonY * 0.40 + Math.sin(ax * 0.015 + tSec * 0.8) * 18);
+      }
+      ctx.lineWidth = 24;
+      ctx.strokeStyle = 'rgba(94, 245, 212, 0.22)';
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // 3. Drifting 2-Pass Cel Cartoon Clouds (for daytime / glacier / beach / desert / city)
+    if (!pal.night) {
+      const cloudTint = bio === 'desert' ? '#FFE4B8' : '#E3F4FF';
+      const cloudHi = '#FFFFFF';
+      const cloudStroke = 'rgba(25, 30, 56, 0.22)';
+      for (let c = 0; c < 4; c++) {
+        const span = w + 180;
+        const clX = (((c * 145 + tSec * (8 + (c % 2) * 4)) % span) + span) % span - 90;
+        const clY = 82 + (c % 3) * 34 + Math.sin(tSec * 0.7 + c) * 3;
+        const cs = 0.78 + (c % 2) * 0.26;
+        drawCanopyCluster(ctx, [
+          { x: clX - 20 * cs, y: clY + 4 * cs, r: 14 * cs, noHi: true },
+          { x: clX + 20 * cs, y: clY + 4 * cs, r: 13 * cs, noHi: true },
+          { x: clX - 5 * cs, y: clY - 6 * cs, r: 18 * cs },
+          { x: clX + 10 * cs, y: clY - 3 * cs, r: 15 * cs, noHi: true }
+        ], cloudHi, cloudTint, null, cloudStroke, 2.0);
+      }
+    }
+
+    // 4. Layered Horizon Landmarks & Parallax Hills
+    ctx.save();
+    // Far rolling hill / biome backdrop silhouette
+    if (bio === 'city' || bio === 'night') {
+      // Stylized Comic City Skyline
+      const bCount = Math.ceil(w / 46) + 2;
+      for (let i = 0; i < bCount; i++) {
+        const bx = i * 46 - 10;
+        const bh = 44 + ((i * 37) % 68);
+        const bw = 38 + (i % 2) * 8;
+        drawRoundBox(ctx, bx, horizonY - bh, bw, bh + 18, 4, i % 2 === 0 ? pal.hillFar : pal.hillMid, THEME.ink, 2.2);
+        // Glowing skyline windows
+        ctx.fillStyle = bio === 'night' ? (i % 2 === 0 ? '#38BDF8' : '#F472B6') : '#FFF3B0';
+        for (let wy = horizonY - bh + 10; wy < horizonY - 12; wy += 13) {
+          for (let wx = bx + 7; wx < bx + bw - 10; wx += 11) {
+            if (((i + wx + wy) % 3) !== 0) ctx.fillRect(wx, wy, 5, 7);
+          }
+        }
+      }
+    } else if (bio === 'desert') {
+      // Golden Pyramids & Sand Dunes
+      const pyr = (px, base, ph) => {
+        ctx.beginPath();
+        ctx.moveTo(px - base, horizonY + 8);
+        ctx.lineTo(px, horizonY - ph);
+        ctx.lineTo(px + base, horizonY + 8);
+        ctx.closePath();
+        ctx.fillStyle = '#E09236';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(px, horizonY - ph);
+        ctx.lineTo(px + base, horizonY + 8);
+        ctx.lineTo(px + base * 0.2, horizonY + 8);
+        ctx.closePath();
+        ctx.fillStyle = '#B86A1E';
+        ctx.fill();
+        ctx.lineWidth = 2.4; ctx.strokeStyle = THEME.ink; ctx.stroke();
+      };
+      pyr(w * 0.22, 62, 68);
+      pyr(w * 0.78, 76, 84);
+    } else if (bio === 'glacier' || bio === 'volcano') {
+      // Dramatic Mountain / Volcano Peaks
+      const peaks = bio === 'volcano'
+        ? [[0.18, 66, 72], [0.52, 92, 96], [0.84, 70, 74]]
+        : [[0.14, 78, 84], [0.46, 94, 96], [0.82, 86, 88]];
+      peaks.forEach(([fx, bw, ph]) => {
+        const px = w * fx;
+        ctx.beginPath();
+        ctx.moveTo(px - bw, horizonY + 12);
+        ctx.lineTo(px, horizonY - ph);
+        ctx.lineTo(px + bw, horizonY + 12);
+        ctx.closePath();
+        ctx.fillStyle = pal.hillFar;
+        ctx.fill();
+        ctx.lineWidth = 2.4; ctx.strokeStyle = THEME.ink; ctx.stroke();
+        // Snow cap or volcano magma crater
+        ctx.beginPath();
+        ctx.moveTo(px - bw * 0.34, horizonY - ph * 0.62);
+        ctx.lineTo(px, horizonY - ph);
+        ctx.lineTo(px + bw * 0.34, horizonY - ph * 0.62);
+        ctx.closePath();
+        ctx.fillStyle = bio === 'volcano' ? '#FF6B2B' : '#FFFFFF';
+        ctx.fill();
+      });
+    } else if (bio === 'void') {
+      // Floating Arcane Void Islands
+      [0.16, 0.84].forEach((fx, idx) => {
+        const ix = w * fx;
+        const iy = horizonY - 54 + Math.sin(tSec * 1.4 + idx * 2) * 7;
+        ctx.beginPath();
+        ctx.moveTo(ix - 34, iy);
+        ctx.lineTo(ix + 34, iy);
+        ctx.lineTo(ix + 12, iy + 32);
+        ctx.lineTo(ix - 16, iy + 26);
+        ctx.closePath();
+        ctx.fillStyle = '#3B157A';
+        ctx.fill();
+        ctx.lineWidth = 2.4; ctx.strokeStyle = THEME.ink; ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(ix, iy, 34, 8, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#7E22CE';
+        ctx.fill();
+        ctx.stroke();
+        drawFourPointStar(ctx, ix, iy - 16, 8, 3, '#F0ABFC', THEME.ink);
+      });
+    } else if (bio === 'beach') {
+      // Shimmering Ocean Horizon + Rolling Aqua Band
+      ctx.fillStyle = '#0EA5E9';
+      ctx.fillRect(0, horizonY - 34, w, 46);
+      ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+      ctx.lineWidth = 2.4;
+      for (let wl = 0; wl < 5; wl++) {
+        const wy = horizonY - 24 + wl * 7;
+        const wx = ((wl * 97 + tSec * 16) % (w + 60)) - 30;
+        ctx.beginPath();
+        ctx.moveTo(wx, wy);
+        ctx.lineTo(wx + 34, wy);
+        ctx.stroke();
+      }
+    } else {
+      // Park: Soft Rolling Distant Emerald Hills
+      ctx.beginPath();
+      ctx.moveTo(-10, horizonY + 14);
+      ctx.quadraticCurveTo(w * 0.22, horizonY - 62, w * 0.52, horizonY - 14);
+      ctx.quadraticCurveTo(w * 0.80, horizonY - 68, w + 10, horizonY - 12);
+      ctx.lineTo(w + 10, horizonY + 20);
+      ctx.closePath();
+      ctx.fillStyle = pal.hillFar;
+      ctx.fill();
+      ctx.lineWidth = 2.4;
+      ctx.strokeStyle = 'rgba(25, 30, 56, 0.35)';
+      ctx.stroke();
+    }
+
+    // Midground Curved Framing Hills (left & right wings leaving center open)
+    ctx.beginPath();
+    ctx.moveTo(-12, horizonY + 26);
+    ctx.quadraticCurveTo(w * 0.16, horizonY - 36, w * 0.46, horizonY + 8);
+    ctx.quadraticCurveTo(w * 0.78, horizonY - 38, w + 12, horizonY + 14);
+    ctx.lineTo(w + 12, horizonY + 34);
+    ctx.lineTo(-12, horizonY + 34);
+    ctx.closePath();
+    ctx.fillStyle = pal.hillMid;
+    ctx.fill();
+    ctx.lineWidth = 2.6;
+    ctx.strokeStyle = THEME.ink;
+    ctx.stroke();
+    ctx.restore();
+
+    // 5. Lush Foreground Sanctuary Ground (Curved Meadow / Biome Plaza)
+    const gGrad = ctx.createLinearGradient(0, horizonY - 6, 0, h);
+    gGrad.addColorStop(0, pal.ground[0]);
+    gGrad.addColorStop(0.42, pal.ground[1]);
+    gGrad.addColorStop(1, pal.ground[2]);
+    ctx.fillStyle = gGrad;
+    ctx.beginPath();
+    ctx.moveTo(-10, horizonY + 12);
+    ctx.quadraticCurveTo(cx, horizonY - 18, w + 10, horizonY + 12);
+    ctx.lineTo(w + 10, h + 10);
+    ctx.lineTo(-10, h + 10);
+    ctx.closePath();
+    ctx.fill();
+    ctx.lineWidth = 2.8;
+    ctx.strokeStyle = THEME.ink;
+    ctx.stroke();
+
+    // Subtle sunlit radial garden clearing on ground under pedestal
     ctx.save();
     ctx.beginPath();
-    ctx.arc(cx, cy - 2, 74 + Math.sin(tSec * 2.1) * 3, 0, Math.PI * 2);
-    ctx.fillStyle = duck.rarity === 'MYTHIC' ? 'rgba(232, 121, 249, 0.16)' : 'rgba(255, 253, 245, 0.22)';
+    ctx.ellipse(cx, cy + 44, Math.min(w * 0.44, 190), 54, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255, 253, 232, 0.16)';
     ctx.fill();
     ctx.beginPath();
-    ctx.arc(cx, cy - 2, 54, 0, Math.PI * 2);
-    ctx.fillStyle = duck.rarity === 'MYTHIC' ? 'rgba(168, 85, 247, 0.16)' : 'rgba(255, 246, 191, 0.24)';
+    ctx.ellipse(cx, cy + 46, Math.min(w * 0.34, 142), 38, 0, 0, Math.PI * 2);
+    ctx.fillStyle = pal.path;
+    ctx.globalAlpha = 0.22;
     ctx.fill();
     ctx.restore();
 
-    // Circular 2D Cartoon Podium Platform (2-Layer Cel Pedestal)
+    // Framing 2-Pass Cartoon Trees / Props on Left & Right Horizon Edges (never overlap UI buttons)
+    const drawDioramaTree = (tx, ty, ts) => {
+      const sw = Math.sin(tSec * 1.6 + tx * 0.03) * 2.2 * ts;
+      if (bio === 'park' || bio === 'city') {
+        drawRoundBox(ctx, tx - 5 * ts, ty - 22 * ts, 10 * ts, 24 * ts, 4, '#8A5632', THEME.ink, 2.4);
+        drawCanopyCluster(ctx, [
+          { x: tx - 13 * ts + sw * 0.5, y: ty - 26 * ts, r: 14 * ts },
+          { x: tx + 13 * ts + sw * 0.5, y: ty - 26 * ts, r: 14 * ts },
+          { x: tx + sw * 0.7, y: ty - 40 * ts, r: 18 * ts }
+        ], '#52D64D', '#2F943A', '#9DF26E', THEME.ink, 2.5);
+      } else if (bio === 'beach') {
+        ctx.beginPath();
+        ctx.moveTo(tx, ty + 2);
+        ctx.quadraticCurveTo(tx + (tx < cx ? -8 : 8) * ts, ty - 26 * ts, tx + (tx < cx ? 6 : -6) * ts + sw, ty - 48 * ts);
+        ctx.lineWidth = 8.5 * ts; ctx.lineCap = 'round'; ctx.strokeStyle = THEME.ink; ctx.stroke();
+        ctx.lineWidth = 5 * ts; ctx.strokeStyle = '#C26D27'; ctx.stroke();
+        const px = tx + (tx < cx ? 6 : -6) * ts + sw, py = ty - 48 * ts;
+        [-2.3, -1.1, 0.1, 1.2].forEach(ang => {
+          ctx.save(); ctx.translate(px, py); ctx.rotate(ang);
+          ctx.beginPath(); ctx.ellipse(15 * ts, 0, 16 * ts, 5.2 * ts, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#3BD65C'; ctx.fill(); ctx.lineWidth = 2.2; ctx.strokeStyle = THEME.ink; ctx.stroke();
+          ctx.restore();
+        });
+      } else if (bio === 'glacier') {
+        drawRoundedPoly(ctx, [{ x: tx - 16 * ts, y: ty + 2 }, { x: tx + sw * 0.4, y: ty - 44 * ts }, { x: tx + 16 * ts, y: ty + 2 }], 3, '#38BDF8', THEME.ink, 2.4);
+        drawRoundedPoly(ctx, [{ x: tx - 11 * ts, y: ty - 18 * ts }, { x: tx + sw * 0.6, y: ty - 52 * ts }, { x: tx + 11 * ts, y: ty - 18 * ts }], 3, '#E0F7FF', THEME.ink, 2.2);
+      } else if (bio === 'desert') {
+        drawRoundBox(ctx, tx - 6 * ts, ty - 38 * ts, 12 * ts, 40 * ts, 6, '#22C55E', THEME.ink, 2.4);
+        drawRoundBox(ctx, tx - 15 * ts, ty - 28 * ts, 10 * ts, 10 * ts, 4, '#22C55E', THEME.ink, 2.1);
+        drawRoundBox(ctx, tx + 5 * ts, ty - 31 * ts, 10 * ts, 10 * ts, 4, '#22C55E', THEME.ink, 2.1);
+      }
+    };
+    drawDioramaTree(w * 0.08, horizonY + 14, 1.05);
+    drawDioramaTree(w * 0.92, horizonY + 14, 1.02);
+    if (w > 460) {
+      drawDioramaTree(w * 0.21, horizonY + 4, 0.82);
+      drawDioramaTree(w * 0.79, horizonY + 4, 0.82);
+    }
+
+    // 6. Hero Stage Spotlight Cone & Subtle Rotating Comic Sunburst behind Hero
     ctx.save();
+    const beamGrad = ctx.createLinearGradient(cx, cy - 170, cx, cy + 54);
+    beamGrad.addColorStop(0, 'rgba(255, 253, 232, 0)');
+    beamGrad.addColorStop(0.5, duck.rarity === 'MYTHIC' ? 'rgba(232, 121, 249, 0.16)' : 'rgba(255, 248, 200, 0.18)');
+    beamGrad.addColorStop(1, 'rgba(255, 253, 232, 0)');
+    ctx.fillStyle = beamGrad;
     ctx.beginPath();
-    ctx.ellipse(cx, cy + 37, 80, 22, 0, 0, Math.PI * 2);
-    ctx.fillStyle = '#333B4A';
+    ctx.moveTo(cx - 56, cy - 170);
+    ctx.lineTo(cx + 56, cy - 170);
+    ctx.lineTo(cx + 108, cy + 56);
+    ctx.lineTo(cx - 108, cy + 56);
+    ctx.closePath();
     ctx.fill();
-    ctx.lineWidth = 3;
+
+    // Subtle slow rotating radial burst behind hero
+    ctx.translate(cx, cy - 4);
+    ctx.rotate(tSec * 0.16);
+    for (let i = 0; i < 10; i++) {
+      const a0 = (i * Math.PI * 2) / 10;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, 106, a0, a0 + 0.22);
+      ctx.closePath();
+      ctx.fillStyle = duck.rarity === 'MYTHIC' ? 'rgba(232, 121, 249, 0.12)' : 'rgba(255, 250, 210, 0.13)';
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // 7. Grand 3-Tier Sculpted 3D Sanctuary Pedestal
+    ctx.save();
+    // Soft ground drop shadow
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + 56, 104, 28, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(25, 30, 56, 0.30)';
+    ctx.fill();
+
+    // Pedestal Base Cylinder Side Wall
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + 48, 92, 25, 0, 0, Math.PI * 2);
+    ctx.fillStyle = pal.podiumBase;
+    ctx.fill();
+    ctx.lineWidth = 3.2;
     ctx.strokeStyle = THEME.ink;
     ctx.stroke();
 
+    // Gold / Biome Accent Bevel Band
     ctx.beginPath();
-    ctx.ellipse(cx, cy + 31, 78, 21, 0, 0, Math.PI * 2);
-    ctx.fillStyle = podiumCols[0];
+    ctx.ellipse(cx, cy + 41, 92, 24, 0, 0, Math.PI * 2);
+    ctx.fillStyle = pal.podiumRim;
     ctx.fill();
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 3.2;
     ctx.strokeStyle = THEME.ink;
     ctx.stroke();
 
-    // Front rim top highlight sheen
+    // Top Sanctuary Surface Disc
     ctx.beginPath();
-    ctx.ellipse(cx, cy + 25, 62, 7, 0, Math.PI * 1.12, Math.PI * 1.88);
-    ctx.strokeStyle = 'rgba(255, 253, 245, 0.55)';
-    ctx.lineWidth = 2.4;
-    ctx.lineCap = 'round';
+    ctx.ellipse(cx, cy + 36, 84, 21, 0, 0, Math.PI * 2);
+    ctx.fillStyle = pal.podiumTop;
+    ctx.fill();
+    ctx.lineWidth = 2.8;
+    ctx.strokeStyle = THEME.ink;
     ctx.stroke();
 
+    // Inner Emblem Ring + Top Gloss Sheen
     ctx.beginPath();
-    ctx.ellipse(cx, cy + 29, 58, 13, 0, 0, Math.PI * 2);
-    ctx.fillStyle = podiumCols[1];
-    ctx.globalAlpha = 0.28;
+    ctx.ellipse(cx, cy + 36, 62, 14, 0, 0, Math.PI * 2);
+    ctx.fillStyle = pal.podiumCore;
+    ctx.globalAlpha = 0.32;
     ctx.fill();
-    ctx.globalAlpha = 0.65;
-    ctx.lineWidth = 1.6;
-    ctx.strokeStyle = '#FFFDF5';
+    ctx.globalAlpha = 0.85;
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#FFFFFF';
     ctx.stroke();
     ctx.globalAlpha = 1;
 
-    // Front Pedestal Gem Emblem
-    drawFourPointStar(ctx, cx, cy + 44, 6.5, 2.5, duck.accent || '#FFD447', THEME.ink);
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + 28, 66, 7.5, 0, Math.PI * 1.15, Math.PI * 1.85);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+    ctx.lineWidth = 2.8;
+    ctx.lineCap = 'round';
+    ctx.stroke();
 
-    // Rarity Rotating Aura Ring for LEGENDARY / MYTHIC Ducks
+    // Front Pedestal Gem Emblem Crest
+    drawFourPointStar(ctx, cx, cy + 55, 8, 3.2, duck.accent || pal.podiumRim, THEME.ink);
+
+    // Rarity Rotating Energy Halo Ring
+    const rarityHaloCol = duck.rarity === 'MYTHIC' ? '#F0ABFC' : duck.rarity === 'LEGENDARY' ? '#FFD447' : duck.rarity === 'EPIC' ? '#C084FC' : 'rgba(255, 253, 232, 0.75)';
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + 37, 102 + Math.sin(tSec * 2.5) * 2.5, 27, 0, 0, Math.PI * 2);
+    ctx.lineWidth = (duck.rarity === 'MYTHIC' || duck.rarity === 'LEGENDARY') ? 3.2 : 2.0;
+    ctx.strokeStyle = rarityHaloCol;
+    ctx.setLineDash([14, 10]);
+    ctx.lineDashOffset = -tSec * 22;
+    ctx.stroke();
+    ctx.setLineDash([]);
     if (duck.rarity === 'LEGENDARY' || duck.rarity === 'MYTHIC') {
-      const auraCol = duck.rarity === 'MYTHIC' ? '#E879F9' : '#FFD447';
-      ctx.save();
-      ctx.beginPath();
-      ctx.ellipse(cx, cy + 31, 90 + Math.sin(tSec * 2.6) * 2.5, 25, 0, 0, Math.PI * 2);
-      ctx.lineWidth = 3.2;
-      ctx.strokeStyle = auraCol;
-      ctx.setLineDash([12, 8]);
-      ctx.stroke();
-      ctx.setLineDash([]);
       for (let r = 0; r < 3; r++) {
         const ra = tSec * 1.15 + (r * Math.PI * 2) / 3;
-        drawFourPointStar(ctx, cx + Math.cos(ra) * 90, cy + 31 + Math.sin(ra) * 25, 5.2, 2.0, auraCol, THEME.ink);
-      }
-      ctx.restore();
-    }
-    ctx.restore();
-
-    // Drifting Biome Atmosphere Particles across Lobby Backdrop
-    ctx.save();
-    const bio = chap.biome;
-    const lpCol = {
-      void: 'rgba(232, 121, 249, 0.56)',
-      volcano: 'rgba(251, 146, 60, 0.6)',
-      glacier: 'rgba(255, 255, 255, 0.78)',
-      beach: 'rgba(254, 240, 138, 0.54)',
-      desert: 'rgba(253, 224, 71, 0.48)',
-      night: 'rgba(56, 189, 248, 0.54)',
-      city: 'rgba(255, 253, 245, 0.52)'
-    }[bio] || 'rgba(255, 232, 242, 0.68)';
-    ctx.fillStyle = lpCol;
-    ctx.strokeStyle = lpCol;
-    for (let i = 0; i < 14; i++) {
-      const seed = i * 97.3;
-      const px = ((seed * 31 + tSec * (14 + (i % 4) * 5)) % (w + 60)) - 30;
-      const py = ((seed * 19 + tSec * (18 + (i % 3) * 7)) % (h + 60)) - 30;
-      if (bio === 'night') {
-        ctx.beginPath();
-        ctx.moveTo(px, py);
-        ctx.lineTo(px - 4, py + 11);
-        ctx.lineWidth = 2;
-        ctx.stroke();
-      } else if (bio === 'glacier') {
-        drawFourPointStar(ctx, px, py, 4.5, 1.5, '#FFFDF5', null);
-      } else if (bio === 'volcano' || bio === 'void') {
-        ctx.beginPath();
-        ctx.moveTo(px, py - 4.5); ctx.lineTo(px + 3, py); ctx.lineTo(px, py + 4.5); ctx.lineTo(px - 3, py);
-        ctx.closePath();
-        ctx.fill();
-      } else {
-        ctx.beginPath();
-        ctx.ellipse(px, py, 4.2, 2.3, tSec * 1.4 + i, 0, Math.PI * 2);
-        ctx.fill();
+        drawFourPointStar(ctx, cx + Math.cos(ra) * 102, cy + 37 + Math.sin(ra) * 27, 5.5, 2.1, rarityHaloCol, THEME.ink);
       }
     }
     ctx.restore();
+    ctx.restore();
 
-    // Up to 2 unlocked companion ducks waddling on grounded mini stepping pads
+    // 8. Companion Ducks on Flanking Sculpted Mini Pads (safely inside side rails)
+    const flankDx = Math.min(98, Math.max(76, w * 0.22));
     const allies = DUCKS.filter(d => d.id !== duck.id && this.save.unlockedDucks.includes(d.id)).slice(0, 2);
     if (allies[0]) {
       ctx.beginPath();
-      ctx.ellipse(cx - 58, cy + 30, 24, 7.5, 0, 0, Math.PI * 2);
-      ctx.fillStyle = podiumCols[0];
-      ctx.fill();
-      ctx.lineWidth = 2.2;
-      ctx.strokeStyle = THEME.ink;
+      ctx.ellipse(cx - flankDx, cy + 38, 25, 8.5, 0, 0, Math.PI * 2);
+      ctx.fillStyle = pal.podiumBase; ctx.fill();
+      ctx.lineWidth = 2.4; ctx.strokeStyle = THEME.ink; ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(cx - flankDx, cy + 34, 24, 8, 0, 0, Math.PI * 2);
+      ctx.fillStyle = pal.podiumTop; ctx.fill();
       ctx.stroke();
-      drawDuck(ctx, cx - 58, cy + 16, { duck: allies[0], scale: 1.0, facing: 1, walkPhase: tSec * 3.4, speed: 40, time: tSec });
+      drawDuck(ctx, cx - flankDx, cy + 18, { duck: allies[0], scale: 1.12, facing: 1, walkPhase: tSec * 3.4, speed: 42, time: tSec });
     }
     if (allies[1]) {
       ctx.beginPath();
-      ctx.ellipse(cx + 62, cy + 30, 23, 7.5, 0, 0, Math.PI * 2);
-      ctx.fillStyle = podiumCols[0];
-      ctx.fill();
-      ctx.lineWidth = 2.2;
-      ctx.strokeStyle = THEME.ink;
+      ctx.ellipse(cx + flankDx, cy + 38, 24, 8.5, 0, 0, Math.PI * 2);
+      ctx.fillStyle = pal.podiumBase; ctx.fill();
+      ctx.lineWidth = 2.4; ctx.strokeStyle = THEME.ink; ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(cx + flankDx, cy + 34, 23, 8, 0, 0, Math.PI * 2);
+      ctx.fillStyle = pal.podiumTop; ctx.fill();
       ctx.stroke();
-      drawDuck(ctx, cx + 62, cy + 16, { duck: allies[1], scale: 0.96, facing: -1, walkPhase: tSec * 3.1 + 1, speed: 40, time: tSec });
+      drawDuck(ctx, cx + flankDx, cy + 18, { duck: allies[1], scale: 1.08, facing: -1, walkPhase: tSec * 3.1 + 1, speed: 42, time: tSec });
     }
 
-    // Subtle idle attribute sparkles around Hero Duck
-    for (let s = 0; s < 4; s++) {
-      const sa = tSec * 1.4 + (s * Math.PI) / 2;
-      const sx = cx + Math.cos(sa) * 46;
-      const sy = cy - 6 + Math.sin(sa * 2) * 12;
-      drawFourPointStar(ctx, sx, sy, 4.5, 1.8, duck.accent || '#FFD447', THEME.ink);
-    }
-
-    // Expressive Hero Duck Idle Glance + Cheerful Bounce + Tap Hop
+    // 9. Bold Hero Duck Centerpiece (Chunky Collectible Scale 2.55x)
+    const heroScale = Math.min(2.72, Math.max(2.45, w * 0.0062));
     const idleCycle = tSec % 7.5;
     const lobbyFacing = (this.lobbyHop <= 0 && idleCycle > 5.0 && idleCycle < 6.4) ? -1 : 1;
-    const idleBob = Math.abs(Math.sin(tSec * 2.5)) * 2.8;
-    const hopOffset = this.lobbyHop > 0 ? Math.sin(this.lobbyHop * Math.PI) * 26 : 0;
-    drawDuck(ctx, cx, cy - idleBob - hopOffset, { duck, scale: 2.15, facing: lobbyFacing, walkPhase: tSec * 3.6, speed: 60, time: tSec });
+    const idleBob = Math.abs(Math.sin(tSec * 2.5)) * 3.2;
+    const hopOffset = this.lobbyHop > 0 ? Math.sin(this.lobbyHop * Math.PI) * 30 : 0;
+
+    // Hero subtle attribute sparkles orbiting behind/around
+    for (let s = 0; s < 4; s++) {
+      const sa = tSec * 1.35 + (s * Math.PI) / 2;
+      const sx = cx + Math.cos(sa) * 58;
+      const sy = cy - 10 + Math.sin(sa * 2) * 15;
+      drawFourPointStar(ctx, sx, sy, 4.8, 1.9, duck.accent || '#FFCA28', THEME.ink);
+    }
+
+    drawDuck(ctx, cx, cy - 2 - idleBob - hopOffset, { duck, scale: heroScale, facing: lobbyFacing, walkPhase: tSec * 3.6, speed: 60, time: tSec });
+
+    // Ambient Rising Biome Sparkles & Petals
+    ctx.save();
+    ctx.fillStyle = pal.particle;
+    for (let i = 0; i < 14; i++) {
+      const seed = i * 97.3;
+      const px = ((seed * 31 + Math.sin(tSec * 0.9 + i) * 28) % (w + 40) + (w + 40)) % (w + 40) - 20;
+      const py = h - (((seed * 23 + tSec * (16 + (i % 4) * 6)) % (h + 40)) - 20);
+      ctx.globalAlpha = 0.45 + 0.4 * Math.sin(tSec * 2 + i);
+      if (bio === 'glacier' || bio === 'void' || bio === 'night') {
+        drawFourPointStar(ctx, px, py, 3.8, 1.4, pal.particle, null);
+      } else {
+        ctx.beginPath();
+        ctx.ellipse(px, py, 3.6, 2.2, tSec * 1.3 + i, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
 
     // Periodic idle sparkle emote bubble above Hero Duck when calm
     if (this.lobbySpeechTimer <= 0 && idleCycle > 2.2 && idleCycle < 3.4) {
       const ep = (idleCycle - 2.2) / 1.2;
-      const ey = cy - 58 - ep * 12;
+      const ey = cy - 72 - ep * 12;
       ctx.save();
       ctx.globalAlpha = Math.sin(ep * Math.PI);
-      drawFourPointStar(ctx, cx + 22, ey, 7, 2.8, '#FFD447', THEME.ink);
-      drawFourPointStar(ctx, cx + 33, ey - 8, 4.5, 1.7, '#FFFDF5', THEME.ink);
+      drawFourPointStar(ctx, cx + 26, ey, 7.5, 3, '#FFCA28', THEME.ink);
+      drawFourPointStar(ctx, cx + 38, ey - 9, 4.8, 1.9, '#FFFDF5', THEME.ink);
       ctx.restore();
     }
 
     if (this.lobbySpeechTimer > 0) {
       const txt = this.lobbySpeechText || '꽥!';
-      const bw = Math.max(126, Math.min(236, txt.length * 11.5 + 30));
-      const bx = cx, by = cy - 70 - hopOffset;
-      drawRoundBox(ctx, bx - bw * 0.5, by - 16, bw, 31, 13, '#FFFDF5', THEME.ink, 2.6);
-      // Cartoon speech-bubble pointer triangle aimed at the duck
+      const bw = Math.max(132, Math.min(244, txt.length * 11.5 + 32));
+      const bx = cx, by = cy - 84 - hopOffset;
+      drawRoundBox(ctx, bx - bw * 0.5, by - 16, bw, 32, 14, '#FFFDF5', THEME.ink, 2.8);
       ctx.save();
       ctx.beginPath();
-      ctx.moveTo(bx - 7, by + 13);
-      ctx.lineTo(bx, by + 23);
-      ctx.lineTo(bx + 7, by + 13);
+      ctx.moveTo(bx - 7, by + 14);
+      ctx.lineTo(bx, by + 24);
+      ctx.lineTo(bx + 7, by + 14);
       ctx.closePath();
       ctx.fillStyle = '#FFFDF5';
       ctx.fill();
-      ctx.lineWidth = 2.6;
+      ctx.lineWidth = 2.8;
       ctx.strokeStyle = THEME.ink;
       ctx.stroke();
-      // Seam cover inside bubble bottom edge
-      drawRoundBox(ctx, bx - 7, by + 10.5, 14, 5, 2, '#FFFDF5', null, 0);
+      drawRoundBox(ctx, bx - 7, by + 11, 14, 5, 2, '#FFFDF5', null, 0);
       ctx.restore();
-      drawGameText(ctx, txt, bx, by - 0.5, { size: 12.5, color: THEME.ink, stroke: '#FFFDF5', shadowY: 0 });
+      drawGameText(ctx, txt, bx, by, { size: 12.5, color: THEME.ink, stroke: '#FFFDF5', shadowY: 0 });
     }
   },
 
