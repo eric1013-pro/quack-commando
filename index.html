@@ -3451,12 +3451,15 @@
     position: absolute;
     top: -3px;
     right: -3px;
+    min-width: 0;
+    padding: 0;
     width: 9px;
     height: 9px;
     border-radius: var(--r-pill);
     background: #F43F5E;
     border: 2px solid #0F172A;
     font-size: 0;
+    line-height: 0;
     color: transparent;
     box-shadow: 0 0 8px rgba(244, 63, 94, 0.7);
     display: none;
@@ -4959,7 +4962,7 @@ const ICONS = {
   heart: `<path d="M16 27S5 19.8 5 11.5A6 6 0 0 1 16 8a6 6 0 0 1 11 3.5C27 19.8 16 27 16 27z" fill="#FF6B78" stroke="#242933" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="11.5" cy="10.5" rx="2.6" ry="1.4" transform="rotate(-28 11.5 10.5)" fill="#FFFDF5"/>`,
   swords: `<path d="M7 25l12-12 3-7-7 3L3 21z" fill="#DDE2EA" stroke="#242933" stroke-width="2.6" stroke-linejoin="round"/><path d="M25 25L13 13l-3-7 7 3 12 12z" fill="#9BD3FF" stroke="#242933" stroke-width="2.6" stroke-linejoin="round"/><path d="M6 19l5 5M21 24l5-5" stroke="#FF9F2E" stroke-width="3" stroke-linecap="round"/>`,
   bolt: `<path d="M18 3L7 17h7l-2 12 13-15h-7z" fill="#FFD447" stroke="#242933" stroke-width="2.6" stroke-linejoin="round"/>`,
-  gear: `<circle cx="16" cy="16" r="10" fill="#9DA7B8" stroke="#242933" stroke-width="2.6" stroke-dasharray="4.5 3.4"/><circle cx="16" cy="16" r="7.5" fill="#DDE2EA" stroke="#242933" stroke-width="2.5"/><circle cx="16" cy="16" r="3.4" fill="#5C6470" stroke="#242933" stroke-width="2.2"/>`,
+  gear: `<circle cx="16" cy="16" r="10.2" fill="none" stroke="#CBD5E1" stroke-width="4.2" stroke-dasharray="4.2 3.8"/><circle cx="16" cy="16" r="7.4" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.8"/><circle cx="16" cy="16" r="3.4" fill="#1E293B" stroke="#0F172A" stroke-width="1.4"/>`,
   flask: `<path d="M12 5h8v5l6 12a3 3 0 0 1-2.7 4.3H8.7A3 3 0 0 1 6 22l6-12V5z" fill="#B57BFF" stroke="#242933" stroke-width="2.6" stroke-linejoin="round"/><path d="M10 17h12l3 5.5a1.5 1.5 0 0 1-1.3 2.2H8.3a1.5 1.5 0 0 1-1.3-2.2z" fill="#E879F9"/><rect x="10.5" y="3.5" width="11" height="3" rx="1.5" fill="#FFFDF5" stroke="#242933" stroke-width="2.2"/>`,
   sun: `<circle cx="16" cy="16" r="6.8" fill="#FFD447" stroke="#242933" stroke-width="2.6"/><path d="M16 3v3.5M16 25.5V29M3 16h3.5M25.5 16H29M6.8 6.8l2.5 2.5M22.7 22.7l2.5 2.5M25.2 6.8l-2.5 2.5M9.3 22.7l-2.5 2.5" stroke="#FF9F2E" stroke-width="2.8" stroke-linecap="round"/>`,
   moon: `<path d="M21.5 22.5A9.5 9.5 0 0 1 11.5 6a9.5 9.5 0 1 0 14.5 12.2 7.5 7.5 0 0 1-4.5 4.3z" fill="#B57BFF" stroke="#242933" stroke-width="2.6" stroke-linejoin="round"/><circle cx="22" cy="9" r="1.5" fill="#FFD447"/>`,
@@ -13377,7 +13380,7 @@ const AppController = {
             <div class="free-supply-ico">${svgIcon('gift', 28)}</div>
             <div style="min-width:0;">
               <div class="txt-hud" style="font-size:14px;">10분 무료 긴급 보급</div>
-              <div class="txt-body" style="font-size:11px;color:#7DD3FC;">옥수수 +150 · 보석 +20 · 조각 +2 · 패스 XP</div>
+              <div class="txt-body" style="font-size:10.5px;color:#7DD3FC;white-space:nowrap;">옥수수 +150 · 보석 +20 · 조각 +2 · +20XP</div>
             </div>
           </div>
           <button id="claimFreeSupplyBtn" class="tactile-sm ${ready ? 'btn-green quest-claim-bounce' : 'btn-gray'}" style="min-height:38px;flex-shrink:0;" ${ready ? '' : 'disabled'}>
@@ -13679,7 +13682,7 @@ const AppController = {
             </div>
           </div>
           <div class="duck-star-row txt-hud">
-            <span class="duck-stars-txt">${'★'.repeat(star)}${'☆'.repeat(5 - star)}</span>
+            <span class="duck-stars-txt">${'★'.repeat(star)}<span style="color:rgba(148,163,184,0.28);">${'★'.repeat(5 - star)}</span></span>
             <span class="duck-shard-txt">${star >= 5 ? 'MAX' : `조각 ${shards}/${needShards}`}</span>
           </div>
           <div class="duck-stat-bars">
