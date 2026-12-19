@@ -3524,6 +3524,18 @@
     border-color: var(--ink);
     box-shadow: 0 2px 0 #CBBBA0;
   }
+  #modeBossRushBtn.active {
+    background-color: #C94444;
+    color: #FAF6ED;
+    border-color: var(--ink);
+    box-shadow: 0 2px 0 #8F2828;
+  }
+  #modeEndlessBtn.active {
+    background-color: #6B49A1;
+    color: #FAF6ED;
+    border-color: var(--ink);
+    box-shadow: 0 2px 0 #462B70;
+  }
   .play-cta {
     min-height: 52px;
     font-size: 19px;
@@ -3731,6 +3743,13 @@
     border: 1.8px solid var(--ink);
     box-shadow: 0 3px 0 #CFC1A7;
     color: var(--text-ink);
+  }
+  .chest-card.rarity-MYTHIC {
+    background-color: #342449;
+    background-image: var(--paper-grain);
+    border: 2px solid #C99D4E;
+    box-shadow: 0 3px 0 #1F142E;
+    color: #F7F0FF;
   }
   .deal-ribbon { border: 1.2px solid var(--ink); font-size: 9.5px; padding: 1.5px 7px; background: #D64C4C; color: #FAF6ED; }
   .deal-ribbon.is-done { background: #4C9B55; color: #FAF6ED; }
@@ -4087,6 +4106,7 @@
     box-shadow: 0 4px 0 #1A1026, 0 8px 16px rgba(26, 16, 38, 0.30);
   }
   #quackSkillBtn:active { transform: translateY(3px); box-shadow: 0 1px 0 #26211D; }
+  #quackSkillBtn .quack-ring-svg { inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); }
   .quack-btn-icon { margin-bottom: 10px; }
   .quack-ribbon {
     bottom: 6px;
