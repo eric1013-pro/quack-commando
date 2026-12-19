@@ -7,59 +7,73 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="꽥꽥 특공대">
-<meta name="theme-color" content="#84CC62">
+<meta name="theme-color" content="#0F172A">
 <title>꽥꽥 특공대</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&family=Outfit:wght@700;800;900&display=swap">
 <style>
   :root {
-    /* Rich Supercell-Inspired Deep Navy Ink & High-Contrast Palette */
-    --ink: #191E38;
-    --text-ink: #191E38;
-    --text-muted: #525B76;
+    /* Unified Tactical Slate & Luminous Gold Design System */
+    --ink: #0B1120;
+    --ui-shell: #0D1426;
+    --ui-panel: #131D35;
+    --ui-card: #1A2644;
+    --ui-card-hi: #223257;
+    --ui-inset: #0F182D;
+    --ui-border: rgba(148, 184, 255, 0.16);
+    --ui-border-hi: rgba(186, 214, 255, 0.28);
 
-    /* Lush Arcade Palette */
-    --grass: #4DB848;
-    --grass-tile: #63CF56;
-    --grass-shade: #358C36;
-    --navy-hi: #2B3978;
-    --navy-mid: #1D2757;
-    --navy-deep: #13193B;
-    --cream: #FFFDF7;
-    --sand: #F3EAD6;
-    --sand-dark: #DECFA9;
-    --surface-soft: #F3F6FD;
-    --divider: rgba(25, 30, 56, 0.13);
-    --xp-sky: #2EB5FF;
-    --xp-sky-hi: #8EE0FF;
-    --cat-weapon: #E6F4FF;
-    --cat-passive: #E3FCE3;
-    --cat-evo: #FFF1B0;
-    --pond: #34A5FF;
-    --pond-shade: #166CD6;
-    --cta: #FFCA28;
-    --cta-accent: #EB7800;
-    --green: #4EE354;
-    --green-shade: #1E9C30;
-    --red: #FF4D6A;
-    --red-shade: #C61D3D;
-    --purple: #A75CFF;
-    --purple-shade: #6E29D9;
-    --gray: #DCE3F0;
-    --gray-shade: #95A1BC;
+    --text-ink: #F8FAFC;
+    --text-body: #CBD5E1;
+    --text-muted: #94A3B8;
+    --text-dark: #111827;
+
+    /* Semantic Palette (Disciplined 5-Role System) */
+    --grass: #56B247;
+    --grass-tile: #63C052;
+    --grass-shade: #388832;
+    --navy-hi: #24355C;
+    --navy-mid: #16223D;
+    --navy-deep: #0D1426;
+    --cream: #1A2644;
+    --sand: #131D35;
+    --sand-dark: #0F182D;
+    --surface-soft: #142038;
+    --divider: rgba(148, 184, 255, 0.14);
+
+    --xp-sky: #38BDF8;
+    --xp-sky-hi: #7DD3FC;
+    --pond: #38BDF8;
+    --pond-shade: #0284C7;
+    --cta: #FACC15;
+    --cta-accent: #D97706;
+    --green: #34D399;
+    --green-shade: #059669;
+    --red: #FB7185;
+    --red-shade: #E11D48;
+    --purple: #A855F7;
+    --purple-shade: #7C3AED;
+    --gray: #334155;
+    --gray-shade: #1E293B;
+
+    --cat-weapon: #162947;
+    --cat-passive: #132C36;
+    --cat-evo: #2B241A;
 
     /* Rarity Accent Surfaces */
-    --common-bg: #DDF7D5;
-    --rare-bg: #D6EEFF;
-    --epic-bg: #F0DDFF;
-    --legendary-bg: #FFF1B5;
-    --mythic-bg: #2B154A;
-    --mythic-border: #E879F9;
+    --common-bg: #172B36;
+    --rare-bg: #152847;
+    --epic-bg: #261B47;
+    --legendary-bg: #30241A;
+    --mythic-bg: #20123D;
+    --mythic-border: #D946EF;
 
-    /* Strict 5-Tier Curvature Hierarchy */
-    --r-modal: 28px;
-    --r-card: 20px;
-    --r-btn: 16px;
-    --r-slot: 12px;
+    /* Crisp Geometric Radii */
+    --r-modal: 22px;
+    --r-card: 16px;
+    --r-btn: 12px;
+    --r-slot: 10px;
     --r-pill: 9999px;
 
     /* 8px Spacing Grid */
@@ -67,9 +81,9 @@
     --sp-2: 16px;
     --sp-3: 24px;
 
-    /* Unified 2D Cartoon Typography */
-    --font-display: 'Jua', 'CookieRun', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
-    --font-body: 'Pretendard', 'Jua', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+    /* Modern Crisp Arcade Typography */
+    --font-display: 'Outfit', 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+    --font-body: 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
   }
 
   * {
@@ -3120,6 +3134,932 @@
     .curr-pill { font-size: 10px; padding: 0 5px 0 16px; }
   }
 
+  /* =========================================================
+     UNIFIED DESIGN SYSTEM v3 — TACTICAL SLATE & LUMINOUS GOLD
+     Consistent surfaces, typography, hierarchy & breathing room across EVERY screen
+     ========================================================= */
+  html, body {
+    background: var(--ui-shell);
+    color: var(--text-ink);
+  }
+
+  /* Clean Modern Typography (Zero Heavy Black Cartoon Outlines on UI Text) */
+  .txt-hero {
+    color: #F8FAFC;
+    -webkit-text-stroke: 0;
+    text-shadow: 0 2px 10px rgba(7, 11, 24, 0.65);
+    letter-spacing: -0.02em;
+  }
+  .txt-hero-ink, .txt-action, .txt-hud {
+    color: var(--text-ink);
+    -webkit-text-stroke: 0;
+    letter-spacing: -0.015em;
+  }
+  .txt-hud-stroke {
+    color: #FFFFFF;
+    -webkit-text-stroke: 0;
+    text-shadow: 0 1px 3px rgba(5, 10, 24, 0.85);
+  }
+  .txt-body {
+    color: var(--text-muted);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  /* Sleek Sculpted Arcade Buttons (Zero Cartoon Reflection Pills) */
+  .tactile-btn, .tactile-lg, .tactile-md, .tactile-sm {
+    border: 1px solid var(--btn-border, rgba(255, 255, 255, 0.16));
+    border-radius: var(--r-btn);
+    background: linear-gradient(180deg, var(--btn-top, #27375D) 0%, var(--btn-bg, #1D2B4C) 100%);
+    color: var(--btn-text, #F8FAFC);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 3px 0 var(--btn-lip, #0B1224), 0 6px 14px rgba(4, 8, 20, 0.28);
+    font-weight: 800;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+  }
+  .tactile-btn::before, .tactile-lg::before, .tactile-md::before, .tactile-sm::before,
+  .tactile-btn::after, .tactile-lg::after, .tactile-md::after, .tactile-sm::after {
+    display: none;
+  }
+  .tactile-lg { padding: 12px 20px; font-size: 17px; min-height: 50px; border-radius: 14px; }
+  .tactile-md { padding: 9px 14px; font-size: 13.5px; min-height: 42px; }
+  .tactile-sm { padding: 6px 11px; font-size: 12px; min-height: 36px; border-radius: 10px; }
+  .tactile-btn:hover:not(:disabled), .tactile-lg:hover:not(:disabled), .tactile-md:hover:not(:disabled), .tactile-sm:hover:not(:disabled) {
+    filter: brightness(1.06);
+  }
+  .tactile-btn:active:not(:disabled), .tactile-lg:active:not(:disabled), .tactile-md:active:not(:disabled), .tactile-sm:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 0 var(--btn-lip, #0B1224);
+  }
+  .tactile-btn:disabled, .tactile-lg:disabled, .tactile-md:disabled, .tactile-sm:disabled {
+    opacity: 0.48;
+    --btn-top: #1E293B; --btn-bg: #162033; --btn-lip: #0B1120; --btn-text: #94A3B8; --btn-border: rgba(148,184,255,0.1);
+  }
+
+  .btn-yellow, .btn-gold {
+    --btn-top: #FDE047; --btn-bg: #F59E0B; --btn-lip: #B45309; --btn-border: rgba(254, 240, 138, 0.55); --btn-text: #1A1205;
+    text-shadow: none;
+  }
+  .btn-green {
+    --btn-top: #4ADE80; --btn-bg: #16A34A; --btn-lip: #166534; --btn-border: rgba(134, 239, 172, 0.45); --btn-text: #052E16;
+    text-shadow: none;
+  }
+  .btn-blue {
+    --btn-top: #38BDF8; --btn-bg: #2563EB; --btn-lip: #1D4ED8; --btn-border: rgba(125, 211, 252, 0.45); --btn-text: #F8FAFC;
+    text-shadow: 0 1px 2px rgba(15, 23, 42, 0.45);
+  }
+  .btn-purple, .btn-mythic {
+    --btn-top: #C084FC; --btn-bg: #7C3AED; --btn-lip: #5B21B6; --btn-border: rgba(233, 213, 255, 0.4); --btn-text: #FAF5FF;
+    text-shadow: 0 1px 2px rgba(24, 9, 54, 0.55);
+  }
+  .btn-red {
+    --btn-top: #FB7185; --btn-bg: #E11D48; --btn-lip: #9F1239; --btn-border: rgba(253, 164, 175, 0.4); --btn-text: #FFF1F2;
+    text-shadow: 0 1px 2px rgba(76, 5, 25, 0.5);
+  }
+  .btn-cream, .btn-sand, .btn-gray, .btn-quiet {
+    --btn-top: #243356; --btn-bg: #1A2644; --btn-lip: #0D1426; --btn-border: rgba(148, 184, 255, 0.18); --btn-text: #E2E8F0;
+    text-shadow: none;
+  }
+  .btn-hero-cta {
+    box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.58), 0 4px 0 #B45309, 0 10px 26px rgba(245, 158, 11, 0.36);
+  }
+  .btn-hero-cta::after {
+    display: block;
+    content: '';
+    position: absolute;
+    top: -15%;
+    left: -40%;
+    width: 28%;
+    height: 130%;
+    background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.42), rgba(255,255,255,0));
+    transform: skewX(-24deg);
+    animation: heroSheen 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* Unified Dark-Slate Elevated Cards */
+  .tactile-card {
+    background: linear-gradient(180deg, #1E2C4C 0%, #16213B 100%);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--r-card);
+    color: var(--text-ink);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 20px rgba(4, 8, 20, 0.32);
+  }
+  .rarity-COMMON    { --rarity-stripe: linear-gradient(90deg, #34D399, #4ADE80); --rarity-glow: rgba(74, 222, 128, 0.14); }
+  .rarity-RARE      { --rarity-stripe: linear-gradient(90deg, #38BDF8, #60A5FA); --rarity-glow: rgba(56, 189, 248, 0.16); }
+  .rarity-EPIC      { --rarity-stripe: linear-gradient(90deg, #A855F7, #C084FC); --rarity-glow: rgba(168, 85, 247, 0.18); }
+  .rarity-LEGENDARY { --rarity-stripe: linear-gradient(90deg, #F59E0B, #FDE047); --rarity-glow: rgba(250, 204, 21, 0.18); }
+  .rarity-MYTHIC    {
+    background: linear-gradient(180deg, #2D1654 0%, #1B0E36 100%);
+    border-color: rgba(217, 70, 239, 0.45);
+    --rarity-stripe: linear-gradient(90deg, #A855F7, #EC4899);
+    --rarity-glow: rgba(217, 70, 239, 0.22);
+  }
+  .rarity-pill {
+    border: none;
+    padding: 2px 7px;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+  .pill-COMMON    { background: rgba(74, 222, 128, 0.18); color: #86EFAC; text-shadow: none; }
+  .pill-RARE      { background: rgba(56, 189, 248, 0.20); color: #7DD3FC; text-shadow: none; }
+  .pill-EPIC      { background: rgba(168, 85, 247, 0.24); color: #D8B4FE; text-shadow: none; }
+  .pill-LEGENDARY { background: rgba(250, 204, 21, 0.22); color: #FDE047; text-shadow: none; }
+  .pill-MYTHIC    { background: linear-gradient(90deg, #A855F7, #EC4899); color: #FFFFFF; text-shadow: none; }
+
+  /* Unified Subpage Shell Backdrop (Calm Deep Slate with Subtle Zenith Ambient Light) */
+  #lobbyScreen.is-subpage {
+    background:
+      radial-gradient(ellipse 90% 42% at 50% 0%, rgba(56, 130, 246, 0.18) 0%, transparent 72%),
+      linear-gradient(180deg, #0F172A 0%, #0B1120 100%);
+  }
+  #lobbyScreen.is-subpage.void-mode {
+    background:
+      radial-gradient(ellipse 90% 42% at 50% 0%, rgba(168, 85, 247, 0.24) 0%, transparent 72%),
+      linear-gradient(180deg, #160B2E 0%, #0B0718 100%);
+  }
+
+  /* Unified Sleek Top Header Bar (Consistent Across Play AND Every Subpage!) */
+  .lobby-topbar {
+    max-width: 460px;
+    padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
+    background: linear-gradient(180deg, rgba(13, 20, 38, 0.88) 0%, rgba(13, 20, 38, 0.62) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(148, 184, 255, 0.12);
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+    box-shadow: 0 4px 16px rgba(4, 8, 20, 0.24);
+  }
+  #lobbyScreen.is-subpage .lobby-topbar,
+  #lobbyScreen.is-subpage.void-mode .lobby-topbar {
+    background: rgba(13, 20, 38, 0.94);
+    border-left: none;
+    border-right: none;
+    border-bottom: 1px solid rgba(148, 184, 255, 0.14);
+    border-radius: 0;
+    box-shadow: 0 4px 16px rgba(4, 8, 20, 0.34);
+  }
+  .profile-pill {
+    background: rgba(26, 38, 68, 0.88);
+    border: 1px solid var(--ui-border);
+    box-shadow: none;
+    padding: 3px 9px 3px 3px;
+    gap: 6px;
+  }
+  .profile-avatar {
+    width: 28px;
+    height: 28px;
+    border: 1.5px solid rgba(250, 204, 21, 0.55);
+    background: #13213F;
+  }
+  .cloud-status-dot {
+    left: 23px;
+    bottom: 2px;
+    width: 8px;
+    height: 8px;
+    border: 1.5px solid #0D1426;
+  }
+  .profile-lv-tag {
+    background: rgba(250, 204, 21, 0.18);
+    color: #FDE047;
+    border: none;
+    font-size: 10.5px;
+    padding: 1px 6px;
+  }
+  .profile-xp-track {
+    width: 40px;
+    height: 4px;
+    background: rgba(15, 23, 42, 0.9);
+    border: none;
+  }
+  .profile-xp-fill { background: linear-gradient(90deg, #38BDF8, #60A5FA); }
+
+  .topbar-currencies { gap: 5px; }
+  .curr-pill {
+    height: 28px;
+    padding: 0 8px 0 6px;
+    margin-left: 0;
+    gap: 4px;
+    background: rgba(22, 33, 59, 0.88);
+    border: 1px solid var(--ui-border);
+    box-shadow: none;
+    color: #F1F5F9;
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+  .curr-ico-pop {
+    position: static;
+    transform: none;
+    width: 16px;
+    height: 16px;
+    border: none;
+    background: transparent !important;
+  }
+  .top-util-btn {
+    width: 32px;
+    height: 32px;
+    min-height: 32px;
+    border-radius: 10px;
+    background: rgba(26, 38, 68, 0.88);
+    border: 1px solid var(--ui-border);
+    box-shadow: none;
+  }
+
+  /* Play Stage Layout — Wide Open Diorama Center + Structured Top & Bottom Docks */
+  .lobby-body {
+    max-width: 460px;
+    padding: 10px 12px 10px;
+  }
+  .play-top-cluster {
+    gap: 8px;
+  }
+  .chapter-bar {
+    padding: 8px 10px;
+    background: rgba(15, 23, 42, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(148, 184, 255, 0.20);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(5, 10, 24, 0.34);
+  }
+  .chapter-bar.is-locked { background: rgba(30, 41, 59, 0.85); }
+  .chap-arrow {
+    width: 34px;
+    height: 34px;
+    min-height: 34px;
+    border-radius: 10px;
+    --btn-top: #26365B; --btn-bg: #1B2847; --btn-lip: #0D1426; --btn-border: rgba(148,184,255,0.2); --btn-text: #F8FAFC;
+    box-shadow: none;
+  }
+  .chapter-title { font-size: 15px; color: #F8FAFC; }
+  .chapter-sub { font-size: 11px; color: #94A3B8; margin-top: 2px; }
+  .chap-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: var(--r-pill);
+    background: rgba(15, 23, 42, 0.62);
+    border: 1px solid rgba(148, 184, 255, 0.14);
+    box-shadow: none;
+  }
+  .chap-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--r-pill);
+    border: none;
+    background: rgba(148, 163, 184, 0.42);
+    padding: 0;
+  }
+  .chap-dot.active { width: 18px; background: #FACC15; box-shadow: 0 0 8px rgba(250, 204, 21, 0.55); }
+  .chap-dot.locked { background: rgba(100, 116, 139, 0.25); }
+
+  /* Sleek Horizontal Quick-Utility Dock (Replaces Noisy Floating Sky Stickers!) */
+  .quick-utility-dock {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    z-index: 5;
+  }
+  .quick-util-pill {
+    position: relative;
+    height: 34px;
+    padding: 0 6px;
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(148, 184, 255, 0.18);
+    color: #E2E8F0;
+    font-family: var(--font-display);
+    font-size: 11.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(4, 8, 20, 0.22);
+    transition: transform 0.08s ease, background 0.12s ease;
+  }
+  .quick-util-pill:active { transform: translateY(1px); background: rgba(30, 44, 76, 0.9); }
+  .rail-badge {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 9px;
+    height: 9px;
+    border-radius: var(--r-pill);
+    background: #F43F5E;
+    border: 2px solid #0F172A;
+    font-size: 0;
+    color: transparent;
+    box-shadow: 0 0 8px rgba(244, 63, 94, 0.7);
+    display: none;
+  }
+  .rail-badge.show { display: block; }
+
+  /* Compact Hero Dock + Segmented Mode + Sculpted Gold Launch CTA */
+  .play-bottom-dock {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 5;
+  }
+  .hero-dock-card {
+    padding: 9px 11px;
+    background: rgba(15, 23, 42, 0.84);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(148, 184, 255, 0.20);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(4, 8, 20, 0.36);
+    gap: 10px;
+  }
+  .hero-dock-title { gap: 6px; }
+  .hero-dock-title #heroNameText { color: #F8FAFC; font-size: 15px !important; }
+  .hero-dock-title #heroTitleText { color: #94A3B8; }
+  .hero-dock-sub { color: #CBD5E1; font-size: 11px; line-height: 1.35; }
+  .hero-pick-btn {
+    min-height: 36px;
+    padding: 6px 11px;
+    font-size: 12px;
+    border-radius: 10px;
+  }
+  .duration-seg {
+    padding: 4px;
+    background: rgba(15, 23, 42, 0.84);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(148, 184, 255, 0.16);
+    border-radius: 13px;
+    box-shadow: 0 4px 14px rgba(4, 8, 20, 0.28);
+  }
+  .seg-btn {
+    border: none;
+    border-radius: 9px;
+    padding: 7px 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #94A3B8;
+    background: transparent;
+    box-shadow: none;
+  }
+  .seg-btn.active {
+    background: linear-gradient(180deg, #38BDF8 0%, #2563EB 100%);
+    color: #FFFFFF;
+    border: none;
+    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.45);
+  }
+  .play-cta {
+    min-height: 52px;
+    font-size: 19px;
+    letter-spacing: 0.02em;
+    border-radius: 14px;
+  }
+
+  /* Sleek Native Bottom Tab Bar (Zero Chunky Popping Boxes) */
+  .lobby-nav {
+    max-width: 460px;
+    width: 100%;
+    padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+    background: #0D1528;
+    border-top: 1px solid rgba(148, 184, 255, 0.14);
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+    box-shadow: 0 -6px 24px rgba(4, 8, 20, 0.45);
+    gap: 4px;
+  }
+  .nav-tab-btn {
+    min-height: 48px;
+    padding: 5px 4px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background: transparent;
+    box-shadow: none;
+    color: #94A3B8;
+    font-size: 11px;
+    font-weight: 700;
+    gap: 3px;
+  }
+  .nav-tab-btn:hover { background: rgba(148, 184, 255, 0.06); filter: none; }
+  .nav-tab-btn.active {
+    transform: none;
+    background: rgba(250, 204, 21, 0.14);
+    border-color: rgba(250, 204, 21, 0.34);
+    color: #FDE047;
+    box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.2);
+  }
+  .nav-dot {
+    top: 4px;
+    right: 12px;
+    width: 7px;
+    height: 7px;
+    border: 1.5px solid #0D1528;
+    background: #F43F5E;
+  }
+
+  /* Subpage Section Headers, Subtabs & Filter Chips */
+  .section-hdr,
+  #lobbyScreen.is-subpage .section-hdr,
+  #lobbyScreen.is-subpage .talent-header-bar > .txt-action {
+    color: #F8FAFC;
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+    font-size: 14.5px;
+    font-weight: 800;
+    padding: 4px 2px 2px;
+  }
+  .subtab-bar {
+    background: #0F182D;
+    padding: 4px;
+    border-radius: 14px;
+    border: 1px solid var(--ui-border);
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+  .subtab-btn {
+    min-height: 38px;
+    padding: 6px 10px;
+    font-size: 13px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    box-shadow: none;
+    color: #94A3B8;
+  }
+  .subtab-btn.active {
+    background: linear-gradient(180deg, #FDE047 0%, #F59E0B 100%);
+    color: #1A1205;
+    border: none;
+    box-shadow: 0 2px 10px rgba(245, 158, 11, 0.34);
+  }
+  .filter-strip { gap: 6px; margin-bottom: 10px; }
+  .filter-chip {
+    min-height: 30px;
+    border: 1px solid var(--ui-border);
+    background: #131D35;
+    color: #94A3B8;
+    font-size: 11.5px;
+    font-weight: 700;
+    box-shadow: none;
+  }
+  .filter-chip.active {
+    background: rgba(56, 189, 248, 0.22);
+    border-color: rgba(56, 189, 248, 0.55);
+    color: #7DD3FC;
+    text-shadow: none;
+  }
+
+  /* Collectible Duck & Equipment Cards (Dark Slate + Top Rarity Accent Bar) */
+  .equip-grid, .duck-grid { gap: 10px; }
+  .equip-card, .duck-card {
+    padding: 13px 10px 10px;
+    background: linear-gradient(180deg, #1E2C4C 0%, #16213B 100%);
+    border: 1px solid var(--ui-border);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 6px 16px rgba(4, 8, 20, 0.30);
+    gap: 7px;
+  }
+  .equip-card::before, .duck-card::before {
+    height: 4px;
+    border-bottom: none;
+    background: var(--rarity-stripe, linear-gradient(90deg, #34D399, #4ADE80));
+  }
+  .duck-card.selected {
+    border-color: rgba(250, 204, 21, 0.72);
+    box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.25), 0 0 0 1px rgba(250, 204, 21, 0.35), 0 8px 20px rgba(245, 158, 11, 0.20);
+    transform: none;
+  }
+  .selected-badge {
+    top: 9px;
+    right: 8px;
+    border: none;
+    background: rgba(250, 204, 21, 0.20);
+    color: #FDE047;
+    font-size: 9.5px;
+    padding: 2px 7px;
+  }
+  .duck-mini-canvas, .equip-slot-box {
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle at 50% 45%, var(--rarity-glow, rgba(148,184,255,0.14)) 0%, #0F182D 76%);
+    border: 1px solid var(--ui-border-hi);
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.35);
+    border-radius: 12px;
+  }
+  .duck-stat-bars {
+    background: #0F182D;
+    border: 1px solid rgba(148, 184, 255, 0.10);
+    border-radius: 9px;
+    padding: 5px 2px;
+  }
+  .mini-stat { color: #E2E8F0; border-right-color: rgba(148, 184, 255, 0.12); font-size: 10.5px; }
+  .duck-card-desc { color: #94A3B8; border-top-color: rgba(148, 184, 255, 0.10); font-size: 10.5px; }
+  .duck-stars-txt { color: #FACC15; }
+  .duck-shard-txt { color: #94A3B8; }
+  .duck-watermark { opacity: 0.06; }
+
+  /* Mythic Void Banner (Sleek Cosmic Card) */
+  .void-banner {
+    padding: 11px 12px;
+    gap: 8px;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #2B1452 0%, #190C33 100%);
+    border: 1px solid rgba(217, 70, 239, 0.42);
+    box-shadow: inset 0 1px 0 rgba(245, 208, 254, 0.18), 0 8px 22px rgba(24, 6, 52, 0.45);
+  }
+  .resonance-box {
+    background: rgba(15, 7, 32, 0.65);
+    border: 1px solid rgba(217, 70, 239, 0.25);
+    border-radius: 10px;
+    padding: 6px 8px;
+  }
+  .res-pip {
+    height: 20px;
+    border-radius: 6px;
+    background: rgba(59, 25, 107, 0.55);
+    border: 1px solid rgba(217, 70, 239, 0.22);
+  }
+  .void-unlock-gauge > div {
+    background: rgba(15, 7, 32, 0.65);
+    border: 1px solid rgba(217, 70, 239, 0.24);
+    border-radius: 10px;
+    padding: 6px 9px;
+  }
+  .void-prog-bar { height: 5px; background: rgba(15, 23, 42, 0.85); border: none; }
+
+  /* Shop, Challenge, Leaderboard, Talent & All Modals Unified to Dark Slate */
+  .deal-card, .chest-card, .trophy-banner, .codex-strip, .free-supply-card,
+  .rank-row, .rank-empty, .quest-card, .equip-set-banner {
+    background: linear-gradient(180deg, #1E2C4C 0%, #16213B 100%);
+    border: 1px solid var(--ui-border);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 6px 16px rgba(4, 8, 20, 0.28);
+    color: var(--text-ink);
+  }
+  .deal-ribbon { border: none; font-size: 9.5px; padding: 2px 7px; }
+  .mini-seg-bar {
+    background: #0F182D;
+    border: 1px solid var(--ui-border);
+    box-shadow: none;
+    border-radius: 12px;
+  }
+  .mini-seg-btn { border: none; color: #94A3B8; font-weight: 700; }
+  .mini-seg-btn.active {
+    background: linear-gradient(180deg, #FDE047 0%, #F59E0B 100%);
+    color: #1A1205;
+    border: none;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+  }
+  .rank-my-card {
+    background: linear-gradient(135deg, rgba(250, 204, 21, 0.16), rgba(30, 44, 76, 0.92));
+    border: 1px solid rgba(250, 204, 21, 0.42);
+    box-shadow: 0 6px 16px rgba(4, 8, 20, 0.30);
+    color: #F8FAFC;
+  }
+  .rank-row.is-top1 { background: linear-gradient(90deg, rgba(250, 204, 21, 0.16), #18233F 55%); border-color: rgba(250, 204, 21, 0.38); }
+  .rank-row.is-top2 { background: linear-gradient(90deg, rgba(148, 163, 184, 0.18), #18233F 55%); border-color: rgba(148, 163, 184, 0.35); }
+  .rank-row.is-top3 { background: linear-gradient(90deg, rgba(251, 146, 60, 0.18), #18233F 55%); border-color: rgba(251, 146, 60, 0.35); }
+  .rank-row.is-me { border-color: rgba(56, 189, 248, 0.65); background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), #18233F 60%); box-shadow: none; }
+  .rank-pos { border: none; background: #0F182D; color: #CBD5E1; }
+  .rank-pos.p1 { background: #FACC15; color: #1A1205; }
+  .rank-pos.p2 { background: #CBD5E1; color: #0F172A; }
+  .rank-pos.p3 { background: #FB923C; color: #1A1205; }
+  .rank-name, .rank-val { color: #F8FAFC; }
+  .rank-sub { color: #94A3B8; }
+
+  .talent-res-chip {
+    background: #16223D;
+    border: 1px solid var(--ui-border);
+    color: #FDE047;
+    box-shadow: none;
+  }
+  .talent-node, .talent-tooltip {
+    background: #1A2644;
+    border: 1px solid var(--ui-border-hi);
+    color: #F8FAFC;
+    box-shadow: 0 6px 16px rgba(4, 8, 20, 0.32);
+  }
+  .cloud-box, .save-code-box, .setting-row, .patrol-time-bar, .patrol-reward-tile,
+  .chap-chest-row, .result-cell, .recipe-row, .dps-row, .guide-card, .codex-stats-bar, .codex-card {
+    background: #16223D;
+    border: 1px solid var(--ui-border);
+    box-shadow: none;
+    color: #F8FAFC;
+  }
+  .chap-chest-row.is-ready, .checkin-card-day7, .recipe-row.is-near {
+    background: rgba(250, 204, 21, 0.14);
+    border-color: rgba(250, 204, 21, 0.45);
+  }
+  .save-code-input {
+    background: #0F182D;
+    border: 1px solid var(--ui-border-hi);
+    color: #F8FAFC;
+  }
+  .save-code-input:focus { border-color: #38BDF8; background: #131F3A; }
+  .cloud-pill { border: none; color: #F8FAFC; background: #26365B; }
+  .cloud-pill.is-guest { background: rgba(52, 211, 153, 0.22); color: #6EE7B7; }
+  .cloud-pill.is-google { background: rgba(250, 204, 21, 0.24); color: #FDE047; }
+  .cloud-pill.is-syncing { background: rgba(56, 189, 248, 0.22); color: #7DD3FC; }
+
+  /* Unified Sleek Dark-Slate Modals & Hades-Style Level-Up Draft Cards */
+  .modal-backdrop { background: rgba(6, 10, 22, 0.74); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .modal-box {
+    background: linear-gradient(180deg, #182442 0%, #10192E 100%);
+    border: 1px solid var(--ui-border-hi);
+    border-radius: var(--r-modal);
+    color: #F8FAFC;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 22px 54px rgba(2, 6, 18, 0.68);
+  }
+  .modal-title {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(148, 184, 255, 0.14);
+    border-radius: 0;
+    box-shadow: none;
+    color: #F8FAFC;
+    padding: 4px 36px 10px;
+    margin-bottom: 12px;
+    font-size: 17.5px;
+  }
+  .modal-close-x {
+    top: 16px;
+    right: 16px;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--ui-border);
+    background: #1E2C4C;
+    color: #CBD5E1;
+    box-shadow: none;
+  }
+  .choice-card {
+    border: 1.5px solid var(--ui-border-hi);
+    border-radius: 16px;
+    background: linear-gradient(180deg, #1F2E52 0%, #15203B 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 20px rgba(4, 8, 20, 0.42);
+    color: #F8FAFC;
+  }
+  .choice-cat-weapon { border-color: rgba(56, 189, 248, 0.42); background: linear-gradient(180deg, #183054 0%, #12213B 100%); }
+  .choice-cat-passive { border-color: rgba(52, 211, 153, 0.42); background: linear-gradient(180deg, #14363C 0%, #10242E 100%); }
+  .choice-cat-evo { border-color: rgba(250, 204, 21, 0.65); background: linear-gradient(180deg, #3A2C16 0%, #241A0E 100%); }
+  .choice-cat-colormix { border-color: rgba(217, 70, 239, 0.72); background: linear-gradient(180deg, #35165E 0%, #1E0D3B 100%); }
+  .choice-cat-corn { border-color: rgba(250, 204, 21, 0.48); background: linear-gradient(180deg, #332917 0%, #21190F 100%); }
+  .choice-icon-burst {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(15, 23, 42, 0.55) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+  }
+  .choice-ribbon { border: none; background: rgba(250, 204, 21, 0.22); color: #FDE047; }
+  .choice-name { color: #F8FAFC; }
+  .choice-desc { color: #CBD5E1; }
+  .choice-key-hint { border: 1px solid var(--ui-border); background: #0F182D; color: #94A3B8; box-shadow: none; }
+  .choice-synergy { background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(148, 184, 255, 0.16); }
+  .choice-synergy.is-ready { background: rgba(250, 204, 21, 0.22); border-color: #FACC15; }
+  .choice-synergy-lbl { color: #E2E8F0; }
+  .choice-delta-chip { background: rgba(52, 211, 153, 0.20); border: none; color: #6EE7B7; }
+  .levelup-loadout { background: #0F182D; border: 1px solid var(--ui-border); }
+  .lu-mini-slot { background: #1B2847; border: 1px solid var(--ui-border-hi); }
+  .mini-duck-chip {
+    background: #16223D;
+    border: 1px solid var(--ui-border);
+    box-shadow: none;
+  }
+  .mini-duck-chip.selected { background: rgba(250, 204, 21, 0.20); border-color: #FACC15; transform: none; }
+  .mini-duck-chip-name { color: #E2E8F0; }
+  .picker-stats-pill { background: #0F182D; border: 1px solid var(--ui-border); color: #E2E8F0; }
+  .roulette-window { background: #0F182D; border: 1.5px solid var(--ui-border-hi); box-shadow: none; }
+  .roulette-item { background: #1A2644; border: 1px solid var(--ui-border); box-shadow: none; color: #F8FAFC; }
+  .roulette-item.win { background: rgba(250, 204, 21, 0.22); border-color: #FACC15; box-shadow: 0 0 14px rgba(250, 204, 21, 0.35); }
+  .game-toast {
+    background: rgba(15, 23, 42, 0.94);
+    border: 1px solid var(--ui-border-hi);
+    color: #F8FAFC;
+    box-shadow: 0 10px 28px rgba(2, 6, 18, 0.55);
+  }
+  .game-toast::before { border: none; }
+  .game-toast.tone-warn { background: rgba(66, 15, 28, 0.95); border-color: rgba(251, 113, 133, 0.5); box-shadow: 0 10px 28px rgba(2, 6, 18, 0.55); }
+  .game-toast.tone-good { background: rgba(12, 46, 36, 0.95); border-color: rgba(52, 211, 153, 0.5); box-shadow: 0 10px 28px rgba(2, 6, 18, 0.55); }
+
+  /* =========================================================
+     ULTRA-CLEAN IN-GAME BATTLE HUD (Edge XP Bar + Sleek Single-Row Console)
+     ========================================================= */
+  .hud-xp-edge {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: rgba(11, 17, 32, 0.78);
+    z-index: 16;
+    overflow: hidden;
+  }
+  .hud-xp-edge .xp-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0EA5E9 0%, #38BDF8 65%, #BAE6FD 100%);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+    transition: width 0.12s linear;
+  }
+  .hud-top {
+    max-width: 460px;
+    padding: calc(11px + env(safe-area-inset-top)) 10px 0;
+    gap: 6px;
+  }
+  .hud-dash-bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    background: rgba(13, 20, 38, 0.80);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(148, 184, 255, 0.18);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(4, 8, 20, 0.36);
+  }
+  .hud-left-cluster {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .hud-lv-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 8px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #FDE047, #F59E0B);
+    color: #1A1205;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .hud-mini-stats {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #E2E8F0;
+  }
+  .hud-mini-stat { display: inline-flex; align-items: center; gap: 3px; }
+  .hud-timer {
+    height: auto;
+    min-width: 66px;
+    padding: 2px 10px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  }
+  .hud-timer.boss-soon {
+    background: rgba(225, 29, 72, 0.25);
+    border: 1px solid rgba(251, 113, 133, 0.65);
+    border-radius: 8px;
+    color: #FDA4AF;
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+  }
+  .hud-right-cluster {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  .hud-hp-compact {
+    position: relative;
+    width: 78px;
+    height: 22px;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(251, 113, 133, 0.32);
+    overflow: hidden;
+  }
+  .hud-hp-compact .hp-bar-trail { background: #FACC15; }
+  .hud-hp-compact .hp-bar-inner { background: linear-gradient(90deg, #E11D48, #FB7185); box-shadow: none; }
+  .hud-hp-compact .hp-text { font-size: 10px; font-weight: 800; }
+  .hud-pause-btn {
+    width: 32px;
+    height: 32px;
+    min-height: 32px;
+    border-radius: 9px;
+    background: rgba(30, 44, 76, 0.85);
+    border: 1px solid var(--ui-border);
+    box-shadow: none;
+  }
+  .hud-cond-row {
+    justify-content: center;
+    min-height: 0;
+    padding: 0;
+  }
+  .hud-gauges-right { justify-content: center; }
+  .hud-combo-pill, .hud-fury-pill, .hud-zone-pill {
+    height: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 4px 12px rgba(4, 8, 20, 0.35);
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+    font-size: 11px;
+  }
+  .hud-combo-pill { background: rgba(15, 23, 42, 0.82); color: #F8FAFC; }
+  .hud-combo-pill.is-fever { background: linear-gradient(90deg, #F59E0B, #FACC15); color: #1A1205; border-color: #FEF08A; }
+  .hud-fury-pill { background: rgba(234, 88, 12, 0.90); color: #FFFFFF; }
+  .hud-zone-pill { background: rgba(225, 29, 72, 0.92); color: #FFFFFF; }
+  .void-gauge-wrap, .giant-gauge-wrap { border: 1px solid rgba(255, 255, 255, 0.22); box-shadow: 0 4px 12px rgba(4, 8, 20, 0.35); }
+  .wave-event-banner {
+    background: rgba(15, 23, 42, 0.90);
+    border: 1px solid rgba(250, 204, 21, 0.55);
+    box-shadow: 0 8px 22px rgba(4, 8, 20, 0.45);
+    color: #FDE047;
+  }
+  .boss-hp-outer { border: 1.5px solid rgba(251, 113, 133, 0.55); background: rgba(15, 23, 42, 0.88); box-shadow: 0 6px 18px rgba(4, 8, 20, 0.45); }
+  .boss-skull-badge { border: 1.5px solid rgba(251, 113, 133, 0.65); background: #2D1120; box-shadow: none; }
+  .boss-warning-banner {
+    background: rgba(159, 18, 57, 0.94);
+    border: 1.5px solid #FDA4AF;
+    box-shadow: 0 10px 26px rgba(159, 18, 57, 0.55);
+  }
+  .tut-banner {
+    background: rgba(15, 23, 42, 0.86);
+    border: 1px solid rgba(148, 184, 255, 0.22);
+    color: #E2E8F0;
+    box-shadow: 0 6px 18px rgba(4, 8, 20, 0.35);
+  }
+
+  /* Refined Translucent Glass Skill Medallions (Bottom-Left) */
+  .hud-bottom-loadout { left: 12px; bottom: calc(16px + env(safe-area-inset-bottom)); gap: 5px; }
+  .hud-slot {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.82);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(250, 204, 21, 0.65);
+    box-shadow: 0 4px 12px rgba(4, 8, 20, 0.35);
+  }
+  .hud-slot.passive { border-color: rgba(56, 189, 248, 0.65); background: rgba(15, 23, 42, 0.82); box-shadow: 0 4px 12px rgba(4, 8, 20, 0.35); }
+  .hud-slot.evolved { border-color: #F59E0B; background: linear-gradient(180deg, rgba(245, 158, 11, 0.34), rgba(15, 23, 42, 0.9)); box-shadow: 0 0 12px rgba(245, 158, 11, 0.45); }
+  .hud-slot.colormix { border-color: #D946EF; background: linear-gradient(180deg, rgba(217, 70, 239, 0.36), rgba(15, 23, 42, 0.9)); box-shadow: 0 0 12px rgba(217, 70, 239, 0.45); }
+  .hud-slot-lv {
+    right: -4px;
+    bottom: -4px;
+    background: #0F172A;
+    color: #FDE047;
+    border: 1px solid rgba(250, 204, 21, 0.55);
+    font-size: 9px;
+    padding: 0 4px;
+  }
+
+  /* Sculpted Jewel-Like QUACK! Ultimate Orb (No Cheesy Detached Sticker) */
+  #quackSkillBtn {
+    width: 78px;
+    height: 78px;
+    right: 14px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    border: 2px solid rgba(254, 240, 138, 0.78);
+    background: radial-gradient(circle at 32% 26%, #FEF08A 0%, #F59E0B 56%, #B45309 100%);
+    box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.55), 0 6px 22px rgba(245, 158, 11, 0.48), 0 0 0 3px rgba(15, 23, 42, 0.65);
+  }
+  #quackSkillBtn::before, #quackSkillBtn::after { display: none; }
+  #quackSkillBtn.is-void {
+    border-color: rgba(240, 171, 252, 0.78);
+    background: radial-gradient(circle at 32% 26%, #F0ABFC 0%, #9333EA 56%, #4C1D95 100%);
+    box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.45), 0 6px 22px rgba(147, 51, 234, 0.52), 0 0 0 3px rgba(15, 23, 42, 0.65);
+  }
+  .quack-btn-icon { margin-bottom: 10px; }
+  .quack-ribbon {
+    bottom: 6px;
+    background: rgba(15, 23, 42, 0.82);
+    color: #FDE047;
+    border: 1px solid rgba(254, 240, 138, 0.42);
+    padding: 1px 7px;
+    font-size: 9.5px;
+    letter-spacing: 0.04em;
+    box-shadow: none;
+  }
+  #quackSkillBtn.is-void .quack-ribbon { background: rgba(24, 9, 54, 0.86); color: #F5D0FE; border-color: rgba(240, 171, 252, 0.45); }
+  .quack-cd-num { background: rgba(11, 17, 32, 0.78); font-size: 22px; }
+
+  @media (max-width: 600px) {
+    #quackSkillBtn { right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); width: 74px; height: 74px; }
+  }
+  @media (max-width: 380px) {
+    .hud-slot { width: 30px; height: 30px; }
+    .hud-hp-compact { width: 66px; }
+    .curr-pill { font-size: 10.5px; padding: 0 6px 0 5px; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   }
@@ -3223,42 +4163,39 @@
       <div class="play-stage">
         <div class="play-top-cluster">
           <div id="chapterBar" class="chapter-bar">
-            <button id="prevChapterBtn" class="tactile-sm btn-yellow chap-arrow" aria-label="이전 챕터"><span class="ico" data-ico="chev_left" data-size="20"></span></button>
-            <div style="min-width:0;flex:1;">
+            <button id="prevChapterBtn" class="tactile-sm btn-quiet chap-arrow" aria-label="이전 챕터"><span class="ico" data-ico="chev_left" data-size="18"></span></button>
+            <div style="min-width:0;flex:1;text-align:center;">
               <div class="chapter-title-row">
-                <span id="chapterLockBadge" class="chap-lock-badge" style="display:none;"><span class="ico" data-ico="lock" data-size="13"></span></span>
+                <span id="chapterLockBadge" class="chap-lock-badge" style="display:none;"><span class="ico" data-ico="lock" data-size="12"></span></span>
                 <div id="chapterTitleText" class="chapter-title txt-action">1. 평화로운 연못 공원</div>
               </div>
               <div id="chapterBestText" class="chapter-sub txt-body">최장 생존: 00:00 · 보상 x1.0</div>
             </div>
-            <button id="nextChapterBtn" class="tactile-sm btn-yellow chap-arrow" aria-label="다음 챕터"><span class="ico" data-ico="chev_right" data-size="20"></span></button>
+            <button id="nextChapterBtn" class="tactile-sm btn-quiet chap-arrow" aria-label="다음 챕터"><span class="ico" data-ico="chev_right" data-size="18"></span></button>
           </div>
           <div id="chapterDots" class="chap-dots" aria-label="Chapter selector"></div>
-        </div>
-
-        <div class="side-rail-left">
-          <button id="openPatrolBtn" class="tactile-sm sticker-rail-btn rail-patrol">
-            <span id="patrolRailBadge" class="rail-badge">!</span>
-            <span class="ico" data-ico="clock" data-size="21"></span>
-            <span>순찰</span>
-          </button>
-          <button id="openCheckInBtn" class="tactile-sm sticker-rail-btn rail-checkin">
-            <span id="checkInRailBadge" class="rail-badge">!</span>
-            <span class="ico" data-ico="calendar" data-size="21"></span>
-            <span>출석</span>
-          </button>
-        </div>
-        <div class="side-rail-right">
-          <button id="openChapterChestsBtn" class="tactile-sm sticker-rail-btn rail-chest">
-            <span id="chapChestRailBadge" class="rail-badge">!</span>
-            <span class="ico" data-ico="chest" data-size="21"></span>
-            <span>상자</span>
-          </button>
-          <button id="openBattlePassBtn" class="tactile-sm sticker-rail-btn rail-pass">
-            <span id="bpRailBadge" class="rail-badge">!</span>
-            <span class="ico" data-ico="crown" data-size="21"></span>
-            <span>패스</span>
-          </button>
+          <div class="quick-utility-dock">
+            <button id="openPatrolBtn" class="quick-util-pill">
+              <span id="patrolRailBadge" class="rail-badge"></span>
+              <span class="ico" data-ico="clock" data-size="15"></span>
+              <span>순찰</span>
+            </button>
+            <button id="openCheckInBtn" class="quick-util-pill">
+              <span id="checkInRailBadge" class="rail-badge"></span>
+              <span class="ico" data-ico="calendar" data-size="15"></span>
+              <span>출석</span>
+            </button>
+            <button id="openChapterChestsBtn" class="quick-util-pill">
+              <span id="chapChestRailBadge" class="rail-badge"></span>
+              <span class="ico" data-ico="chest" data-size="15"></span>
+              <span>상자</span>
+            </button>
+            <button id="openBattlePassBtn" class="quick-util-pill">
+              <span id="bpRailBadge" class="rail-badge"></span>
+              <span class="ico" data-ico="crown" data-size="15"></span>
+              <span>패스</span>
+            </button>
+          </div>
         </div>
 
         <div class="play-hero-spacer"></div>
@@ -3409,47 +4346,37 @@
 
 <!-- IN-GAME HUD -->
 <div id="gameHud">
+  <div class="hud-xp-edge">
+    <div id="hudXpFill" class="xp-bar-fill"></div>
+    <span id="hudXpText" style="display:none;">0%</span>
+  </div>
   <div id="hudLowHpFrame" class="hud-low-hp-frame"></div>
   <div id="hudFeverFrame" class="hud-fever-frame"></div>
   <div class="hud-top">
     <div class="hud-dash-bar">
-      <div class="hud-bars-stack">
-        <div class="hud-bar-row">
-          <span class="hud-bar-badge is-lv txt-hud">LV <span id="hudLvNum" class="num-tabular">1</span></span>
-          <div class="xp-bar-wrap">
-            <div id="hudXpFill" class="xp-bar-fill"></div>
-            <div id="hudXpText" class="xp-bar-pct txt-hud-stroke">0%</div>
-          </div>
-        </div>
-        <div class="hud-bar-row">
-          <span class="hud-bar-badge is-hp txt-hud"><span class="ico" data-ico="heart" data-size="11"></span><span>HP</span></span>
-          <div class="hp-bar-outer">
-            <div id="hudHpTrail" class="hp-bar-trail"></div>
-            <div id="hudHpFill" class="hp-bar-inner"></div>
-            <div id="hudHpText" class="hp-text txt-hud-stroke">100 / 100</div>
-          </div>
+      <div class="hud-left-cluster">
+        <span class="hud-lv-chip">LV <span id="hudLvNum" class="num-tabular">1</span></span>
+        <div class="hud-mini-stats num-tabular">
+          <span class="hud-mini-stat"><span class="ico" data-ico="corn" data-size="13"></span><span id="hudCoins">0</span></span>
+          <span class="hud-mini-stat"><span class="ico" data-ico="skull" data-size="13"></span><span id="hudKills">0</span></span>
         </div>
       </div>
 
       <div id="hudTimer" class="hud-timer txt-action num-tabular">00:00</div>
 
-      <button id="hudPauseBtn" class="tactile-sm btn-cream btn-quiet hud-pause-btn" aria-label="전투 설정 및 일시정지">
-        <span class="ico" data-ico="gear" data-size="20"></span>
-      </button>
+      <div class="hud-right-cluster">
+        <div class="hud-hp-compact">
+          <div id="hudHpTrail" class="hp-bar-trail"></div>
+          <div id="hudHpFill" class="hp-bar-inner"></div>
+          <div id="hudHpText" class="hp-text txt-hud-stroke">100 / 100</div>
+        </div>
+        <button id="hudPauseBtn" class="tactile-sm btn-quiet hud-pause-btn" aria-label="전투 설정 및 일시정지">
+          <span class="ico" data-ico="gear" data-size="17"></span>
+        </button>
+      </div>
     </div>
 
     <div class="hud-cond-row">
-      <div class="hud-counter-combo txt-hud num-tabular">
-        <span class="hud-counter-part">
-          <span class="ico" data-ico="corn" data-size="12"></span>
-          <span id="hudCoins">0</span>
-        </span>
-        <span class="hud-counter-div"></span>
-        <span class="hud-counter-part">
-          <span class="ico" data-ico="skull" data-size="12"></span>
-          <span id="hudKills">0</span>
-        </span>
-      </div>
       <div class="hud-gauges-right">
         <div id="hudZoneWarn" class="hud-zone-pill txt-hud">
           <span class="ico" data-ico="warning" data-size="12"></span>
@@ -3729,7 +4656,7 @@
     <div id="sandboxSettingRow" class="setting-row" style="background:#DFBAFF;">
       <div>
         <div class="txt-hud" style="display:inline-flex;align-items:center;gap:6px;"><span class="ico" data-ico="flask" data-size="16"></span><span>샌드박스 체험 모드</span></div>
-        <div class="txt-body" style="font-size:11px;color:#242933;">전체 15종 오리 즉시 해금 (해제 시 원본 세이브 복구)</div>
+        <div class="txt-body" style="font-size:11px;color:#CBD5E1;">전체 15종 오리 즉시 해금 (해제 시 원본 세이브 복구)</div>
       </div>
       <button id="sandboxToggleBtn" class="tactile-md btn-gray toggle-switch">OFF</button>
     </div>
@@ -3750,7 +4677,7 @@
         <button id="cloudGoogleBtn" class="tactile-sm btn-yellow"><span class="ico" data-ico="google" data-size="15"></span><span id="cloudGoogleBtnText">Google 로그인 · 연동</span></button>
         <button id="cloudSyncNowBtn" class="tactile-sm btn-green">지금 동기화</button>
       </div>
-      <div id="cloudNoticeText" class="txt-body" style="font-size:10.5px;color:#5082C4;">Google 계정을 연동하면 다른 기기에서도 세이브가 자동 병합되며 글로벌 랭킹에 인증 배지가 표시됩니다.</div>
+      <div id="cloudNoticeText" class="txt-body" style="font-size:10.5px;color:#7DD3FC;">Google 계정을 연동하면 다른 기기에서도 세이브가 자동 병합되며 글로벌 랭킹에 인증 배지가 표시됩니다.</div>
     </div>
     <div class="save-code-box">
       <div class="txt-hud" style="font-size:12.5px;">세이브 백업 코드 (복사 / 복원)</div>
@@ -3759,7 +4686,7 @@
         <button id="exportSaveBtn" class="tactile-sm btn-blue">추출</button>
         <button id="importSaveBtn" class="tactile-sm btn-yellow">복원</button>
       </div>
-      <div id="saveCodeStatus" class="txt-body" style="font-size:11px;color:#5082C4;"></div>
+      <div id="saveCodeStatus" class="txt-body" style="font-size:11px;color:#7DD3FC;"></div>
     </div>
     <div class="setting-row">
       <div>
@@ -3860,7 +4787,7 @@
     <div class="result-grid">
       <div class="result-cell"><div class="txt-body" style="font-size:11px;">생존 시간</div><div id="resTime" class="txt-hud" style="font-size:19px;">00:00</div></div>
       <div class="result-cell"><div class="txt-body" style="font-size:11px;">처치 수</div><div id="resKills" class="txt-hud" style="font-size:19px;">0</div></div>
-      <div class="result-cell"><div class="txt-body" style="font-size:11px;">획득 옥수수 / 보석</div><div id="resCoins" class="txt-hud" style="font-size:17px;color:#D97706;">+0</div></div>
+      <div class="result-cell"><div class="txt-body" style="font-size:11px;">획득 옥수수 / 보석</div><div id="resCoins" class="txt-hud" style="font-size:17px;color:#FDE047;">+0</div></div>
       <div class="result-cell"><div class="txt-body" style="font-size:11px;">트로피 / 계정 XP</div><div id="resTrophies" class="txt-hud" style="font-size:17px;color:#4EA32D;">+0</div></div>
     </div>
     <div id="resDpsMount" class="dps-list"></div>
@@ -3907,8 +4834,8 @@ const THEME = {
   ink: '#191E38',
   inkShadow: 'rgba(25, 30, 56, 0.34)',
   r: { modal: 28, card: 20, btn: 16, slot: 12, pill: 9999 },
-  fontDisplay: "'Jua', 'CookieRun', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif",
-  fontBody: "'Pretendard', 'Jua', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif",
+  fontDisplay: "'Outfit', 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif",
+  fontBody: "'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif",
   lightDir: { x: -0.5, y: -0.86 }
 };
 
@@ -5682,11 +6609,19 @@ function drawDuck(ctx, x, y, opts = {}) {
   };
   drawCleanFoot(5.8, 12.8 + f2 * 0.48, isGhost ? '#a855f7' : '#e07a00');
 
-  // Plump oval body
+  // Plump sculpted oval body with vinyl-toy volume shading
   ctx.beginPath();
   ctx.ellipse(-1, 3.6, 14.8, 11.4, 0, 0, Math.PI * 2);
   ctx.fillStyle = bodyCol;
   ctx.fill();
+  if (!isGhost && hitFlash <= 0 && typeof ctx.createRadialGradient === 'function') {
+    const bGrad = ctx.createRadialGradient(-5.5, -1.8, 2, -1, 4.5, 16);
+    bGrad.addColorStop(0, 'rgba(255, 255, 255, 0.30)');
+    bGrad.addColorStop(0.58, 'rgba(255, 255, 255, 0)');
+    bGrad.addColorStop(1, 'rgba(15, 23, 48, 0.22)');
+    ctx.fillStyle = bGrad;
+    ctx.fill();
+  }
   ctx.lineWidth = outerW;
   ctx.strokeStyle = outline;
   ctx.stroke();
@@ -5698,23 +6633,31 @@ function drawDuck(ctx, x, y, opts = {}) {
   if (!isGhost && hitFlash <= 0) {
     ctx.beginPath();
     ctx.ellipse(-0.8, 7.8, 11.8, 5.4, 0, 0, Math.PI);
-    ctx.fillStyle = 'rgba(25, 30, 56, 0.16)';
+    ctx.fillStyle = 'rgba(15, 23, 48, 0.16)';
     ctx.fill();
     ctx.beginPath();
     ctx.ellipse(5.2, 2.8, 7.0, 5.4, -0.18, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255, 253, 245, 0.34)';
+    ctx.fillStyle = 'rgba(255, 253, 245, 0.32)';
     ctx.fill();
     ctx.beginPath();
     ctx.ellipse(-5.4, -2.2, 5.2, 2.0, -0.22, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.36)';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.40)';
     ctx.fill();
   }
 
-  // Round chibi head
+  // Round sculpted chibi head with glossy top-left light falloff
   ctx.beginPath();
   ctx.arc(2.5, -10.2, 11.4, 0, Math.PI * 2);
   ctx.fillStyle = bodyCol;
   ctx.fill();
+  if (!isGhost && hitFlash <= 0 && typeof ctx.createRadialGradient === 'function') {
+    const hGrad = ctx.createRadialGradient(-1.8, -14.8, 1.5, 2.5, -9.5, 13);
+    hGrad.addColorStop(0, 'rgba(255, 255, 255, 0.34)');
+    hGrad.addColorStop(0.55, 'rgba(255, 255, 255, 0)');
+    hGrad.addColorStop(1, 'rgba(15, 23, 48, 0.18)');
+    ctx.fillStyle = hGrad;
+    ctx.fill();
+  }
   ctx.lineWidth = outerW;
   ctx.strokeStyle = outline;
   ctx.stroke();
@@ -6075,40 +7018,60 @@ function drawEnemy(ctx, e, t) {
 
   if (e.kind === 'rat') {
     drawFeet('#fda4af', r * 0.22, r * 0.66);
+    // Animated curled tail
     ctx.beginPath();
     ctx.moveTo(-r * 0.85, 2);
     ctx.quadraticCurveTo(-r * 1.55, -6 + Math.sin(t * 8 + seed) * 4, -r * 1.18, -r * 0.7);
-    ctx.lineWidth = 3.2; ctx.lineCap = 'round'; ctx.strokeStyle = fillMod('#fda4af'); ctx.stroke();
-    ctx.beginPath();
-    ctx.ellipse(0, 1, r * 0.96, r * 0.76, 0, 0, Math.PI * 2);
-    ctx.fillStyle = fillMod('#94a3b8'); ctx.fill();
-    ctx.lineWidth = 2.6; ctx.strokeStyle = strokeCol; ctx.stroke();
-    ctx.beginPath();
-    ctx.ellipse(r * 0.12, r * 0.32, r * 0.65, r * 0.34, 0, 0, Math.PI * 2);
-    ctx.fillStyle = fillMod('#CBD5E1'); ctx.fill();
-    ctx.beginPath(); ctx.arc(-4, -r * 0.62, r * 0.36, 0, Math.PI * 2); ctx.arc(5, -r * 0.62, r * 0.36, 0, Math.PI * 2);
-    ctx.fillStyle = fillMod('#94a3b8'); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.arc(-4, -r * 0.62, r * 0.18, 0, Math.PI * 2); ctx.arc(5, -r * 0.62, r * 0.18, 0, Math.PI * 2);
+    ctx.lineWidth = 4.6; ctx.lineCap = 'round'; ctx.strokeStyle = strokeCol; ctx.stroke();
+    ctx.lineWidth = 2.6; ctx.strokeStyle = fillMod('#fda4af'); ctx.stroke();
+    // Back ear cleanly behind silhouette
+    ctx.beginPath(); ctx.arc(-4.5, -r * 0.64, r * 0.36, 0, Math.PI * 2);
+    ctx.fillStyle = fillMod('#7B8BA3'); ctx.fill(); ctx.lineWidth = 2.2; ctx.strokeStyle = strokeCol; ctx.stroke();
+    ctx.beginPath(); ctx.arc(-4.5, -r * 0.64, r * 0.18, 0, Math.PI * 2);
     ctx.fillStyle = fillMod('#fda4af'); ctx.fill();
-    drawRoundBox(ctx, r * 0.42, 2, 4.5, 4.5, 1, '#FFFDF5', strokeCol, 1.4);
-    drawEye(r * 0.48, -3, 3.3, '#ff2e4c', 1);
+    // Sculpted body with top-left highlight & belly shading
+    ctx.beginPath();
+    ctx.ellipse(0, 1, r * 0.98, r * 0.78, 0, 0, Math.PI * 2);
+    ctx.fillStyle = fillMod('#94a3b8'); ctx.fill();
+    ctx.lineWidth = 2.5; ctx.strokeStyle = strokeCol; ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(-r * 0.22, -r * 0.26, r * 0.44, r * 0.22, -0.25, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.28)'; ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(r * 0.12, r * 0.34, r * 0.64, r * 0.32, 0, 0, Math.PI * 2);
+    ctx.fillStyle = fillMod('#CBD5E1'); ctx.fill();
+    // Front ear
+    ctx.beginPath(); ctx.arc(4.8, -r * 0.62, r * 0.35, 0, Math.PI * 2);
+    ctx.fillStyle = fillMod('#94a3b8'); ctx.fill(); ctx.lineWidth = 2.2; ctx.strokeStyle = strokeCol; ctx.stroke();
+    ctx.beginPath(); ctx.arc(4.8, -r * 0.62, r * 0.17, 0, Math.PI * 2);
+    ctx.fillStyle = fillMod('#fda4af'); ctx.fill();
+    // Buck tooth + cute pink nose + whiskers
+    drawRoundBox(ctx, r * 0.44, 2, 4.4, 4.6, 1.2, '#FFFDF5', strokeCol, 1.4);
+    ctx.beginPath(); ctx.arc(r * 0.94, -1, 2.5, 0, Math.PI * 2);
+    ctx.fillStyle = fillMod('#fb7185'); ctx.fill(); ctx.lineWidth = 1.4; ctx.strokeStyle = strokeCol; ctx.stroke();
+    drawEye(r * 0.46, -3, 3.4, '#ff2e4c', 1);
   } else if (e.kind === 'worm') {
     for (let s = 3; s >= 0; s--) {
       const syOff = Math.sin(wp + s * 0.95) * 3;
-      const sr = r * (0.74 - s * 0.08);
+      const sr = r * (0.76 - s * 0.08);
       ctx.beginPath();
       ctx.arc(-s * 5.2 + 5, syOff, sr, 0, Math.PI * 2);
       ctx.fillStyle = fillMod(s % 2 === 0 ? '#a3e635' : '#65a30d');
-      ctx.fill(); ctx.lineWidth = 2.4; ctx.strokeStyle = strokeCol; ctx.stroke();
+      ctx.fill(); ctx.lineWidth = 2.3; ctx.strokeStyle = strokeCol; ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(-s * 5.2 + 5, syOff + sr * 0.32, sr * 0.62, 0, Math.PI);
+      ctx.fillStyle = 'rgba(20, 48, 12, 0.22)'; ctx.fill();
       ctx.beginPath();
       ctx.arc(-s * 5.2 + 3, syOff - sr * 0.35, sr * 0.28, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255,255,255,0.42)'; ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.fill();
     }
     ctx.beginPath();
     ctx.moveTo(5, -r * 0.58); ctx.lineTo(10, -r * 1.05);
     ctx.moveTo(2, -r * 0.6); ctx.lineTo(-1, -r * 1.02);
     ctx.lineWidth = 2.2; ctx.strokeStyle = strokeCol; ctx.stroke();
-    drawEye(r * 0.52, -2.5, 3.1, THEME.ink, 0);
+    ctx.beginPath(); ctx.arc(10, -r * 1.05, 2.3, 0, Math.PI * 2); ctx.arc(-1, -r * 1.02, 2.3, 0, Math.PI * 2);
+    ctx.fillStyle = '#FDE047'; ctx.fill();
+    drawEye(r * 0.52, -2.5, 3.2, THEME.ink, 1);
   } else if (e.kind === 'crow') {
     const flap = Math.sin(t * 15 + seed) * 8;
     ctx.beginPath();
@@ -6863,55 +7826,67 @@ function drawChapterDiorama(ctx, w, h, chapId, duckId, t) {
 
 function drawScientistShopHeader(ctx, w, h, t) {
   ctx.clearRect(0, 0, w, h);
-  // Warm lab wall backdrop + crisp flat panel tiles
-  drawRoundBox(ctx, 0, 0, w, h, 0, '#84CC62', null, 0);
-  drawRoundBox(ctx, 14, 12, w * 0.36, h - 40, 12, '#99DA78', null, 0);
-  // Floating lab shelves
-  drawRoundBox(ctx, 20, 26, 76, 8, 4, '#D9A76A', THEME.ink, 2);
-  drawRoundBox(ctx, 28, 12, 16, 14, 5, '#FF6B78', THEME.ink, 2);
-  drawRoundBox(ctx, 50, 10, 14, 16, 5, '#FFD447', THEME.ink, 2);
-  drawRoundBox(ctx, 70, 14, 16, 12, 4, '#B57BFF', THEME.ink, 2);
+  // Sleek Dark-Slate Tactical Supply Lab Backdrop (100% Unified with Design System v3)
+  const bgG = ctx.createLinearGradient(0, 0, w, h);
+  bgG.addColorStop(0, '#13203E');
+  bgG.addColorStop(0.55, '#1B2D57');
+  bgG.addColorStop(1, '#101B36');
+  ctx.fillStyle = bgG;
+  ctx.fillRect(0, 0, w, h);
 
-  // Wooden Lab Workbench Counter
-  drawRoundBox(ctx, 0, h - 26, w, 26, 0, '#E8C58E', THEME.ink, 2.5);
-  drawRoundBox(ctx, 0, h - 24, w, 6, 0, '#FFF1D0', null, 0);
+  // Subtle cyan technical blueprint grid
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.09)';
+  ctx.lineWidth = 1;
+  for (let gx = 24; gx < w; gx += 32) {
+    ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+  }
+  for (let gy = 24; gy < h; gy += 32) {
+    ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+  }
 
-  // Chalkboard right side with dark slate frame + golden banner header
-  drawRoundBox(ctx, w * 0.45, 9, w * 0.51, h - 28, THEME.r.slot, '#FFFDF5', THEME.ink, 3);
-  drawRoundBox(ctx, w * 0.45 + 7, 15, w * 0.51 - 14, h - 40, 8, '#2D3A4B', THEME.ink, 2.2);
-  drawGameText(ctx, 'QUACK LAB', w * 0.705, 42, { size: 22, color: '#FFD447', shadowY: 2 });
-  drawGameText(ctx, 'DNA · CHEST · SPECIAL', w * 0.705, 74, { size: 12, color: '#9BD3FF', stroke: '#242933', strokeWidth: 2.2, shadowY: 0 });
-  drawFourPointStar(ctx, w * 0.50, 32 + Math.sin(t * 3) * 2.5, 6.5, 2.4, '#FFD447', THEME.ink);
-  drawFourPointStar(ctx, w * 0.91, 68 - Math.sin(t * 2.6) * 2.5, 5.5, 2.0, '#7ED957', THEME.ink);
+  // Warm spotlight behind Alchemist Duck
+  const spotG = ctx.createRadialGradient(w * 0.17, h * 0.52, 8, w * 0.17, h * 0.52, 110);
+  spotG.addColorStop(0, 'rgba(56, 189, 248, 0.28)');
+  spotG.addColorStop(1, 'rgba(56, 189, 248, 0)');
+  ctx.fillStyle = spotG;
+  ctx.fillRect(0, 0, w * 0.45, h);
 
-  // Twin Bubbling Alchemist Flasks (Sky Gem + Emerald DNA)
-  const bx1 = w * 0.30, by1 = h - 42;
-  drawRoundBox(ctx, bx1 - 6, by1 - 14, 12, 14, 3, '#E0F2FE', THEME.ink, 2);
-  drawRoundBox(ctx, bx1 - 15, by1 - 4, 30, 26, 11, '#38bdf8', THEME.ink, 2.5);
-  drawRoundBox(ctx, bx1 - 10, by1 + 1, 8, 12, 4, 'rgba(255,255,255,0.45)', null, 0);
-  const bUp1 = (t * 26) % 24;
+  // Dark Obsidian Lab Counter with luminous rim
+  ctx.fillStyle = '#0B1224';
+  ctx.fillRect(0, h - 22, w, 22);
+  ctx.fillStyle = 'rgba(148, 184, 255, 0.22)';
+  ctx.fillRect(0, h - 22, w, 2);
+
+  // Sleek Illuminated Display Panel on Right
+  drawRoundBox(ctx, w * 0.46, 14, w * 0.50, h - 42, 14, 'rgba(11, 17, 32, 0.72)', 'rgba(148, 184, 255, 0.24)', 1.5);
+  drawGameText(ctx, 'QUACK SUPPLY LAB', w * 0.71, 44, { size: 20, color: '#FDE047', stroke: '#0B1120', strokeWidth: 3.5, shadowY: 2 });
+  drawGameText(ctx, '보급 상자 · DNA · 일일 특가', w * 0.71, 74, { size: 12, color: '#7DD3FC', stroke: '#0B1120', strokeWidth: 2.5, shadowY: 0 });
+  drawFourPointStar(ctx, w * 0.50, 32 + Math.sin(t * 3) * 2.5, 5.5, 2.0, '#FDE047', null);
+  drawFourPointStar(ctx, w * 0.92, 68 - Math.sin(t * 2.6) * 2.5, 4.8, 1.8, '#34D399', null);
+
+  // Glowing Twin Alchemist Flasks (Sky Gem + Emerald DNA)
+  const bx1 = w * 0.31, by1 = h - 38;
+  drawRoundBox(ctx, bx1 - 5, by1 - 13, 10, 13, 3, '#BAE6FD', '#0B1120', 1.8);
+  drawRoundBox(ctx, bx1 - 14, by1 - 3, 28, 23, 10, '#0EA5E9', '#0B1120', 2);
+  const bUp1 = (t * 26) % 22;
   ctx.beginPath();
-  ctx.arc(bx1 - 2, by1 + 10 - bUp1 * 0.45, 3, 0, Math.PI * 2);
-  ctx.arc(bx1 + 5, by1 + 16 - bUp1 * 0.55, 2.4, 0, Math.PI * 2);
-  ctx.fillStyle = '#e0f2fe';
+  ctx.arc(bx1 - 2, by1 + 10 - bUp1 * 0.45, 2.8, 0, Math.PI * 2);
+  ctx.arc(bx1 + 5, by1 + 15 - bUp1 * 0.55, 2.2, 0, Math.PI * 2);
+  ctx.fillStyle = '#E0F2FE';
   ctx.fill();
 
-  const bx2 = w * 0.385, by2 = h - 39;
-  drawRoundBox(ctx, bx2 - 5, by2 - 12, 10, 12, 3, '#DCFCE7', THEME.ink, 2);
-  drawRoundBox(ctx, bx2 - 12, by2 - 3, 24, 22, 9, '#4ade80', THEME.ink, 2.4);
-  const bUp2 = ((t * 22) + 11) % 22;
+  const bx2 = w * 0.39, by2 = h - 35;
+  drawRoundBox(ctx, bx2 - 4.5, by2 - 11, 9, 11, 3, '#BBF7D0', '#0B1120', 1.8);
+  drawRoundBox(ctx, bx2 - 11, by2 - 2, 22, 19, 8, '#10B981', '#0B1120', 2);
+  const bUp2 = ((t * 22) + 11) % 20;
   ctx.beginPath();
-  ctx.arc(bx2, by2 + 8 - bUp2 * 0.45, 2.6, 0, Math.PI * 2);
-  ctx.arc(bx2 - 4, by2 + 13 - bUp2 * 0.4, 2, 0, Math.PI * 2);
-  ctx.fillStyle = '#dcfce7';
+  ctx.arc(bx2, by2 + 8 - bUp2 * 0.45, 2.4, 0, Math.PI * 2);
+  ctx.fillStyle = '#DCFCE7';
   ctx.fill();
-
-  // Floating rising magic spark over flasks
-  drawFourPointStar(ctx, bx1 + 2, by1 - 22 - (bUp1 * 0.35), 4.8, 1.8, '#FFFDF5', THEME.ink);
 
   // Duck Scientist (Mint Alchemist Duck with cheerful idle bounce)
-  const bob = Math.abs(Math.sin(t * 3.0)) * 3.5;
-  drawDuck(ctx, w * 0.16, h * 0.58 - bob, { duck: DUCKS[9], scale: 1.6, facing: 1, time: t, speed: 0 });
+  const bob = Math.abs(Math.sin(t * 3.0)) * 3.2;
+  drawDuck(ctx, w * 0.16, h * 0.57 - bob, { duck: DUCKS[9], scale: 1.55, facing: 1, time: t, speed: 0 });
 }
 
 
@@ -7187,8 +8162,8 @@ const Terrain = {
         tctx.fill();
       }
     } else {
-      // Handcrafted Seamless Organic Sunlit Meadow (wrapped patches = ZERO tile seams!)
-      tctx.fillStyle = '#6DC951';
+      // Handcrafted Seamless Painterly Meadow (Calmer figure-ground value so hero & VFX pop!)
+      tctx.fillStyle = '#5BB24A';
       tctx.fillRect(0, 0, 512, 512);
       const drawWrapEllipse = (ex, ey, erx, ery, erot, efill) => {
         tctx.fillStyle = efill;
@@ -7205,31 +8180,31 @@ const Terrain = {
       for (let i = 0; i < 16; i++) {
         const mx = this.hash(i, 1, 3) * 512;
         const my = this.hash(i, 2, 3) * 512;
-        const rx = 44 + this.hash(i, 3, 3) * 48;
-        const ry = 26 + this.hash(i, 4, 3) * 30;
+        const rx = 46 + this.hash(i, 3, 3) * 50;
+        const ry = 28 + this.hash(i, 4, 3) * 32;
         const rot = (this.hash(i, 5, 3) - 0.5) * 1.4;
-        drawWrapEllipse(mx, my, rx, ry, rot, i % 2 === 0 ? 'rgba(138, 224, 96, 0.42)' : 'rgba(72, 166, 56, 0.22)');
+        drawWrapEllipse(mx, my, rx, ry, rot, i % 2 === 0 ? 'rgba(148, 224, 108, 0.28)' : 'rgba(40, 110, 44, 0.18)');
       }
-      // Crisp 3-blade stylized grass tufts
+      // Subtle stylized grass tufts (harmonious tonal contrast)
       tctx.lineCap = 'round';
-      for (let i = 0; i < 26; i++) {
+      for (let i = 0; i < 24; i++) {
         const gx = this.hash(i, 7, 3) * 476 + 18;
         const gy = this.hash(i, 8, 3) * 476 + 18;
-        tctx.strokeStyle = i % 3 === 0 ? '#97E872' : '#4E9E3B';
-        tctx.lineWidth = 2.4;
+        tctx.strokeStyle = i % 3 === 0 ? 'rgba(164, 234, 124, 0.72)' : 'rgba(54, 128, 48, 0.65)';
+        tctx.lineWidth = 2.0;
         tctx.beginPath();
-        tctx.moveTo(gx, gy); tctx.quadraticCurveTo(gx - 4, gy - 6, gx - 7, gy - 9);
-        tctx.moveTo(gx, gy); tctx.quadraticCurveTo(gx, gy - 7, gx + 1, gy - 11);
-        tctx.moveTo(gx, gy); tctx.quadraticCurveTo(gx + 4, gy - 5, gx + 7, gy - 8);
+        tctx.moveTo(gx, gy); tctx.quadraticCurveTo(gx - 3.5, gy - 5, gx - 6, gy - 8);
+        tctx.moveTo(gx, gy); tctx.quadraticCurveTo(gx, gy - 6, gx + 1, gy - 10);
+        tctx.moveTo(gx, gy); tctx.quadraticCurveTo(gx + 3.5, gy - 4.5, gx + 6, gy - 7);
         tctx.stroke();
       }
-      // Subtle tiny wildflower specks scattered organically
-      const flCols = ['#FFF7C2', '#FFC4D4', '#FFE159'];
-      for (let i = 0; i < 14; i++) {
+      // Delicate scattered pollen/petal specks
+      const flCols = ['rgba(255, 250, 214, 0.75)', 'rgba(255, 208, 220, 0.72)', 'rgba(255, 232, 122, 0.72)'];
+      for (let i = 0; i < 12; i++) {
         const fx = this.hash(i, 15, 3) * 476 + 18;
         const fy = this.hash(i, 16, 3) * 476 + 18;
         tctx.fillStyle = flCols[i % flCols.length];
-        tctx.beginPath(); tctx.arc(fx, fy, 2.6, 0, Math.PI * 2); tctx.fill();
+        tctx.beginPath(); tctx.arc(fx, fy, 2.2, 0, Math.PI * 2); tctx.fill();
       }
     }
 
@@ -7666,15 +8641,15 @@ const Terrain = {
           ctx.translate(p.x, p.y);
           ctx.rotate(p.rot);
 
-          // Layer 1: Soft sunlit shore bank (clean ground transition, no heavy outer black border)
+          // Layer 1: Soft sunlit shore bank (clean painterly transition)
           ctx.fillStyle = biomeCfg.bank;
-          ctx.globalAlpha = 0.78;
-          fillTwinEllipse(0, 2, 1.0, 1.0, 11);
+          ctx.globalAlpha = 0.68;
+          fillTwinEllipse(0, 2, 1.0, 1.0, 12);
           ctx.globalAlpha = 1;
 
-          // Layer 2: Unified crisp cartoon ink silhouette around water basin
-          ctx.fillStyle = THEME.ink;
-          fillTwinEllipse(0, 0, 1.0, 1.0, 2.6);
+          // Layer 2: Soft deep-water shoreline edge (keeps water in background layer!)
+          ctx.fillStyle = b === 'volcano' ? 'rgba(92, 22, 12, 0.72)' : b === 'void' ? 'rgba(56, 16, 98, 0.78)' : 'rgba(15, 68, 102, 0.68)';
+          fillTwinEllipse(0, 0, 1.0, 1.0, 2.2);
 
           // Layer 3: Bright shallow sunlit water rim
           ctx.fillStyle = biomeCfg.edge;
@@ -7688,28 +8663,28 @@ const Terrain = {
           ctx.fillStyle = biomeCfg.deep;
           fillTwinEllipse(5, 6, 0.62, 0.58, 0);
 
-          // Layer 6: Animated shimmering surface highlights + detailed lily pads & pink lotus
+          // Layer 6: Animated shimmering surface highlights + soft painterly lily pads & lotus
           const rip = 1 + Math.sin(time * 2.4 + p.x) * 0.05;
           ctx.beginPath();
           ctx.ellipse(-p.rx * 0.26, -p.ry * 0.22, p.rx * 0.26 * rip, p.ry * 0.12 * rip, -0.32, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.42)';
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.34)';
           ctx.fill();
           ctx.beginPath();
           ctx.arc(-p.rx * 0.10, p.ry * 0.20, p.ry * 0.26 * rip, -0.3, 1.4);
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.48)';
-          ctx.lineWidth = 2.2;
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
+          ctx.lineWidth = 2.0;
           ctx.lineCap = 'round';
           ctx.stroke();
 
-          // Primary notched lily pad
+          // Primary notched lily pad (soft forest edge, zero harsh black ink)
           ctx.beginPath();
           ctx.arc(p.rx * 0.44, -p.ry * 0.12, 12, 0.35, Math.PI * 1.9);
           ctx.lineTo(p.rx * 0.44, -p.ry * 0.12);
           ctx.closePath();
           ctx.fillStyle = biomeCfg.pad;
           ctx.fill();
-          ctx.lineWidth = 2;
-          ctx.strokeStyle = THEME.ink;
+          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = 'rgba(22, 74, 42, 0.68)';
           ctx.stroke();
           // Secondary mini lily pad in cove
           ctx.beginPath();
@@ -7718,15 +8693,23 @@ const Terrain = {
           ctx.closePath();
           ctx.fillStyle = biomeCfg.pad;
           ctx.fill();
-          ctx.lineWidth = 1.6;
-          ctx.strokeStyle = THEME.ink;
+          ctx.lineWidth = 1.4;
+          ctx.strokeStyle = 'rgba(22, 74, 42, 0.62)';
           ctx.stroke();
 
           if (b === 'park' || b === 'beach') {
-            drawFourPointStar(ctx, p.rx * 0.45, -p.ry * 0.15, 5.2, 2.2, '#FF8FAB', THEME.ink);
+            // Soft 5-petal pink lotus blossom
+            const lx = p.rx * 0.45, ly = -p.ry * 0.15;
+            ctx.fillStyle = '#FF9EBB';
+            for (let pt = 0; pt < 5; pt++) {
+              const pa = (pt * Math.PI * 2) / 5;
+              ctx.beginPath();
+              ctx.ellipse(lx + Math.cos(pa) * 3.2, ly + Math.sin(pa) * 3.2, 2.8, 1.8, pa, 0, Math.PI * 2);
+              ctx.fill();
+            }
             ctx.beginPath();
-            ctx.arc(p.rx * 0.45, -p.ry * 0.15, 1.8, 0, Math.PI * 2);
-            ctx.fillStyle = '#FFCA28';
+            ctx.arc(lx, ly, 2.0, 0, Math.PI * 2);
+            ctx.fillStyle = '#FDE047';
             ctx.fill();
           } else if (b === 'volcano') {
             const bub = Math.abs(Math.sin(time * 3.2 + p.x));
@@ -7734,15 +8717,9 @@ const Terrain = {
             ctx.arc(-p.rx * 0.18, p.ry * 0.08, 4 + bub * 4.5, 0, Math.PI * 2);
             ctx.fillStyle = '#FEF08A';
             ctx.fill();
-            ctx.lineWidth = 1.6;
-            ctx.strokeStyle = THEME.ink;
-            ctx.stroke();
           } else if (b === 'void' || b === 'glacier') {
             const gl = 3.4 + Math.sin(time * 4 + p.y) * 1.4;
             drawFourPointStar(ctx, -p.rx * 0.22, p.ry * 0.12, gl, gl * 0.4, b === 'void' ? '#F5D0FE' : '#FFFDF5', null);
-          }
-          if (Math.sin(time * 3.4 + p.x * 0.1) > 0.15) {
-            drawFourPointStar(ctx, p.rx * 0.08, -p.ry * 0.26, 4.2, 1.5, '#FFFDF5', null);
           }
 
           ctx.restore();
@@ -7788,31 +8765,40 @@ const Terrain = {
               drawRoundBox(ctx, pr.x - 6, pr.y - 8, 12, 16, 5, '#312e81', THEME.ink, 2.2);
               ctx.beginPath(); ctx.arc(pr.x, pr.y - 2, 3.5, 0, Math.PI * 2); ctx.fillStyle = '#38bdf8'; ctx.fill();
             } else {
-              // 2-Pass Silhouette Cartoon Shrub (ZERO internal intersecting strokes!)
+              // 2-Pass Painterly Shrub (soft forest edge so enemies always pop on top!)
               drawCanopyCluster(ctx, [
                 { x: pr.x - 5.5 + sway * 0.25, y: pr.y + 2, r: pr.size * 0.66, noHi: true },
                 { x: pr.x + 5.5 + sway * 0.25, y: pr.y + 2, r: pr.size * 0.66, noHi: true },
                 { x: pr.x + sway * 0.35, y: pr.y - 3, r: pr.size * 0.78 }
-              ], '#4BD449', '#2A8F38', '#9CF26B', THEME.ink, 2.2);
+              ], '#45BD4A', '#297E36', '#8AE668', '#1C3D2B', 1.8);
               if (pr.variant === 0) {
                 ctx.beginPath();
-                ctx.arc(pr.x + 3.5 + sway * 0.3, pr.y - 1, 2.4, 0, Math.PI * 2);
-                ctx.fillStyle = '#FF5C77'; ctx.fill();
+                ctx.arc(pr.x + 3.5 + sway * 0.3, pr.y - 1, 2.2, 0, Math.PI * 2);
+                ctx.fillStyle = '#FB7185'; ctx.fill();
               }
             }
           } else if (pr.kind === 'flower') {
-            drawFourPointStar(ctx, pr.x + sway * 0.55, pr.y, 6.2, 2.6, pr.variant === 1 && b === 'park' ? '#FF8FAB' : biomeCfg.star, THEME.ink);
+            // Soft Painterly 5-Petal Wildflower Bloom (NO harsh black ninja-star outline!)
+            const fx = pr.x + sway * 0.45, fy = pr.y;
+            const pCol = pr.variant === 1 && b === 'park' ? '#FFC2D4' : pr.variant === 2 && b === 'park' ? '#FFFBEB' : biomeCfg.star;
+            ctx.fillStyle = pCol;
+            for (let k = 0; k < 5; k++) {
+              const ka = (k * Math.PI * 2) / 5;
+              ctx.beginPath();
+              ctx.arc(fx + Math.cos(ka) * 2.8, fy + Math.sin(ka) * 2.8, 2.0, 0, Math.PI * 2);
+              ctx.fill();
+            }
             ctx.beginPath();
-            ctx.arc(pr.x + sway * 0.55, pr.y, 1.8, 0, Math.PI * 2);
-            ctx.fillStyle = '#FFFDF5'; ctx.fill();
+            ctx.arc(fx, fy, 1.8, 0, Math.PI * 2);
+            ctx.fillStyle = '#FACC15'; ctx.fill();
           } else {
-            // Crisp 2-Pass Silhouette 3-leaf Clover (no overlapping internal stroke clutter)
+            // Soft 3-Leaf Ground Clover (subtle background depth)
             const cx = pr.x + sway * 0.45, cy = pr.y;
             drawCanopyCluster(ctx, [
-              { x: cx - 3.6, y: cy + 1.5, r: 3.6, noHi: true },
-              { x: cx + 3.6, y: cy + 1.5, r: 3.6, noHi: true },
-              { x: cx, y: cy - 2.6, r: 3.8 }
-            ], biomeCfg.tuft, null, 'rgba(255, 253, 245, 0.45)', 'rgba(25, 30, 56, 0.32)', 1.2);
+              { x: cx - 3.4, y: cy + 1.4, r: 3.4, noHi: true },
+              { x: cx + 3.4, y: cy + 1.4, r: 3.4, noHi: true },
+              { x: cx, y: cy - 2.4, r: 3.6 }
+            ], biomeCfg.tuft, null, 'rgba(255, 253, 245, 0.35)', null, 0);
           }
         }
       }
@@ -11039,6 +12025,17 @@ const GameEngine = {
           ctx.stroke();
           ctx.restore();
         }
+        // Subtle Tactical Ground Focus Ring beneath Hero Duck for crisp hitbox readability
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(p.x, p.y + 13, 21 + Math.sin(this.time * 4) * 1.2, 9.5, 0, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 250, 215, 0.15)';
+        ctx.fill();
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = this.duck.id === 'purple' ? 'rgba(232, 121, 249, 0.65)' : 'rgba(250, 204, 21, 0.60)';
+        ctx.stroke();
+        ctx.restore();
+
         drawDuck(ctx, p.x, p.y, {
           duck: this.duck,
           facing: p.facing,
@@ -11054,14 +12051,14 @@ const GameEngine = {
       }
     }
 
-    // Player HP bar drawn cleanly above ducklings/ground entities so it never gets sliced
-    const hpW = 42, hpH = 6;
-    const hpX = p.x - hpW / 2, hpY = p.y + 22;
-    drawRoundBox(ctx, hpX, hpY, hpW, hpH, 3, THEME.ink, THEME.ink, 1.8);
+    // Sleek World-Space Player HP Bar (clean rounded dark-slate capsule)
+    const hpW = 44, hpH = 6;
+    const hpX = p.x - hpW / 2, hpY = p.y + 24;
+    drawRoundBox(ctx, hpX, hpY, hpW, hpH, 3, 'rgba(11, 17, 32, 0.86)', 'rgba(255, 255, 255, 0.22)', 1);
     const hpPct = Math.max(0, Math.min(1, p.hp / p.maxHp));
     if (hpPct > 0) {
-      const fillW = Math.max(3, (hpW - 3) * hpPct);
-      drawRoundBox(ctx, hpX + 1.5, hpY + 1.5, fillW, hpH - 3, 1.8, hpPct > 0.35 ? '#4ade80' : '#ff4757', null, 0);
+      const fillW = Math.max(3, (hpW - 2) * hpPct);
+      drawRoundBox(ctx, hpX + 1, hpY + 1, fillW, hpH - 2, 2, hpPct > 0.35 ? '#22C55E' : '#FB7185', null, 0);
     }
 
     // Orbiting Baguettes
@@ -11308,6 +12305,18 @@ const GameEngine = {
     }
 
     ctx.restore();
+
+    // Subtle Screen-Space Atmospheric Vignette (adds instant studio depth & frames glass HUD)
+    if (typeof ctx.createRadialGradient === 'function') {
+      ctx.save();
+      const vigR = Math.max(w, h) * 0.78;
+      const vig = ctx.createRadialGradient(w * 0.5, h * 0.48, vigR * 0.48, w * 0.5, h * 0.5, vigR);
+      vig.addColorStop(0, 'rgba(8, 13, 28, 0)');
+      vig.addColorStop(1, 'rgba(8, 13, 28, 0.28)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, w, h);
+      ctx.restore();
+    }
 
     // Offscreen Objective Edge Arrows (Shrines, Treasure Goblins, Crates within 950px)
     const drawEdgeArrow = (tx, ty, fillCol) => {
@@ -11577,7 +12586,7 @@ const AppController = {
       <div class="reward-fx-toast">
         <div class="reward-fx-head">
           <span class="notice-ico-ring is-gold">${svgIcon('star', 13)}</span>
-          <span class="txt-action" style="font-size:13.5px;color:#242933;">${title}</span>
+          <span class="txt-action" style="font-size:13.5px;color:#F8FAFC;">${title}</span>
         </div>
         ${pills ? `<div class="reward-fx-pills">${pills}</div>` : ''}
       </div>`;
@@ -12368,7 +13377,7 @@ const AppController = {
             <div class="free-supply-ico">${svgIcon('gift', 28)}</div>
             <div style="min-width:0;">
               <div class="txt-hud" style="font-size:14px;">10분 무료 긴급 보급</div>
-              <div class="txt-body" style="font-size:11px;color:#5082C4;">옥수수 +150 · 보석 +20 · 조각 +2 · 패스 XP</div>
+              <div class="txt-body" style="font-size:11px;color:#7DD3FC;">옥수수 +150 · 보석 +20 · 조각 +2 · 패스 XP</div>
             </div>
           </div>
           <button id="claimFreeSupplyBtn" class="tactile-sm ${ready ? 'btn-green quest-claim-bounce' : 'btn-gray'}" style="min-height:38px;flex-shrink:0;" ${ready ? '' : 'disabled'}>
@@ -12410,7 +13419,7 @@ const AppController = {
         <div class="deal-ribbon${claimed ? ' is-done' : ''}">${claimed ? '완료' : (dl.tag || '특가')}</div>
         <div class="deal-ico-pad">${svgIcon(dl.icon, 28)}</div>
         <div class="txt-hud" style="font-size:13px;">${dl.name}</div>
-        <div class="txt-body" style="font-size:10.5px;color:#5082C4;">${dl.sub}</div>
+        <div class="txt-body" style="font-size:10.5px;color:#7DD3FC;">${dl.sub}</div>
         <button class="tactile-sm ${claimed ? 'btn-gray' : 'btn-green'}" style="width:100%;min-height:36px;" ${claimed ? 'disabled' : ''}>
           ${claimed ? svgIcon('check', 14) : svgIcon(priceIco, 14)} <span>${priceText}</span>
         </button>`;
@@ -12666,7 +13675,7 @@ const AppController = {
             <div style="min-width:0;flex:1;">
               <span class="rarity-pill pill-${d.rarity}" style="font-size:9.5px;padding:1px 6px;">${RARITY_LABEL[d.rarity]}</span>
               <div class="txt-hud" style="font-size:14px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.name}</div>
-              <div class="txt-body" style="font-size:10px;color:${isMyth ? '#F5D0FE' : '#5C6470'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${w ? w.name : ''}</div>
+              <div class="txt-body" style="font-size:10px;color:${isMyth ? '#F5D0FE' : '#94A3B8'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${w ? w.name : ''}</div>
             </div>
           </div>
           <div class="duck-star-row txt-hud">
@@ -12748,14 +13757,14 @@ const AppController = {
           const reached = minEqLv >= t.minLv;
           return `<div class="equip-set-chip${reached ? ' active' : ''}">
             <div class="txt-hud" style="font-size:11px;">${t.name}</div>
-            <div class="txt-body" style="font-size:9.5px;color:#5C6470;line-height:1.2;">${t.desc}</div>
+            <div class="txt-body" style="font-size:9.5px;color:#94A3B8;line-height:1.2;">${t.desc}</div>
           </div>`;
         }).join('');
         setBanner.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
             <div>
               <div class="txt-hud" style="font-size:13.5px;">장비 세트 공명 (최소 LV.${minEqLv})</div>
-              <div class="txt-body" style="font-size:11px;color:#5C6470;">모든 슬롯을 균일하게 강화하면 추가 세트 보너스 발동!</div>
+              <div class="txt-body" style="font-size:11px;color:#94A3B8;">모든 슬롯을 균일하게 강화하면 추가 세트 보너스 발동!</div>
             </div>
             <button id="equipUpgradeAllBtn" class="tactile-sm btn-green" style="min-height:36px;flex-shrink:0;">
               ${svgIcon('corn', 14)}<span>일괄 강화</span>
@@ -12900,7 +13909,7 @@ const AppController = {
     this.$('duckDetailStarTable').innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;" class="txt-hud">
         <span style="font-size:12.5px;">성급 성장 능력치</span>
-        <span style="font-size:11px;color:#5082C4;">${star >= 5 ? 'MAX ★5' : `조각 ${shards}/${needShards}`}</span>
+        <span style="font-size:11px;color:#7DD3FC;">${star >= 5 ? 'MAX ★5' : `조각 ${shards}/${needShards}`}</span>
       </div>
       <div class="star-compare-grid">
         <div class="star-compare-cell">
@@ -12986,7 +13995,7 @@ const AppController = {
       const seen = new Set(s.codexMobs || []);
       const foundCnt = showAll ? MOB_CODEX_INFO.length : MOB_CODEX_INFO.filter(m => seen.has(m.kind)).length;
       if (bar) {
-        bar.innerHTML = `<span>몬스터·보스 발견: ${foundCnt} / ${MOB_CODEX_INFO.length}종</span><span style="color:#5082C4;">${showAll ? '체험모드 전체 열람' : '전투 처치 시 자동 등록'}</span>`;
+        bar.innerHTML = `<span>몬스터·보스 발견: ${foundCnt} / ${MOB_CODEX_INFO.length}종</span><span style="color:#7DD3FC;">${showAll ? '체험모드 전체 열람' : '전투 처치 시 자동 등록'}</span>`;
       }
       MOB_CODEX_INFO.forEach(m => {
         const unlocked = showAll || seen.has(m.kind);
@@ -13017,7 +14026,7 @@ const AppController = {
       const foundW = showAll ? allW.length : allW.filter(w => seenW.has(w.id)).length;
       const elemMap = { PHYSICAL: '물리', WATER: '물', NATURE: '자연', FIRE: '화염', ELECTRIC: '번개', ICE: '빙결', VOID: '공허' };
       if (bar) {
-        bar.innerHTML = `<span>무기 수집: ${foundW} / ${allW.length}종</span><span style="color:#5082C4;">${showAll ? '체험모드 전체 열람' : '전투 획득 시 자동 등록'}</span>`;
+        bar.innerHTML = `<span>무기 수집: ${foundW} / ${allW.length}종</span><span style="color:#7DD3FC;">${showAll ? '체험모드 전체 열람' : '전투 획득 시 자동 등록'}</span>`;
       }
       allW.forEach(w => {
         const unlocked = showAll || seenW.has(w.id);
@@ -13079,7 +14088,7 @@ const AppController = {
       codexMount.innerHTML = `
         <div class="txt-hud" style="font-size:13px;display:flex;justify-content:space-between;align-items:center;">
           <span style="display:inline-flex;align-items:center;gap:5px;">${svgIcon('book', 16)} <span>전투 도감 수집 현황</span></span>
-          <span style="color:#5082C4;">최고 콤보 ${s.maxComboEver || 0}</span>
+          <span style="color:#7DD3FC;">최고 콤보 ${s.maxComboEver || 0}</span>
         </div>
         <div class="codex-bars">
           <div>
@@ -13325,7 +14334,7 @@ const AppController = {
         notice.style.color = '#D94150';
         notice.textContent = st.errorMsg;
       } else {
-        notice.style.color = '#5082C4';
+        notice.style.color = '#7DD3FC';
         notice.textContent = 'Google 계정을 연동하면 다른 기기에서도 세이브가 자동 병합되며 글로벌 랭킹에 인증 배지가 표시됩니다.';
       }
     }
@@ -13446,7 +14455,7 @@ const AppController = {
 
   refreshTalentTab() {
     const s = this.save;
-    this.$('talentSummaryText').innerHTML = `${svgIcon('dna', 14)} <span style="color:#4EA32D;">${s.dna}</span> · ${svgIcon('corn', 14)} <span style="color:#D97706;">${s.coins.toLocaleString()}</span>`;
+    this.$('talentSummaryText').innerHTML = `${svgIcon('dna', 14)} <span style="color:#6EE7B7;">${s.dna}</span> · ${svgIcon('corn', 14)} <span style="color:#FDE047;">${s.coins.toLocaleString()}</span>`;
 
     const left = this.$('talentLeftTrack');
     const mid = this.$('talentMidCol');
@@ -13576,7 +14585,7 @@ const AppController = {
         <div class="patrol-time-bar">
           <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;" class="txt-hud">
             <span style="display:inline-flex;align-items:center;gap:5px;">${svgIcon('clock', 14)}<span>순찰 경과 시간</span></span>
-            <span class="num-tabular" style="color:#5082C4;">${timeLabel} / 최대 12시간</span>
+            <span class="num-tabular" style="color:#7DD3FC;">${timeLabel} / 최대 12시간</span>
           </div>
           <div class="quest-bar"><div class="quest-bar-fill" style="width:${Math.max(4, capPct)}%;background:var(--pond);"></div></div>
         </div>
@@ -13584,7 +14593,7 @@ const AppController = {
           <div class="patrol-reward-tile">
             <div class="deal-ico-pad" style="margin:0;">${svgIcon('corn', 26)}</div>
             <div class="txt-body" style="font-size:10.5px;">누적 옥수수</div>
-            <div class="txt-hud num-tabular" style="font-size:16px;color:#D97706;">+${coins.toLocaleString()}</div>
+            <div class="txt-hud num-tabular" style="font-size:16px;color:#FDE047;">+${coins.toLocaleString()}</div>
           </div>
           <div class="patrol-reward-tile">
             <div class="deal-ico-pad" style="margin:0;">${svgIcon('star', 26)}</div>
@@ -13635,8 +14644,8 @@ const AppController = {
           <div class="deal-ico-pad" style="margin:0;flex-shrink:0;">${svgIcon(m.icon, 28)}</div>
           <div style="min-width:0;">
             <div class="txt-hud" style="font-size:13.5px;">${this.fmtTime(m.sec)} 생존 보물상자</div>
-            <div class="txt-body num-tabular" style="font-size:11px;color:#D97706;">옥수수 +${m.coins} · 보석 +${m.gems}</div>
-            <div class="txt-body num-tabular" style="font-size:10px;color:${ready ? '#4EA32D' : '#5C6470'};">${progTxt}</div>
+            <div class="txt-body num-tabular" style="font-size:11px;color:#FDE047;">옥수수 +${m.coins} · 보석 +${m.gems}</div>
+            <div class="txt-body num-tabular" style="font-size:10px;color:${ready ? '#6EE7B7' : '#94A3B8'};">${progTxt}</div>
           </div>
         </div>
         <button class="tactile-sm ${done ? 'btn-gray' : ready ? 'btn-green quest-claim-bounce' : 'btn-gray'}" style="min-width:74px;min-height:38px;flex-shrink:0;" ${ready ? '' : 'disabled'}>${done ? '수령완료' : ready ? '열기!' : '미달성'}</button>`;
@@ -13938,7 +14947,7 @@ const AppController = {
     this.$('lobbyScreen').style.display = 'none';
     this.$('gameHud').classList.add('active');
     this.$('quackSkillBtn').classList.toggle('is-void', duck.id === 'purple');
-    this.$('quackBtnIcon').innerHTML = svgIcon(duck.id === 'purple' ? 'void_hole' : 'quack', 34);
+    this.$('quackBtnIcon').innerHTML = svgIcon(duck.id === 'purple' ? 'void_hole' : 'quack', 28);
     this.$('quackBtnLabel').textContent = duck.id === 'purple' ? 'VOID!' : 'QUACK!';
     this.wasQuackReady = true;
 
@@ -13985,7 +14994,7 @@ const AppController = {
         const w = WEAPONS[id];
         if (!w) return '';
         const cls = w.isColorMix ? 'hud-slot colormix' : w.isEvo ? 'hud-slot evolved' : 'hud-slot';
-        return `<div class="${cls}" title="${w.name}">${svgIcon(w.icon, 23)}<span class="hud-slot-lv">${w.isEvo ? 'M' : lv}</span></div>`;
+        return `<div class="${cls}" title="${w.name}">${svgIcon(w.icon, 20)}<span class="hud-slot-lv">${w.isEvo ? 'M' : lv}</span></div>`;
       }).join('');
     }
 
@@ -13996,7 +15005,7 @@ const AppController = {
       pWrap.innerHTML = Object.entries(ge.passives).map(([id, lv]) => {
         const pa = PASSIVES[id];
         if (!pa) return '';
-        return `<div class="hud-slot passive" title="${pa.name}">${svgIcon(pa.icon, 21)}<span class="hud-slot-lv">${lv}</span></div>`;
+        return `<div class="hud-slot passive" title="${pa.name}">${svgIcon(pa.icon, 19)}<span class="hud-slot-lv">${lv}</span></div>`;
       }).join('');
     }
 
@@ -14226,7 +15235,7 @@ const AppController = {
       strip.appendChild(cell);
     }
 
-    this.$('rouletteResult').innerHTML = '<div class="txt-hud" style="color:#5082C4;font-size:16px;">행운의 룰렛 회전중...</div>';
+    this.$('rouletteResult').innerHTML = '<div class="txt-hud" style="color:#7DD3FC;font-size:16px;">행운의 룰렛 회전중...</div>';
     this.$('rouletteClaimBtn').disabled = true;
     this.$('rouletteClaimBtn').style.display = 'none';
     this.$('rouletteModal').classList.add('open');
@@ -14292,7 +15301,7 @@ const AppController = {
         const near = !!(GameEngine.weapons && (GameEngine.weapons[w.id] || GameEngine.weapons[evo.id]));
         const row = document.createElement('div');
         row.className = `recipe-row${near ? ' is-near' : ''}`;
-        row.innerHTML = `<span>${svgIcon(w.icon, 16)} ${w.name} + ${svgIcon(pa.icon, 16)} ${pa.name}</span><span style="color:#5082C4;">-&gt; ${svgIcon(evo.icon, 16)} ${evo.name}</span>`;
+        row.innerHTML = `<span>${svgIcon(w.icon, 16)} ${w.name} + ${svgIcon(pa.icon, 16)} ${pa.name}</span><span style="color:#7DD3FC;">-&gt; ${svgIcon(evo.icon, 16)} ${evo.name}</span>`;
         list.appendChild(row);
       });
     }
@@ -14655,21 +15664,25 @@ const AppController = {
         ctx.stroke();
       }
     } else {
-      // Park: Soft Rolling Distant Emerald Hills
+      // Park: Painterly Layered Distant Hills with Atmospheric Mist (NO harsh cartoon stroke!)
       ctx.beginPath();
       ctx.moveTo(-10, horizonY + 14);
-      ctx.quadraticCurveTo(w * 0.22, horizonY - 62, w * 0.52, horizonY - 14);
-      ctx.quadraticCurveTo(w * 0.80, horizonY - 68, w + 10, horizonY - 12);
+      ctx.quadraticCurveTo(w * 0.22, horizonY - 64, w * 0.52, horizonY - 14);
+      ctx.quadraticCurveTo(w * 0.80, horizonY - 70, w + 10, horizonY - 12);
       ctx.lineTo(w + 10, horizonY + 20);
       ctx.closePath();
       ctx.fillStyle = pal.hillFar;
       ctx.fill();
-      ctx.lineWidth = 2.4;
-      ctx.strokeStyle = 'rgba(25, 30, 56, 0.35)';
-      ctx.stroke();
     }
 
-    // Midground Curved Framing Hills (left & right wings leaving center open)
+    // Soft Atmospheric Horizon Mist Glow (true painterly depth separation)
+    const mistGrad = ctx.createLinearGradient(0, horizonY - 48, 0, horizonY + 16);
+    mistGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+    mistGrad.addColorStop(1, pal.night ? 'rgba(99, 102, 241, 0.16)' : 'rgba(230, 248, 255, 0.28)');
+    ctx.fillStyle = mistGrad;
+    ctx.fillRect(0, horizonY - 48, w, 64);
+
+    // Midground Curved Framing Hills (smooth painterly ridge, zero harsh black line)
     ctx.beginPath();
     ctx.moveTo(-12, horizonY + 26);
     ctx.quadraticCurveTo(w * 0.16, horizonY - 36, w * 0.46, horizonY + 8);
@@ -14679,12 +15692,9 @@ const AppController = {
     ctx.closePath();
     ctx.fillStyle = pal.hillMid;
     ctx.fill();
-    ctx.lineWidth = 2.6;
-    ctx.strokeStyle = THEME.ink;
-    ctx.stroke();
     ctx.restore();
 
-    // 5. Lush Foreground Sanctuary Ground (Curved Meadow / Biome Plaza)
+    // 5. Lush Foreground Sanctuary Ground (Curved Meadow / Biome Plaza with soft ridge rim)
     const gGrad = ctx.createLinearGradient(0, horizonY - 6, 0, h);
     gGrad.addColorStop(0, pal.ground[0]);
     gGrad.addColorStop(0.42, pal.ground[1]);
@@ -14697,11 +15707,15 @@ const AppController = {
     ctx.lineTo(-10, h + 10);
     ctx.closePath();
     ctx.fill();
-    ctx.lineWidth = 2.8;
-    ctx.strokeStyle = THEME.ink;
+    // Subtle sunlit top-ridge sheen along meadow horizon
+    ctx.beginPath();
+    ctx.moveTo(-10, horizonY + 12);
+    ctx.quadraticCurveTo(cx, horizonY - 18, w + 10, horizonY + 12);
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = pal.night ? 'rgba(148, 184, 255, 0.22)' : 'rgba(255, 255, 224, 0.34)';
     ctx.stroke();
 
-    // Subtle sunlit radial garden clearing + charming stepping stones & foreground daisies
+    // Subtle sunlit radial garden clearing + natural stepping stones & painterly daisies
     ctx.save();
     ctx.beginPath();
     ctx.ellipse(cx, cy + 44, Math.min(w * 0.44, 190), 54, 0, 0, Math.PI * 2);
@@ -14710,70 +15724,74 @@ const AppController = {
     ctx.beginPath();
     ctx.ellipse(cx, cy + 46, Math.min(w * 0.34, 142), 38, 0, 0, Math.PI * 2);
     ctx.fillStyle = pal.path;
-    ctx.globalAlpha = 0.24;
+    ctx.globalAlpha = 0.22;
     ctx.fill();
-    // Winding sunlit garden stones gently leading from lower meadow up to pedestal
-    ctx.globalAlpha = 0.42;
+    ctx.globalAlpha = 0.36;
     [[-16, 94, 18, 7.5], [14, 118, 21, 8.5], [-10, 144, 23, 9]].forEach(([dx, dy, rx, ry]) => {
       ctx.beginPath();
       ctx.ellipse(cx + dx, cy + dy, rx, ry, 0, 0, Math.PI * 2);
       ctx.fillStyle = pal.path;
       ctx.fill();
-      ctx.lineWidth = 1.6;
-      ctx.strokeStyle = pal.pathEdge;
-      ctx.stroke();
     });
-    // Subtle foreground grass tufts & blossoms framing the meadow edges
-    ctx.globalAlpha = 0.72;
+    ctx.globalAlpha = 0.85;
     const tuftSpots = [[-0.36, 78], [0.36, 82], [-0.26, 122], [0.28, 116], [-0.40, 140], [0.40, 142]];
     tuftSpots.forEach(([fx, dy], idx) => {
       const tx = cx + w * fx;
       const ty = cy + dy;
       if (bio === 'park' || bio === 'beach' || bio === 'city') {
-        drawFourPointStar(ctx, tx, ty, idx % 2 === 0 ? 5.2 : 4.0, 2.0, idx % 2 === 0 ? '#FFF7C2' : '#FFB5C8', 'rgba(25,30,56,0.45)');
+        ctx.fillStyle = idx % 2 === 0 ? '#FFFBEB' : '#FFC2D4';
+        for (let k = 0; k < 5; k++) {
+          const ka = (k * Math.PI * 2) / 5;
+          ctx.beginPath(); ctx.arc(tx + Math.cos(ka) * 3.0, ty + Math.sin(ka) * 3.0, 2.1, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.beginPath(); ctx.arc(tx, ty, 1.8, 0, Math.PI * 2); ctx.fillStyle = '#FACC15'; ctx.fill();
       } else {
-        drawFourPointStar(ctx, tx, ty, 4.5, 1.8, pal.podiumRim, 'rgba(25,30,56,0.45)');
+        drawFourPointStar(ctx, tx, ty, 4.2, 1.6, pal.podiumRim, null);
       }
     });
     ctx.restore();
 
-    // Framing 2-Pass Cartoon Trees / Props on Left & Right Horizon Edges (never overlap UI buttons)
+    // Framing Asymmetric 2-Pass Painterly Trees (softer forest outline for depth)
     const drawDioramaTree = (tx, ty, ts) => {
       const sw = Math.sin(tSec * 1.6 + tx * 0.03) * 2.2 * ts;
+      const treeEdge = '#1A362B';
       if (bio === 'park' || bio === 'city') {
-        drawRoundBox(ctx, tx - 5 * ts, ty - 22 * ts, 10 * ts, 24 * ts, 4, '#8A5632', THEME.ink, 2.4);
+        ctx.beginPath();
+        ctx.ellipse(tx + 3 * ts, ty + 4 * ts, 18 * ts, 6 * ts, 0, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(14, 34, 24, 0.22)'; ctx.fill();
+        drawRoundBox(ctx, tx - 5 * ts, ty - 22 * ts, 10 * ts, 24 * ts, 4, '#8A5632', treeEdge, 2.0);
         drawCanopyCluster(ctx, [
           { x: tx - 13 * ts + sw * 0.5, y: ty - 26 * ts, r: 14 * ts },
           { x: tx + 13 * ts + sw * 0.5, y: ty - 26 * ts, r: 14 * ts },
           { x: tx + sw * 0.7, y: ty - 40 * ts, r: 18 * ts }
-        ], '#52D64D', '#2F943A', '#9DF26E', THEME.ink, 2.5);
+        ], '#48C94D', '#278236', '#94EE6A', treeEdge, 2.1);
       } else if (bio === 'beach') {
         ctx.beginPath();
         ctx.moveTo(tx, ty + 2);
         ctx.quadraticCurveTo(tx + (tx < cx ? -8 : 8) * ts, ty - 26 * ts, tx + (tx < cx ? 6 : -6) * ts + sw, ty - 48 * ts);
-        ctx.lineWidth = 8.5 * ts; ctx.lineCap = 'round'; ctx.strokeStyle = THEME.ink; ctx.stroke();
+        ctx.lineWidth = 8.0 * ts; ctx.lineCap = 'round'; ctx.strokeStyle = treeEdge; ctx.stroke();
         ctx.lineWidth = 5 * ts; ctx.strokeStyle = '#C26D27'; ctx.stroke();
         const px = tx + (tx < cx ? 6 : -6) * ts + sw, py = ty - 48 * ts;
         [-2.3, -1.1, 0.1, 1.2].forEach(ang => {
           ctx.save(); ctx.translate(px, py); ctx.rotate(ang);
           ctx.beginPath(); ctx.ellipse(15 * ts, 0, 16 * ts, 5.2 * ts, 0, 0, Math.PI * 2);
-          ctx.fillStyle = '#3BD65C'; ctx.fill(); ctx.lineWidth = 2.2; ctx.strokeStyle = THEME.ink; ctx.stroke();
+          ctx.fillStyle = '#3BD65C'; ctx.fill(); ctx.lineWidth = 1.8; ctx.strokeStyle = treeEdge; ctx.stroke();
           ctx.restore();
         });
       } else if (bio === 'glacier') {
-        drawRoundedPoly(ctx, [{ x: tx - 16 * ts, y: ty + 2 }, { x: tx + sw * 0.4, y: ty - 44 * ts }, { x: tx + 16 * ts, y: ty + 2 }], 3, '#38BDF8', THEME.ink, 2.4);
-        drawRoundedPoly(ctx, [{ x: tx - 11 * ts, y: ty - 18 * ts }, { x: tx + sw * 0.6, y: ty - 52 * ts }, { x: tx + 11 * ts, y: ty - 18 * ts }], 3, '#E0F7FF', THEME.ink, 2.2);
+        drawRoundedPoly(ctx, [{ x: tx - 16 * ts, y: ty + 2 }, { x: tx + sw * 0.4, y: ty - 44 * ts }, { x: tx + 16 * ts, y: ty + 2 }], 3, '#38BDF8', '#0E3A5C', 2.0);
+        drawRoundedPoly(ctx, [{ x: tx - 11 * ts, y: ty - 18 * ts }, { x: tx + sw * 0.6, y: ty - 52 * ts }, { x: tx + 11 * ts, y: ty - 18 * ts }], 3, '#E0F7FF', '#0E3A5C', 1.8);
       } else if (bio === 'desert') {
-        drawRoundBox(ctx, tx - 6 * ts, ty - 38 * ts, 12 * ts, 40 * ts, 6, '#22C55E', THEME.ink, 2.4);
-        drawRoundBox(ctx, tx - 15 * ts, ty - 28 * ts, 10 * ts, 10 * ts, 4, '#22C55E', THEME.ink, 2.1);
-        drawRoundBox(ctx, tx + 5 * ts, ty - 31 * ts, 10 * ts, 10 * ts, 4, '#22C55E', THEME.ink, 2.1);
+        drawRoundBox(ctx, tx - 6 * ts, ty - 38 * ts, 12 * ts, 40 * ts, 6, '#22C55E', treeEdge, 2.0);
+        drawRoundBox(ctx, tx - 15 * ts, ty - 28 * ts, 10 * ts, 10 * ts, 4, '#22C55E', treeEdge, 1.8);
+        drawRoundBox(ctx, tx + 5 * ts, ty - 31 * ts, 10 * ts, 10 * ts, 4, '#22C55E', treeEdge, 1.8);
       }
     };
-    drawDioramaTree(w * 0.08, horizonY + 14, 1.05);
-    drawDioramaTree(w * 0.92, horizonY + 14, 1.02);
+    drawDioramaTree(w * 0.08, horizonY + 16, 1.14);
+    drawDioramaTree(w * 0.92, horizonY + 12, 0.96);
     if (w > 460) {
-      drawDioramaTree(w * 0.21, horizonY + 4, 0.82);
-      drawDioramaTree(w * 0.79, horizonY + 4, 0.82);
+      drawDioramaTree(w * 0.20, horizonY + 2, 0.78);
+      drawDioramaTree(w * 0.81, horizonY + 6, 0.88);
     }
 
     // 6. Hero Stage Spotlight Cone & Subtle Rotating Comic Sunburst behind Hero
@@ -14974,6 +15992,22 @@ const AppController = {
       ctx.restore();
       drawGameText(ctx, txt, bx, by, { size: 12.5, color: THEME.ink, stroke: '#FFFDF5', shadowY: 0 });
     }
+
+    // Subtle Top & Bottom Atmospheric Slate Vignette so Glass UI Bars Integrate Seamlessly
+    ctx.save();
+    const topVig = ctx.createLinearGradient(0, 0, 0, 120);
+    topVig.addColorStop(0, 'rgba(11, 17, 32, 0.56)');
+    topVig.addColorStop(1, 'rgba(11, 17, 32, 0)');
+    ctx.fillStyle = topVig;
+    ctx.fillRect(0, 0, w, 120);
+
+    const botVig = ctx.createLinearGradient(0, h - 240, 0, h);
+    botVig.addColorStop(0, 'rgba(11, 17, 32, 0)');
+    botVig.addColorStop(0.68, 'rgba(11, 17, 32, 0.45)');
+    botVig.addColorStop(1, 'rgba(11, 17, 32, 0.88)');
+    ctx.fillStyle = botVig;
+    ctx.fillRect(0, h - 240, w, 240);
+    ctx.restore();
   },
 
   frameLoop(ts) {
