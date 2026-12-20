@@ -8481,25 +8481,26 @@ function drawScientistShopHeader(ctx, w, h, t) {
   ctx.beginPath(); ctx.arc(lampX, 18, 4.2, 0, Math.PI);
   ctx.fillStyle = '#FFF3B0'; ctx.fill();
 
-  // Oak Wall Shelf with Illustrated Potions, Corked Vials & Mini Grimoires
-  drawRoundBox(ctx, 14, 34, 96, 6.5, 3, '#B8844B', ink, 1.7);
-  drawRoundBox(ctx, 20, 40, 5, 5, 1.5, '#8A5D32', ink, 1.3);
-  drawRoundBox(ctx, 98, 40, 5, 5, 1.5, '#8A5D32', ink, 1.3);
+  // Oak Wall Shelf with Illustrated Potions, Corked Vials & Mini Grimoires (right inside lamp glow, clear of Duck Scientist!)
+  const shX = Math.max(82, w * 0.22);
+  drawRoundBox(ctx, shX, 34, 86, 6, 3, '#B8844B', ink, 1.6);
+  drawRoundBox(ctx, shX + 6, 40, 4.5, 4.5, 1.5, '#8A5D32', ink, 1.2);
+  drawRoundBox(ctx, shX + 75, 40, 4.5, 4.5, 1.5, '#8A5D32', ink, 1.2);
   // Mini stacked leather books
-  drawRoundBox(ctx, 18, 25, 19, 8.5, 2, '#9A3D3B', ink, 1.4);
-  drawRoundBox(ctx, 20, 18, 16, 7, 2, '#3D6FA8', ink, 1.4);
+  drawRoundBox(ctx, shX + 4, 25.5, 18, 8, 2, '#9A3D3B', ink, 1.3);
+  drawRoundBox(ctx, shX + 6, 19, 15, 6.5, 2, '#3D6FA8', ink, 1.3);
   // Corked Ruby Potion
-  drawRoundBox(ctx, 43, 19, 13, 14.5, 5, '#D64C4C', ink, 1.5);
-  drawRoundBox(ctx, 47, 15, 5, 4.5, 1.5, '#D9A86C', ink, 1.2);
-  ctx.fillStyle = 'rgba(255,253,245,0.48)'; ctx.fillRect(45.5, 21.5, 2.5, 6);
+  drawRoundBox(ctx, shX + 27, 20, 12, 13.5, 4.5, '#D64C4C', ink, 1.4);
+  drawRoundBox(ctx, shX + 30.5, 16, 5, 4, 1.5, '#D9A86C', ink, 1.2);
+  ctx.fillStyle = 'rgba(255,253,245,0.48)'; ctx.fillRect(shX + 29, 22, 2.2, 5.5);
   // Tall Golden Elixir
-  drawRoundBox(ctx, 61, 14, 11, 19.5, 4, '#E8B849', ink, 1.5);
-  drawRoundBox(ctx, 64, 10.5, 5, 4, 1.5, '#D9A86C', ink, 1.2);
+  drawRoundBox(ctx, shX + 44, 15, 10.5, 18.5, 3.8, '#E8B849', ink, 1.4);
+  drawRoundBox(ctx, shX + 46.8, 11.5, 4.8, 3.8, 1.4, '#D9A86C', ink, 1.2);
   // Glowing Violet DNA Specimen Jar
-  drawRoundBox(ctx, 77, 16, 16, 17.5, 4, '#4B2D6E', ink, 1.5);
-  ctx.strokeStyle = '#E8C984'; ctx.lineWidth = 1.6;
-  ctx.beginPath(); ctx.moveTo(81, 20); ctx.quadraticCurveTo(89, 25, 81, 30); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(89, 20); ctx.quadraticCurveTo(81, 25, 89, 30); ctx.stroke();
+  drawRoundBox(ctx, shX + 59, 16.5, 16, 17, 4, '#4B2D6E', ink, 1.4);
+  ctx.strokeStyle = '#E8C984'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(shX + 63, 20.5); ctx.quadraticCurveTo(shX + 71, 25, shX + 63, 29.5); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(shX + 71, 20.5); ctx.quadraticCurveTo(shX + 63, 25, shX + 71, 29.5); ctx.stroke();
 
   // Rich Wood-Grain Honey-Oak Workbench Counter
   ctx.fillStyle = '#C99B62';
@@ -9418,11 +9419,11 @@ const Terrain = {
           ctx.fill();
 
           // Layer 6: Animated expanding gentle surface ripples & sunlit shimmer arcs
-          const rPhase = (time * 0.55 + (p.x * 0.01)) % 1;
+          const rPhase = (((time * 0.55 + Math.abs(p.x) * 0.01) % 1) + 1) % 1;
           ctx.save();
           ctx.globalAlpha = (1 - rPhase) * 0.36;
           ctx.beginPath();
-          ctx.ellipse(-p.rx * 0.16, -p.ry * 0.08, p.rx * (0.14 + rPhase * 0.28), p.ry * (0.10 + rPhase * 0.20), -0.15, 0, Math.PI * 2);
+          ctx.ellipse(-p.rx * 0.16, -p.ry * 0.08, Math.max(2, p.rx * (0.14 + rPhase * 0.28)), Math.max(1.5, p.ry * (0.10 + rPhase * 0.20)), -0.15, 0, Math.PI * 2);
           ctx.strokeStyle = '#FAF6ED';
           ctx.lineWidth = 1.6;
           ctx.stroke();
@@ -14036,7 +14037,7 @@ const AppController = {
     if (pCanvas && pCanvas.getContext) {
       const pctx = pCanvas.getContext('2d');
       pctx.clearRect(0, 0, 32, 32);
-      drawDuck(pctx, 16, 20, { duck, scale: 0.7, facing: 1 });
+      drawDuck(pctx, 15.5, 22.5, { duck, scale: 0.62, facing: 1 });
     }
 
     // Play Hub Showcase, Locked Chapter Feedback & Chapter Dots
@@ -16991,18 +16992,23 @@ const AppController = {
       time: tSec
     });
 
-    // Fluttering Golden Storybook Butterfly (Park / Beach)
+    // Fluttering Golden Storybook 4-Wing Butterfly (Park / Beach)
     if (bio === 'park' || bio === 'beach') {
-      const bfX = cx + Math.sin(tSec * 0.72) * Math.min(115, w * 0.30);
-      const bfY = cy - 68 + Math.sin(tSec * 1.9) * 18;
-      const bfFlap = Math.abs(Math.sin(tSec * 14));
+      const bfX = cx + Math.sin(tSec * 0.72) * Math.min(108, w * 0.28);
+      const bfY = cy - 76 + Math.sin(tSec * 1.9) * 14;
+      const bfFlap = 0.35 + Math.abs(Math.sin(tSec * 13)) * 0.65;
       ctx.save();
       ctx.translate(bfX, bfY);
+      ctx.rotate(Math.cos(tSec * 0.72) * 0.25);
       ctx.fillStyle = '#F7CE5B';
       ctx.strokeStyle = '#26211D';
       ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.ellipse(-3.5, -1, 4.2 * (0.4 + bfFlap * 0.6), 3.2, -0.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.ellipse(3.5, -1, 4.2 * (0.4 + bfFlap * 0.6), 3.2, 0.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      // Upper forewings + lower hindwings
+      ctx.beginPath(); ctx.ellipse(-3.8 * bfFlap, -2.2, 4.4 * bfFlap, 3.0, -0.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(3.8 * bfFlap, -2.2, 4.4 * bfFlap, 3.0, 0.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(-2.8 * bfFlap, 2.0, 3.0 * bfFlap, 2.2, 0.35, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(2.8 * bfFlap, 2.0, 3.0 * bfFlap, 2.2, -0.35, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, -3.5); ctx.lineTo(0, 3.5); ctx.lineWidth = 1.6; ctx.stroke();
       ctx.restore();
     }
 
