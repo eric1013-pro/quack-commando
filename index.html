@@ -4443,6 +4443,431 @@
     .curr-pill { font-size: 10.5px; padding: 0 6px 0 5px; }
   }
 
+  /* ============================================================================
+     DESIGN SYSTEM v5.0 — NINTENDO TOY-BOOK × ARCADE POP (MATTE PAPER CRAFT)
+     Vibrant Tab Identities · Tactile 3D Spring Buttons · Brawl-Stars Compact Lobby
+     ============================================================================ */
+  @keyframes toyTabIn {
+    0% { opacity: 0; transform: translateY(10px) scale(0.985); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes toyPopIn {
+    0% { opacity: 0; transform: scale(0.86) translateY(10px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes stampSlam {
+    0% { opacity: 0; transform: scale(2.3) rotate(-18deg); }
+    65% { opacity: 1; transform: scale(0.92) rotate(-7deg); }
+    100% { opacity: 1; transform: scale(1) rotate(-9deg); }
+  }
+  @keyframes evoBannerSlide {
+    0% { opacity: 0; transform: translateY(-20px) scale(0.88); }
+    16% { opacity: 1; transform: translateY(0) scale(1.03); }
+    24% { transform: translateY(0) scale(1); }
+    86% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-14px) scale(0.96); }
+  }
+  @keyframes dashReadyPop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+  }
+
+  .tab-pane.active { animation: toyTabIn 0.24s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+  .modal-backdrop.open .modal-box { animation: toyPopIn 0.26s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+  /* Bouncy 3D Nintendo Toy-Book Tactile Buttons */
+  .tactile-lg, .tactile-md, .tactile-sm, .sticker-rail-btn, .nav-tab-btn, .seg-btn {
+    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, background-color 0.14s ease !important;
+  }
+  .btn-yellow {
+    background-color: #F4BE37 !important;
+    border: 2.2px solid var(--ink) !important;
+    box-shadow: inset 0 2.5px 0 #FFE696, inset 0 -2px 0 #D8941A, 0 4px 0 #8F5B08 !important;
+    color: var(--ink) !important;
+  }
+  .btn-yellow:active { transform: translateY(3px) scale(0.98) !important; box-shadow: inset 0 1px 0 #FFE696, 0 1px 0 #8F5B08 !important; }
+  .btn-blue {
+    background-color: #3D7BC4 !important;
+    border: 2px solid var(--ink) !important;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.34), 0 3.5px 0 #214878 !important;
+    color: #FAF6ED !important;
+  }
+  .btn-blue:active { transform: translateY(2.5px) scale(0.98) !important; box-shadow: 0 1px 0 #214878 !important; }
+  .btn-green {
+    background-color: #469B52 !important;
+    border: 2px solid var(--ink) !important;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.32), 0 3.5px 0 #265D2E !important;
+    color: #FAF6ED !important;
+  }
+  .btn-green:active { transform: translateY(2.5px) scale(0.98) !important; box-shadow: 0 1px 0 #265D2E !important; }
+  .btn-red {
+    background-color: #D24744 !important;
+    border: 2px solid var(--ink) !important;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.28), 0 3.5px 0 #822321 !important;
+    color: #FAF6ED !important;
+  }
+  .btn-red:active { transform: translateY(2.5px) scale(0.98) !important; box-shadow: 0 1px 0 #822321 !important; }
+  .btn-purple {
+    background-color: #7444B5 !important;
+    border: 2px solid var(--ink) !important;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.28), 0 3.5px 0 #422270 !important;
+    color: #FAF6ED !important;
+  }
+  .btn-purple:active { transform: translateY(2.5px) scale(0.98) !important; box-shadow: 0 1px 0 #422270 !important; }
+
+  /* 5-Tab Distinct Toy-Book Color Identities (Header Banners + Active Bottom Tabs) */
+  .toy-tab-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 15px;
+    border: 2px solid var(--ink);
+    background-image: var(--paper-grain);
+    margin-bottom: 10px;
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.34), 0 3.5px 0 var(--ink);
+    color: #FAF6ED;
+  }
+  .toy-tab-banner.theme-shop { background-color: #C95E38; }
+  .toy-tab-banner.theme-ducks { background-color: #3D8B4F; }
+  .toy-tab-banner.theme-challenge { background-color: #B83D42; }
+  .toy-tab-banner.theme-talent { background-color: #59358C; border-color: #C99D4E; box-shadow: inset 0 2px 0 rgba(232,201,132,0.26), 0 3.5px 0 #261642; }
+  .toy-tab-banner-title { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; color: #FAF6ED; }
+  .toy-tab-banner-sub { font-size: 11px; color: rgba(250, 246, 237, 0.88); font-weight: 700; }
+  .toy-banner-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 999px;
+    background: rgba(38, 33, 29, 0.28);
+    border: 1.5px solid rgba(250, 246, 237, 0.48);
+    color: #FAF6ED; font-size: 11px; font-weight: 800; white-space: nowrap;
+  }
+
+  /* Bottom 5-Tab Navigation — Color-Coded Toy-Book Tabs */
+  .lobby-nav {
+    background-color: #FAF6ED;
+    border-top: 2.2px solid var(--ink);
+    box-shadow: 0 -4px 14px rgba(38, 33, 29, 0.08);
+    gap: 6px;
+    padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+  }
+  .nav-tab-btn {
+    border-radius: 13px !important;
+    border: 1.8px solid transparent !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #6B5F52 !important;
+  }
+  .nav-tab-btn.active {
+    transform: translateY(-4px) scale(1.03);
+    border: 2px solid var(--ink) !important;
+    color: var(--ink) !important;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.6), 0 3.5px 0 var(--ink) !important;
+  }
+  .nav-tab-btn[data-tab="Shop"].active { background-color: #FBD9C4 !important; }
+  .nav-tab-btn[data-tab="Ducks"].active { background-color: #D2F0D6 !important; }
+  .nav-tab-btn[data-tab="Play"].active { background-color: #FBE498 !important; }
+  .nav-tab-btn[data-tab="Challenge"].active { background-color: #FBD4D6 !important; }
+  .nav-tab-btn[data-tab="Talent"].active { background-color: #E6D8FA !important; }
+
+  /* Compact Brawl-Stars / Nintendo Play Lobby + Left/Right Floating Sticker Rails */
+  .play-stage { position: relative; }
+  .play-top-cluster {
+    gap: 5px !important;
+    padding-top: 2px !important;
+  }
+  .chapter-bar {
+    padding: 5px 8px !important;
+    border-radius: 15px !important;
+    border: 2px solid var(--ink) !important;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.75), 0 3.5px 0 #CBBBA0 !important;
+    background-color: #FAF6ED !important;
+  }
+  .play-side-rail {
+    position: absolute;
+    top: 86px;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    pointer-events: auto;
+  }
+  .play-side-rail.is-left { left: 2px; }
+  .play-side-rail.is-right { right: 2px; }
+  .sticker-rail-btn {
+    position: relative;
+    width: 54px;
+    padding: 6px 3px 5px;
+    border-radius: 14px;
+    border: 2px solid var(--ink);
+    background-color: #FAF6ED;
+    background-image: var(--paper-grain);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.7), 0 3.5px 0 var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+  .sticker-rail-btn:hover { transform: translateY(-2px) scale(1.04); }
+  .sticker-rail-btn:active { transform: translateY(2px) scale(0.95); box-shadow: 0 1px 0 var(--ink); }
+  .sticker-rail-ico {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    border: 1.6px solid var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.45);
+  }
+  .sticker-rail-btn.st-sky .sticker-rail-ico { background-color: #CBE7FA; }
+  .sticker-rail-btn.st-green .sticker-rail-ico { background-color: #CFF0D2; }
+  .sticker-rail-btn.st-gold .sticker-rail-ico { background-color: #FCE6A2; }
+  .sticker-rail-btn.st-plum .sticker-rail-ico { background-color: #E5D4FA; }
+  .sticker-rail-btn.st-crimson .sticker-rail-ico { background-color: #FAD2D4; }
+  .sticker-rail-btn .rail-badge { top: -5px; right: -5px; width: 12px; height: 12px; border: 2px solid #FAF6ED; }
+  .play-hero-spacer { min-height: 255px !important; }
+  .hero-dock-card {
+    border: 2px solid var(--ink) !important;
+    border-radius: 16px !important;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.8), 0 4px 0 #C5B394 !important;
+  }
+  .duration-seg {
+    border: 2px solid var(--ink) !important;
+    border-radius: 14px !important;
+    background-color: #EFE6D5 !important;
+    padding: 3px !important;
+  }
+  .seg-btn.active {
+    border: 1.8px solid var(--ink) !important;
+    box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.35), 0 2px 0 var(--ink) !important;
+  }
+
+  /* In-Battle DASH! Action Button + Relic Tray + Evolution Transcendence Banner */
+  #dashSkillBtn {
+    position: fixed;
+    right: 104px;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2.2px solid var(--ink);
+    background-color: #4A94CC;
+    background-image: var(--paper-grain);
+    box-shadow: inset 0 2.5px 0 rgba(255,255,255,0.42), 0 4px 0 #1F4E78, 0 8px 16px rgba(31, 78, 120, 0.28);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 25;
+    pointer-events: auto;
+    padding: 0;
+    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, opacity 0.15s ease;
+  }
+  #dashSkillBtn:active { transform: translateY(3px) scale(0.94); box-shadow: 0 1px 0 #1F4E78; }
+  #dashSkillBtn.is-cooldown { background-color: #8E8477; box-shadow: 0 3px 0 #4B433B; }
+  #dashSkillBtn.just-ready { animation: dashReadyPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  #dashSkillBtn .dash-ring-svg { position: absolute; inset: 2.5px; width: calc(100% - 5px); height: calc(100% - 5px); transform: rotate(-90deg); pointer-events: none; }
+  .dash-btn-icon { position: relative; z-index: 2; margin-bottom: 9px; display: flex; align-items: center; justify-content: center; }
+  .dash-ribbon {
+    position: absolute; bottom: 5px; z-index: 3;
+    background: #FAF6ED; color: var(--ink);
+    border: 1.4px solid var(--ink); border-radius: 999px;
+    padding: 0.5px 6px; font-family: var(--font-display);
+    font-size: 8.5px; font-weight: 900; letter-spacing: 0.03em;
+  }
+  .dash-cd-num {
+    position: absolute; inset: 0; border-radius: 50%;
+    display: none; align-items: center; justify-content: center;
+    background: rgba(38, 33, 29, 0.72); color: #FAF6ED;
+    font-size: 17px; font-weight: 900; z-index: 4;
+  }
+  #dashSkillBtn.is-cooldown .dash-cd-num { display: flex; }
+  .skill-key-tag {
+    position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+    background: #26211D; color: #F7CE5B; border: 1.4px solid #FAF6ED;
+    border-radius: 6px; padding: 1px 5px; font-family: var(--font-display);
+    font-size: 8.5px; font-weight: 800; letter-spacing: 0.04em; pointer-events: none;
+    white-space: nowrap;
+  }
+  @media (pointer: coarse) { .skill-key-tag { display: none; } }
+
+  /* Relic Mini Tray in Battle HUD Bottom-Left */
+  .hud-relic-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 2px;
+    max-width: 210px;
+  }
+  .hud-relic-badge {
+    width: 28px; height: 28px;
+    border-radius: 9px;
+    border: 1.8px solid var(--ink);
+    background-color: #FCE9B2;
+    box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.7), 0 2px 0 #9E6E14;
+    display: inline-flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .hud-relic-badge.is-mythic { background-color: #342449; border-color: #C99D4E; box-shadow: 0 2px 0 #1A1026; }
+
+  /* Toy-Book Transcendence / Evolution Cut-In Banner (Non-blocking Top Center) */
+  #evoCutinBanner {
+    position: fixed;
+    top: 76px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 42;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    border-radius: 18px;
+    border: 2.5px solid #26211D;
+    background-color: #F7CE5B;
+    background-image: var(--paper-grain);
+    box-shadow: inset 0 2.5px 0 #FFF4C2, 0 5px 0 #26211D, 0 12px 28px rgba(38, 33, 29, 0.34);
+    pointer-events: none;
+    max-width: calc(100vw - 24px);
+  }
+  #evoCutinBanner.is-colormix {
+    background-color: #342449;
+    border-color: #E8C984;
+    color: #FAF6ED;
+    box-shadow: inset 0 2px 0 rgba(232,201,132,0.35), 0 5px 0 #1A1026, 0 12px 28px rgba(26, 16, 38, 0.45);
+  }
+  #evoCutinBanner.active { display: flex; animation: evoBannerSlide 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  .evo-cutin-ico {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: #FAF6ED; border: 2px solid #26211D;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  #evoCutinBanner.is-colormix .evo-cutin-ico { background: #221436; border-color: #E8C984; }
+  .evo-cutin-eyebrow { font-family: var(--font-display); font-size: 10px; font-weight: 900; letter-spacing: 0.08em; color: #7C4408; }
+  #evoCutinBanner.is-colormix .evo-cutin-eyebrow { color: #E8C984; }
+  .evo-cutin-name { font-family: var(--font-display); font-size: 16.5px; font-weight: 900; color: #26211D; line-height: 1.15; }
+  #evoCutinBanner.is-colormix .evo-cutin-name { color: #FAF6ED; }
+  .evo-cutin-sub { font-size: 11px; font-weight: 700; color: #4A3A28; }
+  #evoCutinBanner.is-colormix .evo-cutin-sub { color: #E5D4FA; }
+
+  /* Live Evolution Recipe Strip inside Level-Up Modal */
+  .lu-evo-guide {
+    margin-top: 8px;
+    padding: 7px 9px;
+    border-radius: 11px;
+    background: #F6ECD4;
+    border: 1.5px dashed #B89D6A;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: left;
+  }
+  .lu-evo-guide-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-size: 11px; color: var(--text-ink); font-weight: 700;
+  }
+  .lu-evo-pill {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 1.5px 6px; border-radius: 999px;
+    background: #FAF6ED; border: 1.2px solid #CFC1A7; font-size: 10px;
+  }
+  .lu-evo-pill.is-ready { background: #F7CE5B; border-color: var(--ink); font-weight: 900; }
+
+  /* Relic 3-Choice Modal Cards */
+  .relic-choice-list { display: grid; grid-template-columns: 1fr; gap: 9px; margin-top: 8px; }
+  @media (min-width: 640px) { .relic-choice-list { grid-template-columns: repeat(3, 1fr); } }
+  .relic-card {
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; gap: 11px;
+    padding: 12px 13px; border-radius: 15px;
+    border: 2px solid var(--ink);
+    background-color: #FCF3D9; background-image: var(--paper-grain);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.8), 0 4px 0 #B88D38;
+    cursor: pointer; text-align: left; color: var(--text-ink);
+    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease;
+  }
+  .relic-card:hover { transform: translateY(-2px); }
+  .relic-card:active { transform: translateY(2px) scale(0.98); box-shadow: 0 1px 0 #B88D38; }
+  .relic-card.is-mythic {
+    background-color: #342449; border-color: #E8C984; color: #FAF6ED;
+    box-shadow: inset 0 2px 0 rgba(232,201,132,0.28), 0 4px 0 #1A1026;
+  }
+  .relic-ico-medallion {
+    width: 54px; height: 54px; border-radius: 14px; flex-shrink: 0;
+    border: 1.8px solid var(--ink); outline: 1.2px dashed rgba(38,33,29,0.25); outline-offset: -4px;
+    background: #FAF6ED; display: flex; align-items: center; justify-content: center;
+  }
+  .relic-card.is-mythic .relic-ico-medallion { background: #221436; border-color: #E8C984; outline-color: rgba(232,201,132,0.45); }
+  .relic-tag {
+    display: inline-block; padding: 1.5px 7px; border-radius: 999px;
+    background: #26211D; color: #F7CE5B; font-size: 10px; font-weight: 800; margin-bottom: 3px;
+  }
+  .relic-card.is-mythic .relic-tag { background: #E8C984; color: #221436; }
+  @media (min-width: 640px) {
+    .relic-card { flex-direction: column; text-align: center; padding: 15px 12px; }
+  }
+
+  /* Commando Stamp Book Modal (Toy-Book Rubber Ink Stamps!) */
+  .stamp-book-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+    max-height: 54vh;
+    overflow-y: auto;
+    padding: 2px;
+  }
+  .stamp-slot-card {
+    position: relative;
+    padding: 11px 10px 10px;
+    border-radius: 14px;
+    border: 2px solid var(--ink);
+    background-color: #FAF6ED;
+    background-image: var(--paper-grain);
+    box-shadow: 0 3px 0 #CFC1A7;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    text-align: left;
+  }
+  .stamp-slot-card.is-done { background-color: #FFF8E1; border-color: #26211D; box-shadow: 0 3px 0 #C99D4E; }
+  .stamp-slot-card.is-claimed { background-color: #EEF5EC; border-color: #5E8C62; }
+  .stamp-title { font-family: var(--font-display); font-size: 12.5px; font-weight: 900; color: var(--text-ink); line-height: 1.25; }
+  .stamp-desc { font-size: 10.5px; color: var(--text-muted); line-height: 1.3; }
+  .stamp-prog-track { height: 7px; border-radius: 999px; background: #E4D9C5; border: 1px solid #C4B49A; overflow: hidden; }
+  .stamp-prog-fill { height: 100%; background: #469B52; border-radius: 999px; transition: width 0.25s ease; }
+  .stamp-reward-line { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 10.5px; font-weight: 800; color: #7C5214; }
+  .rubber-stamp-mark {
+    position: absolute;
+    top: 7px; right: 7px;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: 2.5px double #C83E3B;
+    color: #C83E3B;
+    background: rgba(250, 246, 237, 0.85);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 9px; font-weight: 900; line-height: 1;
+    transform: rotate(-9deg);
+    box-shadow: inset 0 0 0 1.5px rgba(200, 62, 59, 0.25);
+    pointer-events: none;
+  }
+  .rubber-stamp-mark.animate-slam { animation: stampSlam 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+  @media (max-width: 600px) {
+    #dashSkillBtn { right: 94px; bottom: calc(18px + env(safe-area-inset-bottom)); width: 56px; height: 56px; }
+    .play-side-rail { top: 82px; gap: 7px; }
+    .sticker-rail-btn { width: 50px; padding: 5px 2px 4px; font-size: 9.5px; }
+    .sticker-rail-ico { width: 27px; height: 27px; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   }
@@ -4503,6 +4928,13 @@
     <!-- 1. SHOP TAB -->
     <div id="tabShop" class="tab-pane">
       <div class="shop-wrap">
+        <div class="toy-tab-banner theme-shop">
+          <div>
+            <div class="toy-tab-banner-title txt-action"><span class="ico" data-ico="shop" data-size="20"></span><span>특공 보급 상점</span></div>
+            <div class="toy-tab-banner-sub">매일 갱신되는 보급품과 신화 상자</div>
+          </div>
+          <span class="toy-banner-pill">QUACK LAB</span>
+        </div>
         <div class="tactile-card scientist-card">
           <canvas id="shopScientistCanvas" width="640" height="136"></canvas>
         </div>
@@ -4516,6 +4948,13 @@
 
     <!-- 2. DUCKS & EQUIPMENT TAB -->
     <div id="tabDucks" class="tab-pane">
+      <div class="toy-tab-banner theme-ducks">
+        <div>
+          <div class="toy-tab-banner-title txt-action"><span class="ico" data-ico="duck" data-size="20"></span><span>오리 대원 &amp; 장비고</span></div>
+          <div class="toy-tab-banner-sub">15종 특공대원 수집 · 승급 · 6슬롯 세트 강화</div>
+        </div>
+        <span id="ducksBannerCount" class="toy-banner-pill">1 / 15</span>
+      </div>
       <div class="subtab-bar">
         <button id="subTabDucksBtn" class="tactile-md btn-cream subtab-btn active">
           <span class="ico" data-ico="duck" data-size="18"></span>
@@ -4541,7 +4980,7 @@
       </div>
     </div>
 
-    <!-- 3. PLAY TAB (OPEN LIVE CANVAS STAGE + LEFT STICKERS + SLIM BOTTOM DOCK) -->
+    <!-- 3. PLAY TAB (BRAWL-STARS / NINTENDO COMPACT LOBBY + SIDE STICKER RAILS) -->
     <div id="tabPlay" class="tab-pane active">
       <div class="play-stage">
         <div class="play-top-cluster">
@@ -4557,28 +4996,37 @@
             <button id="nextChapterBtn" class="tactile-sm btn-quiet chap-arrow" aria-label="다음 챕터"><span class="ico" data-ico="chev_right" data-size="18"></span></button>
           </div>
           <div id="chapterDots" class="chap-dots" aria-label="Chapter selector"></div>
-          <div class="quick-utility-dock">
-            <button id="openPatrolBtn" class="quick-util-pill">
-              <span id="patrolRailBadge" class="rail-badge"></span>
-              <span class="ico" data-ico="clock" data-size="15"></span>
-              <span>순찰</span>
-            </button>
-            <button id="openCheckInBtn" class="quick-util-pill">
-              <span id="checkInRailBadge" class="rail-badge"></span>
-              <span class="ico" data-ico="calendar" data-size="15"></span>
-              <span>출석</span>
-            </button>
-            <button id="openChapterChestsBtn" class="quick-util-pill">
-              <span id="chapChestRailBadge" class="rail-badge"></span>
-              <span class="ico" data-ico="chest" data-size="15"></span>
-              <span>상자</span>
-            </button>
-            <button id="openBattlePassBtn" class="quick-util-pill">
-              <span id="bpRailBadge" class="rail-badge"></span>
-              <span class="ico" data-ico="crown" data-size="15"></span>
-              <span>패스</span>
-            </button>
-          </div>
+        </div>
+
+        <div class="play-side-rail is-left" aria-label="보급 및 출석 메뉴">
+          <button id="openPatrolBtn" class="sticker-rail-btn st-sky" title="순찰 보상">
+            <span id="patrolRailBadge" class="rail-badge"></span>
+            <span class="sticker-rail-ico"><span class="ico" data-ico="clock" data-size="17"></span></span>
+            <span>순찰</span>
+          </button>
+          <button id="openCheckInBtn" class="sticker-rail-btn st-green" title="7일 출석 체크">
+            <span id="checkInRailBadge" class="rail-badge"></span>
+            <span class="sticker-rail-ico"><span class="ico" data-ico="calendar" data-size="17"></span></span>
+            <span>출석</span>
+          </button>
+          <button id="openChapterChestsBtn" class="sticker-rail-btn st-gold" title="챕터 보급 상자">
+            <span id="chapChestRailBadge" class="rail-badge"></span>
+            <span class="sticker-rail-ico"><span class="ico" data-ico="chest" data-size="17"></span></span>
+            <span>상자</span>
+          </button>
+        </div>
+
+        <div class="play-side-rail is-right" aria-label="시즌 패스 및 도장판">
+          <button id="openBattlePassBtn" class="sticker-rail-btn st-plum" title="특공 시즌 패스">
+            <span id="bpRailBadge" class="rail-badge"></span>
+            <span class="sticker-rail-ico"><span class="ico" data-ico="crown" data-size="17"></span></span>
+            <span>패스</span>
+          </button>
+          <button id="openStampBookBtn" class="sticker-rail-btn st-crimson" title="특공대 스탬프 북">
+            <span id="stampRailBadge" class="rail-badge"></span>
+            <span class="sticker-rail-ico"><span class="ico" data-ico="star" data-size="17"></span></span>
+            <span>도장판</span>
+          </button>
         </div>
 
         <div class="play-hero-spacer"></div>
@@ -4628,6 +5076,15 @@
     <!-- 4. CHALLENGE TAB -->
     <div id="tabChallenge" class="tab-pane">
       <div class="challenge-wrap">
+        <div class="toy-tab-banner theme-challenge">
+          <div>
+            <div class="toy-tab-banner-title txt-action"><span class="ico" data-ico="trophy" data-size="20"></span><span>도전 아레나 &amp; 명예</span></div>
+            <div class="toy-tab-banner-sub">트로피 · 퀘스트 · 도감 · 글로벌 랭킹</div>
+          </div>
+          <button id="chalOpenStampBtn" class="tactile-sm btn-yellow" style="min-height:32px;padding:0 10px;font-size:11px;">
+            <span class="ico" data-ico="star" data-size="13"></span><span>도장판</span>
+          </button>
+        </div>
         <div style="display:flex;align-items:center;gap:8px;">
           <div id="trophyBannerMount" class="tactile-card trophy-banner" style="flex:1;min-width:0;"></div>
           <button id="claimAllChallengeBtn" class="tactile-sm btn-green" style="display:none;flex-shrink:0;min-height:42px;padding:0 12px;">
@@ -4686,9 +5143,12 @@
     <!-- 5. TALENT TREE TAB -->
     <div id="tabTalent" class="tab-pane">
       <div class="talent-wrap">
-        <div class="talent-header-bar">
-          <span class="txt-action" style="font-size:16px;display:inline-flex;align-items:center;gap:6px;"><span class="ico" data-ico="dna" data-size="18"></span><span>유전자 진화</span></span>
-          <span id="talentSummaryText" class="talent-res-chip txt-hud">DNA 0 · 옥수수 0</span>
+        <div class="toy-tab-banner theme-talent">
+          <div>
+            <div class="toy-tab-banner-title txt-action"><span class="ico" data-ico="dna" data-size="20"></span><span>유전자 진화 연구실</span></div>
+            <div class="toy-tab-banner-sub">옥수수 스탯 · DNA 특수 특성 영구 각성</div>
+          </div>
+          <span id="talentSummaryText" class="toy-banner-pill num-tabular">DNA 0 · 옥수수 0</span>
         </div>
         <div class="talent-dual-grid">
           <div id="talentLeftTrack" class="talent-col"><div class="talent-pipe-left"></div></div>
@@ -4823,14 +5283,36 @@
   <div class="hud-bottom-loadout">
     <div id="hudWeaponSlots" class="slot-strip"></div>
     <div id="hudPassiveSlots" class="slot-strip"></div>
+    <div id="hudRelicSlots" class="hud-relic-strip"></div>
+  </div>
+
+  <div id="evoCutinBanner" aria-live="polite">
+    <div id="evoCutinIcon" class="evo-cutin-ico"></div>
+    <div style="min-width:0;text-align:left;">
+      <div id="evoCutinEyebrow" class="evo-cutin-eyebrow">TRANSCENDENCE · 초월 진화!</div>
+      <div id="evoCutinName" class="evo-cutin-name">폭풍 깃털</div>
+      <div id="evoCutinSub" class="evo-cutin-sub">무기가 최종 형태로 각성했습니다!</div>
+    </div>
   </div>
 
   <div id="tutBanner" class="tut-banner txt-hud">
     <span class="notice-ico-ring is-sky"><span class="ico" data-ico="boot" data-size="13"></span></span>
-    <span>이동으로 회피 · 자동 공격! Space / QUACK 버튼으로 충격파!</span>
+    <span>WASD 이동 · Shift/DASH 저스트 회피 · Space/QUACK 충격파!</span>
   </div>
 
+  <button id="dashSkillBtn" class="is-ready" aria-label="DASH 회피 스킬">
+    <span class="skill-key-tag">SHIFT</span>
+    <svg class="dash-ring-svg" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(36,41,51,0.22)" stroke-width="5.5"></circle>
+      <circle id="dashCdArc" cx="50" cy="50" r="45" fill="none" stroke="#FAF6ED" stroke-width="6" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="0"></circle>
+    </svg>
+    <span class="dash-btn-icon"><span class="ico" data-ico="boot" data-size="22"></span></span>
+    <span class="dash-ribbon">DASH!</span>
+    <div id="dashCdNum" class="dash-cd-num txt-hud"></div>
+  </button>
+
   <button id="quackSkillBtn" class="is-ready" aria-label="QUACK Skill">
+    <span class="skill-key-tag">SPACE</span>
     <svg class="quack-ring-svg" viewBox="0 0 100 100">
       <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(36,41,51,0.22)" stroke-width="5"></circle>
       <circle id="quackCdArc" cx="50" cy="50" r="45" fill="none" stroke="#FFFDF5" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="0"></circle>
@@ -4970,6 +5452,27 @@
       </button>
     </div>
     <div id="levelUpLoadout" class="levelup-loadout"></div>
+    <div id="levelUpEvoGuide" class="lu-evo-guide" style="display:none;"></div>
+  </div>
+</div>
+
+<div id="relicModal" class="modal-backdrop">
+  <div class="tactile-card modal-box" style="max-width:600px;text-align:center;">
+    <h2 class="modal-title"><span class="ico" data-ico="crown" data-size="25"></span><span>특공 유물 선택!</span></h2>
+    <div id="relicModalSub" class="txt-body" style="font-size:12px;margin:-4px 0 8px;">이번 작전 동안 강력한 특수 효과를 부여하는 유물 1종을 고르세요!</div>
+    <div id="relicChoices" class="relic-choice-list"></div>
+  </div>
+</div>
+
+<div id="stampBookModal" class="modal-backdrop">
+  <div class="tactile-card modal-box" style="max-width:560px;text-align:center;">
+    <button id="closeX_stampBookModal" class="modal-close-x" type="button" aria-label="닫기">&times;</button>
+    <h2 class="modal-title"><span class="ico" data-ico="star" data-size="25"></span><span>특공대 스탬프 북</span></h2>
+    <div id="stampBookSummary" class="picker-stats-pill txt-hud num-tabular" style="margin-bottom:10px;">도장 수집 0 / 8</div>
+    <div id="stampBookGrid" class="stamp-book-grid"></div>
+    <div style="text-align:center;margin-top:12px;">
+      <button id="closeStampBookBtn" class="tactile-md btn-yellow" style="min-width:140px;">닫기</button>
+    </div>
   </div>
 </div>
 
@@ -5025,10 +5528,10 @@
     </div>
     <div class="setting-row">
       <div>
-        <div class="txt-hud" style="display:inline-flex;align-items:center;gap:6px;"><span class="ico" data-ico="star" data-size="16"></span><span>그래픽 이펙트 품질</span></div>
-        <div class="txt-body" style="font-size:11px;">트레일·지면 데칼·광선 연출 밀도</div>
+        <div class="txt-hud" style="display:inline-flex;align-items:center;gap:6px;"><span class="ico" data-ico="star" data-size="16"></span><span>전투 이펙트 밀도</span></div>
+        <div class="txt-body" style="font-size:11px;">무기 궤적 · 치명타 버스트 · 광선 · 파티클 밀도</div>
       </div>
-      <button id="graphicsQualityBtn" class="tactile-md btn-green toggle-switch">높음</button>
+      <button id="graphicsQualityBtn" class="tactile-md btn-green toggle-switch">화려함</button>
     </div>
     <div class="setting-row">
       <span class="txt-hud" style="display:inline-flex;align-items:center;gap:7px;"><span class="ico" data-ico="bolt" data-size="18"></span><span>진동 피드백 (안드로이드)</span></span>
@@ -5140,7 +5643,7 @@
 <div id="pauseModal" class="modal-backdrop">
   <div class="tactile-card modal-box" style="max-width:560px;text-align:center;">
     <h2 class="modal-title"><span class="ico" data-ico="gear" data-size="24"></span><span>전투 설정 · 일시정지</span></h2>
-    <p class="txt-body" style="font-size:12.5px;margin:0 0 6px;">이동: WASD / 방향키 / 터치 드래그 · 함성: Space / QUACK 버튼</p>
+    <p class="txt-body" style="font-size:12.5px;margin:0 0 6px;">이동: WASD/드래그 · 회피: Shift/DASH! · 함성: Space/QUACK!</p>
     <div class="pause-quick-audio">
       <div class="pause-ctrl-cell">
         <span class="pause-ctrl-lbl txt-hud">전투 속도</span>
@@ -6096,6 +6599,30 @@ const MOB_CODEX_INFO = [
   { kind: 'mech_hydra', name: '메카 히드라', role: '보스', isBoss: true, desc: '3중 포탑 머리로 전방을 제압하는 최종 강철 괴수' }
 ];
 
+const RELICS = [
+  { id: 'crit_bolt', name: '번개 깃털 브로치', icon: 'bolt', rarity: 'EPIC', tag: '치명타 연쇄', desc: '치명타 적중 시 주변 적에게 85% 피해의 연쇄 번개 발사' },
+  { id: 'dash_fury', name: '질풍 깃털 망토', icon: 'wind_gust', rarity: 'EPIC', tag: '대시 폭주', desc: 'DASH! 사용 후 2.4초간 모든 무기 발사 속도 +55%' },
+  { id: 'dodge_nova', name: '반격의 황금 방울', icon: 'star', rarity: 'LEGENDARY', tag: '저스트 반격', desc: 'JUST DODGE! 성공 시 주변에 강력한 황금 충격파 폭발' },
+  { id: 'combo_missile', name: '콤보 옥수수 포대', icon: 'missile', rarity: 'EPIC', tag: '콤보 화력', desc: '20 콤보 달성마다 유도 옥수수 미사일 3발 자동 발사' },
+  { id: 'boss_slayer', name: '군단장 토벌 훈장', icon: 'crown', rarity: 'LEGENDARY', tag: '보스 킬러', desc: '보스 피해량 +35% · 보스 처치마다 영구 공격력 +18%' },
+  { id: 'feather_boots', name: '날개 달린 장화', icon: 'boot', rarity: 'RARE', tag: '기동 회피', desc: 'DASH! 쿨타임 32% 감소 · 이동속도 +14%' },
+  { id: 'vamp_berry', name: '보태니컬 꿀열매', icon: 'heart', rarity: 'RARE', tag: '생존 회복', desc: '최대 HP +25 · 적 35마리 처치마다 최대 HP 8% 회복' },
+  { id: 'magnet_crown', name: '황금 자석 나침반', icon: 'magnet', rarity: 'RARE', tag: '성장 가속', desc: '획득 반경 +55% · 경험치 획득량 +18%' },
+  { id: 'quack_echo', name: '울림의 메아리 나팔', icon: 'quack', rarity: 'EPIC', tag: '함성 강화', desc: 'QUACK! 쿨타임 -22% · 충격파 범위 +30%' },
+  { id: 'void_prism', name: '심연의 크리스탈', icon: 'void_orb', rarity: 'MYTHIC', tag: '신화 치명', desc: '치명타 확률 +15% · 치명타 피해 배율 +0.45x' }
+];
+
+const STAMP_MISSIONS = [
+  { id: 'st_first_run', title: '첫 출격 신고!', desc: '작전에 1회 이상 출격', goal: 1, val: s => (s.stats && s.stats.runsPlayed) || 0, reward: { gems: 30, coins: 150 }, rewardText: '보석 30 · 옥수수 150', stampText: '출격 완료' },
+  { id: 'st_just_dodge', title: '저스트 회피 달인', desc: 'DASH로 JUST DODGE! 누적 3회', goal: 3, val: s => (s.stats && s.stats.totalJustDodges) || 0, reward: { gems: 45, dna: 1 }, rewardText: '보석 45 · DNA +1', stampText: '신속 회피' },
+  { id: 'st_relic_hunter', title: '고대 유물 수집가', desc: '전투 유물 누적 3회 획득', goal: 3, val: s => (s.stats && s.stats.totalRelics) || 0, reward: { gems: 40, shards: 2 }, rewardText: '보석 40 · 조각 +2', stampText: '유물 획득' },
+  { id: 'st_evo_master', title: '초월 무기 각성자', desc: '무기 초월 진화 누적 1회 달성', goal: 1, val: s => (s.stats && s.stats.totalEvos) || 0, reward: { gems: 50, dna: 1 }, rewardText: '보석 50 · DNA +1', stampText: '초월 각성' },
+  { id: 'st_combo_30', title: '피버 콤보 폭주', desc: '단일 런 최대 30 콤보 달성', goal: 30, val: s => s.maxComboEver || 0, reward: { gems: 35, coins: 250 }, rewardText: '보석 35 · 옥수수 250', stampText: '피버 달성' },
+  { id: 'st_boss_slayer', title: '보스 토벌 훈장', desc: '보스 누적 5마리 격파', goal: 5, val: s => (s.stats && s.stats.bossesKilled) || 0, reward: { gems: 60, dna: 2 }, rewardText: '보석 60 · DNA +2', stampText: '보스 격파' },
+  { id: 'st_kill_500', title: '500마리 소탕 작전', desc: '적 누적 500마리 처치', goal: 500, val: s => (s.stats && s.stats.totalKills) || 0, reward: { gems: 50, shards: 3 }, rewardText: '보석 50 · 조각 +3', stampText: '대량 소탕' },
+  { id: 'st_boss_rush', title: '보스 러시 돌파!', desc: '보스 러시 5연전 1회 클리어', goal: 1, val: s => s.bossRushClears || 0, reward: { gems: 80, dna: 2 }, rewardText: '보석 80 · DNA +2', stampText: '러시 제패' }
+];
+
 const SAVE_KEY = 'quack_squad_save_v1';
 
 const _B64C = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=';
@@ -6147,6 +6674,7 @@ const SaveManager = {
       claimedTrophies: [],
       claimedQuests: [],
       claimedAchievements: [],
+      claimedStamps: [],
       firstClearedChapters: [],
       codexWeapons: ['feather_dart'],
       codexMobs: [],
@@ -6164,7 +6692,7 @@ const SaveManager = {
       lastPatrolTime: Date.now() - 1800000,
       lastEnergyTime: Date.now(),
       bestTimes: { park: 0, city: 0, beach: 0, desert: 0, glacier: 0, volcano: 0, night: 0, void: 0 },
-      stats: { totalKills: 0, runsPlayed: 0, bossesKilled: 0 },
+      stats: { totalKills: 0, runsPlayed: 0, bossesKilled: 0, totalJustDodges: 0, totalRelics: 0, totalEvos: 0 },
       soundMuted: false,
       soundVolume: 0.75,
       bgmEnabled: true,
@@ -6186,12 +6714,13 @@ const SaveManager = {
       const parsed = JSON.parse(raw);
       const data = Object.assign(def, parsed);
       data.bestTimes = Object.assign({ park: 0, city: 0, beach: 0, desert: 0, glacier: 0, volcano: 0, night: 0, void: 0 }, parsed.bestTimes || {});
-      data.stats = Object.assign({ totalKills: 0, runsPlayed: 0, bossesKilled: 0 }, parsed.stats || {});
+      data.stats = Object.assign({ totalKills: 0, runsPlayed: 0, bossesKilled: 0, totalJustDodges: 0, totalRelics: 0, totalEvos: 0 }, parsed.stats || {});
       data.equipLevels = Object.assign({ weapon: 1, necklace: 1, glove: 1, vest: 1, belt: 1, boots: 1 }, parsed.equipLevels || {});
       data.duckStars = Object.assign({ yellow: 1 }, parsed.duckStars || {});
       data.duckShards = parsed.duckShards || {};
       data.talents = parsed.talents || {};
       if (!Array.isArray(data.claimedAchievements)) data.claimedAchievements = [];
+      if (!Array.isArray(data.claimedStamps)) data.claimedStamps = [];
       if (!Array.isArray(data.firstClearedChapters)) data.firstClearedChapters = [];
       if (!Array.isArray(data.codexWeapons)) data.codexWeapons = ['feather_dart'];
       if (!Array.isArray(data.codexMobs)) data.codexMobs = [];
@@ -6277,13 +6806,17 @@ const SaveManager = {
     base.codexWeapons = Array.from(new Set([...(localData.codexWeapons || []), ...(cloudData.codexWeapons || []), 'feather_dart']));
     base.codexMobs = Array.from(new Set([...(localData.codexMobs || []), ...(cloudData.codexMobs || [])]));
     base.claimedAchievements = Array.from(new Set([...(localData.claimedAchievements || []), ...(cloudData.claimedAchievements || [])]));
+    base.claimedStamps = Array.from(new Set([...(localData.claimedStamps || []), ...(cloudData.claimedStamps || [])]));
     base.bestTimes = Object.assign({ park: 0, city: 0, beach: 0, desert: 0, glacier: 0, volcano: 0, night: 0, void: 0 }, primary.bestTimes || {});
     Object.keys(base.bestTimes).forEach(k => {
       base.bestTimes[k] = Math.max(Number(localData.bestTimes && localData.bestTimes[k]) || 0, Number(cloudData.bestTimes && cloudData.bestTimes[k]) || 0);
     });
-    base.stats = Object.assign({ totalKills: 0, runsPlayed: 0, bossesKilled: 0 }, primary.stats || {});
+    base.stats = Object.assign({ totalKills: 0, runsPlayed: 0, bossesKilled: 0, totalJustDodges: 0, totalRelics: 0, totalEvos: 0 }, primary.stats || {});
     base.stats.totalKills = Math.max(Number(localData.stats && localData.stats.totalKills) || 0, Number(cloudData.stats && cloudData.stats.totalKills) || 0);
     base.stats.runsPlayed = Math.max(Number(localData.stats && localData.stats.runsPlayed) || 0, Number(cloudData.stats && cloudData.stats.runsPlayed) || 0);
+    base.stats.totalJustDodges = Math.max(Number(localData.stats && localData.stats.totalJustDodges) || 0, Number(cloudData.stats && cloudData.stats.totalJustDodges) || 0);
+    base.stats.totalRelics = Math.max(Number(localData.stats && localData.stats.totalRelics) || 0, Number(cloudData.stats && cloudData.stats.totalRelics) || 0);
+    base.stats.totalEvos = Math.max(Number(localData.stats && localData.stats.totalEvos) || 0, Number(cloudData.stats && cloudData.stats.totalEvos) || 0);
     base.stats.bossesKilled = Math.max(Number(localData.stats && localData.stats.bossesKilled) || 0, Number(cloudData.stats && cloudData.stats.bossesKilled) || 0);
     base.bestEndlessSec = Math.max(Number(localData.bestEndlessSec) || 0, Number(cloudData.bestEndlessSec) || 0);
     base.bossRushClears = Math.max(Number(localData.bossRushClears) || 0, Number(cloudData.bossRushClears) || 0);
@@ -6819,6 +7352,44 @@ const SoundEngine = {
     [783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => {
       this.synthTone(f, f * 1.04, 0.08, { type: 'triangle', vol: 0.16, delay: i * 0.052 });
     });
+  },
+
+  playDash() {
+    this.init();
+    this.playNoise(0.11, 0.08, 'bandpass', 1850);
+    this.synthTone(340, 760, 0.09, { type: 'triangle', vol: 0.12, atk: 0.004 });
+  },
+
+  playJustDodge() {
+    this.init();
+    this.synthTone(1318.5, 1340, 0.12, { type: 'sine', vol: 0.20, delay: 0 });
+    this.synthTone(1975.5, 2093, 0.20, { type: 'triangle', vol: 0.22, delay: 0.06 });
+    this.playNoise(0.08, 0.06, 'highpass', 3200);
+    this.vibrate([18, 22, 28]);
+  },
+
+  playEvoFanfare() {
+    this.init();
+    [523.25, 659.25, 783.99, 987.77, 1046.5].forEach((f, i) => {
+      this.synthTone(f, f * 1.02, i === 4 ? 0.34 : 0.11, { type: 'triangle', vol: 0.20, delay: i * 0.065 });
+      if (i === 4) this.synthTone(f * 0.5, f * 0.5, 0.34, { type: 'sine', vol: 0.14, delay: i * 0.065 });
+    });
+    this.vibrate([25, 20, 40]);
+  },
+
+  playRelic() {
+    this.init();
+    [659.25, 880, 1174.66, 1318.5].forEach((f, i) => {
+      this.synthTone(f, f * 1.03, 0.14, { type: 'sine', vol: 0.16, delay: i * 0.048 });
+    });
+  },
+
+  playStamp() {
+    this.init();
+    this.synthTone(155, 52, 0.12, { type: 'sine', vol: 0.28, atk: 0.002 });
+    this.playNoise(0.065, 0.12, 'bandpass', 920);
+    this.synthTone(1046.5, 1318.5, 0.14, { type: 'triangle', vol: 0.15, delay: 0.07 });
+    this.vibrate([32]);
   }
 };
 
@@ -10157,12 +10728,22 @@ const GameEngine = {
   bossesDown: 0,
   pendingLevelUps: 0,
   pendingRoulette: 0,
+  pendingRelics: 0,
+  relics: [],
+  bossBeams: [],
+  comicBursts: [],
+  dashAfterimages: [],
+  justDodges: 0,
+  evolutionsThisRun: 0,
+  relicsCollected: 0,
   _dmgNumResetAt: 0,
   _dmgNumCount: 0,
   _targetEnemy: null,
   onHudUpdate: null,
   onLevelUpReady: null,
   onRouletteReady: null,
+  onRelicReady: null,
+  onEvolution: null,
   onRunEnd: null,
 
   computePermanentMods(saveData) {
@@ -10211,6 +10792,8 @@ const GameEngine = {
     this.onHudUpdate = callbacks.onHudUpdate || null;
     this.onLevelUpReady = callbacks.onLevelUpReady || null;
     this.onRouletteReady = callbacks.onRouletteReady || null;
+    this.onRelicReady = callbacks.onRelicReady || null;
+    this.onEvolution = callbacks.onEvolution || null;
     this.onRunEnd = callbacks.onRunEnd || null;
 
     Terrain.setBiome(this.chapter.biome);
@@ -10267,6 +10850,14 @@ const GameEngine = {
       quackCd: 0,
       quackMaxCd: Math.max(5.5, 11 * (ds.quackCdMult || 1) * perms.quackCdMult),
       quackDmgMult: perms.quackDmgMult,
+      dashCd: 0,
+      dashMaxCd: 2.6,
+      dashTimer: 0,
+      dashVx: 0,
+      dashVy: 0,
+      dashHasteTimer: 0,
+      justDodgeWindow: 0,
+      justDodgeTriggered: false,
       voidGauge: 0,
       voidTime: 0,
       voidCloneTimer: 0,
@@ -10325,6 +10916,14 @@ const GameEngine = {
     this.items = [];
     this.shrines = [];
     this.hazards = [];
+    this.bossBeams = [];
+    this.comicBursts = [];
+    this.dashAfterimages = [];
+    this.relics = [];
+    this.pendingRelics = 0;
+    this.justDodges = 0;
+    this.evolutionsThisRun = 0;
+    this.relicsCollected = 0;
     this.puffs = [];
     this.footprints = [];
     this.footprintTimer = 0;
@@ -10522,6 +11121,122 @@ const GameEngine = {
     e.kbVy = Math.max(-540, Math.min(540, (e.kbVy || 0) + (dirY / len) * imp));
   },
 
+  hasRelic(id) {
+    return Array.isArray(this.relics) && this.relics.includes(id);
+  },
+
+  buildRelicChoices() {
+    const owned = new Set(this.relics || []);
+    const avail = RELICS.filter(r => !owned.has(r.id));
+    if (!avail.length) return [];
+    const pool = [...avail];
+    const picked = [];
+    while (picked.length < 3 && pool.length > 0) {
+      const idx = Math.floor(Math.random() * pool.length);
+      picked.push(pool.splice(idx, 1)[0]);
+    }
+    return picked;
+  },
+
+  applyRelic(relic) {
+    if (!relic || !this.player) return;
+    const p = this.player;
+    if (!this.relics.includes(relic.id)) {
+      this.relics.push(relic.id);
+      this.relicsCollected += 1;
+    }
+    if (relic.id === 'boss_slayer') { p.bossMult += 0.35; }
+    else if (relic.id === 'feather_boots') { p.speed *= 1.14; p.dashMaxCd = Math.max(1.4, p.dashMaxCd * 0.68); }
+    else if (relic.id === 'vamp_berry') { p.baseMaxHp += 25; p.maxHp += 25; p.hp = Math.min(p.maxHp, p.hp + 35); }
+    else if (relic.id === 'magnet_crown') { p.pickupRadius *= 1.55; p.xpMult += 0.18; }
+    else if (relic.id === 'quack_echo') { p.quackMaxCd = Math.max(4.2, p.quackMaxCd * 0.78); p.areaMult += 0.12; }
+    else if (relic.id === 'void_prism') { p.critChance += 0.15; p.critMult += 0.45; }
+    this.spawnShockwave(p.x, p.y, 175, relic.rarity === 'MYTHIC' ? '#E879F9' : '#F7CE5B', 0.38, 5.5);
+    this.spawnParticles(p.x, p.y, '#F7CE5B', 14, 210, 'star');
+    this.addDmgText(p.x, p.y - 38, `유물: ${relic.name}!`, '#F7CE5B', 17, true);
+    if (SoundEngine.playRelic) SoundEngine.playRelic();
+    else SoundEngine.playClaim();
+    if (this.onHudUpdate) this.onHudUpdate();
+  },
+
+  spawnComicBurst(x, y, color = '#F7CE5B', scale = 1.0, label = '') {
+    const isHigh = !this.saveData || this.saveData.graphicsQuality !== 'medium';
+    if (!isHigh && !label) return;
+    if (this.comicBursts.length >= 16) this.comicBursts.shift();
+    this.comicBursts.push({ x, y, color, scale, label, rot: (Math.random() - 0.5) * 0.5, life: 0.28, maxLife: 0.28 });
+  },
+
+  triggerDash() {
+    if (!this.active || this.paused || this.gameOver || !this.player) return false;
+    const p = this.player;
+    if (p.dashCd > 0.01) return false;
+
+    let dx = 0, dy = 0;
+    if (this.keys.KeyW || this.keys.ArrowUp) dy -= 1;
+    if (this.keys.KeyS || this.keys.ArrowDown) dy += 1;
+    if (this.keys.KeyA || this.keys.ArrowLeft) dx -= 1;
+    if (this.keys.KeyD || this.keys.ArrowRight) dx += 1;
+    if (this.joy.active && (Math.abs(this.joy.dx) > 0.05 || Math.abs(this.joy.dy) > 0.05)) {
+      dx = this.joy.dx; dy = this.joy.dy;
+    }
+    const len = Math.hypot(dx, dy);
+    if (len > 0.05) { dx /= len; dy /= len; }
+    else { dx = p.facing >= 0 ? 1 : -1; dy = 0; }
+
+    p.dashCd = p.dashMaxCd;
+    p.dashTimer = 0.19;
+    p.dashVx = dx * 650;
+    p.dashVy = dy * 650;
+    p.invuln = Math.max(p.invuln, 0.30);
+    p.justDodgeWindow = 0.25;
+    p.justDodgeTriggered = false;
+    if (dx !== 0) p.facing = dx >= 0 ? 1 : -1;
+    p.squashX = 1.34;
+    p.squashY = 0.72;
+    if (this.hasRelic('dash_fury')) {
+      p.dashHasteTimer = Math.max(p.dashHasteTimer || 0, 2.4);
+    }
+    this.spawnShockwave(p.x, p.y, 72, '#7CD8EC', 0.22, 3.8);
+    this.spawnParticles(p.x, p.y, '#FAF6ED', 8, 175, 'feather');
+    if (SoundEngine.playDash) SoundEngine.playDash();
+    else SoundEngine.playWeaponShot('wind');
+    return true;
+  },
+
+  triggerJustDodge(srcX, srcY) {
+    const p = this.player;
+    if (!p || p.justDodgeTriggered || p.justDodgeWindow <= 0) return false;
+    p.justDodgeTriggered = true;
+    this.justDodges += 1;
+    this.slowMoTimer = Math.max(this.slowMoTimer, 0.34);
+    this.hitstopTimer = Math.max(this.hitstopTimer, 0.025);
+    this.flashColor = '#F7CE5B';
+    this.flashAlpha = 0.30;
+    p.quackCd = Math.max(0, p.quackCd - p.quackMaxCd * 0.35);
+    p.dashHasteTimer = Math.max(p.dashHasteTimer || 0, 2.5);
+    this.spawnShockwave(p.x, p.y, 160, '#F7CE5B', 0.34, 5.5);
+    this.spawnShockwave(p.x, p.y, 95, '#FAF6ED', 0.22, 3.0);
+    this.spawnParticles(p.x, p.y, '#F7CE5B', 14, 225, 'star');
+    this.spawnComicBurst(p.x, p.y - 16, '#F7CE5B', 1.25, 'JUST DODGE!');
+    this.addDmgText(p.x, p.y - 44, 'JUST DODGE! 함성 -35%', '#F7CE5B', 18, true);
+    if (SoundEngine.playJustDodge) SoundEngine.playJustDodge();
+    else SoundEngine.playClaim();
+    if (this.hasRelic('dodge_nova')) {
+      const novaR = 195 * p.areaMult;
+      const novaDmg = (72 + this.lv * 10 + p.atkFlat) * p.atkMult;
+      this.spawnShockwave(p.x, p.y, novaR, '#FF9F2E', 0.38, 6.0);
+      const near = this.hash.query(p.x, p.y, novaR + 30, this.queryBuf);
+      for (let i = 0; i < near.length; i++) {
+        const en = near[i];
+        if (!en.dead && Math.hypot(en.x - p.x, en.y - p.y) <= novaR + en.r) {
+          this.damageEnemy(en, novaDmg, true, false, 'quack');
+          this.applyKnockback(en, en.x - p.x, en.y - p.y, 320);
+        }
+      }
+    }
+    return true;
+  },
+
   triggerQuack() {
     if (!this.active || this.paused || this.gameOver || !this.player) return false;
     const p = this.player;
@@ -10569,7 +11284,7 @@ const GameEngine = {
       p.voidGauge = Math.min(100, p.voidGauge + 35);
     } else {
       SoundEngine.playQuack();
-      const rad = 230 * p.areaMult;
+      const rad = (this.hasRelic('quack_echo') ? 298 : 230) * p.areaMult;
       const baseDmg = (68 + this.lv * 12 + p.atkFlat) * p.atkMult * p.quackDmgMult;
       for (let i = this.enemies.length - 1; i >= 0; i--) {
         const e = this.enemies[i];
@@ -10650,6 +11365,25 @@ const GameEngine = {
         const txtSize = crit ? 17.5 : isBurn ? 11.5 : finalDmg >= 110 ? 14.5 : 12.5;
         this.addDmgText(e.x + (Math.random() - 0.5) * 18, e.y - e.r - 18, crit ? finalDmg + '!' : finalDmg, txtCol, txtSize, crit);
       }
+      if (crit) {
+        this.spawnComicBurst(e.x, e.y - e.r * 0.4, '#F7CE5B', e.isBoss ? 1.15 : 0.85, '');
+      }
+    }
+    // Relic: Crit Chain Lightning
+    if (crit && this.hasRelic('crit_bolt') && !(opts && opts.fromRelicBolt)) {
+      const nb = this.hash.query(e.x, e.y, 175, this.queryBuf);
+      let best = null, bestD = 175;
+      for (let bi = 0; bi < nb.length; bi++) {
+        const cand = nb[bi];
+        if (cand !== e && !cand.dead) {
+          const dd = Math.hypot(cand.x - e.x, cand.y - e.y);
+          if (dd < bestD) { bestD = dd; best = cand; }
+        }
+      }
+      if (best) {
+        this.lightnings.push({ x1: e.x, y1: e.y, x2: best.x, y2: best.y, color: '#F7CE5B', life: 0.20, maxLife: 0.20 });
+        this.damageEnemy(best, finalDmg * 0.85, false, false, srcId || 'storm_cloud', { fromRelicBolt: true });
+      }
     }
 
     if (e.isBoss && !e.phase2 && e.hp > 0 && e.hp <= e.maxHp * 0.5) {
@@ -10711,6 +11445,27 @@ const GameEngine = {
       this.spawnParticles(p.x, p.y, '#FFD447', 8, 185, 'star');
       this.addDmgText(p.x, p.y - 44, 'FEVER! 공속·이속 UP!', '#FFD447', 18, true);
       SoundEngine.playClaim();
+    }
+    // Relic: Vamp Berry heal every 35 kills
+    if (this.hasRelic('vamp_berry') && this.kills > 0 && this.kills % 35 === 0) {
+      const vh = Math.max(8, Math.round(p.maxHp * 0.08));
+      p.hp = Math.min(p.maxHp, p.hp + vh);
+      this.addDmgText(p.x, p.y - 26, '+' + vh + ' 꿀열매', '#58B35E', 14);
+    }
+    // Relic: Combo Missile barrage every 20 combo
+    if (this.hasRelic('combo_missile') && this.combo > 0 && this.combo % 20 === 0) {
+      const mDmg = (55 + this.lv * 8 + p.atkFlat) * p.atkMult;
+      for (let mi = 0; mi < 3; mi++) {
+        const ma = (mi * Math.PI * 2) / 3 + this.time;
+        const pr = this.projPool.acquire();
+        pr.x = p.x; pr.y = p.y; pr.tx1 = p.x; pr.ty1 = p.y; pr.tx2 = p.x; pr.ty2 = p.y;
+        pr.vx = Math.cos(ma) * 380; pr.vy = Math.sin(ma) * 380;
+        pr.r = 11; pr.dmg = mDmg; pr.pierce = 1; pr.life = 1.6; pr.maxLife = 1.6;
+        pr.kind = 'missile'; pr.color = '#F7CE5B'; pr.homing = true; pr.splashR = 54;
+        pr.fromEnemy = false; pr.srcId = 'corn_missile'; pr.hitIds = new Set();
+        this.projs.push(pr);
+      }
+      this.addDmgText(p.x, p.y - 36, '콤보 포대 발사!', '#F7CE5B', 15, true);
     }
     this.spawnParticles(e.x, e.y, e.isBoss ? '#FFD447' : '#fca5a5', e.isBoss ? 18 : 5, e.isBoss ? 250 : 140, e.isBoss ? 'star' : 'spark');
     this.spawnParticles(e.x, e.y, '#FFFDF5', e.isBoss ? 10 : 2, e.isBoss ? 150 : 65, 'smoke');
@@ -10791,13 +11546,21 @@ const GameEngine = {
       this.bossesDown += 1;
       this.arenaLocked = false;
       this.currentBoss = null;
-      this.hitstopTimer = 0.055;
-      this.slowMoTimer = 0.36;
+      this.bossBeams = [];
+      if (this.hasRelic('boss_slayer')) {
+        p.atkMult += 0.18;
+        this.addDmgText(p.x, p.y - 52, '훈장 각성! 공격력 +18%', '#F7CE5B', 16, true);
+      }
+      this.hitstopTimer = 0.065;
+      this.slowMoTimer = 0.45;
       this.flashColor = '#FFD447';
       this.flashAlpha = 0.42;
       this.spawnShockwave(e.x, e.y, 280, '#FFD447', 0.5, 7);
       this.spawnShockwave(e.x, e.y, 190, '#FFFDF5', 0.36, 4.5);
       this.spawnShockwave(e.x, e.y, 120, '#FF9F2E', 0.24, 3.5);
+      this.spawnParticles(e.x, e.y, '#F7CE5B', 20, 260, 'star');
+      this.spawnParticles(e.x, e.y, '#E05252', 14, 240, 'spark');
+      this.spawnComicBurst(e.x, e.y - 12, '#F7CE5B', 1.65, 'BOSS KO!');
       this.addDmgText(e.x, e.y - 40, 'BOSS KO!', '#FFD447', 24, true);
       SoundEngine.vibrate([35, 30, 50]);
       if (this.saveData && this.saveData.screenShakeEnabled !== false) this.screenShake = Math.max(this.screenShake, 12);
@@ -10826,6 +11589,9 @@ const GameEngine = {
       this.spawnParticles(e.x, e.y, '#FFD447', 8, 195, 'star');
       this.spawnParticles(e.x, e.y, '#FF9F2E', 6, 210, 'spark');
       this.items.push({ x: e.x, y: e.y, kind: 'crate' });
+      if (this.onRelicReady && this.relics.length < RELICS.length) {
+        this.pendingRelics += 1;
+      }
     }
   },
 
@@ -11451,19 +12217,29 @@ const GameEngine = {
       delete this.weapons[c.replaceId];
       this.weapons[c.id] = 6;
       this.weaponTimers[c.id] = 0.05;
-      this.spawnShockwave(this.player.x, this.player.y, 210, '#FFD447', 0.42, 6);
-      this.spawnParticles(this.player.x, this.player.y, '#FFD447', 14, 215, 'star');
+      this.evolutionsThisRun += 1;
+      this.spawnShockwave(this.player.x, this.player.y, 240, '#FFD447', 0.48, 6.5);
+      this.spawnShockwave(this.player.x, this.player.y, 150, '#FAF6ED', 0.32, 4);
+      this.spawnParticles(this.player.x, this.player.y, '#FFD447', 20, 235, 'star');
+      this.spawnComicBurst(this.player.x, this.player.y - 16, '#F7CE5B', 1.5, 'EVOLVED!');
       this.flashColor = '#FFD447';
-      this.flashAlpha = 0.22;
+      this.flashAlpha = 0.26;
       this.addDmgText(this.player.x, this.player.y - 40, 'EVOLVED!', '#ffe047', 22, true);
+      if (SoundEngine.playEvoFanfare) SoundEngine.playEvoFanfare();
+      if (this.onEvolution) this.onEvolution(c.item, false);
     } else if (c.kind === 'colormix') {
       this.weapons[c.id] = 6;
       this.weaponTimers[c.id] = 0.05;
-      this.spawnShockwave(this.player.x, this.player.y, 230, '#e879f9', 0.45, 6.5);
-      this.spawnParticles(this.player.x, this.player.y, '#f5d0fe', 16, 225, 'star');
+      this.evolutionsThisRun += 1;
+      this.spawnShockwave(this.player.x, this.player.y, 260, '#e879f9', 0.50, 7);
+      this.spawnShockwave(this.player.x, this.player.y, 160, '#F7CE5B', 0.34, 4);
+      this.spawnParticles(this.player.x, this.player.y, '#f5d0fe', 22, 245, 'star');
+      this.spawnComicBurst(this.player.x, this.player.y - 16, '#E879F9', 1.55, 'COLOR MIX!');
       this.flashColor = '#e879f9';
-      this.flashAlpha = 0.24;
+      this.flashAlpha = 0.28;
       this.addDmgText(this.player.x, this.player.y - 40, 'COLOR MIX!', '#f5d0fe', 22, true);
+      if (SoundEngine.playEvoFanfare) SoundEngine.playEvoFanfare();
+      if (this.onEvolution) this.onEvolution(c.item, true);
     } else if (c.kind === 'weapon') {
       this.weapons[c.id] = c.nextLv;
       if (this.weaponTimers[c.id] === undefined) this.weaponTimers[c.id] = 0.05;
@@ -11518,11 +12294,15 @@ const GameEngine = {
     // Regenerate HP & Decay Timers
     if (p.regen > 0) p.hp = Math.min(p.maxHp, p.hp + p.regen * dt);
     if (p.quackCd > 0) p.quackCd = Math.max(0, p.quackCd - dt);
+    if (p.dashCd > 0) p.dashCd = Math.max(0, p.dashCd - dt);
+    if (p.dashHasteTimer > 0) p.dashHasteTimer = Math.max(0, p.dashHasteTimer - dt);
+    if (p.justDodgeWindow > 0) p.justDodgeWindow = Math.max(0, p.justDodgeWindow - dt);
     if (p.invuln > 0) p.invuln = Math.max(0, p.invuln - dt);
     if (p.hitFlash > 0) p.hitFlash = Math.max(0, p.hitFlash - dt);
     if (p.giantTimer > 0) p.giantTimer = Math.max(0, p.giantTimer - dt);
     if (p.furyTimer > 0) p.furyTimer = Math.max(0, p.furyTimer - dt);
     const isFury = (p.furyTimer || 0) > 0;
+    const isDashHaste = (p.dashHasteTimer || 0) > 0;
     p.squashX += (1 - p.squashX) * Math.min(1, dt * 14);
     p.squashY += (1 - p.squashY) * Math.min(1, dt * 14);
 
@@ -11541,9 +12321,18 @@ const GameEngine = {
 
     p.isInPond = Terrain.isNearPond(p.x, p.y, -4);
     const pondSpdBoost = p.isInPond && this.duck.id === 'white' ? 1.24 : 1.0;
-    const moveSpd = p.speed * pondSpdBoost * (p.giantTimer > 0 ? 1.15 : 1) * (isFever ? 1.15 : 1);
-    p.vx = mx * moveSpd;
-    p.vy = my * moveSpd;
+    const moveSpd = p.speed * pondSpdBoost * (p.giantTimer > 0 ? 1.15 : 1) * (isFever ? 1.15 : 1) * (isDashHaste ? 1.18 : 1);
+    if (p.dashTimer > 0) {
+      p.dashTimer = Math.max(0, p.dashTimer - dt);
+      p.vx = p.dashVx;
+      p.vy = p.dashVy;
+      if (this.dashAfterimages.length < 14) {
+        this.dashAfterimages.push({ x: p.x, y: p.y, facing: p.facing, life: 0.24, maxLife: 0.24 });
+      }
+    } else {
+      p.vx = mx * moveSpd;
+      p.vy = my * moveSpd;
+    }
     p.x += p.vx * dt;
     p.y += p.vy * dt;
 
@@ -11790,7 +12579,8 @@ const GameEngine = {
       }
       this.weaponTimers[wid] = (this.weaponTimers[wid] || 0) - dt;
       if (this.weaponTimers[wid] <= 0) {
-        this.weaponTimers[wid] = Math.max(0.14, (w.cd || 0.8) * p.cdMult * (isFever ? 0.88 : 1) * (isFury ? 0.77 : 1));
+        const dashAsMult = isDashHaste ? (this.hasRelic('dash_fury') ? 0.64 : 0.78) : 1.0;
+        this.weaponTimers[wid] = Math.max(0.12, (w.cd || 0.8) * p.cdMult * (isFever ? 0.88 : 1) * (isFury ? 0.77 : 1) * dashAsMult);
         this.fireWeapon(wid);
       }
     });
@@ -11878,11 +12668,49 @@ const GameEngine = {
         this.spawnDecal(hz.x, hz.y, hz.r * 0.72, hz.kind === 'frost_titan' ? 'frost' : 'scorch');
         this.spawnParticles(hz.x, hz.y, hz.color || '#FF9F2E', 10, 200, 'spark');
         SoundEngine.playExplosion();
-        if (Math.hypot(p.x - hz.x, p.y - hz.y) <= hz.r + p.r * 0.6 && p.invuln <= 0 && p.giantTimer <= 0) {
-          const taken = Math.max(1, hz.dmg - p.armor);
-          if (this.onPlayerDamaged(taken, true)) return;
+        if (Math.hypot(p.x - hz.x, p.y - hz.y) <= hz.r + p.r * 0.6) {
+          if (p.justDodgeWindow > 0 && !p.justDodgeTriggered) {
+            this.triggerJustDodge(hz.x, hz.y);
+          } else if (p.invuln <= 0 && p.giantTimer <= 0) {
+            const taken = Math.max(1, hz.dmg - p.armor);
+            if (this.onPlayerDamaged(taken, true)) return;
+          }
         }
         this.hazards.splice(i, 1);
+      }
+    }
+
+    // Boss Sweeping Laser Beams (Warning Telegraph -> Active Sweeping Beam + Just Dodge!)
+    for (let i = this.bossBeams.length - 1; i >= 0; i--) {
+      const bm = this.bossBeams[i];
+      if (bm.owner && !bm.owner.dead) { bm.x = bm.owner.x; bm.y = bm.owner.y; }
+      if (bm.state === 'warn') {
+        bm.timer -= dt;
+        if (bm.timer <= 0) {
+          bm.state = 'fire';
+          bm.timer = bm.fireDur || 0.44;
+          bm.maxTimer = bm.timer;
+          SoundEngine.playWeaponShot('zap');
+        }
+      } else {
+        bm.timer -= dt;
+        bm.ang += (bm.rotSpeed || 0) * dt;
+        const bx2 = bm.x + Math.cos(bm.ang) * bm.len;
+        const by2 = bm.y + Math.sin(bm.ang) * bm.len;
+        const abx = bx2 - bm.x, aby = by2 - bm.y;
+        const abLen2 = abx * abx + aby * aby || 1;
+        const tProj = Math.max(0, Math.min(1, ((p.x - bm.x) * abx + (p.y - bm.y) * aby) / abLen2));
+        const cx = bm.x + abx * tProj, cy = bm.y + aby * tProj;
+        const distBeam = Math.hypot(p.x - cx, p.y - cy);
+        if (distBeam <= (bm.width || 22) * 0.5 + p.r * 0.72) {
+          if (p.justDodgeWindow > 0 && !p.justDodgeTriggered) {
+            this.triggerJustDodge(cx, cy);
+          } else if (p.invuln <= 0 && p.giantTimer <= 0) {
+            const taken = Math.max(1, bm.dmg - p.armor);
+            if (this.onPlayerDamaged(taken, true)) return;
+          }
+        }
+        if (bm.timer <= 0) this.bossBeams.splice(i, 1);
       }
     }
 
@@ -11910,6 +12738,9 @@ const GameEngine = {
             this.coinsEarned += cBonus;
             for (let k = 0; k < this.xpGems.length; k++) this.xpGems[k].magnet = true;
             this.addDmgText(p.x, p.y - 34, `황금 자석! +${cBonus}`, '#FFD447', 18);
+          }
+          if (this.onRelicReady && this.relics.length < RELICS.length) {
+            this.pendingRelics += 1;
           }
           this.shrines.splice(i, 1);
         }
@@ -12094,16 +12925,39 @@ const GameEngine = {
               this.projs.push(bp);
             };
             if (pat === 0) {
-              const bCount = (e.kind === 'crimson' || p2) ? 12 : 8;
-              for (let b = 0; b < bCount; b++) spawnBossBolt(baseA + (b * Math.PI * 2) / bCount, p2 ? 235 : 210, 8);
+              if (e.kind === 'robo') {
+                [-0.52, 0.52].forEach((off, bi) => {
+                  this.bossBeams.push({ owner: e, x: e.x, y: e.y, ang: baseA + off, rotSpeed: (bi === 0 ? 1 : -1) * (p2 ? 0.95 : 0.68), len: 360, width: 22, dmg: e.dmg, color: '#E05252', state: 'warn', timer: 0.72, maxTimer: 0.72, fireDur: 0.48 });
+                });
+              } else if (e.kind === 'frost_titan') {
+                const offset = p2 ? Math.PI * 0.25 : 0;
+                for (let bi = 0; bi < 4; bi++) {
+                  this.bossBeams.push({ owner: e, x: e.x, y: e.y, ang: baseA + offset + (bi * Math.PI) / 2, rotSpeed: p2 ? 0.52 : 0, len: 340, width: 24, dmg: e.dmg, color: '#38BDF8', state: 'warn', timer: 0.76, maxTimer: 0.76, fireDur: 0.46 });
+                }
+              } else if (e.kind === 'crimson') {
+                const total = p2 ? 14 : 10;
+                for (let b = 0; b < total; b++) {
+                  if (b === 0 || b === Math.floor(total / 2)) continue;
+                  spawnBossBolt(baseA + (b * Math.PI * 2) / total, p2 ? 240 : 215, 8.5);
+                }
+              } else if (e.kind === 'pharaoh') {
+                const cnt = p2 ? 12 : 9;
+                for (let b = 0; b < cnt; b++) spawnBossBolt(baseA + (b * Math.PI * 2) / cnt, 205 + (b % 3) * 26, 8);
+              } else {
+                const span = p2 ? 4 : 3;
+                for (let b = -span; b <= span; b++) spawnBossBolt(baseA + b * 0.22, p2 ? 245 : 220, 8);
+              }
             } else if (pat === 1) {
               if (e.kind === 'pharaoh' || e.kind === 'frost_titan') {
-                const hzCount = p2 ? 4 : 3;
+                const hzCount = p2 ? 5 : 4;
                 const hzColor = e.kind === 'frost_titan' ? '#38bdf8' : '#FF9F2E';
                 for (let hIdx = 0; hIdx < hzCount; hIdx++) {
-                  const ha = (hIdx * Math.PI * 2) / hzCount + Math.random() * 0.6;
-                  const hDist = hIdx === 0 ? 14 : 95 + Math.random() * 75;
-                  this.hazards.push({ x: p.x + Math.cos(ha) * hDist, y: p.y + Math.sin(ha) * hDist, r: e.kind === 'frost_titan' ? 58 : 62, timer: 1.0, maxTimer: 1.0, dmg: e.dmg, kind: e.kind, color: hzColor });
+                  const ha = (hIdx * Math.PI * 2) / hzCount + Math.random() * 0.45;
+                  const hDist = hIdx === 0 ? 12 : 92 + Math.random() * 72;
+                  this.hazards.push({ x: p.x + Math.cos(ha) * hDist, y: p.y + Math.sin(ha) * hDist, r: e.kind === 'frost_titan' ? 60 : 64, timer: 0.96, maxTimer: 0.96, dmg: e.dmg, kind: e.kind, color: hzColor });
+                }
+                if (e.kind === 'pharaoh' && this.enemies.length < 18) {
+                  for (let g = 0; g < 2; g++) this.spawnWaveEnemy(false, baseA + (g === 0 ? -0.8 : 0.8), 0.75);
                 }
               } else if (e.kind === 'mech_hydra') {
                 [-0.55, 0, 0.55].forEach(headAng => {
@@ -12114,23 +12968,30 @@ const GameEngine = {
                 const oppA = Math.atan2(e.y - p.y, e.x - p.x) + Math.PI;
                 e.x = this.arenaX + Math.cos(oppA) * Math.min(this.arenaR - 50, 210);
                 e.y = this.arenaY + Math.sin(oppA) * Math.min(this.arenaR - 50, 210);
-                this.spawnParticles(e.x, e.y, '#e879f9', 16, 200);
-                for (let b = 0; b < 10; b++) spawnBossBolt(baseA + (b * Math.PI * 2) / 10, 250, 8.5);
+                this.spawnShockwave(e.x, e.y, 130, '#E879F9', 0.34, 5);
+                this.spawnParticles(e.x, e.y, '#e879f9', 16, 200, 'star');
+                for (let bi = 0; bi < 4; bi++) {
+                  this.bossBeams.push({ owner: e, x: e.x, y: e.y, ang: baseA + (bi * Math.PI) / 2, rotSpeed: 0.35, len: 360, width: 22, dmg: e.dmg, color: '#D946EF', state: 'warn', timer: 0.74, maxTimer: 0.74, fireDur: 0.42 });
+                }
               } else if (e.kind === 'robo') {
-                for (let b = 0; b < 8; b++) spawnBossBolt(baseA + (b * Math.PI) / 4, 240, 8.5);
-                for (let hIdx = 0; hIdx < 2; hIdx++) {
-                  const ha = Math.random() * Math.PI * 2;
-                  this.hazards.push({ x: p.x + Math.cos(ha) * 90, y: p.y + Math.sin(ha) * 90, r: 56, timer: 0.95, maxTimer: 0.95, dmg: e.dmg, kind: 'robo', color: '#ff4757' });
+                const hzN = p2 ? 4 : 3;
+                for (let hIdx = 0; hIdx < hzN; hIdx++) {
+                  const ha = (hIdx * Math.PI * 2) / hzN + Math.random() * 0.4;
+                  this.hazards.push({ x: p.x + Math.cos(ha) * (hIdx === 0 ? 18 : 95), y: p.y + Math.sin(ha) * (hIdx === 0 ? 18 : 95), r: 58, timer: 0.92, maxTimer: 0.92, dmg: e.dmg, kind: 'robo', color: '#E05252' });
                 }
               } else {
-                const span = p2 ? 3 : 2;
-                for (let b = -span; b <= span; b++) spawnBossBolt(baseA + b * 0.2, 255, 8.5);
+                for (let b = -2; b <= 2; b++) spawnBossBolt(baseA + b * 0.24, 250, 8.5);
+                this.hazards.push({ x: p.x, y: p.y, r: 62, timer: 0.95, maxTimer: 0.95, dmg: e.dmg, kind: 'goose', color: '#E05252' });
+                if (this.enemies.length < 16) {
+                  this.spawnWaveEnemy(false, baseA - 1.1, 0.7);
+                  this.spawnWaveEnemy(false, baseA + 1.1, 0.7);
+                }
               }
             } else {
               e.dashTimer = p2 ? 0.56 : 0.48;
               e.dashVx = Math.cos(baseA) * (p2 ? 375 : 340);
               e.dashVy = Math.sin(baseA) * (p2 ? 375 : 340);
-              this.spawnParticles(e.x, e.y, '#ffe047', 12, 180);
+              this.spawnParticles(e.x, e.y, '#ffe047', 12, 180, 'spark');
             }
           }
         } else {
@@ -12150,9 +13011,13 @@ const GameEngine = {
       if (e.kind === 'bomber_bug' && !e.fuseTimer && d <= 62) {
         e.fuseTimer = 0.50;
         SoundEngine.playClick();
-      } else if (e.kind !== 'treasure_goblin' && e.kind !== 'bomber_bug' && d <= p.r + e.r - 3 && p.invuln <= 0 && p.giantTimer <= 0) {
-        const taken = Math.max(1, e.dmg - p.armor);
-        if (this.onPlayerDamaged(taken, !!e.isBoss)) return;
+      } else if (e.kind !== 'treasure_goblin' && e.kind !== 'bomber_bug' && d <= p.r + e.r + (p.justDodgeWindow > 0 ? 18 : -3)) {
+        if (p.justDodgeWindow > 0 && !p.justDodgeTriggered && (e.isBoss || e.isElite || d <= p.r + e.r + 6)) {
+          this.triggerJustDodge(e.x, e.y);
+        } else if (d <= p.r + e.r - 3 && p.invuln <= 0 && p.giantTimer <= 0) {
+          const taken = Math.max(1, e.dmg - p.armor);
+          if (this.onPlayerDamaged(taken, !!e.isBoss)) return;
+        }
       } else if (p.giantTimer > 0 && d <= p.r * 1.55 + e.r) {
         this.damageEnemy(e, 45 * p.atkMult, false, false, 'quack');
       }
@@ -12207,7 +13072,10 @@ const GameEngine = {
       }
 
       if (pr.fromEnemy) {
-        if (Math.hypot(pr.x - p.x, pr.y - p.y) <= pr.r + p.r - 2 && p.invuln <= 0 && p.giantTimer <= 0) {
+        const distP = Math.hypot(pr.x - p.x, pr.y - p.y);
+        if (p.justDodgeWindow > 0 && !p.justDodgeTriggered && distP <= pr.r + p.r + 22) {
+          this.triggerJustDodge(pr.x, pr.y);
+        } else if (distP <= pr.r + p.r - 2 && p.invuln <= 0 && p.giantTimer <= 0) {
           const taken = Math.max(1, pr.dmg - p.armor);
           pr.life = 0;
           if (this.onPlayerDamaged(taken, !!pr.fromBoss)) return;
@@ -12389,6 +13257,14 @@ const GameEngine = {
       if (m.y > 500) m.y -= 1000;
     }
 
+    for (let i = this.comicBursts.length - 1; i >= 0; i--) {
+      this.comicBursts[i].life -= dt;
+      if (this.comicBursts[i].life <= 0) this.comicBursts.splice(i, 1);
+    }
+    for (let i = this.dashAfterimages.length - 1; i >= 0; i--) {
+      this.dashAfterimages[i].life -= dt;
+      if (this.dashAfterimages[i].life <= 0) this.dashAfterimages.splice(i, 1);
+    }
     const lookX = Math.max(-44, Math.min(44, (p.vx || 0) * 0.22));
     const lookY = Math.max(-34, Math.min(34, (p.vy || 0) * 0.22));
     const camLerp = 1 - Math.exp(-7.8 * dt);
@@ -12412,6 +13288,15 @@ const GameEngine = {
       this.onRouletteReady();
       return true;
     }
+    if (this.pendingRelics > 0 && this.onRelicReady) {
+      const rChoices = this.buildRelicChoices();
+      this.pendingRelics -= 1;
+      if (rChoices.length > 0) {
+        this.paused = true;
+        this.onRelicReady(rChoices);
+        return true;
+      }
+    }
     if (this.pendingLevelUps > 0 && this.onLevelUpReady) {
       this.pendingLevelUps -= 1;
       this.paused = true;
@@ -12427,6 +13312,7 @@ const GameEngine = {
     this.active = false;
     this.pendingLevelUps = 0;
     this.pendingRoulette = 0;
+    this.pendingRelics = 0;
     const bossRushBonus = this.mode === 'boss_rush' && victory;
     const trophies = victory ? (bossRushBonus ? 35 : 25) : Math.min(18, Math.floor(this.time / 20) + this.bossesDown * 5);
     const gems = victory ? (bossRushBonus ? 60 : 40) : this.bossesDown * 12;
@@ -12443,7 +13329,10 @@ const GameEngine = {
         gems,
         trophies,
         acctXp,
-        bossesDown: this.bossesDown
+        bossesDown: this.bossesDown,
+        justDodges: this.justDodges,
+        relicsCollected: this.relicsCollected,
+        evolutionsThisRun: this.evolutionsThisRun
       });
     }
   },
@@ -12578,6 +13467,34 @@ const GameEngine = {
       ctx.fill();
       ctx.restore();
       drawGameText(ctx, '!', hz.x, hz.y, { size: 18, color: '#FFFDF5', shadowY: 2 });
+    }
+
+    // 2C. Boss Sweeping Laser Beam Telegraphs & Active Comic Beams (Ground Layer — 100% readable safe lanes!)
+    for (let i = 0; i < this.bossBeams.length; i++) {
+      const bm = this.bossBeams[i];
+      ctx.save();
+      ctx.translate(bm.x, bm.y);
+      ctx.rotate(bm.ang);
+      const bw = bm.width || 22;
+      if (bm.state === 'warn') {
+        const fillP = Math.max(0.08, Math.min(1, 1 - bm.timer / (bm.maxTimer || 0.72)));
+        ctx.fillStyle = 'rgba(224, 82, 82, 0.14)';
+        ctx.fillRect(16, -bw * 0.5, bm.len, bw);
+        ctx.fillStyle = bm.color === '#38BDF8' ? 'rgba(56, 189, 248, 0.34)' : bm.color === '#D946EF' ? 'rgba(217, 70, 239, 0.34)' : 'rgba(224, 82, 82, 0.34)';
+        ctx.fillRect(16, -bw * 0.5 * fillP, bm.len, bw * fillP);
+        ctx.strokeStyle = bm.color || '#E05252';
+        ctx.lineWidth = 2.0;
+        ctx.setLineDash([10, 7]);
+        ctx.strokeRect(16, -bw * 0.5, bm.len, bw);
+        ctx.setLineDash([]);
+      } else {
+        const lr = Math.max(0.2, bm.timer / (bm.maxTimer || 0.44));
+        const curW = bw * (0.7 + lr * 0.55);
+        drawRoundBox(ctx, 10, -curW * 0.65, bm.len, curW * 1.3, curW * 0.5, bm.color || '#E05252', '#26211D', 2.2);
+        drawRoundBox(ctx, 14, -curW * 0.28, bm.len - 8, curW * 0.56, curW * 0.28, '#FAF6ED', null, 0);
+        drawFourPointStar(ctx, 18, 0, curW * 0.52, curW * 0.20, '#FAF6ED', '#26211D');
+      }
+      ctx.restore();
     }
 
     // 3. Croissant Aura / Blackholes / Void Time Overlay + Subtle Target Lock Reticle
@@ -12745,7 +13662,12 @@ const GameEngine = {
       drawItem(ctx, this.items[i], this.time);
     }
 
-    // 5. Shadow Clones & Void Duck 5-Stage Afterimages
+    // 5. Shadow Clones, Dash Feather Afterimages & Void Duck Afterimages
+    for (let i = 0; i < this.dashAfterimages.length; i++) {
+      const da = this.dashAfterimages[i];
+      const a = Math.max(0, da.life / da.maxLife) * 0.48;
+      drawDuck(ctx, da.x, da.y, { duck: this.duck, facing: da.facing, isGhost: true, ghostAlpha: a, time: this.time });
+    }
     for (let i = 0; i < this.clones.length; i++) {
       const cl = this.clones[i];
       drawDuck(ctx, cl.x, cl.y, { duck: this.duck, facing: cl.facing, isGhost: true, ghostAlpha: 0.45, time: this.time });
@@ -12973,22 +13895,32 @@ const GameEngine = {
     for (let i = 0; i < this.lightnings.length; i++) {
       const lt = this.lightnings[i];
       const dxL = lt.x2 - lt.x1, dyL = lt.y2 - lt.y1;
+      const lr = Math.max(0, lt.life / lt.maxLife);
       ctx.save();
-      ctx.globalAlpha = Math.max(0, lt.life / lt.maxLife);
+      ctx.globalAlpha = lr;
       ctx.beginPath();
       ctx.moveTo(lt.x1, lt.y1);
-      ctx.lineTo(lt.x1 + dxL * 0.28 + 14, lt.y1 + dyL * 0.28);
-      ctx.lineTo(lt.x1 + dxL * 0.56 - 14, lt.y1 + dyL * 0.56);
-      ctx.lineTo(lt.x1 + dxL * 0.80 + 10, lt.y1 + dyL * 0.80);
+      ctx.lineTo(lt.x1 + dxL * 0.28 + 14, lt.y1 + dyL * 0.28 - 4);
+      ctx.lineTo(lt.x1 + dxL * 0.56 - 14, lt.y1 + dyL * 0.56 + 4);
+      ctx.lineTo(lt.x1 + dxL * 0.80 + 10, lt.y1 + dyL * 0.80 - 3);
       ctx.lineTo(lt.x2, lt.y2);
       ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      ctx.lineWidth = 9; ctx.strokeStyle = THEME.ink; ctx.stroke();
-      ctx.lineWidth = 5; ctx.strokeStyle = lt.color; ctx.stroke();
-      ctx.lineWidth = 2.1; ctx.strokeStyle = '#FFFDF5'; ctx.stroke();
+      ctx.lineWidth = 9; ctx.strokeStyle = '#26211D'; ctx.stroke();
+      ctx.lineWidth = 5.2; ctx.strokeStyle = lt.color; ctx.stroke();
+      ctx.lineWidth = 2.2; ctx.strokeStyle = '#FAF6ED'; ctx.stroke();
+      // Secondary crackling fork branch
+      if (!this.saveData || this.saveData.graphicsQuality !== 'medium') {
+        const fx = lt.x1 + dxL * 0.56 - 14, fy = lt.y1 + dyL * 0.56 + 4;
+        ctx.beginPath();
+        ctx.moveTo(fx, fy);
+        ctx.lineTo(fx + dyL * 0.14, fy - dxL * 0.14);
+        ctx.lineWidth = 3.2; ctx.strokeStyle = lt.color; ctx.stroke();
+        ctx.lineWidth = 1.4; ctx.strokeStyle = '#FAF6ED'; ctx.stroke();
+      }
       ctx.beginPath();
       ctx.ellipse(lt.x2, lt.y2, 18, 10, 0, 0, Math.PI * 2);
       ctx.lineWidth = 2.8; ctx.strokeStyle = lt.color; ctx.stroke();
-      drawFourPointStar(ctx, lt.x2, lt.y2, 9.5, 3.4, '#FFFDF5', THEME.ink);
+      drawFourPointStar(ctx, lt.x2, lt.y2, 10.5, 3.6, '#FAF6ED', '#26211D');
       ctx.restore();
     }
     for (let i = 0; i < this.explosions.length; i++) {
@@ -12996,17 +13928,49 @@ const GameEngine = {
       const prog = 1 - ex.life / ex.maxLife;
       const radNow = ex.r * (0.42 + prog * 0.6);
       ctx.save();
-      ctx.globalAlpha = Math.max(0, ex.life / ex.maxLife) * 0.9;
+      ctx.globalAlpha = Math.max(0, ex.life / ex.maxLife) * 0.92;
       ctx.beginPath();
       ctx.arc(ex.x, ex.y, radNow, 0, Math.PI * 2);
-      ctx.strokeStyle = ex.color; ctx.lineWidth = 4.5; ctx.stroke();
+      ctx.strokeStyle = ex.color; ctx.lineWidth = 4.2; ctx.stroke();
       [[-0.35, -0.18, 0.42], [0.35, -0.1, 0.36], [0, 0.24, 0.38]].forEach(([ox, oy, sr]) => {
         ctx.beginPath();
         ctx.arc(ex.x + radNow * ox, ex.y + radNow * oy, radNow * sr, 0, Math.PI * 2);
-        ctx.fillStyle = '#FFFDF5'; ctx.fill();
-        ctx.lineWidth = 2.2; ctx.strokeStyle = THEME.ink; ctx.stroke();
+        ctx.fillStyle = '#FAF6ED'; ctx.fill();
+        ctx.lineWidth = 2.0; ctx.strokeStyle = '#26211D'; ctx.stroke();
       });
-      drawFourPointStar(ctx, ex.x, ex.y, radNow * 0.38, radNow * 0.14, ex.color, THEME.ink);
+      drawFourPointStar(ctx, ex.x, ex.y, radNow * 0.46, radNow * 0.16, ex.color, '#26211D');
+      drawFourPointStar(ctx, ex.x, ex.y, radNow * 0.24, radNow * 0.09, '#FAF6ED', null);
+      ctx.restore();
+    }
+    // Nintendo / Comic-Pop 8-Point Impact Starbursts (Crits, Just Dodge, Evolution, Boss KO!)
+    for (let i = 0; i < this.comicBursts.length; i++) {
+      const cb = this.comicBursts[i];
+      const prog = 1 - Math.max(0, cb.life / cb.maxLife);
+      const pop = prog < 0.3 ? (0.45 + (prog / 0.3) * 0.72) : (1.17 - (prog - 0.3) * 0.35);
+      const rOut = 20 * (cb.scale || 1) * pop;
+      const rIn = rOut * 0.46;
+      ctx.save();
+      ctx.translate(cb.x, cb.y);
+      ctx.rotate((cb.rot || 0) + prog * 0.35);
+      ctx.globalAlpha = Math.max(0, 1 - prog * prog);
+      ctx.beginPath();
+      for (let k = 0; k < 16; k++) {
+        const a = (k * Math.PI) / 8;
+        const rk = k % 2 === 0 ? rOut : rIn;
+        if (k === 0) ctx.moveTo(Math.cos(a) * rk, Math.sin(a) * rk);
+        else ctx.lineTo(Math.cos(a) * rk, Math.sin(a) * rk);
+      }
+      ctx.closePath();
+      ctx.fillStyle = cb.color || '#F7CE5B';
+      ctx.fill();
+      ctx.lineWidth = 2.0;
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#26211D';
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, 0, Math.max(2, rIn * 0.55), 0, Math.PI * 2);
+      ctx.fillStyle = '#FAF6ED';
+      ctx.fill();
       ctx.restore();
     }
     for (let i = 0; i < this.xSlashes.length; i++) {
@@ -13605,6 +14569,10 @@ const AppController = {
     this.$('openCheckInBtn').onclick = () => this.openCheckInModal();
     this.$('openChapterChestsBtn').onclick = () => this.openChapterChestsModal();
     if (this.$('openBattlePassBtn')) this.$('openBattlePassBtn').onclick = () => { SoundEngine.playClick(); this.openBattlePassModal(); };
+    if (this.$('openStampBookBtn')) this.$('openStampBookBtn').onclick = () => { SoundEngine.playClick(); this.openStampBookModal(); };
+    if (this.$('chalOpenStampBtn')) this.$('chalOpenStampBtn').onclick = () => { SoundEngine.playClick(); this.openStampBookModal(); };
+    if (this.$('closeStampBookBtn')) this.$('closeStampBookBtn').onclick = () => { SoundEngine.playClick(); this.$('stampBookModal').classList.remove('open'); };
+    if (this.$('closeX_stampBookModal')) this.$('closeX_stampBookModal').onclick = () => { SoundEngine.playClick(); this.$('stampBookModal').classList.remove('open'); };
     if (this.$('closeBattlePassBtn')) this.$('closeBattlePassBtn').onclick = () => this.$('battlePassModal').classList.remove('open');
     if (this.$('bpBuyPremBtn')) this.$('bpBuyPremBtn').onclick = () => this.buyBattlePassPremium();
     if (this.$('bpClaimAllBtn')) this.$('bpClaimAllBtn').onclick = () => this.claimAllBattlePassRewards();
@@ -13855,6 +14823,7 @@ const AppController = {
       this.returnToLobby();
     };
     this.$('quackSkillBtn').onclick = () => GameEngine.triggerQuack();
+    if (this.$('dashSkillBtn')) this.$('dashSkillBtn').onclick = () => GameEngine.triggerDash();
     this.$('retryBtn').onclick = () => { this.$('resultsModal').classList.remove('open'); this.launchRun(); };
     this.$('resultLobbyBtn').onclick = () => { this.$('resultsModal').classList.remove('open'); this.returnToLobby(); };
     this.$('rouletteClaimBtn').onclick = () => {
@@ -13885,17 +14854,30 @@ const AppController = {
           return;
         }
       }
+      const relMod = this.$('relicModal');
+      if (relMod && relMod.classList.contains('open')) {
+        if (e.code === 'Digit1' || e.code === 'Digit2' || e.code === 'Digit3') {
+          const idx = Number(e.code.slice(5)) - 1;
+          const cards = this.$('relicChoices') ? this.$('relicChoices').querySelectorAll('.relic-card') : [];
+          if (cards[idx]) { e.preventDefault(); cards[idx].click(); }
+          return;
+        }
+      }
       if (e.code === 'Space' && GameEngine.active && !GameEngine.paused) {
         e.preventDefault();
         GameEngine.triggerQuack();
       }
+      if ((e.code === 'ShiftLeft' || e.code === 'ShiftRight') && GameEngine.active && !GameEngine.paused) {
+        e.preventDefault();
+        GameEngine.triggerDash();
+      }
       if (e.code === 'Escape') {
         const rlMod = this.$('rouletteModal');
-        if ((lvMod && lvMod.classList.contains('open')) || (rlMod && rlMod.classList.contains('open'))) return;
+        if ((lvMod && lvMod.classList.contains('open')) || (rlMod && rlMod.classList.contains('open')) || (relMod && relMod.classList.contains('open'))) return;
         if (GameEngine.active && !GameEngine.gameOver) {
           this.togglePause();
         } else if (!GameEngine.active) {
-          ['guideModal', 'codexModal', 'duckDetailModal', 'resonanceModal', 'battlePassModal', 'chapterChestModal', 'patrolModal', 'checkInModal', 'duckPickerModal', 'settingsModal'].forEach(mId => {
+          ['guideModal', 'codexModal', 'duckDetailModal', 'resonanceModal', 'battlePassModal', 'chapterChestModal', 'patrolModal', 'checkInModal', 'duckPickerModal', 'settingsModal', 'stampBookModal'].forEach(mId => {
             const mEl = this.$(mId);
             if (mEl && mEl.classList && mEl.classList.contains('open')) mEl.classList.remove('open');
           });
@@ -14158,6 +15140,8 @@ const AppController = {
     const hasChapChest = [60, 120, 180].some(sec => bestSec >= sec && !s.claimedChapterChests.includes(`${chap.id}_${sec}`));
     if (this.$('chapChestRailBadge')) this.$('chapChestRailBadge').classList.toggle('show', hasChapChest);
     if (this.$('bpRailBadge')) this.$('bpRailBadge').classList.toggle('show', this.getBattlePassReadyCount(s) > 0);
+    if (this.$('stampRailBadge')) this.$('stampRailBadge').classList.toggle('show', this.getStampReadyCount(s) > 0);
+    if (this.$('ducksBannerCount')) this.$('ducksBannerCount').textContent = `${(s.unlockedDucks || []).length} / ${DUCKS.length}`;
     if (this.$('navDotShop')) this.$('navDotShop').classList.toggle('show', this.isFreeSupplyReady(s) || !s.claimedDeals.includes('deal_free'));
     this.$('navDotDucks').classList.toggle('show', s.coins >= 300 && s.unlockedDucks.length < DUCKS.length);
     this.$('navDotTalent').classList.toggle('show', s.dna >= 2);
@@ -15787,7 +16771,7 @@ const AppController = {
     }
     if (this.$('graphicsQualityBtn')) {
       const highFx = this.save.graphicsQuality !== 'medium';
-      this.$('graphicsQualityBtn').textContent = highFx ? '높음' : '절전';
+      this.$('graphicsQualityBtn').textContent = highFx ? '화려함' : '보통';
       this.$('graphicsQualityBtn').className = `tactile-md toggle-switch ${highFx ? 'btn-green' : 'btn-blue'}`;
     }
     if (this.$('hapticToggleBtn')) {
@@ -15815,17 +16799,136 @@ const AppController = {
 
   closeAllBattleModals() {
     this._rouletteToken = (this._rouletteToken || 0) + 1;
-    ['levelUpModal', 'rouletteModal', 'pauseModal', 'resultsModal'].forEach(id => {
+    ['levelUpModal', 'rouletteModal', 'relicModal', 'pauseModal', 'resultsModal'].forEach(id => {
       const el = this.$(id);
       if (el && el.classList) el.classList.remove('open');
     });
   },
 
   isBattleModalOpen() {
-    return ['levelUpModal', 'rouletteModal', 'resultsModal'].some(id => {
+    return ['levelUpModal', 'rouletteModal', 'relicModal', 'resultsModal'].some(id => {
       const el = this.$(id);
       return !!(el && el.classList && el.classList.contains('open'));
     });
+  },
+
+  getStampReadyCount(s = this.save) {
+    const claimed = (s && Array.isArray(s.claimedStamps)) ? s.claimedStamps : [];
+    return STAMP_MISSIONS.filter(m => !claimed.includes(m.id) && m.val(s) >= m.goal).length;
+  },
+
+  openStampBookModal() {
+    this.renderStampBook(null);
+    this.$('stampBookModal').classList.add('open');
+  },
+
+  renderStampBook(justClaimedId = null) {
+    const s = this.save;
+    s.claimedStamps = Array.isArray(s.claimedStamps) ? s.claimedStamps : [];
+    const claimedCount = s.claimedStamps.length;
+    if (this.$('stampBookSummary')) {
+      this.$('stampBookSummary').textContent = `특공 도장 수집 ${claimedCount} / ${STAMP_MISSIONS.length}`;
+    }
+    const grid = this.$('stampBookGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    STAMP_MISSIONS.forEach(m => {
+      const cur = Math.min(m.goal, m.val(s));
+      const pct = Math.min(100, Math.round((cur / m.goal) * 100));
+      const isClaimed = s.claimedStamps.includes(m.id);
+      const canClaim = !isClaimed && cur >= m.goal;
+      const card = document.createElement('div');
+      card.className = `stamp-slot-card${isClaimed ? ' is-claimed' : canClaim ? ' is-done' : ''}`;
+      card.innerHTML = `
+        <div class="stamp-title">${m.title}</div>
+        <div class="stamp-desc">${m.desc}</div>
+        <div class="stamp-prog-track"><div class="stamp-prog-fill" style="width:${pct}%;"></div></div>
+        <div class="stamp-reward-line">
+          <span>${m.rewardText}</span>
+          <span class="num-tabular">${cur}/${m.goal}</span>
+        </div>
+        ${canClaim ? `<button type="button" class="tactile-sm btn-yellow" style="width:100%;min-height:30px;margin-top:3px;font-size:11.5px;">도장 찍고 수령!</button>` : ''}
+        ${isClaimed ? `<div class="rubber-stamp-mark${justClaimedId === m.id ? ' animate-slam' : ''}"><span>★</span><span>${m.stampText}</span></div>` : ''}
+      `;
+      if (canClaim) {
+        const btn = card.querySelector('button');
+        btn.onclick = () => {
+          if (s.claimedStamps.includes(m.id)) return;
+          s.claimedStamps.push(m.id);
+          if (m.reward.gems) s.gems += m.reward.gems;
+          if (m.reward.coins) s.coins += m.reward.coins;
+          if (m.reward.dna) s.dna = (s.dna || 0) + m.reward.dna;
+          if (m.reward.shards) {
+            s.duckShards = s.duckShards || {};
+            const did = s.selectedDuck || 'yellow';
+            s.duckShards[did] = (s.duckShards[did] || 0) + m.reward.shards;
+          }
+          SaveManager.save(s);
+          if (SoundEngine.playStamp) SoundEngine.playStamp();
+          else SoundEngine.playClaim();
+          this.showToast(`도장 쾅! [${m.title}] 보상 수령 완료!`, 'good');
+          this.renderStampBook(m.id);
+          this.refreshLobby();
+        };
+      }
+      grid.appendChild(card);
+    });
+  },
+
+  triggerEvoCutin(item, isColorMix = false) {
+    const el = this.$('evoCutinBanner');
+    if (!el || !item) return;
+    el.classList.remove('active', 'is-colormix');
+    void el.offsetWidth;
+    if (isColorMix) el.classList.add('is-colormix');
+    if (this.$('evoCutinIcon')) this.$('evoCutinIcon').innerHTML = svgIcon(item.icon, 30);
+    if (this.$('evoCutinEyebrow')) this.$('evoCutinEyebrow').textContent = isColorMix ? 'COLOR-MIX · 심연 색채 조합!' : 'TRANSCENDENCE · 초월 진화!';
+    if (this.$('evoCutinName')) this.$('evoCutinName').textContent = item.name;
+    if (this.$('evoCutinSub')) this.$('evoCutinSub').textContent = item.desc || '무기가 최종 형태로 각성했습니다!';
+    el.classList.add('active');
+    clearTimeout(this._evoCutinT);
+    this._evoCutinT = setTimeout(() => { el.classList.remove('active'); }, 1700);
+  },
+
+  showRelicModal(choices) {
+    const ge = GameEngine;
+    if (!ge.active || ge.gameOver || !choices || !choices.length) {
+      this.resumeOrNextBattleModal();
+      return;
+    }
+    if (this.$('rouletteModal').classList.contains('open') || this.$('resultsModal').classList.contains('open')) {
+      ge.pendingRelics += 1;
+      return;
+    }
+    this.$('pauseModal').classList.remove('open');
+    this.$('levelUpModal').classList.remove('open');
+    const mount = this.$('relicChoices');
+    mount.innerHTML = '';
+    this.relicLocked = true;
+    setTimeout(() => { this.relicLocked = false; }, 320);
+    choices.forEach((rel, idx) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = `relic-card${rel.rarity === 'MYTHIC' ? ' is-mythic' : ''}`;
+      card.innerHTML = `
+        <span class="choice-key-hint">${idx + 1}</span>
+        <div class="relic-ico-medallion">${svgIcon(rel.icon, 34)}</div>
+        <div style="min-width:0;flex:1;">
+          <span class="relic-tag">${rel.tag}</span>
+          <div class="txt-action" style="font-size:14.5px;margin-bottom:3px;">${rel.name}</div>
+          <div class="txt-body" style="font-size:11.5px;line-height:1.35;color:${rel.rarity === 'MYTHIC' ? '#E5D4FA' : 'var(--text-body)'};">${rel.desc}</div>
+        </div>
+      `;
+      card.onclick = () => {
+        if (this.relicLocked) return;
+        SoundEngine.playClick();
+        this.$('relicModal').classList.remove('open');
+        GameEngine.applyRelic(rel);
+        this.resumeOrNextBattleModal();
+      };
+      mount.appendChild(card);
+    });
+    this.$('relicModal').classList.add('open');
   },
 
   resumeOrNextBattleModal() {
@@ -15855,11 +16958,15 @@ const AppController = {
     this.$('quackBtnIcon').innerHTML = svgIcon(duck.id === 'purple' ? 'void_hole' : 'quack', 28);
     this.$('quackBtnLabel').textContent = duck.id === 'purple' ? 'VOID!' : 'QUACK!';
     this.wasQuackReady = true;
+    this.wasDashReady = true;
+    if (this.$('evoCutinBanner')) this.$('evoCutinBanner').classList.remove('active');
 
     GameEngine.startRun(duck, chap, this.save, {
       onHudUpdate: () => this.syncGameHud(),
       onLevelUpReady: choices => this.showLevelUpModal(choices),
       onRouletteReady: () => this.showRouletteModal(),
+      onRelicReady: choices => this.showRelicModal(choices),
+      onEvolution: (item, isColorMix) => this.triggerEvoCutin(item, isColorMix),
       onRunEnd: summary => this.showResultsModal(summary)
     });
   },
@@ -16003,13 +17110,45 @@ const AppController = {
     this.$('quackCdNum').textContent = isReady ? '' : Math.ceil(p.quackCd);
     const ratio = isReady ? 1 : Math.max(0, 1 - p.quackCd / p.quackMaxCd);
     this.$('quackCdArc').setAttribute('stroke-dashoffset', (283 * (1 - ratio)).toFixed(1));
+
+    // Tactical DASH! Action Button Cooldown Ring
+    const dBtn = this.$('dashSkillBtn');
+    if (dBtn) {
+      const dReady = (p.dashCd || 0) <= 0.01;
+      dBtn.classList.toggle('is-ready', dReady);
+      dBtn.classList.toggle('is-cooldown', !dReady);
+      if (dReady && !this.wasDashReady) {
+        dBtn.classList.remove('just-ready');
+        void dBtn.offsetWidth;
+        dBtn.classList.add('just-ready');
+      }
+      this.wasDashReady = dReady;
+      if (this.$('dashCdNum')) this.$('dashCdNum').textContent = dReady ? '' : p.dashCd.toFixed(1);
+      const dRatio = dReady ? 1 : Math.max(0, 1 - p.dashCd / (p.dashMaxCd || 2.6));
+      if (this.$('dashCdArc')) this.$('dashCdArc').setAttribute('stroke-dashoffset', (283 * (1 - dRatio)).toFixed(1));
+    }
+
+    // Acquired Run Relics Mini Tray (key-cached)
+    const rWrap = this.$('hudRelicSlots');
+    if (rWrap) {
+      const rKey = (ge.relics || []).join('|');
+      if (rWrap.dataset.key !== rKey) {
+        rWrap.dataset.key = rKey;
+        rWrap.innerHTML = (ge.relics || []).map(rid => {
+          const rel = RELICS.find(r => r.id === rid);
+          if (!rel) return '';
+          return `<div class="hud-relic-badge${rel.rarity === 'MYTHIC' ? ' is-mythic' : ''}" title="${rel.name}: ${rel.desc}">${svgIcon(rel.icon, 16)}</div>`;
+        }).join('');
+      }
+    }
+
     if (this.$('tutBanner')) this.$('tutBanner').classList.toggle('active', (ge.tutorialTimer || 0) > 0);
   },
 
   showLevelUpModal(choices) {
     const ge = GameEngine;
     if (!ge.active || ge.gameOver) return;
-    if (this.$('rouletteModal').classList.contains('open') || this.$('resultsModal').classList.contains('open')) {
+    if (this.$('rouletteModal').classList.contains('open') || this.$('relicModal').classList.contains('open') || this.$('resultsModal').classList.contains('open')) {
       ge.pendingLevelUps += 1;
       return;
     }
@@ -16127,6 +17266,30 @@ const AppController = {
       };
     }
 
+    // Live Evolution Recipe Guide Strip for currently held base weapons
+    const evoGuide = this.$('levelUpEvoGuide');
+    if (evoGuide) {
+      const heldBase = Object.entries(ge.weapons || {})
+        .map(([id, lv]) => ({ w: WEAPONS[id], lv }))
+        .filter(x => x.w && !x.w.isEvo && x.w.evo && x.w.evoPassive && PASSIVES[x.w.evoPassive] && WEAPONS[x.w.evo])
+        .slice(0, 3);
+      if (heldBase.length > 0) {
+        evoGuide.style.display = 'flex';
+        evoGuide.innerHTML = heldBase.map(({ w, lv }) => {
+          const pa = PASSIVES[w.evoPassive];
+          const evo = WEAPONS[w.evo];
+          const hasPair = !!(ge.passives && ge.passives[pa.id]);
+          const ready = hasPair && lv >= (w.maxLv || 5);
+          return `<div class="lu-evo-guide-row">
+            <span style="display:inline-flex;align-items:center;gap:4px;">${svgIcon(w.icon, 14)} ${w.name}(Lv.${lv}) + ${svgIcon(pa.icon, 14)} ${pa.name}</span>
+            <span class="lu-evo-pill${ready ? ' is-ready' : ''}">${ready ? '초월 가능!' : hasPair ? `→ ${evo.name}` : '짝꿍 필요'}</span>
+          </div>`;
+        }).join('');
+      } else {
+        evoGuide.style.display = 'none';
+      }
+    }
+
     this.$('levelUpModal').classList.add('open');
   },
 
@@ -16144,6 +17307,7 @@ const AppController = {
       { label: 'HP 전체 회복', icon: 'heart', fn: () => { ge.player.hp = ge.player.maxHp; } },
       { label: '함성 즉시 쿨초기화', icon: 'quack', fn: () => { ge.player.quackCd = 0; } },
       { label: '스킬 레벨 +1', icon: 'star', fn: () => { ge.pendingLevelUps += 1; } },
+      { label: '고대 유물 획득!', icon: 'crown', fn: () => { if (ge.relics.length < RELICS.length) ge.pendingRelics += 1; else ge.coinsEarned += 150; } },
       { label: '보너스 DNA +1', icon: 'dna', fn: () => { this.save.dna += 1; } }
     ];
     const winIdx = Math.floor(Math.random() * rewards.length);
@@ -16253,6 +17417,9 @@ const AppController = {
     s.stats.totalKills += sum.kills;
     s.stats.runsPlayed += 1;
     s.stats.bossesKilled += sum.bossesDown;
+    s.stats.totalJustDodges = (s.stats.totalJustDodges || 0) + (sum.justDodges || 0);
+    s.stats.totalRelics = (s.stats.totalRelics || 0) + (sum.relicsCollected || 0);
+    s.stats.totalEvos = (s.stats.totalEvos || 0) + (sum.evolutionsThisRun || 0);
     if ((sum.maxCombo || 0) > (s.maxComboEver || 0)) s.maxComboEver = sum.maxCombo || 0;
     const runDuckId = (GameEngine.duck && GameEngine.duck.id) || s.selectedDuck || 'yellow';
     s.duckShards = s.duckShards || {};
@@ -16279,6 +17446,9 @@ const AppController = {
     const runDuck = DUCKS.find(d => d.id === runDuckId) || DUCKS[0];
     msgs.push(`${runDuck.name} 조각 +${shardGain}`);
     msgs.push(`패스 XP +${bpGain}`);
+    if ((sum.justDodges || 0) > 0) msgs.push(`JUST DODGE ${sum.justDodges}회!`);
+    if ((sum.relicsCollected || 0) > 0) msgs.push(`유물 ${sum.relicsCollected}종 획득`);
+    if (this.getStampReadyCount(s) > 0) msgs.push('스탬프 북 보상 수령 가능!');
     if (!s.unlockedDucks.includes('purple') && (s.trophies >= 300 || s.stats.totalKills >= 2500)) {
       s.unlockedDucks.push('purple');
       msgs.push('축하합니다! 신화 [보라색 오리] 가 해금되었습니다!');
@@ -16307,7 +17477,7 @@ const AppController = {
 
   returnToLobby() {
     this.closeAllBattleModals();
-    ['bossWarningBanner', 'bossCutinBanner', 'waveEventBanner', 'tutBanner'].forEach(id => {
+    ['bossWarningBanner', 'bossCutinBanner', 'waveEventBanner', 'tutBanner', 'evoCutinBanner'].forEach(id => {
       const b = this.$(id);
       if (b && b.classList) b.classList.remove('active');
     });
