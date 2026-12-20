@@ -3941,8 +3941,47 @@
   .mini-duck-chip-name { color: var(--text-ink); }
   .picker-stats-pill { background-color: #EFE6D5; border: 1.5px solid #CFC1A7; color: var(--text-ink); }
   .roulette-window { background-color: #EFE6D5; border: 2px solid var(--ink); box-shadow: none; }
+  .roulette-pointer {
+    width: 0;
+    background: transparent;
+    pointer-events: none;
+  }
+  .roulette-pointer::before, .roulette-pointer::after {
+    width: 0;
+    height: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    border-left: 9px solid transparent;
+    border-right: 9px solid transparent;
+  }
+  .roulette-pointer::before {
+    top: 0;
+    border-top: 11px solid #C64642;
+    filter: drop-shadow(0 1.5px 0 #26211D);
+  }
+  .roulette-pointer::after {
+    bottom: 0;
+    border-bottom: 11px solid #C64642;
+    filter: drop-shadow(0 -1.5px 0 #26211D);
+  }
   .roulette-item { background-color: #FAF6ED; border: 1.5px solid var(--ink); box-shadow: 0 2px 0 #CFC1A7; color: var(--text-ink); }
-  .roulette-item.win { background-color: #F2B93B; border-color: var(--ink); box-shadow: 0 2px 0 #BA7F14; }
+  .roulette-item.win { background-color: #F2B93B; border: 2px solid var(--ink); box-shadow: 0 2px 0 #BA7F14; }
+  .levelup-queue-badge {
+    display: none;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background-color: #F2B93B;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    margin-left: 4px;
+  }
+  .levelup-queue-badge.active { display: inline-flex; }
   .game-toast {
     background-color: #FAF6ED;
     background-image: var(--paper-grain);
@@ -4860,7 +4899,7 @@
 
 <div id="levelUpModal" class="modal-backdrop">
   <div class="tactile-card modal-box">
-    <h2 class="modal-title"><span class="ico" data-ico="star" data-size="24"></span><span>레벨 업! 스킬 선택</span></h2>
+    <h2 class="modal-title"><span class="ico" data-ico="star" data-size="24"></span><span>레벨 업! 스킬 선택</span><span id="levelUpQueueBadge" class="levelup-queue-badge"></span></h2>
     <div id="levelUpChoices" class="choice-list"></div>
     <div style="display:flex;justify-content:center;margin-top:10px;">
       <button id="levelUpRerollBtn" class="tactile-sm btn-blue" style="min-height:36px;">
@@ -9643,6 +9682,7 @@ const GameEngine = {
   coinsEarned: 0,
   bossesDown: 0,
   pendingLevelUps: 0,
+  pendingRoulette: 0,
   _dmgNumResetAt: 0,
   _dmgNumCount: 0,
   _targetEnemy: null,
@@ -9856,6 +9896,7 @@ const GameEngine = {
     this.coinsEarned = 0;
     this.bossesDown = 0;
     this.pendingLevelUps = this.mode === 'boss_rush' ? 3 : 0;
+    this.pendingRoulette = 0;
     this.spawnTimer = 0.3;
     this.eliteTimer = 24;
     this.crateTimer = 10;
@@ -10294,8 +10335,7 @@ const GameEngine = {
         }
         this.items.push({ x: e.x, y: e.y, kind: 'crate' });
         if (this.onRouletteReady) {
-          this.paused = true;
-          this.onRouletteReady();
+          this.pendingRoulette += 1;
         }
       }
     } else if (e.isElite) {
@@ -11753,12 +11793,6 @@ const GameEngine = {
         }
       }
     }
-    if (this.pendingLevelUps > 0 && this.onLevelUpReady) {
-      this.pendingLevelUps -= 1;
-      this.paused = true;
-      SoundEngine.playLevelUp();
-      this.onLevelUpReady(this.buildLevelUpChoices());
-    }
 
     // Crates & Ground Items
     for (let i = this.items.length - 1; i >= 0; i--) {
@@ -11885,11 +11919,32 @@ const GameEngine = {
     this.camX = this.camFocusX - this.viewW / 2;
     this.camY = this.camFocusY - this.viewH / 2;
     if (this.onHudUpdate) this.onHudUpdate();
+    if (!this.paused) this.dispatchNextModal();
+  },
+
+  dispatchNextModal() {
+    if (!this.active || this.gameOver) return false;
+    if (this.pendingRoulette > 0 && this.onRouletteReady) {
+      this.pendingRoulette -= 1;
+      this.paused = true;
+      this.onRouletteReady();
+      return true;
+    }
+    if (this.pendingLevelUps > 0 && this.onLevelUpReady) {
+      this.pendingLevelUps -= 1;
+      this.paused = true;
+      SoundEngine.playLevelUp();
+      this.onLevelUpReady(this.buildLevelUpChoices());
+      return true;
+    }
+    return false;
   },
 
   finishRun(victory) {
     this.gameOver = true;
     this.active = false;
+    this.pendingLevelUps = 0;
+    this.pendingRoulette = 0;
     const bossRushBonus = this.mode === 'boss_rush' && victory;
     const trophies = victory ? (bossRushBonus ? 35 : 25) : Math.min(18, Math.floor(this.time / 20) + this.bossesDown * 5);
     const gems = victory ? (bossRushBonus ? 60 : 40) : this.bossesDown * 12;
@@ -13279,8 +13334,10 @@ const AppController = {
     this.$('retryBtn').onclick = () => { this.$('resultsModal').classList.remove('open'); this.launchRun(); };
     this.$('resultLobbyBtn').onclick = () => { this.$('resultsModal').classList.remove('open'); this.returnToLobby(); };
     this.$('rouletteClaimBtn').onclick = () => {
+      if (this.$('rouletteClaimBtn').disabled) return;
+      SoundEngine.playClick();
       this.$('rouletteModal').classList.remove('open');
-      GameEngine.paused = false;
+      this.resumeOrNextBattleModal();
     };
 
     // Keyboard & Touch Controls
@@ -15232,6 +15289,27 @@ const AppController = {
     this.refreshCloudUI();
   },
 
+  closeAllBattleModals() {
+    this._rouletteToken = (this._rouletteToken || 0) + 1;
+    ['levelUpModal', 'rouletteModal', 'pauseModal', 'resultsModal'].forEach(id => {
+      const el = this.$(id);
+      if (el && el.classList) el.classList.remove('open');
+    });
+  },
+
+  isBattleModalOpen() {
+    return ['levelUpModal', 'rouletteModal', 'resultsModal'].some(id => {
+      const el = this.$(id);
+      return !!(el && el.classList && el.classList.contains('open'));
+    });
+  },
+
+  resumeOrNextBattleModal() {
+    if (!GameEngine.active || GameEngine.gameOver) return;
+    if (GameEngine.dispatchNextModal()) return;
+    GameEngine.paused = false;
+  },
+
   launchRun() {
     const chap = CHAPTERS.find(c => c.id === this.save.selectedChapter) || CHAPTERS[0];
     if (!this.save.sandbox && this.save.trophies < chap.unlockTrophies) return;
@@ -15240,6 +15318,7 @@ const AppController = {
     SaveManager.save(this.save);
     SoundEngine.init();
     SoundEngine.playQuack();
+    this.closeAllBattleModals();
 
     GameEngine.simSpeed = 1;
     if (this.$('hudSpeedBtn')) {
@@ -15269,7 +15348,7 @@ const AppController = {
     const timerEl = this.$('hudTimer');
     timerEl.textContent = this.fmtTime(ge.time);
     const nextBoss = ge.mode === 'endless' ? ge.nextEndlessBossAt : ge.bossSchedule[ge.bossStep];
-    timerEl.classList.toggle('boss-soon', !!(nextBoss && nextBoss - ge.time <= 10 && nextBoss > ge.time));
+    timerEl.classList.toggle('boss-soon', !!(nextBoss && nextBoss - ge.time <= 4 && nextBoss > ge.time && !ge.currentBoss));
 
     this.$('hudCoins').textContent = this.fmtCompact(ge.coinsEarned);
     this.$('hudKills').textContent = this.fmtCompact(ge.kills);
@@ -15405,6 +15484,17 @@ const AppController = {
 
   showLevelUpModal(choices) {
     const ge = GameEngine;
+    if (!ge.active || ge.gameOver) return;
+    if (this.$('rouletteModal').classList.contains('open') || this.$('resultsModal').classList.contains('open')) {
+      ge.pendingLevelUps += 1;
+      return;
+    }
+    this.$('pauseModal').classList.remove('open');
+    const qBadge = this.$('levelUpQueueBadge');
+    if (qBadge) {
+      qBadge.classList.toggle('active', ge.pendingLevelUps > 0);
+      qBadge.textContent = ge.pendingLevelUps > 0 ? `+${ge.pendingLevelUps} 대기` : '';
+    }
     const mount = this.$('levelUpChoices');
     mount.innerHTML = '';
     this.levelUpLocked = true;
@@ -15476,7 +15566,7 @@ const AppController = {
         SoundEngine.playClick();
         this.$('levelUpModal').classList.remove('open');
         GameEngine.applyLevelChoice(c);
-        GameEngine.paused = false;
+        this.resumeOrNextBattleModal();
       };
       mount.appendChild(card);
     });
@@ -15518,6 +15608,13 @@ const AppController = {
 
   showRouletteModal() {
     const ge = GameEngine;
+    if (!ge.active || ge.gameOver || this.$('resultsModal').classList.contains('open')) return;
+    if (this.$('levelUpModal').classList.contains('open')) {
+      this.$('levelUpModal').classList.remove('open');
+      ge.pendingLevelUps += 1;
+    }
+    this.$('pauseModal').classList.remove('open');
+    const token = (this._rouletteToken = (this._rouletteToken || 0) + 1);
     const rewards = [
       { label: '옥수수 +120', icon: 'corn', fn: () => { ge.coinsEarned += 120; } },
       { label: 'HP 전체 회복', icon: 'heart', fn: () => { ge.player.hp = ge.player.maxHp; } },
@@ -15533,14 +15630,17 @@ const AppController = {
     strip.style.transform = 'translateX(0px)';
 
     for (let r = 0; r < 18; r++) {
-      const item = r === 13 ? win : rewards[r % rewards.length];
+      let item = r === 13 ? win : rewards[r % rewards.length];
+      if (r !== 13 && (r === 12 || r === 14) && item === win) {
+        item = rewards[(winIdx + (r === 12 ? 1 : 2)) % rewards.length];
+      }
       const cell = document.createElement('div');
       cell.className = `roulette-item${r === 13 ? ' win' : ''}`;
       cell.innerHTML = `${svgIcon(item.icon, 32)}<div class="txt-hud" style="font-size:11px;">${item.label}</div>`;
       strip.appendChild(cell);
     }
 
-    this.$('rouletteResult').innerHTML = '<div class="txt-hud" style="color:#2F6CA3;font-size:16px;">행운의 룰렛 회전중...</div>';
+    this.$('rouletteResult').innerHTML = '<div class="txt-hud" style="color:#3A5F85;font-size:16px;">행운의 룰렛 회전중...</div>';
     this.$('rouletteClaimBtn').disabled = true;
     this.$('rouletteClaimBtn').style.display = 'none';
     this.$('rouletteModal').classList.add('open');
@@ -15552,9 +15652,10 @@ const AppController = {
       strip.style.transform = `translateX(-${stopX}px)`;
     });
     setTimeout(() => {
+      if (token !== this._rouletteToken || !GameEngine.active || GameEngine.gameOver) return;
       win.fn();
       SoundEngine.playLevelUp();
-      this.$('rouletteResult').innerHTML = `<div class="txt-action" style="color:#4EA32D;font-size:20px;">당첨: ${win.label}!</div>`;
+      this.$('rouletteResult').innerHTML = `<div class="txt-action" style="color:#2F6F4E;font-size:20px;">당첨: ${win.label}!</div>`;
       this.$('rouletteClaimBtn').style.display = 'inline-flex';
       this.$('rouletteClaimBtn').disabled = false;
     }, 1520);
@@ -15590,7 +15691,7 @@ const AppController = {
   },
 
   togglePause() {
-    if (!GameEngine.active || GameEngine.gameOver) return;
+    if (!GameEngine.active || GameEngine.gameOver || this.isBattleModalOpen()) return;
     GameEngine.paused = !GameEngine.paused;
     const modal = this.$('pauseModal');
     modal.classList.toggle('open', GameEngine.paused);
@@ -15676,10 +15777,12 @@ const AppController = {
     this.$('resTrophies').textContent = `+${sum.trophies + extraTrophies} / +${sum.acctXp}`;
     this.renderDpsList('resDpsMount');
     this.$('resUnlockBanner').innerHTML = msgs.map(m => `<span class="result-tag">${m}</span>`).join('');
+    this.closeAllBattleModals();
     this.$('resultsModal').classList.add('open');
   },
 
   returnToLobby() {
+    this.closeAllBattleModals();
     ['bossWarningBanner', 'bossCutinBanner', 'waveEventBanner', 'tutBanner'].forEach(id => {
       const b = this.$(id);
       if (b && b.classList) b.classList.remove('active');
