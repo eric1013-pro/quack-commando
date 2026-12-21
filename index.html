@@ -5628,6 +5628,582 @@
   .result-growth-msg { font-size: 11.5px; color: var(--text-ink); line-height: 1.32; min-width: 0; flex: 1; }
   .result-growth-msg b { display: block; font-size: 12px; margin-bottom: 1px; }
 
+  /* ===== v9.0 Mode Selection Sheet & Shop Overhaul (Nintendo Toy-Book) ===== */
+  .launch-row {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
+  }
+  .mode-trigger-btn {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 50px;
+    padding: 6px 10px 6px 8px;
+    border-radius: 14px;
+    border: 2.2px solid #26211D;
+    background: #FFFBF0;
+    box-shadow: 0 3px 0 #26211D;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+  .mode-trigger-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #26211D;
+  }
+  .mode-trig-ico {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 2px solid #26211D;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #469B52;
+  }
+  .mode-trigger-btn.mode-normal .mode-trig-ico { background: #5BAE61; }
+  .mode-trigger-btn.mode-boss_rush .mode-trig-ico { background: #E05252; }
+  .mode-trigger-btn.mode-endless .mode-trig-ico { background: #7B52C7; }
+  .mode-trigger-btn.mode-boss_rush { background: #FFF2F0; }
+  .mode-trigger-btn.mode-endless { background: #F5F0FF; }
+  .mode-trig-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+    gap: 1px;
+  }
+  .mode-trig-name {
+    font-size: 13.5px;
+    line-height: 1.15;
+    color: #26211D;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mode-trig-sub {
+    font-size: 10.5px;
+    line-height: 1.2;
+    color: #5C5248;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mode-trig-pill {
+    font-family: var(--font-display);
+    font-size: 10.5px;
+    font-weight: 900;
+    color: #26211D;
+    background: #F4E7C5;
+    border: 1.6px solid #26211D;
+    border-radius: 999px;
+    padding: 4px 9px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .play-cta.btn-red {
+    background: #D94545;
+    color: #FAF6ED;
+    border-color: #26211D;
+    box-shadow: 0 5px 0 #8F2525, 0 8px 14px rgba(38, 33, 29, 0.22);
+  }
+  .play-cta.btn-red span { color: #FAF6ED; }
+  .play-cta.btn-purple {
+    background: #7347C2;
+    color: #FAF6ED;
+    border-color: #26211D;
+    box-shadow: 0 5px 0 #4B288A, 0 8px 14px rgba(38, 33, 29, 0.22);
+  }
+  .play-cta.btn-purple span { color: #FAF6ED; }
+  .cta-energy-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background: #26211D;
+    color: #FFD447 !important;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 900;
+    padding: 2px 7px;
+    border-radius: 999px;
+    margin-left: 2px;
+    border: 1.2px solid rgba(250, 246, 237, 0.35);
+    line-height: 1.1;
+  }
+  @media (min-width: 720px) {
+    .launch-row { flex-direction: row; align-items: stretch; }
+    .mode-trigger-btn { flex: 1; min-width: 0; }
+    .launch-row .play-cta { flex: 0 0 210px; }
+  }
+
+  /* Mode Selection Sheet Modal */
+  .mode-sheet-box { max-width: 460px; max-height: 86dvh; overflow-y: auto; }
+  .mode-sheet-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+  .mode-card {
+    border: 2.2px solid #26211D;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #FFFBF0;
+    box-shadow: 0 4px 0 #26211D;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    width: 100%;
+    padding: 0;
+  }
+  .mode-card:active { transform: translateY(2px); box-shadow: 0 2px 0 #26211D; }
+  .mode-card.is-selected {
+    box-shadow: 0 0 0 3px #F2C14E, 0 4px 0 #26211D;
+  }
+  .mode-card-band {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    color: #FAF6ED;
+    border-bottom: 2px solid #26211D;
+  }
+  .mode-card-band.band-normal { background: #469B52; }
+  .mode-card-band.band-boss_rush { background: #C93B3B; }
+  .mode-card-band.band-endless { background: #6941B0; }
+  .mode-card-band-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .mode-card-title { font-family: var(--font-display); font-size: 15.5px; font-weight: 900; color: #FAF6ED; }
+  .mode-card-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 900;
+    border: 1.5px solid #26211D;
+    background: #FAF6ED;
+    color: #26211D;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .mode-card-badge.is-active { background: #FFD447; color: #26211D; }
+  .mode-card-body { padding: 9px 12px 10px; display: flex; flex-direction: column; gap: 6px; }
+  .mode-card-desc { font-size: 12px; color: #3A332D; line-height: 1.35; }
+  .mode-tag-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .mode-rule-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 7px;
+    border-radius: 8px;
+    background: #F4E9CE;
+    border: 1.3px solid #26211D;
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 900;
+    color: #26211D;
+  }
+  .mode-record-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: 9px;
+    background: #F1EADC;
+    border: 1.3px dashed #8C7E6D;
+    font-size: 11px;
+    font-weight: 800;
+    color: #4A423A;
+  }
+
+  /* Shop Tab v9.0 Slim Header + 3 Subtabs */
+  .scientist-card { padding: 0; overflow: hidden; }
+  #shopScientistCanvas {
+    width: 100%;
+    height: 64px;
+    display: block;
+    object-fit: cover;
+    object-position: center 48%;
+  }
+  @media (min-width: 640px) { #shopScientistCanvas { height: 76px; } }
+  .shop-subtab-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 4px;
+    background: #EAE0CA;
+    border: 2px solid #26211D;
+    border-radius: 14px;
+    box-shadow: inset 0 2px 0 rgba(38, 33, 29, 0.1);
+  }
+  .shop-sub-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 36px;
+    padding: 4px 6px;
+    border-radius: 10px;
+    border: 1.6px solid transparent;
+    background: transparent;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 900;
+    color: #5C5248;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .shop-sub-btn.active {
+    background: #FFFBF0;
+    border-color: #26211D;
+    color: #26211D;
+    box-shadow: 0 2.5px 0 #26211D;
+  }
+  .shop-sub-dot {
+    position: absolute;
+    top: 3px;
+    right: 5px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #E04844;
+    border: 1.4px solid #26211D;
+    display: none;
+  }
+  .shop-sub-dot.show { display: block; }
+  .shop-pane { display: flex; flex-direction: column; gap: 9px; }
+
+  /* Daily Deals Toolbar & Featured Card */
+  .shop-toolbar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 9px;
+    background: #F4ECDC;
+    border: 1.8px solid #26211D;
+    border-radius: 12px;
+  }
+  .shop-toolbar-info {
+    font-size: 11px;
+    font-weight: 800;
+    color: #4A423A;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .shop-reroll-btn {
+    min-height: 32px;
+    padding: 0 10px;
+    font-size: 11px;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .shop-featured-card {
+    position: relative;
+    border: 2.2px solid #26211D;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #FFF6DC;
+    box-shadow: 0 4px 0 #26211D;
+  }
+  .shop-featured-band {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 11px;
+    background: #C95B3C;
+    border-bottom: 1.8px solid #26211D;
+    color: #FAF6ED;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 900;
+  }
+  .shop-discount-sticker {
+    background: #FFD447;
+    color: #26211D;
+    border: 1.4px solid #26211D;
+    border-radius: 999px;
+    padding: 1px 7px;
+    font-size: 10px;
+    font-weight: 900;
+  }
+  .shop-featured-body {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 11px;
+  }
+  .shop-featured-ico {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    border: 2px solid #26211D;
+    background: #FAF6ED;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .shop-featured-meta { flex: 1; min-width: 0; }
+  .shop-featured-cta { min-width: 82px; min-height: 40px; flex-shrink: 0; }
+  .deal-card { position: relative; }
+  .deal-card.is-poor button:not(:disabled) { opacity: 0.72; }
+  .deal-discount-tag {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    background: #D94545;
+    color: #FAF6ED;
+    border: 1.3px solid #26211D;
+    border-radius: 7px;
+    padding: 1px 5px;
+    font-family: var(--font-display);
+    font-size: 9.5px;
+    font-weight: 900;
+    z-index: 4;
+  }
+
+  /* Chest Pity Bar & v9 Chest Card */
+  .shop-pity-card {
+    padding: 9px 11px;
+    background: #FFF6DC;
+    border: 2px solid #26211D;
+    border-radius: 14px;
+    box-shadow: 0 3px 0 rgba(38, 33, 29, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .shop-pity-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .shop-pity-badge {
+    background: #E29D1D;
+    color: #26211D;
+    border: 1.4px solid #26211D;
+    border-radius: 999px;
+    padding: 1px 8px;
+    font-family: var(--font-display);
+    font-size: 10.5px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+  .shop-pity-track {
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    background: #E5DAC2;
+    border: 1.6px solid #26211D;
+    overflow: hidden;
+  }
+  .shop-pity-fill {
+    height: 100%;
+    background: #E29D1D;
+    border-right: 1.5px solid #26211D;
+    transition: width 0.25s ease;
+  }
+  .chest-card-v9 {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 11px;
+  }
+  .chest-card-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+  }
+  .chest-info-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.6px solid #26211D;
+    background: #FAF6ED;
+    color: #26211D;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 0;
+  }
+  .chest-card.chest-tier-sgrade .chest-info-btn { background: #4D336E; border-color: #E8C984; }
+  .chest-odds-drawer {
+    display: none;
+    padding: 7px 9px;
+    border-radius: 10px;
+    background: rgba(250, 246, 237, 0.92);
+    border: 1.4px dashed #26211D;
+    color: #26211D;
+    font-size: 11px;
+    line-height: 1.4;
+    text-align: left;
+  }
+  .chest-odds-drawer.open { display: block; }
+  .chest-odds-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .chest-odds-pill {
+    background: #EFE4CA;
+    border: 1.2px solid #26211D;
+    border-radius: 7px;
+    padding: 1px 6px;
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 800;
+    color: #26211D;
+  }
+  .chest-cta-row {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 7px;
+    width: 100%;
+  }
+  .chest-cta-row button {
+    min-height: 38px;
+    font-size: 12px;
+    gap: 4px;
+    padding: 0 8px;
+  }
+  .chest-5x-tag {
+    background: #FFD447;
+    color: #26211D;
+    border: 1.2px solid #26211D;
+    border-radius: 6px;
+    padding: 0 4px;
+    font-size: 9.5px;
+    font-weight: 900;
+    margin-left: 2px;
+  }
+  .chest-pity-banner {
+    margin: 6px auto 4px;
+    padding: 5px 10px;
+    border-radius: 10px;
+    background: #FFD447;
+    border: 2px solid #26211D;
+    color: #26211D;
+    font-family: var(--font-display);
+    font-size: 11.5px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .chest-modal-box { max-height: 86dvh; overflow-y: auto; }
+
+  /* Currency & Shard Exchange */
+  .exchange-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .exchange-card {
+    padding: 9px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+    background: #FFFBF0;
+  }
+  .exchange-cap {
+    font-size: 10px;
+    font-weight: 800;
+    color: #6E6256;
+    background: #EFE6D5;
+    border-radius: 999px;
+    padding: 1px 7px;
+  }
+  .shard-shop-box {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    background: #FFFBF0;
+  }
+  .shard-duck-strip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+  .shard-duck-chip {
+    flex: 0 0 auto;
+    width: 60px;
+    padding: 4px 3px;
+    border-radius: 11px;
+    border: 1.8px solid #26211D;
+    background: #F4ECDC;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    cursor: pointer;
+  }
+  .shard-duck-chip.active {
+    background: #FFE79A;
+    box-shadow: 0 2.5px 0 #26211D;
+  }
+  .shard-duck-chip-nm {
+    font-size: 9.5px;
+    font-weight: 900;
+    color: #26211D;
+    white-space: nowrap;
+    max-width: 54px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .shard-duck-detail-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    background: #F6EFE0;
+    border: 1.6px solid #26211D;
+    border-radius: 12px;
+  }
+
+  /* Shop Smart Confirm Dialog */
+  .shop-confirm-box { max-width: 348px; text-align: center; }
+  .shop-confirm-ico {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    border: 2.2px solid #26211D;
+    background: #FFF6DC;
+    margin: 4px auto 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 0 rgba(38, 33, 29, 0.22);
+  }
+  .shop-confirm-bal {
+    margin: 8px 0 12px;
+    padding: 7px 10px;
+    border-radius: 11px;
+    background: #F4ECDC;
+    border: 1.6px dashed #8C7E6D;
+    font-size: 12px;
+    font-weight: 800;
+    color: #26211D;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .shop-confirm-btns { display: grid; grid-template-columns: 1fr 1.3fr; gap: 8px; }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   }
@@ -5694,18 +6270,50 @@
         <div class="toy-tab-banner theme-shop">
           <div>
             <div class="toy-tab-banner-title txt-action"><span class="ico" data-ico="shop" data-size="20"></span><span>특공 보급 상점</span></div>
-            <div class="toy-tab-banner-sub">매일 갱신되는 보급품과 신화 상자</div>
+            <div class="toy-tab-banner-sub">매일 갱신되는 특가 · 천장 상자 · 조각 교환</div>
           </div>
-          <span class="toy-banner-pill">QUACK LAB</span>
+          <span id="shopResetCountdown" class="toy-banner-pill num-tabular">갱신 --:--:--</span>
         </div>
         <div class="tactile-card scientist-card">
           <canvas id="shopScientistCanvas" width="640" height="136"></canvas>
         </div>
         <div id="freeSupplyMount"></div>
-        <div class="section-hdr txt-action"><span class="section-hdr-title"><span class="ico" data-ico="chest" data-size="18"></span><span>보급 상자</span></span></div>
-        <div id="shopChestGrid" class="chest-grid"></div>
-        <div class="section-hdr txt-action"><span class="section-hdr-title"><span class="ico" data-ico="gift" data-size="18"></span><span>일일 특가 보급품</span></span></div>
-        <div id="dailyDealGrid" class="deal-grid"></div>
+        <div class="shop-subtab-bar">
+          <button id="shopSubDealsBtn" type="button" class="shop-sub-btn active">
+            <span class="ico" data-ico="gift" data-size="14"></span>
+            <span>일일 특가</span>
+            <span id="shopSubDealsDot" class="shop-sub-dot"></span>
+          </button>
+          <button id="shopSubChestsBtn" type="button" class="shop-sub-btn">
+            <span class="ico" data-ico="chest" data-size="14"></span>
+            <span>보급 상자</span>
+          </button>
+          <button id="shopSubExchangeBtn" type="button" class="shop-sub-btn">
+            <span class="ico" data-ico="corn" data-size="14"></span>
+            <span>재화·교환</span>
+          </button>
+        </div>
+        <div id="shopPaneDeals" class="shop-pane">
+          <div class="shop-toolbar-row">
+            <span id="shopDealsInfoText" class="shop-toolbar-info">오늘의 보급 목록</span>
+            <button id="shopRerollBtn" type="button" class="tactile-sm btn-blue shop-reroll-btn">
+              <span class="ico" data-ico="replay" data-size="13"></span>
+              <span>새로고침</span>
+            </button>
+          </div>
+          <div id="shopFeaturedDealMount"></div>
+          <div id="dailyDealGrid" class="deal-grid"></div>
+        </div>
+        <div id="shopPaneChests" class="shop-pane" style="display:none;">
+          <div id="shopPityMount"></div>
+          <div id="shopChestGrid" class="chest-grid"></div>
+        </div>
+        <div id="shopPaneExchange" class="shop-pane" style="display:none;">
+          <div class="section-hdr txt-action"><span class="section-hdr-title"><span class="ico" data-ico="gem" data-size="17"></span><span>기본 재화 교환</span></span></div>
+          <div id="shopExchangeGrid" class="exchange-grid"></div>
+          <div class="section-hdr txt-action"><span class="section-hdr-title"><span class="ico" data-ico="duck" data-size="17"></span><span>오리 조각 직구소</span></span></div>
+          <div id="shopShardExchangeMount"></div>
+        </div>
       </div>
     </div>
 
@@ -5827,11 +6435,14 @@
           </div>
 
           <div class="launch-row">
-            <div class="duration-seg">
-              <button id="modeNormalBtn" class="seg-btn active"><span class="ico" data-ico="clock" data-size="14"></span><span>정규 3분</span></button>
-              <button id="modeBossRushBtn" class="seg-btn"><span class="ico" data-ico="skull" data-size="14"></span><span>보스 러시</span></button>
-              <button id="modeEndlessBtn" class="seg-btn"><span class="ico" data-ico="infinity" data-size="15"></span><span>무한 생존</span></button>
-            </div>
+            <button id="openModeSheetBtn" type="button" class="mode-trigger-btn mode-normal">
+              <span id="modeTrigIco" class="mode-trig-ico"></span>
+              <span class="mode-trig-meta">
+                <span id="modeTrigName" class="mode-trig-name txt-action">정규 3분 작전</span>
+                <span id="modeTrigSub" class="mode-trig-sub txt-body">3분 생존 &amp; 보스전 · 보상 x1.0</span>
+              </span>
+              <span class="mode-trig-pill">모드 변경 ▾</span>
+            </button>
             <button id="startRunBtn" class="tactile-lg btn-yellow btn-hero-cta play-cta">
               <span class="ico" data-ico="swords" data-size="22"></span>
               <span>출격하기!</span>
@@ -6128,10 +6739,38 @@
       <button id="chestTapOpenBtn" class="tactile-md btn-yellow" style="min-width:150px;display:none;">터치 (0/3)</button>
       <button id="chestSkipBtn" class="tactile-sm btn-blue" style="min-height:42px;display:none;">바로 개봉</button>
     </div>
+    <div id="chestPityBannerMount"></div>
     <div id="chestLootGrid" class="loot-reveal-grid"></div>
     <div class="chest-btn-row" style="margin-top:14px;">
       <button id="chestBuyAgainBtn" class="tactile-md btn-purple" style="min-width:130px;display:none;">한 번 더</button>
       <button id="closeChestModalBtn" class="tactile-md btn-yellow" style="min-width:140px;">확인</button>
+    </div>
+  </div>
+</div>
+
+<div id="modeSelectModal" class="modal-backdrop">
+  <div class="tactile-card modal-box mode-sheet-box">
+    <button id="closeX_modeSelectModal" class="modal-close-x" type="button" aria-label="닫기">&times;</button>
+    <h2 class="modal-title"><span class="ico" data-ico="swords" data-size="22"></span><span>작전 모드 선택</span></h2>
+    <div class="txt-body" style="text-align:center;font-size:11.5px;color:#5C5248;margin-top:-4px;">원하는 작전 규칙을 선택하세요 · 모든 모드 에너지 5 소모</div>
+    <div id="modeSheetCards" class="mode-sheet-list"></div>
+    <div style="text-align:center;margin-top:12px;">
+      <button id="closeModeSelectBtn" class="tactile-md btn-cream" style="min-width:140px;">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div id="shopConfirmModal" class="modal-backdrop">
+  <div class="tactile-card modal-box shop-confirm-box">
+    <button id="closeX_shopConfirmModal" class="modal-close-x" type="button" aria-label="닫기">&times;</button>
+    <h2 class="modal-title" style="font-size:17px;">구매 확인</h2>
+    <div id="shopConfirmIcon" class="shop-confirm-ico"></div>
+    <div id="shopConfirmTitle" class="txt-hud" style="font-size:15px;">상품명</div>
+    <div id="shopConfirmDesc" class="txt-body" style="font-size:12px;color:#5C5248;margin-top:3px;"></div>
+    <div id="shopConfirmBalance" class="shop-confirm-bal num-tabular"></div>
+    <div class="shop-confirm-btns">
+      <button id="shopConfirmCancelBtn" type="button" class="tactile-md btn-gray">취소</button>
+      <button id="shopConfirmOkBtn" type="button" class="tactile-md btn-green">구매 확정</button>
     </div>
   </div>
 </div>
@@ -7294,10 +7933,67 @@ const EQUIP_SET_TIERS = [
   { minLv: 10, name: '전체 LV.10 세트', desc: '공격력 +25% · 보스 피해 +20%', atkPct: 0.25, hpFlat: 0, critPct: 0, bossPct: 0.20, quackCdMult: 1 }
 ];
 
+const GAME_MODES = [
+  {
+    id: 'normal',
+    name: '정규 3분 작전',
+    shortName: '정규 3분',
+    icon: 'clock',
+    bandClass: 'band-normal',
+    ctaClass: 'btn-yellow',
+    ctaLabel: '출격하기!',
+    difficulty: '표준',
+    shortSub: '3분 생존 & 보스전 · 챕터 보상 x1.0',
+    desc: '제한 시간 3분 동안 웨이브와 최종 보스를 격파하세요. 1·2·3분 생존 마일스톤 상자를 열 수 있습니다.',
+    tags: ['3분 생존', '마일스톤 상자 3개', '에너지 5']
+  },
+  {
+    id: 'boss_rush',
+    name: '보스 러시',
+    shortName: '보스 러시',
+    icon: 'skull',
+    bandClass: 'band-boss_rush',
+    ctaClass: 'btn-red',
+    ctaLabel: '보스 러시!',
+    difficulty: '고난도',
+    shortSub: '보스 5연전 · 완료 시 DNA+3 & 보석+60',
+    desc: '강력한 보스 5마리가 연이어 출격하는 단기 결전! 완주 시 DNA와 대량 보석 보너스가 지급됩니다.',
+    tags: ['보스 5연전', 'DNA+3 · 보석+60', '에너지 5']
+  },
+  {
+    id: 'endless',
+    name: '무한 생존',
+    shortName: '무한 생존',
+    icon: 'infinity',
+    bandClass: 'band-endless',
+    ctaClass: 'btn-purple',
+    ctaLabel: '무한 출격!',
+    difficulty: '한계 도전',
+    shortSub: '끝없는 웨이브 · 글로벌 생존 랭킹',
+    desc: '끝없이 강해지는 적 군단에 맞서 한계까지 버티세요. 최고 생존 시간은 랭킹에 기록됩니다.',
+    tags: ['무한 웨이브', '생존 랭킹 기록', '에너지 5']
+  }
+];
+
 const SHOP_CHESTS = [
-  { id: 'army', tier: 'normal', name: '특공대 보급 상자', sub: '옥수수 · DNA +1 · 오리 조각 x1', icon: 'chest', currency: 'gems', cost: 60, styleClass: 'btn-blue' },
-  { id: 'edf', tier: 'edf', name: 'E.D.F 엘리트 상자', sub: '대량 옥수수 · DNA +2 · 조각 x2', icon: 'chest_epic', currency: 'gems', cost: 180, styleClass: 'btn-purple' },
-  { id: 'sgrade', tier: 'sgrade', name: 'S급 공허 신화 상자', sub: '특급 옥수수 · DNA +3 · 조각 x3', icon: 'chest_s', currency: 'gems', cost: 350, styleClass: 'btn-gold' }
+  {
+    id: 'army', tier: 'normal', name: '특공대 보급 상자', sub: '옥수수 120~260 · DNA +1 · 조각 2~4',
+    icon: 'chest', currency: 'gems', cost: 60, cost5: 270, styleClass: 'btn-blue',
+    coinRange: [120, 260], dnaAmount: 1, shardRange: [2, 4], lockedDuckChance: 0.15,
+    oddsSummary: ['미보유 오리 조각 15%', 'DNA +1 확정', '10회 천장 적립 +1']
+  },
+  {
+    id: 'edf', tier: 'edf', name: 'E.D.F 엘리트 상자', sub: '옥수수 240~520 · DNA +2 · 조각 4~6',
+    icon: 'chest_epic', currency: 'gems', cost: 180, cost5: 810, styleClass: 'btn-purple',
+    coinRange: [240, 520], dnaAmount: 2, shardRange: [4, 6], lockedDuckChance: 0.30,
+    oddsSummary: ['미보유 오리 조각 30%', 'DNA +2 확정', '10회 천장 적립 +1']
+  },
+  {
+    id: 'sgrade', tier: 'sgrade', name: 'S급 공허 신화 상자', sub: '옥수수 360~780 · DNA +3 · 조각 6~8',
+    icon: 'chest_s', currency: 'gems', cost: 350, cost5: 1575, styleClass: 'btn-gold',
+    coinRange: [360, 780], dnaAmount: 3, shardRange: [6, 8], lockedDuckChance: 0.50,
+    oddsSummary: ['미보유 오리 조각 50%', 'DNA +3 확정', '10회 천장 적립 +1']
+  }
 ];
 
 const DAILY_DEALS = [
@@ -7308,6 +8004,34 @@ const DAILY_DEALS = [
   { id: 'deal_bundle', tag: '패키지', name: '특공대 메가 팩', sub: 'DNA +5 & 코인 +900', icon: 'chest_epic', currency: 'gems', cost: 110, reward: { dna: 5, coins: 900 } },
   { id: 'deal_void', tag: '심연', name: '공허 파편 결정', sub: '보석 +100 & DNA +4', icon: 'void_orb', currency: 'coins', cost: 850, reward: { gems: 100, dna: 4 } }
 ];
+
+const DAILY_DEAL_POOL = [
+  { id: 'deal_coins', tag: '인기', discount: '-20%', name: '황금 옥수수 자루', sub: '옥수수 +650', icon: 'corn', currency: 'gems', cost: 40, reward: { coins: 650 } },
+  { id: 'deal_dna', tag: 'DNA', discount: '-25%', name: '농축 DNA 캡슐', sub: 'DNA +3', icon: 'dna', currency: 'coins', cost: 260, reward: { dna: 3 } },
+  { id: 'deal_energy', tag: '급속', discount: '', name: '고에너지 배터리', sub: '에너지 +15', icon: 'bolt', currency: 'coins', cost: 190, reward: { energy: 15 } },
+  { id: 'deal_energy_g', tag: '특가', discount: '-20%', name: '터보 충전 셀', sub: '에너지 +25', icon: 'bolt', currency: 'gems', cost: 30, reward: { energy: 25 } },
+  { id: 'deal_bundle', tag: '패키지', discount: '-35%', name: '특공대 메가 팩', sub: 'DNA +5 & 옥수수 +950', icon: 'chest_epic', currency: 'gems', cost: 110, reward: { dna: 5, coins: 950 } },
+  { id: 'deal_void', tag: '심연', discount: '-30%', name: '공허 파편 결정', sub: '보석 +100 & DNA +4', icon: 'void_orb', currency: 'coins', cost: 850, reward: { gems: 100, dna: 4 } },
+  { id: 'deal_gem_bag', tag: '인기', discount: '-20%', name: '반짝 보석 주머니', sub: '보석 +50', icon: 'gem', currency: 'coins', cost: 520, reward: { gems: 50 } },
+  { id: 'deal_dna_lg', tag: '연구', discount: '-25%', name: '대용량 DNA 앰플', sub: 'DNA +6', icon: 'dna', currency: 'gems', cost: 75, reward: { dna: 6 } },
+  { id: 'deal_corn_lg', tag: '특가', discount: '-30%', name: '특대 옥수수 수레', sub: '옥수수 +1,400', icon: 'corn', currency: 'gems', cost: 70, reward: { coins: 1400 } },
+  { id: 'deal_star_pack', tag: '성장', discount: '-25%', name: '엘리트 성장 꾸러미', sub: '보석 +35 & 에너지 +15', icon: 'crown', currency: 'coins', cost: 480, reward: { gems: 35, energy: 15 } }
+];
+
+const SHOP_EXCHANGE_ITEMS = [
+  { id: 'ex_dna', name: 'DNA +2', sub: '재능 연구용 농축 DNA', icon: 'dna', currency: 'coins', cost: 400, reward: { dna: 2 }, dailyCap: 5 },
+  { id: 'ex_gem', name: '보석 +35', sub: '상자·특가용 보석 환전', icon: 'gem', currency: 'coins', cost: 500, reward: { gems: 35 }, dailyCap: 3 },
+  { id: 'ex_energy', name: '에너지 +15', sub: '즉시 출격 번개 충전', icon: 'bolt', currency: 'coins', cost: 220, reward: { energy: 15 }, dailyCap: 3 },
+  { id: 'ex_corn', name: '옥수수 +850', sub: '장비·승급용 대량 옥수수', icon: 'corn', currency: 'gems', cost: 45, reward: { coins: 850 }, dailyCap: 5 }
+];
+
+const SHARD_EXCHANGE_PRICE_BY_RARITY = {
+  COMMON: 240,
+  RARE: 340,
+  EPIC: 480,
+  LEGENDARY: 650,
+  MYTHIC: 850
+};
 
 const TROPHY_ROAD = [
   { id: 'tr_30', trophies: 30, rewardLabel: '옥수수 +350', icon: 'corn', reward: { coins: 350 } },
@@ -7638,6 +8362,11 @@ const SaveManager = {
       maxComboEver: 0,
       claimedDeals: [],
       claimedChapterChests: [],
+      chestPityCount: 0,
+      shopDayKey: '',
+      shopDailySeed: 0,
+      shopRerollsUsed: 0,
+      shopExchangeCounts: {},
       bpXp: 0,
       bpPremium: false,
       bpClaimedFree: [],
@@ -7687,6 +8416,11 @@ const SaveManager = {
       if (!Array.isArray(data.bpClaimedFree)) data.bpClaimedFree = [];
       if (!Array.isArray(data.bpClaimedPrem)) data.bpClaimedPrem = [];
       data.lastFreeSupplyTime = Number(data.lastFreeSupplyTime) || 0;
+      data.chestPityCount = Math.max(0, Math.min(9, Math.floor(Number(data.chestPityCount) || 0)));
+      data.shopDayKey = typeof data.shopDayKey === 'string' ? data.shopDayKey : '';
+      data.shopDailySeed = Math.floor(Number(data.shopDailySeed) || 0);
+      data.shopRerollsUsed = Math.max(0, Math.floor(Number(data.shopRerollsUsed) || 0));
+      data.shopExchangeCounts = (data.shopExchangeCounts && typeof data.shopExchangeCounts === 'object' && !Array.isArray(data.shopExchangeCounts)) ? data.shopExchangeCounts : {};
       data.seenTutorial = !!data.seenTutorial;
       if (!RELEASE_CONFIG.enableSandbox) data.sandbox = false;
       if (typeof data.bgmEnabled !== 'boolean') data.bgmEnabled = true;
@@ -7746,6 +8480,11 @@ const SaveManager = {
       merged.stats = Object.assign({ totalKills: 0, runsPlayed: 0, bossesKilled: 0 }, parsed.stats || {});
       merged.equipLevels = Object.assign({ weapon: 1, necklace: 1, glove: 1, vest: 1, belt: 1, boots: 1 }, parsed.equipLevels || {});
       merged.duckStars = Object.assign({ yellow: 1 }, parsed.duckStars || {});
+      merged.chestPityCount = Math.max(0, Math.min(9, Math.floor(Number(merged.chestPityCount) || 0)));
+      merged.shopDayKey = typeof merged.shopDayKey === 'string' ? merged.shopDayKey : '';
+      merged.shopDailySeed = Math.floor(Number(merged.shopDailySeed) || 0);
+      merged.shopRerollsUsed = Math.max(0, Math.floor(Number(merged.shopRerollsUsed) || 0));
+      merged.shopExchangeCounts = (merged.shopExchangeCounts && typeof merged.shopExchangeCounts === 'object' && !Array.isArray(merged.shopExchangeCounts)) ? merged.shopExchangeCounts : {};
       merged.playerName = typeof parsed.playerName === 'string' ? Array.from(parsed.playerName.trim()).slice(0, 20).join('') : '';
       this.save(merged);
       return merged;
@@ -7802,6 +8541,11 @@ const SaveManager = {
     base.duckStars = Object.assign({ yellow: 1 }, primary.duckStars || {});
     base.duckShards = Object.assign({}, primary.duckShards || {});
     base.talents = Object.assign({}, primary.talents || {});
+    base.chestPityCount = Math.max(0, Math.min(9, Math.floor(Math.max(Number(localData.chestPityCount) || 0, Number(cloudData.chestPityCount) || 0))));
+    base.shopDayKey = typeof primary.shopDayKey === 'string' ? primary.shopDayKey : '';
+    base.shopDailySeed = Math.floor(Number(primary.shopDailySeed) || 0);
+    base.shopRerollsUsed = Math.max(0, Math.floor(Number(primary.shopRerollsUsed) || 0));
+    base.shopExchangeCounts = (primary.shopExchangeCounts && typeof primary.shopExchangeCounts === 'object' && !Array.isArray(primary.shopExchangeCounts)) ? Object.assign({}, primary.shopExchangeCounts) : {};
     base.playerName = Array.from(String(primary.playerName || secondary.playerName || '').trim()).slice(0, 20).join('');
     base.leftHanded = !!(localData.leftHanded);
     base.sandbox = false;
@@ -16224,6 +16968,11 @@ const AppController = {
   save: null,
   activeTab: 'Play',
   ducksSubTab: 'ducks',
+  shopSubTab: 'deals',
+  shopSelectedShardDuck: 'yellow',
+  openChestInfoIds: {},
+  _pendingShopConfirm: null,
+  _lastShopCdSec: -1,
   challengeSubTab: 'trophy',
   duckFilter: 'all',
   selectedTalentId: 't_atk1',
@@ -16519,10 +17268,17 @@ const AppController = {
     this.$('prevChapterBtn').onclick = () => this.stepChapter(-1);
     this.$('nextChapterBtn').onclick = () => this.stepChapter(1);
 
-    // Game Mode Segmented Toggle (Normal 3m / Boss Rush / Endless)
-    this.$('modeNormalBtn').onclick = () => { SoundEngine.playClick(); this.save.gameMode = 'normal'; SaveManager.save(this.save); this.refreshLobby(); };
-    this.$('modeBossRushBtn').onclick = () => { SoundEngine.playClick(); this.save.gameMode = 'boss_rush'; SaveManager.save(this.save); this.refreshLobby(); };
-    this.$('modeEndlessBtn').onclick = () => { SoundEngine.playClick(); this.save.gameMode = 'endless'; SaveManager.save(this.save); this.refreshLobby(); };
+    // Game Mode Selection Sheet (Normal 3m / Boss Rush / Endless)
+    if (this.$('openModeSheetBtn')) this.$('openModeSheetBtn').onclick = () => { SoundEngine.playClick(); this.openModeSelectModal(); };
+    if (this.$('closeModeSelectBtn')) this.$('closeModeSelectBtn').onclick = () => { SoundEngine.playClick(); this.$('modeSelectModal').classList.remove('open'); };
+
+    // Shop v9.0 Subtabs, Reroll & Smart Confirm
+    if (this.$('shopSubDealsBtn')) this.$('shopSubDealsBtn').onclick = () => this.switchShopSubTab('deals');
+    if (this.$('shopSubChestsBtn')) this.$('shopSubChestsBtn').onclick = () => this.switchShopSubTab('chests');
+    if (this.$('shopSubExchangeBtn')) this.$('shopSubExchangeBtn').onclick = () => this.switchShopSubTab('exchange');
+    if (this.$('shopRerollBtn')) this.$('shopRerollBtn').onclick = () => this.rerollDailyDeals();
+    if (this.$('shopConfirmCancelBtn')) this.$('shopConfirmCancelBtn').onclick = () => this.closeShopConfirm();
+    if (this.$('shopConfirmOkBtn')) this.$('shopConfirmOkBtn').onclick = () => this.confirmPendingShopPurchase();
 
     // Quick Lobby Actions & Shortcuts
     if (this.$('profilePillBtn')) this.$('profilePillBtn').onclick = () => { SoundEngine.playClick(); this.openSettingsModal(); };
@@ -16746,7 +17502,7 @@ const AppController = {
     this.$('claimPatrolBtn').onclick = () => this.claimPatrol();
 
     // Dismissible Lobby Modals: Backdrop tap + Top-Right Close X
-    const dismissibleModalIds = ['duckPickerModal', 'checkInModal', 'patrolModal', 'chapterChestModal', 'battlePassModal', 'duckDetailModal', 'resonanceModal', 'codexModal', 'settingsModal', 'guideModal'];
+    const dismissibleModalIds = ['duckPickerModal', 'modeSelectModal', 'shopConfirmModal', 'checkInModal', 'patrolModal', 'chapterChestModal', 'battlePassModal', 'duckDetailModal', 'resonanceModal', 'codexModal', 'settingsModal', 'guideModal'];
     dismissibleModalIds.forEach(mId => {
       const mEl = this.$(mId);
       if (mEl) {
@@ -16754,6 +17510,7 @@ const AppController = {
           if (ev.target === mEl) {
             mEl.classList.remove('open');
             if (mId === 'settingsModal') this.disarmResetConfirm();
+            if (mId === 'shopConfirmModal') this._pendingShopConfirm = null;
           }
         });
       }
@@ -16763,6 +17520,7 @@ const AppController = {
           SoundEngine.playClick();
           mEl.classList.remove('open');
           if (mId === 'settingsModal') this.disarmResetConfirm();
+          if (mId === 'shopConfirmModal') this._pendingShopConfirm = null;
         };
       }
     });
@@ -16853,10 +17611,11 @@ const AppController = {
         if (GameEngine.active && !GameEngine.gameOver) {
           this.togglePause();
         } else if (!GameEngine.active) {
-          ['guideModal', 'codexModal', 'duckDetailModal', 'resonanceModal', 'battlePassModal', 'chapterChestModal', 'patrolModal', 'checkInModal', 'duckPickerModal', 'settingsModal', 'stampBookModal'].forEach(mId => {
+          ['guideModal', 'codexModal', 'duckDetailModal', 'resonanceModal', 'battlePassModal', 'chapterChestModal', 'patrolModal', 'checkInModal', 'duckPickerModal', 'modeSelectModal', 'shopConfirmModal', 'settingsModal', 'stampBookModal'].forEach(mId => {
             const mEl = this.$(mId);
             if (mEl && mEl.classList && mEl.classList.contains('open')) mEl.classList.remove('open');
           });
+          this._pendingShopConfirm = null;
           this.disarmResetConfirm();
           const chMod = this.$('chestModal');
           if (chMod && chMod.classList && chMod.classList.contains('open') && !this.pendingChestLoot) {
@@ -17058,17 +17817,25 @@ const AppController = {
       riskEl.className = `risk-pill ${risk.cls}`;
     }
 
+    const modeMeta = this.getModeMeta(mode);
     const startBtn = this.$('startRunBtn');
     if (startBtn) {
       startBtn.disabled = !unlockedChap;
       if (unlockedChap) {
-        startBtn.className = 'tactile-lg btn-yellow btn-hero-cta play-cta';
-        startBtn.innerHTML = `${svgIcon('swords', 22)}<span>출격하기!</span>`;
+        startBtn.className = `tactile-lg ${modeMeta.ctaClass} btn-hero-cta play-cta`;
+        const ctaIco = modeMeta.icon === 'clock' ? 'swords' : modeMeta.icon;
+        startBtn.innerHTML = `${svgIcon(ctaIco, 22)}<span>${modeMeta.ctaLabel}</span><span class="cta-energy-pill">${svgIcon('bolt', 11)}5</span>`;
       } else {
         startBtn.className = 'tactile-lg btn-gray play-cta is-locked';
         startBtn.innerHTML = `${svgIcon('lock', 20)}<span>트로피 ${chap.unlockTrophies} 필요</span>`;
       }
     }
+
+    const modeTrigBtn = this.$('openModeSheetBtn');
+    if (modeTrigBtn) modeTrigBtn.className = `mode-trigger-btn mode-${modeMeta.id}`;
+    if (this.$('modeTrigIco')) this.$('modeTrigIco').innerHTML = svgIcon(modeMeta.icon, 20);
+    if (this.$('modeTrigName')) this.$('modeTrigName').textContent = modeMeta.name;
+    if (this.$('modeTrigSub')) this.$('modeTrigSub').textContent = modeMeta.shortSub;
 
     const dotsWrap = this.$('chapterDots');
     if (dotsWrap) {
@@ -17101,10 +17868,6 @@ const AppController = {
     this.$('playResonanceStrip').style.display = duck.id === 'purple' ? 'block' : 'none';
     this.$('playResCountText').textContent = `${otherUnlocked} / ${totalRes} 개방`;
     this.$('playResBarFill').style.width = `${(otherUnlocked / totalRes) * 100}%`;
-
-    this.$('modeNormalBtn').classList.toggle('active', mode === 'normal');
-    this.$('modeBossRushBtn').classList.toggle('active', mode === 'boss_rush');
-    this.$('modeEndlessBtn').classList.toggle('active', mode === 'endless');
 
     const perms = GameEngine.computePermanentMods(s);
     const totalHp = Math.round((duck.stats.maxHp || 120) + perms.hpFlat);
@@ -17160,6 +17923,7 @@ const AppController = {
     if (this.$('bpRailBadge')) this.$('bpRailBadge').classList.toggle('show', this.getBattlePassReadyCount(s) > 0);
     if (this.$('stampRailBadge')) this.$('stampRailBadge').classList.toggle('show', this.getStampReadyCount(s) > 0);
     if (this.$('ducksBannerCount')) this.$('ducksBannerCount').textContent = `${(s.unlockedDucks || []).length} / ${DUCKS.length}`;
+    this.ensureShopDailyState(s);
     if (this.$('navDotShop')) this.$('navDotShop').classList.toggle('show', this.isFreeSupplyReady(s) || !s.claimedDeals.includes('deal_free'));
     this.$('navDotDucks').classList.toggle('show', s.coins >= 300 && s.unlockedDucks.length < DUCKS.length);
     this.$('navDotTalent').classList.toggle('show', s.dna >= 2);
@@ -17207,21 +17971,231 @@ const AppController = {
     ]);
   },
 
+  getModeMeta(modeId) {
+    return GAME_MODES.find(m => m.id === modeId) || GAME_MODES[0];
+  },
+
+  getModeBestLabel(modeId, chap) {
+    const s = this.save || {};
+    const c = chap || CHAPTERS.find(x => x.id === s.selectedChapter) || CHAPTERS[0];
+    if (modeId === 'boss_rush') {
+      return `완주 ${s.bossRushClears || 0}회 · 보스 처치 ${(s.stats && s.stats.bossesKilled) || 0}회`;
+    }
+    if (modeId === 'endless') {
+      return `최고 생존 ${this.fmtTime(s.bestEndlessSec || 0)}`;
+    }
+    const bestSec = (s.bestTimes && s.bestTimes[c.id]) || 0;
+    const chestsDone = [60, 120, 180].filter(sec => bestSec >= sec).length;
+    return `${c.name} 최장 ${this.fmtTime(bestSec)} · 상자 ${chestsDone}/3`;
+  },
+
+  openModeSelectModal() {
+    const list = this.$('modeSheetCards');
+    const modal = this.$('modeSelectModal');
+    if (!list || !modal) return;
+    const current = this.save.gameMode || 'normal';
+    const chap = CHAPTERS.find(c => c.id === this.save.selectedChapter) || CHAPTERS[0];
+    list.innerHTML = '';
+    GAME_MODES.forEach(m => {
+      const selected = current === m.id;
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = `mode-card${selected ? ' is-selected' : ''}`;
+      card.innerHTML = `
+        <div class="mode-card-band ${m.bandClass}">
+          <div class="mode-card-band-left">
+            ${svgIcon(m.icon, 20)}
+            <span class="mode-card-title">${m.name}</span>
+          </div>
+          <span class="mode-card-badge${selected ? ' is-active' : ''}">${selected ? `${svgIcon('check', 11)}<span>선택됨</span>` : m.difficulty}</span>
+        </div>
+        <div class="mode-card-body">
+          <div class="mode-card-desc">${m.desc}</div>
+          <div class="mode-tag-row">${m.tags.map(t => `<span class="mode-rule-tag">${t}</span>`).join('')}</div>
+          <div class="mode-record-row">
+            <span>내 기록</span>
+            <span class="num-tabular">${this.getModeBestLabel(m.id, chap)}</span>
+          </div>
+        </div>`;
+      card.onclick = () => this.selectGameMode(m.id);
+      list.appendChild(card);
+    });
+    modal.classList.add('open');
+  },
+
+  selectGameMode(modeId) {
+    const meta = this.getModeMeta(modeId);
+    SoundEngine.playClick();
+    this.save.gameMode = meta.id;
+    SaveManager.save(this.save);
+    const modal = this.$('modeSelectModal');
+    if (modal) modal.classList.remove('open');
+    this.refreshLobby();
+    this.showToast(`${meta.name} 선택 완료!`);
+  },
+
+  getTodayShopKey() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  },
+
+  getMsUntilMidnight() {
+    const now = new Date();
+    const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
+    return Math.max(0, next.getTime() - now.getTime());
+  },
+
+  fmtHms(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const hh = String(Math.floor(s / 3600)).padStart(2, '0');
+    const mm = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+    const ss = String(s % 60).padStart(2, '0');
+    return `${hh}:${mm}:${ss}`;
+  },
+
+  ensureShopDailyState(s = this.save) {
+    if (!s) return false;
+    const today = this.getTodayShopKey();
+    if (s.shopDayKey === today) {
+      if (!s.shopExchangeCounts || typeof s.shopExchangeCounts !== 'object') s.shopExchangeCounts = {};
+      return false;
+    }
+    let hash = 0;
+    for (let i = 0; i < today.length; i++) hash = ((hash * 31) + today.charCodeAt(i)) | 0;
+    s.shopDayKey = today;
+    s.shopDailySeed = Math.abs(hash) % 997;
+    s.claimedDeals = [];
+    s.shopRerollsUsed = 0;
+    s.shopExchangeCounts = {};
+    SaveManager.save(s);
+    return true;
+  },
+
+  getActiveDailyDeals(s = this.save) {
+    const seedBase = Math.abs(Math.floor(Number(s && s.shopDailySeed) || 0));
+    const freeDeal = { id: 'deal_free', tag: '무료', discount: '', name: '연구소 무료 보급', sub: '보석 25 + 옥수수 120', icon: 'gift', currency: 'free', cost: 0, reward: { gems: 25, coins: 120 } };
+    const pool = DAILY_DEAL_POOL.slice();
+    let rng = (seedBase + 17) * 16807 % 2147483647;
+    const nextRand = () => { rng = (rng * 16807) % 2147483647; return rng / 2147483647; };
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(nextRand() * (i + 1));
+      const tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+    }
+    const featSrc = pool.find(d => d.id === 'deal_bundle' || d.id === 'deal_void' || d.id === 'deal_corn_lg') || pool[0];
+    const featured = Object.assign({}, featSrc, {
+      id: `deal_feat_${featSrc.id}_${seedBase % 100}`,
+      tag: '오늘의 추천',
+      discount: featSrc.discount || '-30%'
+    });
+    const rest = pool.filter(d => d.id !== featSrc.id).slice(0, 3);
+    return { featured, deals: [freeDeal, ...rest] };
+  },
+
+  switchShopSubTab(sub) {
+    const next = ['deals', 'chests', 'exchange'].includes(sub) ? sub : 'deals';
+    this.shopSubTab = next;
+    SoundEngine.playClick();
+    this.refreshShopTab();
+  },
+
+  rerollDailyDeals() {
+    const s = this.save;
+    this.ensureShopDailyState(s);
+    const used = Math.floor(Number(s.shopRerollsUsed) || 0);
+    if (used >= 3) {
+      SoundEngine.playDenied();
+      this.showToast('오늘 새로고침 횟수(3회)를 모두 사용했습니다.', 'warn');
+      return;
+    }
+    const cost = used === 0 ? 0 : 250;
+    if (cost > 0 && s.coins < cost) {
+      SoundEngine.playDenied();
+      this.showToast(`옥수수가 ${(cost - s.coins).toLocaleString()}개 부족합니다.`, 'warn');
+      return;
+    }
+    if (cost > 0) s.coins -= cost;
+    s.shopRerollsUsed = used + 1;
+    s.shopDailySeed = Math.floor(Number(s.shopDailySeed) || 0) + 1;
+    const hadFree = s.claimedDeals.includes('deal_free');
+    s.claimedDeals = hadFree ? ['deal_free'] : [];
+    SoundEngine.playClick();
+    SaveManager.save(s);
+    this.refreshShopTab();
+    this.showToast(cost === 0 ? '무료 새로고침 완료!' : '일일 특가 목록을 새로고침했습니다!');
+  },
+
+  openShopConfirm({ icon, title, desc, currency, cost, onConfirm }) {
+    const modal = this.$('shopConfirmModal');
+    if (!modal) { if (onConfirm) onConfirm(); return; }
+    this._pendingShopConfirm = onConfirm || null;
+    const curAmt = currency === 'coins' ? this.save.coins : this.save.gems;
+    const afterAmt = Math.max(0, curAmt - cost);
+    const icoKey = currency === 'coins' ? 'corn' : 'gem';
+    if (this.$('shopConfirmIcon')) this.$('shopConfirmIcon').innerHTML = svgIcon(icon || 'chest', 32);
+    if (this.$('shopConfirmTitle')) this.$('shopConfirmTitle').textContent = title || '구매 확인';
+    if (this.$('shopConfirmDesc')) this.$('shopConfirmDesc').textContent = desc || '';
+    if (this.$('shopConfirmBalance')) {
+      this.$('shopConfirmBalance').innerHTML = `${svgIcon(icoKey, 15)}<span>${curAmt.toLocaleString()} → <b>${afterAmt.toLocaleString()}</b> (-${cost.toLocaleString()})</span>`;
+    }
+    modal.classList.add('open');
+  },
+
+  closeShopConfirm() {
+    this._pendingShopConfirm = null;
+    const modal = this.$('shopConfirmModal');
+    if (modal) modal.classList.remove('open');
+  },
+
+  confirmPendingShopPurchase() {
+    const fn = this._pendingShopConfirm;
+    this._pendingShopConfirm = null;
+    const modal = this.$('shopConfirmModal');
+    if (modal) modal.classList.remove('open');
+    if (typeof fn === 'function') fn();
+  },
+
+  maybeConfirmShopPurchase(opts) {
+    if (opts.forceConfirm || (opts.currency === 'gems' && opts.cost >= 100)) {
+      this.openShopConfirm(opts);
+      return true;
+    }
+    if (typeof opts.onConfirm === 'function') opts.onConfirm();
+    return false;
+  },
+
   refreshShopTab() {
+    const s = this.save;
+    this.ensureShopDailyState(s);
+    const remMidnightSec = Math.ceil(this.getMsUntilMidnight() / 1000);
+    if (this.$('shopResetCountdown')) this.$('shopResetCountdown').textContent = `갱신 ${this.fmtHms(remMidnightSec)}`;
+
+    const sub = ['deals', 'chests', 'exchange'].includes(this.shopSubTab) ? this.shopSubTab : 'deals';
+    this.shopSubTab = sub;
+    if (this.$('shopSubDealsBtn')) this.$('shopSubDealsBtn').classList.toggle('active', sub === 'deals');
+    if (this.$('shopSubChestsBtn')) this.$('shopSubChestsBtn').classList.toggle('active', sub === 'chests');
+    if (this.$('shopSubExchangeBtn')) this.$('shopSubExchangeBtn').classList.toggle('active', sub === 'exchange');
+    if (this.$('shopSubDealsDot')) this.$('shopSubDealsDot').classList.toggle('show', !s.claimedDeals.includes('deal_free'));
+    if (this.$('shopPaneDeals')) this.$('shopPaneDeals').style.display = sub === 'deals' ? 'flex' : 'none';
+    if (this.$('shopPaneChests')) this.$('shopPaneChests').style.display = sub === 'chests' ? 'flex' : 'none';
+    if (this.$('shopPaneExchange')) this.$('shopPaneExchange').style.display = sub === 'exchange' ? 'flex' : 'none';
+
     const fsMount = this.$('freeSupplyMount');
     if (fsMount) {
-      const ready = this.isFreeSupplyReady(this.save);
-      const remSec = Math.max(0, Math.ceil((FREE_SUPPLY_CD_MS - (Date.now() - (this.save.lastFreeSupplyTime || 0))) / 1000));
+      const ready = this.isFreeSupplyReady(s);
+      const remSec = Math.max(0, Math.ceil((FREE_SUPPLY_CD_MS - (Date.now() - (s.lastFreeSupplyTime || 0))) / 1000));
       fsMount.innerHTML = `
         <div class="tactile-card free-supply-card">
           <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-            <div class="free-supply-ico">${svgIcon('gift', 28)}</div>
+            <div class="free-supply-ico">${svgIcon('gift', 26)}</div>
             <div style="min-width:0;">
-              <div class="txt-hud" style="font-size:14px;">10분 무료 긴급 보급</div>
+              <div class="txt-hud" style="font-size:13.5px;">10분 무료 긴급 보급</div>
               <div class="txt-body" style="font-size:10.5px;color:#2F6CA3;white-space:nowrap;">옥수수 +150 · 보석 +20 · 조각 +2 · +20XP</div>
             </div>
           </div>
-          <button id="claimFreeSupplyBtn" class="tactile-sm ${ready ? 'btn-green quest-claim-bounce' : 'btn-gray'}" style="min-height:38px;flex-shrink:0;" ${ready ? '' : 'disabled'}>
+          <button id="claimFreeSupplyBtn" class="tactile-sm ${ready ? 'btn-green quest-claim-bounce' : 'btn-gray'}" style="min-height:36px;flex-shrink:0;" ${ready ? '' : 'disabled'}>
             ${ready ? `${svgIcon('gift', 14)}<span>무료 받기!</span>` : `<span id="freeSupplyCdText" class="num-tabular">${this.fmtTime(remSec)} 남음</span>`}
           </button>
         </div>`;
@@ -17230,43 +18204,285 @@ const AppController = {
       }
     }
 
-    const chestGrid = this.$('shopChestGrid');
-    chestGrid.innerHTML = '';
-    SHOP_CHESTS.forEach(ch => {
-      const card = document.createElement('div');
-      card.className = `tactile-card chest-card chest-tier-${ch.tier || 'normal'}`;
-      card.innerHTML = `
-        <div class="chest-ico-pad">${svgIcon(ch.icon, 36)}</div>
-        <div class="chest-card-info">
-          <div class="txt-hud" style="font-size:14.5px;">${ch.name}</div>
-          <div class="txt-body" style="font-size:11.5px;">${ch.sub}</div>
-        </div>
-        <button class="tactile-sm ${ch.styleClass} chest-card-cta">
-          ${svgIcon('gem', 15)} <span>${ch.cost}</span>
-        </button>`;
-      card.querySelector('button').onclick = () => this.buyChest(ch);
-      chestGrid.appendChild(card);
-    });
+    if (sub === 'deals') {
+      const { featured, deals } = this.getActiveDailyDeals(s);
+      const rerollsUsed = Math.floor(Number(s.shopRerollsUsed) || 0);
+      const rerollLeft = Math.max(0, 3 - rerollsUsed);
+      const rerollCost = rerollsUsed === 0 ? 0 : 250;
+      if (this.$('shopDealsInfoText')) {
+        this.$('shopDealsInfoText').textContent = `매일 자정 초기화 · 리롤 ${rerollLeft}/3 남음`;
+      }
+      const rerollBtn = this.$('shopRerollBtn');
+      if (rerollBtn) {
+        rerollBtn.disabled = rerollLeft <= 0;
+        rerollBtn.className = `tactile-sm shop-reroll-btn ${rerollLeft <= 0 ? 'btn-gray' : rerollCost === 0 ? 'btn-green' : 'btn-blue'}`;
+        rerollBtn.innerHTML = rerollLeft <= 0
+          ? `<span>리롤 완료</span>`
+          : rerollCost === 0
+            ? `${svgIcon('replay', 13)}<span>무료 리롤</span>`
+            : `${svgIcon('replay', 13)}<span>${rerollCost}</span>${svgIcon('corn', 12)}`;
+      }
 
-    const dealGrid = this.$('dailyDealGrid');
-    dealGrid.innerHTML = '';
-    DAILY_DEALS.forEach(dl => {
-      const claimed = this.save.claimedDeals.includes(dl.id);
-      const card = document.createElement('div');
-      card.className = `tactile-card deal-card${claimed ? ' is-claimed' : ''}`;
-      const priceText = claimed ? '완료' : dl.currency === 'free' ? '무료!' : `${dl.cost}`;
-      const priceIco = dl.currency === 'coins' ? 'corn' : dl.currency === 'gems' ? 'gem' : 'gift';
-      card.innerHTML = `
-        <div class="deal-ribbon${claimed ? ' is-done' : ''}">${claimed ? '완료' : (dl.tag || '특가')}</div>
-        <div class="deal-ico-pad">${svgIcon(dl.icon, 28)}</div>
-        <div class="txt-hud" style="font-size:13px;">${dl.name}</div>
-        <div class="txt-body" style="font-size:10.5px;color:#2F6CA3;">${dl.sub}</div>
-        <button class="tactile-sm ${claimed ? 'btn-gray' : 'btn-green'}" style="width:100%;min-height:36px;" ${claimed ? 'disabled' : ''}>
-          ${claimed ? svgIcon('check', 14) : svgIcon(priceIco, 14)} <span>${priceText}</span>
-        </button>`;
-      if (!claimed) card.querySelector('button').onclick = () => this.buyDeal(dl);
-      dealGrid.appendChild(card);
-    });
+      const featMount = this.$('shopFeaturedDealMount');
+      if (featMount) {
+        const fClaimed = s.claimedDeals.includes(featured.id);
+        const fCanAfford = featured.currency === 'free' || (featured.currency === 'coins' ? s.coins >= featured.cost : s.gems >= featured.cost);
+        const fPriceIco = featured.currency === 'coins' ? 'corn' : featured.currency === 'gems' ? 'gem' : 'gift';
+        featMount.innerHTML = `
+          <div class="shop-featured-card${fClaimed ? ' is-claimed' : ''}">
+            <div class="shop-featured-band">
+              <span>${svgIcon('crown', 13)} 오늘의 추천 특가</span>
+              <span class="shop-discount-sticker">${fClaimed ? '구매 완료' : (featured.discount || 'BEST')}</span>
+            </div>
+            <div class="shop-featured-body">
+              <div class="shop-featured-ico">${svgIcon(featured.icon, 32)}</div>
+              <div class="shop-featured-meta">
+                <div class="txt-hud" style="font-size:14.5px;color:#26211D;">${featured.name}</div>
+                <div class="txt-body" style="font-size:11.5px;color:#8C4E1F;font-weight:800;">${featured.sub}</div>
+              </div>
+              <button id="buyFeaturedDealBtn" type="button" class="tactile-sm shop-featured-cta ${fClaimed ? 'btn-gray' : fCanAfford ? 'btn-yellow' : 'btn-gray'}" ${fClaimed ? 'disabled' : ''}>
+                ${fClaimed ? `${svgIcon('check', 14)}<span>완료</span>` : `${svgIcon(fPriceIco, 14)}<span>${featured.cost}</span>`}
+              </button>
+            </div>
+          </div>`;
+        if (!fClaimed && this.$('buyFeaturedDealBtn')) {
+          this.$('buyFeaturedDealBtn').onclick = () => this.buyDeal(featured);
+        }
+      }
+
+      const dealGrid = this.$('dailyDealGrid');
+      if (dealGrid) {
+        dealGrid.innerHTML = '';
+        deals.forEach(dl => {
+          const claimed = s.claimedDeals.includes(dl.id);
+          const canAfford = dl.currency === 'free' || (dl.currency === 'coins' ? s.coins >= dl.cost : s.gems >= dl.cost);
+          const card = document.createElement('div');
+          card.className = `tactile-card deal-card${claimed ? ' is-claimed' : ''}${!claimed && !canAfford ? ' is-poor' : ''}`;
+          const priceText = claimed ? '완료' : dl.currency === 'free' ? '무료!' : `${dl.cost}`;
+          const priceIco = dl.currency === 'coins' ? 'corn' : dl.currency === 'gems' ? 'gem' : 'gift';
+          card.innerHTML = `
+            <div class="deal-ribbon${claimed ? ' is-done' : ''}">${claimed ? '완료' : (dl.tag || '특가')}</div>
+            ${!claimed && dl.discount ? `<span class="deal-discount-tag">${dl.discount}</span>` : ''}
+            <div class="deal-ico-pad">${svgIcon(dl.icon, 28)}</div>
+            <div class="txt-hud" style="font-size:12.5px;">${dl.name}</div>
+            <div class="txt-body" style="font-size:10.5px;color:#2F6CA3;">${dl.sub}</div>
+            <button type="button" class="tactile-sm ${claimed ? 'btn-gray' : dl.currency === 'free' ? 'btn-yellow' : 'btn-green'}" style="width:100%;min-height:35px;" ${claimed ? 'disabled' : ''}>
+              ${claimed ? svgIcon('check', 14) : svgIcon(priceIco, 14)} <span>${priceText}</span>
+            </button>`;
+          if (!claimed) card.querySelector('button').onclick = () => this.buyDeal(dl);
+          dealGrid.appendChild(card);
+        });
+      }
+    }
+
+    if (sub === 'chests') {
+      const pityMount = this.$('shopPityMount');
+      if (pityMount) {
+        const pity = Math.max(0, Math.min(9, Math.floor(Number(s.chestPityCount) || 0)));
+        const rem = 10 - pity;
+        pityMount.innerHTML = `
+          <div class="shop-pity-card">
+            <div class="shop-pity-top">
+              <span class="txt-hud" style="display:inline-flex;align-items:center;gap:4px;">${svgIcon('star', 15)}<span>10회 확정 천장 게이지</span></span>
+              <span class="shop-pity-badge num-tabular">대박까지 ${rem}회</span>
+            </div>
+            <div class="shop-pity-track"><div class="shop-pity-fill" style="width:${(pity / 10) * 100}%;"></div></div>
+            <div class="txt-body" style="font-size:10.5px;color:#5C5248;">10회 개봉마다 <b>DNA +3 &amp; 고급 오리 조각 +5</b> 보너스 확정! (현재 ${pity}/10)</div>
+          </div>`;
+      }
+      const chestGrid = this.$('shopChestGrid');
+      if (chestGrid) {
+        chestGrid.innerHTML = '';
+        this.openChestInfoIds = this.openChestInfoIds || {};
+        SHOP_CHESTS.forEach(ch => {
+          const isOpen = !!this.openChestInfoIds[ch.id];
+          const card = document.createElement('div');
+          card.className = `tactile-card chest-card chest-card-v9 chest-tier-${ch.tier || 'normal'}`;
+          card.innerHTML = `
+            <div class="chest-card-top">
+              <div class="chest-ico-pad">${svgIcon(ch.icon, 36)}</div>
+              <div class="chest-card-info">
+                <div class="txt-hud" style="font-size:14px;">${ch.name}</div>
+                <div class="txt-body" style="font-size:11px;">${ch.sub}</div>
+              </div>
+              <button type="button" class="chest-info-btn" title="확률·구성품 보기" aria-label="확률 보기">${svgIcon('question', 14)}</button>
+            </div>
+            <div class="chest-odds-drawer${isOpen ? ' open' : ''}">
+              <div><b>구성품 안내</b> (1회 기준 · 5연속 10% 할인)</div>
+              <div class="chest-odds-pills">${(ch.oddsSummary || []).map(txt => `<span class="chest-odds-pill">${txt}</span>`).join('')}</div>
+            </div>
+            <div class="chest-cta-row">
+              <button type="button" class="tactile-sm ${ch.styleClass} btn-buy-1">
+                ${svgIcon('gem', 13)}<span>1회 ${ch.cost}</span>
+              </button>
+              <button type="button" class="tactile-sm btn-yellow btn-buy-5">
+                ${svgIcon('gem', 13)}<span>5회 ${ch.cost5}</span><span class="chest-5x-tag">-10%</span>
+              </button>
+            </div>`;
+          const infoBtn = card.querySelector('.chest-info-btn');
+          const drawer = card.querySelector('.chest-odds-drawer');
+          infoBtn.onclick = () => {
+            SoundEngine.playClick();
+            this.openChestInfoIds[ch.id] = !this.openChestInfoIds[ch.id];
+            drawer.classList.toggle('open', !!this.openChestInfoIds[ch.id]);
+          };
+          card.querySelector('.btn-buy-1').onclick = () => this.buyChest(ch, 1);
+          card.querySelector('.btn-buy-5').onclick = () => this.buyChest(ch, 5);
+          chestGrid.appendChild(card);
+        });
+      }
+    }
+
+    if (sub === 'exchange') {
+      const exGrid = this.$('shopExchangeGrid');
+      if (exGrid) {
+        exGrid.innerHTML = '';
+        s.shopExchangeCounts = s.shopExchangeCounts || {};
+        SHOP_EXCHANGE_ITEMS.forEach(item => {
+          const used = Math.floor(Number(s.shopExchangeCounts[item.id]) || 0);
+          const left = Math.max(0, item.dailyCap - used);
+          const soldOut = left <= 0;
+          const pIco = item.currency === 'coins' ? 'corn' : 'gem';
+          const card = document.createElement('div');
+          card.className = 'tactile-card exchange-card';
+          card.innerHTML = `
+            <span class="exchange-cap num-tabular">일일 ${left}/${item.dailyCap} 남음</span>
+            <div>${svgIcon(item.icon, 28)}</div>
+            <div class="txt-hud" style="font-size:13.5px;">${item.name}</div>
+            <div class="txt-body" style="font-size:10.5px;color:#5C5248;">${item.sub}</div>
+            <button type="button" class="tactile-sm ${soldOut ? 'btn-gray' : 'btn-green'}" style="width:100%;min-height:34px;" ${soldOut ? 'disabled' : ''}>
+              ${soldOut ? `<span>품절</span>` : `${svgIcon(pIco, 13)}<span>${item.cost} 교환</span>`}
+            </button>`;
+          if (!soldOut) card.querySelector('button').onclick = () => this.buyExchangeItem(item);
+          exGrid.appendChild(card);
+        });
+      }
+
+      const shardMount = this.$('shopShardExchangeMount');
+      if (shardMount) {
+        const ownedIds = (s.unlockedDucks && s.unlockedDucks.length) ? s.unlockedDucks : ['yellow'];
+        if (!ownedIds.includes(this.shopSelectedShardDuck)) this.shopSelectedShardDuck = ownedIds[0];
+        const selDuck = DUCKS.find(d => d.id === this.shopSelectedShardDuck) || DUCKS[0];
+        const selShards = (s.duckShards && s.duckShards[selDuck.id]) || 0;
+        const selStar = (s.duckStars && s.duckStars[selDuck.id]) || 1;
+        const price = SHARD_EXCHANGE_PRICE_BY_RARITY[selDuck.rarity] || 300;
+        const sKey = `shard_${selDuck.id}`;
+        const sUsed = Math.floor(Number((s.shopExchangeCounts && s.shopExchangeCounts[sKey]) || 0));
+        const sLeft = Math.max(0, 3 - sUsed);
+        shardMount.innerHTML = `
+          <div class="tactile-card shard-shop-box">
+            <div class="txt-body" style="font-size:11px;color:#5C5248;">보유 중인 오리를 선택해 옥수수로 <b>조각 +3개</b>를 바로 구매하세요! (오리별 일일 3회)</div>
+            <div id="shardDuckStripInner" class="shard-duck-strip"></div>
+            <div class="shard-duck-detail-row">
+              <div style="min-width:0;flex:1;">
+                <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                  <span class="rarity-pill pill-${selDuck.rarity}">${RARITY_LABEL[selDuck.rarity] || selDuck.rarity}</span>
+                  <span class="txt-hud" style="font-size:13.5px;">${selDuck.name} ★${selStar}</span>
+                </div>
+                <div class="txt-body" style="font-size:11px;color:#5C5248;margin-top:2px;">보유 조각: <b>${selShards}개</b> · 오늘 ${sLeft}/3 남음</div>
+              </div>
+              <button id="buyDuckShardBtn" type="button" class="tactile-sm ${sLeft > 0 ? 'btn-yellow' : 'btn-gray'}" style="min-height:38px;flex-shrink:0;" ${sLeft > 0 ? '' : 'disabled'}>
+                ${sLeft > 0 ? `${svgIcon('corn', 13)}<span>${price} · +3조각</span>` : `<span>오늘 완료</span>`}
+              </button>
+            </div>
+          </div>`;
+        const strip = this.$('shardDuckStripInner');
+        if (strip) {
+          ownedIds.forEach(did => {
+            const dObj = DUCKS.find(x => x.id === did);
+            if (!dObj) return;
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = `shard-duck-chip${did === selDuck.id ? ' active' : ''}`;
+            const cv = document.createElement('canvas');
+            cv.width = 38; cv.height = 38;
+            cv.style.width = '36px'; cv.style.height = '36px';
+            const cctx = cv.getContext && cv.getContext('2d');
+            if (cctx) drawDuck(cctx, 19, 24, { duck: dObj, scale: 0.65, facing: 1 });
+            chip.appendChild(cv);
+            const nm = document.createElement('span');
+            nm.className = 'shard-duck-chip-nm';
+            nm.textContent = dObj.name.replace(' 오리', '');
+            chip.appendChild(nm);
+            chip.onclick = () => {
+              SoundEngine.playClick();
+              this.shopSelectedShardDuck = did;
+              this.refreshShopTab();
+            };
+            strip.appendChild(chip);
+          });
+        }
+        if (sLeft > 0 && this.$('buyDuckShardBtn')) {
+          this.$('buyDuckShardBtn').onclick = () => this.buyDuckShardExchange(selDuck.id);
+        }
+      }
+    }
+  },
+
+  buyExchangeItem(item) {
+    const s = this.save;
+    this.ensureShopDailyState(s);
+    s.shopExchangeCounts = s.shopExchangeCounts || {};
+    const used = Math.floor(Number(s.shopExchangeCounts[item.id]) || 0);
+    if (used >= item.dailyCap) {
+      SoundEngine.playDenied();
+      this.showToast('오늘 교환 한도를 모두 사용했습니다.', 'warn');
+      return;
+    }
+    const curBal = item.currency === 'coins' ? s.coins : s.gems;
+    if (curBal < item.cost) {
+      SoundEngine.playDenied();
+      this.showToast(`${item.currency === 'coins' ? '옥수수' : '보석'}가 ${(item.cost - curBal).toLocaleString()}개 부족합니다.`, 'warn');
+      return;
+    }
+    const runBuy = () => {
+      if (item.currency === 'coins') s.coins -= item.cost;
+      else s.gems -= item.cost;
+      if (item.reward.coins) s.coins += item.reward.coins;
+      if (item.reward.gems) s.gems += item.reward.gems;
+      if (item.reward.dna) s.dna += item.reward.dna;
+      if (item.reward.energy) s.energy = Math.min((s.maxEnergy || 30) + 20, s.energy + item.reward.energy);
+      s.shopExchangeCounts[item.id] = used + 1;
+      SoundEngine.playClaim();
+      SaveManager.save(s);
+      this.refreshLobby();
+      const fx = [];
+      if (item.reward.coins) fx.push({ icon: 'corn', text: `+${item.reward.coins}` });
+      if (item.reward.gems) fx.push({ icon: 'gem', text: `+${item.reward.gems}` });
+      if (item.reward.dna) fx.push({ icon: 'dna', text: `+${item.reward.dna} DNA` });
+      if (item.reward.energy) fx.push({ icon: 'bolt', text: `+${item.reward.energy}` });
+      this.playRewardFx(`${item.name} 교환 완료!`, fx);
+    };
+    this.maybeConfirmShopPurchase({ icon: item.icon, title: item.name, desc: item.sub, currency: item.currency, cost: item.cost, onConfirm: runBuy });
+  },
+
+  buyDuckShardExchange(duckId) {
+    const s = this.save;
+    this.ensureShopDailyState(s);
+    const duck = DUCKS.find(d => d.id === duckId);
+    if (!duck || !(s.unlockedDucks || []).includes(duck.id)) return;
+    s.shopExchangeCounts = s.shopExchangeCounts || {};
+    const sKey = `shard_${duck.id}`;
+    const used = Math.floor(Number(s.shopExchangeCounts[sKey]) || 0);
+    if (used >= 3) {
+      SoundEngine.playDenied();
+      this.showToast('이 오리는 오늘 조각 교환을 모두 완료했습니다.', 'warn');
+      return;
+    }
+    const price = SHARD_EXCHANGE_PRICE_BY_RARITY[duck.rarity] || 300;
+    if (s.coins < price) {
+      SoundEngine.playDenied();
+      this.showToast(`옥수수가 ${(price - s.coins).toLocaleString()}개 부족합니다.`, 'warn');
+      return;
+    }
+    s.coins -= price;
+    s.duckShards = s.duckShards || {};
+    s.duckShards[duck.id] = (s.duckShards[duck.id] || 0) + 3;
+    s.shopExchangeCounts[sKey] = used + 1;
+    SoundEngine.playClaim();
+    SaveManager.save(s);
+    this.refreshLobby();
+    this.playRewardFx(`${duck.name} 조각 획득!`, [{ icon: 'duck', text: '+3 조각' }]);
   },
 
   openChestModalStage(payload) {
@@ -17279,7 +18495,9 @@ const AppController = {
       pulse: 0.7,
       openAt: 0
     };
-    this.$('chestModalTitle').textContent = (payload.ch && payload.ch.name) || '보물상자 개봉!';
+    const countLabel = (payload.count && payload.count > 1) ? ` ×${payload.count}` : '';
+    this.$('chestModalTitle').textContent = `${(payload.ch && payload.ch.name) || '보물상자 개봉!'}${countLabel}`;
+    if (this.$('chestPityBannerMount')) this.$('chestPityBannerMount').innerHTML = '';
     const pipsEl = this.$('chestTapPips');
     if (pipsEl) {
       pipsEl.style.display = 'inline-flex';
@@ -17297,29 +18515,84 @@ const AppController = {
     if (cv && cv.getContext) drawChestStageCanvas(cv.getContext('2d'), cv.width, cv.height, this.chestStageState, performance.now() * 0.001);
   },
 
-  buyChest(ch) {
-    if (this.save.gems < ch.cost) {
+  buyChest(ch, count = 1, confirmed = false) {
+    const pullCount = count === 5 ? 5 : 1;
+    const totalCost = pullCount === 5 ? (ch.cost5 || Math.round(ch.cost * 5 * 0.9)) : ch.cost;
+    if (this.save.gems < totalCost) {
       SoundEngine.playDenied();
-      this.showToast(`보석이 ${(ch.cost - this.save.gems).toLocaleString()}개 부족합니다.`, 'warn');
+      this.showToast(`보석이 ${(totalCost - this.save.gems).toLocaleString()}개 부족합니다.`, 'warn');
+      return;
+    }
+    if (!confirmed && (pullCount === 5 || totalCost >= 100)) {
+      this.openShopConfirm({
+        icon: ch.icon,
+        title: `${ch.name}${pullCount === 5 ? ' ×5 연속' : ''}`,
+        desc: pullCount === 5 ? '10% 할인 적용 · 천장 게이지 +5 적립!' : `천장 게이지 +1 적립 (${ch.sub})`,
+        currency: 'gems',
+        cost: totalCost,
+        onConfirm: () => this.buyChest(ch, pullCount, true)
+      });
       return;
     }
     SoundEngine.playClick();
-    this.save.gems -= ch.cost;
-    const mult = ch.id === 'sgrade' ? 3 : ch.id === 'edf' ? 2 : 1;
-    const coins = (120 + Math.floor(Math.random() * 140)) * mult;
-    const dna = 1 * mult;
-    const shards = 2 * mult + Math.floor(Math.random() * 3);
-    const pool = this.save.unlockedDucks.length ? this.save.unlockedDucks : ['yellow'];
-    const shardDuckId = pool[Math.floor(Math.random() * pool.length)];
-    const shardDuck = DUCKS.find(d => d.id === shardDuckId) || DUCKS[0];
-    this.save.coins += coins;
-    this.save.dna += dna;
+    this.save.gems -= totalCost;
+    const cMin = (ch.coinRange && ch.coinRange[0]) || 120;
+    const cMax = (ch.coinRange && ch.coinRange[1]) || 260;
+    const sMin = (ch.shardRange && ch.shardRange[0]) || 2;
+    const sMax = (ch.shardRange && ch.shardRange[1]) || 4;
+    const lockedChance = Number(ch.lockedDuckChance) || 0.15;
+    const lockedPool = DUCKS.filter(d => d.id !== 'purple' && !(this.save.unlockedDucks || []).includes(d.id));
+    const ownedPool = (this.save.unlockedDucks && this.save.unlockedDucks.length) ? this.save.unlockedDucks : ['yellow'];
+    const highPool = DUCKS.filter(d => ['EPIC', 'LEGENDARY', 'MYTHIC'].includes(d.rarity));
+
+    let totalCoins = 0;
+    let totalDna = 0;
+    let totalShards = 0;
+    let pityTriggered = 0;
+    const shardMap = {};
     this.save.duckShards = this.save.duckShards || {};
-    this.save.duckShards[shardDuck.id] = (this.save.duckShards[shardDuck.id] || 0) + shards;
-    SaveManager.addAccountXp(this.save, 30 * mult);
+    this.save.chestPityCount = Math.max(0, Math.floor(Number(this.save.chestPityCount) || 0));
+
+    for (let i = 0; i < pullCount; i++) {
+      totalCoins += cMin + Math.floor(Math.random() * (cMax - cMin + 1));
+      totalDna += Number(ch.dnaAmount) || 1;
+      const gotShards = sMin + Math.floor(Math.random() * (sMax - sMin + 1));
+      totalShards += gotShards;
+      let targetDuck = DUCKS[0];
+      if (lockedPool.length > 0 && Math.random() < lockedChance) {
+        targetDuck = lockedPool[Math.floor(Math.random() * lockedPool.length)];
+      } else {
+        const oid = ownedPool[Math.floor(Math.random() * ownedPool.length)];
+        targetDuck = DUCKS.find(d => d.id === oid) || DUCKS[0];
+      }
+      this.save.duckShards[targetDuck.id] = (this.save.duckShards[targetDuck.id] || 0) + gotShards;
+      shardMap[targetDuck.id] = (shardMap[targetDuck.id] || 0) + gotShards;
+
+      this.save.chestPityCount += 1;
+      if (this.save.chestPityCount >= 10) {
+        this.save.chestPityCount -= 10;
+        pityTriggered += 1;
+        totalDna += 3;
+        totalShards += 5;
+        const bonusDuck = highPool.length ? highPool[Math.floor(Math.random() * highPool.length)] : DUCKS[0];
+        this.save.duckShards[bonusDuck.id] = (this.save.duckShards[bonusDuck.id] || 0) + 5;
+        shardMap[bonusDuck.id] = (shardMap[bonusDuck.id] || 0) + 5;
+      }
+    }
+
+    const mult = ch.id === 'sgrade' ? 3 : ch.id === 'edf' ? 2 : 1;
+    this.save.coins += totalCoins;
+    this.save.dna += totalDna;
+    SaveManager.addAccountXp(this.save, 30 * mult * pullCount);
     SaveManager.save(this.save);
     this.refreshLobby();
-    this.openChestModalStage({ ch, coins, dna, shards, shardDuck, gems: 0, fromShop: true });
+    const firstShardId = Object.keys(shardMap)[0] || 'yellow';
+    const firstShardDuck = DUCKS.find(d => d.id === firstShardId) || DUCKS[0];
+    this.openChestModalStage({
+      ch, count: pullCount, totalCost, pityTriggered, shardMap,
+      coins: totalCoins, dna: totalDna, shards: totalShards, shardDuck: firstShardDuck,
+      gems: 0, fromShop: true
+    });
   },
 
   tapPendingChest() {
@@ -17344,7 +18617,7 @@ const AppController = {
   revealPendingChest() {
     if (!this.pendingChestLoot) return;
     const payload = this.pendingChestLoot;
-    const { ch, coins, dna, shards, shardDuck, gems, fromShop } = payload;
+    const { ch, coins, dna, shards, shardDuck, gems, fromShop, count, totalCost, pityTriggered, shardMap } = payload;
     this.pendingChestLoot = null;
     if (this.chestStageState) {
       this.chestStageState.taps = 3;
@@ -17356,25 +18629,39 @@ const AppController = {
     if (pipsEl) pipsEl.style.display = 'none';
     SoundEngine.playChestOpen();
     SoundEngine.vibrate([25, 25]);
-    if (this.$('chestSubHint')) this.$('chestSubHint').textContent = '대박 전리품 획득!';
+    if (this.$('chestSubHint')) this.$('chestSubHint').textContent = (count && count > 1) ? `${count}연속 개봉 총합 전리품!` : '대박 전리품 획득!';
+    if (this.$('chestPityBannerMount')) {
+      this.$('chestPityBannerMount').innerHTML = pityTriggered > 0
+        ? `<div class="chest-pity-banner">${svgIcon('star', 15)}<span>10회 천장 대박 ${pityTriggered}회 발동! (DNA+${3 * pityTriggered} · 조각+${5 * pityTriggered})</span></div>`
+        : '';
+    }
     this.$('chestTapOpenBtn').style.display = 'none';
     if (this.$('chestSkipBtn')) this.$('chestSkipBtn').style.display = 'none';
     this.$('closeChestModalBtn').style.display = 'inline-flex';
     const againBtn = this.$('chestBuyAgainBtn');
     if (againBtn) {
-      if (fromShop && ch && this.save.gems >= ch.cost) {
+      const repeatCount = count === 5 ? 5 : 1;
+      const repeatCost = totalCost || (ch && ch.cost) || 0;
+      if (fromShop && ch && this.save.gems >= repeatCost) {
         againBtn.style.display = 'inline-flex';
-        againBtn.textContent = `한 번 더 (${ch.cost})`;
-        againBtn.onclick = () => this.buyChest(ch);
+        againBtn.textContent = repeatCount === 5 ? `5회 더 (${repeatCost})` : `한 번 더 (${repeatCost})`;
+        againBtn.onclick = () => this.buyChest(ch, repeatCount, true);
       } else {
         againBtn.style.display = 'none';
       }
     }
     const cards = [];
-    if (coins) cards.push(`<div class="tactile-card loot-card reveal-pop rarity-LEGENDARY" style="animation-delay:0ms;"><span class="loot-card-ribbon">전설</span>${svgIcon('corn', 34)}<div class="txt-hud" style="color:var(--text-ink);">+${coins.toLocaleString()} 옥수수</div></div>`);
-    if (gems) cards.push(`<div class="tactile-card loot-card reveal-pop rarity-EPIC" style="animation-delay:90ms;"><span class="loot-card-ribbon">보석</span>${svgIcon('gem', 34)}<div class="txt-hud" style="color:var(--text-ink);">+${gems.toLocaleString()} 보석</div></div>`);
-    if (dna) cards.push(`<div class="tactile-card loot-card reveal-pop rarity-EPIC" style="animation-delay:110ms;"><span class="loot-card-ribbon">영웅</span>${svgIcon('dna', 34)}<div class="txt-hud" style="color:var(--text-ink);">+${dna} DNA</div></div>`);
-    if (shards && shardDuck) cards.push(`<div class="tactile-card loot-card reveal-pop rarity-RARE" style="animation-delay:210ms;"><span class="loot-card-ribbon">희귀</span>${svgIcon('duck', 34)}<div class="txt-hud" style="color:var(--text-ink);">${shardDuck.name} +${shards}조각</div></div>`);
+    if (coins) cards.push(`<div class="tactile-card loot-card reveal-pop rarity-LEGENDARY" style="animation-delay:0ms;"><span class="loot-card-ribbon">전설</span>${svgIcon('corn', 32)}<div class="txt-hud" style="color:var(--text-ink);font-size:12.5px;">+${coins.toLocaleString()} 옥수수</div></div>`);
+    if (gems) cards.push(`<div class="tactile-card loot-card reveal-pop rarity-EPIC" style="animation-delay:80ms;"><span class="loot-card-ribbon">보석</span>${svgIcon('gem', 32)}<div class="txt-hud" style="color:var(--text-ink);font-size:12.5px;">+${gems.toLocaleString()} 보석</div></div>`);
+    if (dna) cards.push(`<div class="tactile-card loot-card reveal-pop rarity-EPIC" style="animation-delay:110ms;"><span class="loot-card-ribbon">영웅</span>${svgIcon('dna', 32)}<div class="txt-hud" style="color:var(--text-ink);font-size:12.5px;">+${dna} DNA</div></div>`);
+    if (shardMap && Object.keys(shardMap).length > 0) {
+      Object.entries(shardMap).forEach(([did, amt], idx) => {
+        const dObj = DUCKS.find(d => d.id === did) || DUCKS[0];
+        cards.push(`<div class="tactile-card loot-card reveal-pop rarity-RARE" style="animation-delay:${160 + idx * 55}ms;"><span class="loot-card-ribbon">조각</span>${svgIcon('duck', 30)}<div class="txt-hud" style="color:var(--text-ink);font-size:11.5px;">${dObj.name} +${amt}</div></div>`);
+      });
+    } else if (shards && shardDuck) {
+      cards.push(`<div class="tactile-card loot-card reveal-pop rarity-RARE" style="animation-delay:180ms;"><span class="loot-card-ribbon">희귀</span>${svgIcon('duck', 32)}<div class="txt-hud" style="color:var(--text-ink);font-size:12px;">${shardDuck.name} +${shards}조각</div></div>`);
+    }
     this.$('chestLootGrid').innerHTML = cards.join('');
     const cv = this.$('chestCanvas');
     if (cv && cv.getContext && this.chestStageState) drawChestStageCanvas(cv.getContext('2d'), cv.width, cv.height, this.chestStageState, performance.now() * 0.001);
@@ -17392,22 +18679,33 @@ const AppController = {
       this.showToast(`옥수수가 ${(dl.cost - this.save.coins).toLocaleString()}개 부족합니다.`, 'warn');
       return;
     }
-    if (dl.currency === 'gems') this.save.gems -= dl.cost;
-    if (dl.currency === 'coins') this.save.coins -= dl.cost;
-    if (dl.reward.coins) this.save.coins += dl.reward.coins;
-    if (dl.reward.gems) this.save.gems += dl.reward.gems;
-    if (dl.reward.dna) this.save.dna += dl.reward.dna;
-    if (dl.reward.energy) this.save.energy = Math.min(this.save.maxEnergy + 20, this.save.energy + dl.reward.energy);
-    this.save.claimedDeals.push(dl.id);
-    SoundEngine.playClaim();
-    SaveManager.save(this.save);
-    this.refreshLobby();
-    const dealFx = [];
-    if (dl.reward.coins) dealFx.push({ icon: 'corn', text: `+${dl.reward.coins}` });
-    if (dl.reward.gems) dealFx.push({ icon: 'gem', text: `+${dl.reward.gems}` });
-    if (dl.reward.dna) dealFx.push({ icon: 'dna', text: `+${dl.reward.dna} DNA` });
-    if (dl.reward.energy) dealFx.push({ icon: 'bolt', text: `+${dl.reward.energy}` });
-    this.playRewardFx(`${dl.name} 획득!`, dealFx);
+    const executeDeal = () => {
+      if (this.save.claimedDeals.includes(dl.id)) return;
+      if (dl.currency === 'gems') this.save.gems -= dl.cost;
+      if (dl.currency === 'coins') this.save.coins -= dl.cost;
+      if (dl.reward.coins) this.save.coins += dl.reward.coins;
+      if (dl.reward.gems) this.save.gems += dl.reward.gems;
+      if (dl.reward.dna) this.save.dna += dl.reward.dna;
+      if (dl.reward.energy) this.save.energy = Math.min((this.save.maxEnergy || 30) + 20, this.save.energy + dl.reward.energy);
+      this.save.claimedDeals.push(dl.id);
+      SoundEngine.playClaim();
+      SaveManager.save(this.save);
+      this.refreshLobby();
+      const dealFx = [];
+      if (dl.reward.coins) dealFx.push({ icon: 'corn', text: `+${dl.reward.coins}` });
+      if (dl.reward.gems) dealFx.push({ icon: 'gem', text: `+${dl.reward.gems}` });
+      if (dl.reward.dna) dealFx.push({ icon: 'dna', text: `+${dl.reward.dna} DNA` });
+      if (dl.reward.energy) dealFx.push({ icon: 'bolt', text: `+${dl.reward.energy}` });
+      this.playRewardFx(`${dl.name} 획득!`, dealFx);
+    };
+    this.maybeConfirmShopPurchase({
+      icon: dl.icon,
+      title: dl.name,
+      desc: dl.sub,
+      currency: dl.currency,
+      cost: dl.cost,
+      onConfirm: executeDeal
+    });
   },
 
   refreshDucksTab() {
@@ -20936,6 +22234,17 @@ const AppController = {
     } else if (this.activeTab === 'Shop') {
       const sci = this.$('shopScientistCanvas');
       if (sci && sci.getContext) drawScientistShopHeader(sci.getContext('2d'), sci.width, sci.height, tSec);
+      const secTick = Math.floor(tSec);
+      if (secTick !== this._lastShopCdSec) {
+        this._lastShopCdSec = secTick;
+        const resetEl = this.$('shopResetCountdown');
+        if (resetEl) {
+          resetEl.textContent = `갱신 ${this.fmtHms(Math.ceil(this.getMsUntilMidnight() / 1000))}`;
+        }
+        if (this.save && this.save.shopDayKey && this.save.shopDayKey !== this.getTodayShopKey()) {
+          this.refreshShopTab();
+        }
+      }
       const cdEl = this.$('freeSupplyCdText');
       if (cdEl && this.save) {
         const rem = Math.max(0, FREE_SUPPLY_CD_MS - (Date.now() - (this.save.lastFreeSupplyTime || 0)));
