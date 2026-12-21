@@ -6204,6 +6204,236 @@
   }
   .shop-confirm-btns { display: grid; grid-template-columns: 1fr 1.3fr; gap: 8px; }
 
+  /* ===== v10.0 Complete Edition Styles (Nintendo Toy-Book) ===== */
+  .mode-trigger-btn.mode-daily_ops .mode-trig-ico { background: #E2A21D; }
+  .mode-trigger-btn.mode-daily_ops { background: #FFF8E3; }
+  .mode-card-band.band-daily_ops { background: #C9821E; }
+  .play-cta.btn-gold {
+    background: #E8AE2A;
+    color: #26211D;
+    border-color: #26211D;
+    box-shadow: 0 5px 0 #9E6E10, 0 8px 14px rgba(38, 33, 29, 0.22);
+  }
+  .play-cta.btn-gold span { color: #26211D; }
+  .mode-diff-wrap { margin-top: 8px; }
+  .mode-diff-label {
+    font-size: 10.5px;
+    font-weight: 900;
+    color: #5C5248;
+    margin-bottom: 4px;
+    text-align: center;
+  }
+  .mode-diff-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .mode-diff-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    padding: 6px 4px;
+    border-radius: 12px;
+    border: 2px solid #26211D;
+    background: #F4ECDC;
+    color: #26211D;
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 11.5px;
+    box-shadow: 0 2.5px 0 #26211D;
+  }
+  .mode-diff-btn.active { background: #FFD447; box-shadow: 0 0 0 2px #26211D, 0 3px 0 #26211D; }
+  .mode-diff-btn.is-elite.active { background: #E9883B; color: #FAF6ED; }
+  .mode-diff-btn.is-nightmare.active { background: #C93B3B; color: #FAF6ED; }
+  .mode-diff-btn.is-locked { opacity: 0.52; cursor: not-allowed; box-shadow: none; }
+  .mode-diff-sub { font-size: 9.5px; font-weight: 800; opacity: 0.88; }
+  .chap-mastery-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    color: #E09A2E;
+    background: #FFF6DC;
+    border: 1.4px solid #26211D;
+    border-radius: 999px;
+    padding: 0 6px;
+    line-height: 1.4;
+    flex-shrink: 0;
+  }
+
+  /* Level-Up Banish & Element Synergies */
+  .lu-banish-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: #FDECEB;
+    border: 1.6px solid #26211D;
+    color: #A62C2B;
+    border-radius: 999px;
+    padding: 3px 8px;
+    font-family: var(--font-display);
+    font-size: 10.5px;
+    font-weight: 900;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .lu-banish-pill.is-empty { opacity: 0.5; color: #6E6256; background: #EFE6D5; }
+  .choice-banish-btn {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: #FAF6ED;
+    color: #B33432;
+    border: 1.4px solid #26211D;
+    border-radius: 8px;
+    padding: 2px 6px;
+    font-family: var(--font-display);
+    font-size: 9.5px;
+    font-weight: 900;
+    cursor: pointer;
+    z-index: 6;
+    line-height: 1.25;
+  }
+  .choice-banish-btn:active { transform: scale(0.94); }
+  .el-syn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 5px;
+    align-items: center;
+  }
+  .el-syn-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1.4px solid #26211D;
+    background: #FFF6DC;
+    color: #26211D;
+    font-family: var(--font-display);
+    font-size: 9.5px;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+
+  /* Daily Activity Chest Track */
+  .daily-act-box {
+    margin-bottom: 9px;
+    padding: 9px 11px;
+    background: #FFF6DC;
+    border: 2px solid #26211D;
+    border-radius: 14px;
+    box-shadow: 0 3px 0 rgba(38, 33, 29, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .daily-act-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+  }
+  .daily-act-track {
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    background: #E5DAC2;
+    border: 1.6px solid #26211D;
+    overflow: hidden;
+  }
+  .daily-act-fill {
+    height: 100%;
+    background: #469B52;
+    border-right: 1.4px solid #26211D;
+    transition: width 0.25s ease;
+  }
+  .daily-act-chests {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .daily-act-node {
+    padding: 5px 4px;
+    border-radius: 10px;
+    border: 1.6px solid #26211D;
+    background: #FAF6ED;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 10px;
+    font-weight: 800;
+    color: #4A423A;
+    cursor: default;
+  }
+  .daily-act-node.is-ready {
+    background: #FFD447;
+    color: #26211D;
+    cursor: pointer;
+    box-shadow: 0 2.5px 0 #26211D;
+  }
+  .daily-act-node.is-done { opacity: 0.62; background: #E9E2D4; }
+
+  /* Equipment Milestone Passives */
+  .equip-passive-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+    width: 100%;
+    margin: 2px 0;
+  }
+  .equip-passive-chip {
+    border-radius: 7px;
+    border: 1.2px solid #B5A894;
+    background: #F4ECDC;
+    color: #6E6256;
+    padding: 2px 2px;
+    font-size: 9px;
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.15;
+  }
+  .equip-passive-chip.unlocked {
+    border-color: #26211D;
+    background: #D9F2DB;
+    color: #1F5B28;
+  }
+
+  /* Upgraded DPS Report & Codex Bonus */
+  .dps-rank-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    padding: 1px 5px;
+    border-radius: 7px;
+    border: 1.3px solid #26211D;
+    background: #EFE4CA;
+    color: #26211D;
+    font-family: var(--font-display);
+    font-size: 9.5px;
+    font-weight: 900;
+    margin-right: 4px;
+  }
+  .dps-rank-badge.is-mvp { background: #FFD447; }
+  .dps-rate-sub { font-size: 9.5px; color: #6E6256; font-weight: 800; margin-left: 4px; }
+  .codex-bonus-pill {
+    margin-top: 6px;
+    padding: 4px 8px;
+    border-radius: 9px;
+    background: #E8F3E5;
+    border: 1.4px solid #26211D;
+    font-size: 11px;
+    font-weight: 900;
+    color: #255C2D;
+    text-align: center;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   }
@@ -6362,6 +6592,7 @@
               <div class="chapter-title-row">
                 <span id="chapterLockBadge" class="chap-lock-badge" style="display:none;"><span class="ico" data-ico="lock" data-size="12"></span></span>
                 <div id="chapterTitleText" class="chapter-title txt-action">1. 평화로운 연못 공원</div>
+                <span id="chapterMasteryStars" class="chap-mastery-stars">☆☆☆</span>
               </div>
               <div id="chapterBestText" class="chapter-sub txt-body">최장 생존: 00:00 · 보상 x1.0</div>
               <div id="chapterRiskRow" class="chap-risk-row">
@@ -6483,7 +6714,11 @@
           <div id="trophyCareerMount" style="display:flex;flex-direction:column;gap:8px;margin-top:8px;"></div>
         </div>
         <div id="chalPaneQuest" style="display:none;">
-          <div class="section-hdr txt-action"><span class="section-hdr-title"><span class="ico" data-ico="star" data-size="18"></span><span>일일 특공 퀘스트</span></span></div>
+          <div class="section-hdr txt-action">
+            <span class="section-hdr-title"><span class="ico" data-ico="star" data-size="18"></span><span>일일 특공 퀘스트</span></span>
+            <span id="questResetTag" class="txt-body num-tabular" style="font-size:11px;color:#5C5248;"></span>
+          </div>
+          <div id="dailyActivityChestMount"></div>
           <div id="dailyQuestList" class="quest-grid"></div>
         </div>
         <div id="chalPaneAch" style="display:none;">
@@ -6752,7 +6987,8 @@
   <div class="tactile-card modal-box mode-sheet-box">
     <button id="closeX_modeSelectModal" class="modal-close-x" type="button" aria-label="닫기">&times;</button>
     <h2 class="modal-title"><span class="ico" data-ico="swords" data-size="22"></span><span>작전 모드 선택</span></h2>
-    <div class="txt-body" style="text-align:center;font-size:11.5px;color:#5C5248;margin-top:-4px;">원하는 작전 규칙을 선택하세요 · 모든 모드 에너지 5 소모</div>
+    <div class="txt-body" style="text-align:center;font-size:11.5px;color:#5C5248;margin-top:-4px;">원하는 난이도와 작전 규칙을 선택하세요 · 에너지 5 소모</div>
+    <div id="modeDiffWrap" class="mode-diff-wrap"></div>
     <div id="modeSheetCards" class="mode-sheet-list"></div>
     <div style="text-align:center;margin-top:12px;">
       <button id="closeModeSelectBtn" class="tactile-md btn-cream" style="min-width:140px;">닫기</button>
@@ -6866,10 +7102,13 @@
   <div class="tactile-card modal-box">
     <div class="lu-header-row">
       <h2 class="modal-title"><span class="ico" data-ico="star" data-size="22"></span><span>스킬 선택</span><span id="levelUpQueueBadge" class="levelup-queue-badge"></span></h2>
-      <button id="levelUpRerollBtn" class="tactile-sm btn-blue lu-reroll-pill">
-        <span class="ico" data-ico="replay" data-size="13"></span>
-        <span id="levelUpRerollText">다시 뽑기 (1)</span>
-      </button>
+      <div style="display:inline-flex;align-items:center;gap:5px;flex-shrink:0;">
+        <span id="levelUpBanishBadge" class="lu-banish-pill">제외 2</span>
+        <button id="levelUpRerollBtn" class="tactile-sm btn-blue lu-reroll-pill">
+          <span class="ico" data-ico="replay" data-size="13"></span>
+          <span id="levelUpRerollText">다시 뽑기 (1)</span>
+        </button>
+      </div>
     </div>
     <div id="levelUpChoices" class="choice-list"></div>
     <div id="levelUpLoadout" class="lu-compact-tray"></div>
@@ -7933,6 +8172,62 @@ const EQUIP_SET_TIERS = [
   { minLv: 10, name: '전체 LV.10 세트', desc: '공격력 +25% · 보스 피해 +20%', atkPct: 0.25, hpFlat: 0, critPct: 0, bossPct: 0.20, quackCdMult: 1 }
 ];
 
+const EQUIP_SLOT_PASSIVES = {
+  weapon:   [{ lv: 5, label: '치피 +15%', critMultAdd: 0.15 }, { lv: 10, label: '보스 +12%', bossPct: 0.12 }, { lv: 15, label: '공격 +15%', atkPct: 0.15 }],
+  necklace: [{ lv: 5, label: '자석 +15%', pickupPct: 0.15 }, { lv: 10, label: '쿨 -6%', cdMult: 0.94 }, { lv: 15, label: 'XP +15%', xpPct: 0.15 }],
+  glove:    [{ lv: 5, label: '공격 +10%', atkPct: 0.10 }, { lv: 10, label: '치확 +6%', critChance: 0.06 }, { lv: 15, label: '치피 +20%', critMultAdd: 0.20 }],
+  vest:     [{ lv: 5, label: '방어 +2', armor: 2 }, { lv: 10, label: '재생 +1.5', regen: 1.5 }, { lv: 15, label: 'HP +90', hpFlat: 90 }],
+  belt:     [{ lv: 5, label: '코인 +15%', coinPct: 0.15 }, { lv: 10, label: '함성 -8%', quackCdMult: 0.92 }, { lv: 15, label: '방어 +3', armor: 3 }],
+  boots:    [{ lv: 5, label: '대시 -10%', dashCdMult: 0.90 }, { lv: 10, label: '이속 +8%', spdPct: 0.08 }, { lv: 15, label: '대시 -12%', dashCdMult: 0.88 }]
+};
+
+function getEquipTierInfo(lv) {
+  if (lv >= 15) return { key: 'LEGENDARY', label: '전설', pillCls: 'pill-LEGENDARY' };
+  if (lv >= 10) return { key: 'EPIC', label: '영웅', pillCls: 'pill-EPIC' };
+  if (lv >= 5) return { key: 'RARE', label: '희귀', pillCls: 'pill-RARE' };
+  return { key: 'COMMON', label: '일반', pillCls: 'pill-COMMON' };
+}
+
+function computeCodexBonus(saveData) {
+  const s = saveData || {};
+  const wCount = Array.isArray(s.codexWeapons) ? s.codexWeapons.length : 0;
+  const mCount = Array.isArray(s.codexMobs) ? s.codexMobs.length : 0;
+  return { wCount, mCount, atkPct: +(wCount * 0.006).toFixed(4), hpFlat: mCount * 4 };
+}
+
+const CHAPTER_DIFFICULTIES = {
+  normal:    { id: 'normal', label: '일반', stars: 1, hpMult: 1.0,  dmgMult: 1.0,  rewardMult: 1.0,  cpMult: 1.0,  reqMastery: 0, cls: 'is-normal' },
+  elite:     { id: 'elite', label: '정예', stars: 2, hpMult: 1.55, dmgMult: 1.30, rewardMult: 1.45, cpMult: 1.45, reqMastery: 1, cls: 'is-elite' },
+  nightmare: { id: 'nightmare', label: '악몽', stars: 3, hpMult: 2.35, dmgMult: 1.65, rewardMult: 2.10, cpMult: 2.05, reqMastery: 2, cls: 'is-nightmare' }
+};
+
+const DAILY_OPS_MUTATORS = [
+  { id: 'rapid_fire', name: '질풍 사격', icon: 'bolt', badge: '공속 폭주', desc: '무기 쿨타임 -30% · 적 이동속도 +18%', mods: { cdMult: 0.70, enemySpdMult: 1.18 } },
+  { id: 'crit_storm', name: '치명타 폭주', icon: 'star', badge: '크리 특화', desc: '치명타 +30% · 치피 +0.35x · 보스 HP +25%', mods: { critChance: 0.30, critMultAdd: 0.35, bossHpMult: 1.25 } },
+  { id: 'gold_rush', name: '황금 옥수수 러시', icon: 'corn', badge: '보상 2배', desc: '옥수수 보상 2.0배 · 적 체력 +20%', mods: { coinMult: 2.0, enemyHpMult: 1.20 } },
+  { id: 'giant_area', name: '거대 화력전', icon: 'fire', badge: '광역 화력', desc: '무기 범위 +32% · 공격력 +22% · 적 피해 +20%', mods: { areaPct: 0.32, atkPct: 0.22, enemyDmgMult: 1.20 } },
+  { id: 'dash_master', name: '신속 대시전', icon: 'boot', badge: '기동 결전', desc: '대시 쿨 -45% · 이동속도 +18% · 적 체력 +25%', mods: { dashCdMult: 0.55, spdPct: 0.18, enemyHpMult: 1.25 } },
+  { id: 'relic_vanguard', name: '유물 선발대', icon: 'crown', badge: '유물 지급', desc: '시작 시 랜덤 유물 1종 지급 · 보스 HP +20%', mods: { startRelic: true, bossHpMult: 1.20 } },
+  { id: 'abyss_trial', name: '심연의 시험', icon: 'void_orb', badge: '고위험', desc: '적 공격력 +30% · 코인/경험치 +55%', mods: { enemyDmgMult: 1.30, coinMult: 1.55, xpPct: 0.55 } }
+];
+
+function getDailyMutatorByDayKey(dayKey) {
+  const key = String(dayKey || '2026-01-01');
+  let h = 0;
+  for (let i = 0; i < key.length; i++) h = ((h * 31) + key.charCodeAt(i)) | 0;
+  return DAILY_OPS_MUTATORS[Math.abs(h) % DAILY_OPS_MUTATORS.length];
+}
+
+const ELEMENT_SYNERGIES = {
+  FIRE:     { id: 'FIRE', name: '화염 공명', icon: 'fire', color: '#E56738', desc: '공격 +14% · 적중 화상', mods: { atkPct: 0.14, burnOnHit: true } },
+  WATER:    { id: 'WATER', name: '해일 공명', icon: 'water', color: '#4A94CC', desc: '범위 +12% · 넉백 +35%', mods: { areaPct: 0.12, kbPct: 0.35 } },
+  ICE:      { id: 'ICE', name: '서리 공명', icon: 'ice', color: '#38BDF8', desc: '빙결 적 추가 피해 +24%', mods: { chillDmgBonus: 0.24 } },
+  ELECTRIC: { id: 'ELECTRIC', name: '과전류 공명', icon: 'bolt', color: '#E29D1D', desc: '공격 쿨타임 -12%', mods: { cdMult: 0.88 } },
+  NATURE:   { id: 'NATURE', name: '생명 공명', icon: 'leaf', color: '#469B52', desc: '최대 HP +35 · 재생 +2.5/s', mods: { hpFlat: 35, regen: 2.5 } },
+  PHYSICAL: { id: 'PHYSICAL', name: '강타 공명', icon: 'swords', color: '#B45309', desc: '치확 +12% · 치피 +0.25x', mods: { critChance: 0.12, critMultAdd: 0.25 } },
+  VOID:     { id: 'VOID', name: '공허 공명', icon: 'void_orb', color: '#7B52C7', desc: '보스 +22% · 특수 +18%', mods: { bossPct: 0.22, voidPct: 0.18 } }
+};
+
 const GAME_MODES = [
   {
     id: 'normal',
@@ -7944,7 +8239,7 @@ const GAME_MODES = [
     ctaLabel: '출격하기!',
     difficulty: '표준',
     shortSub: '3분 생존 & 보스전 · 챕터 보상 x1.0',
-    desc: '제한 시간 3분 동안 웨이브와 최종 보스를 격파하세요. 1·2·3분 생존 마일스톤 상자를 열 수 있습니다.',
+    desc: '제한 시간 3분 동안 웨이브와 최종 보스를 격파하세요. 1·2·3분 생존 마일스톤 상자와 ★3 난이도를 정복하세요.',
     tags: ['3분 생존', '마일스톤 상자 3개', '에너지 5']
   },
   {
@@ -7972,6 +8267,19 @@ const GAME_MODES = [
     shortSub: '끝없는 웨이브 · 글로벌 생존 랭킹',
     desc: '끝없이 강해지는 적 군단에 맞서 한계까지 버티세요. 최고 생존 시간은 랭킹에 기록됩니다.',
     tags: ['무한 웨이브', '생존 랭킹 기록', '에너지 5']
+  },
+  {
+    id: 'daily_ops',
+    name: '일일 변이 작전',
+    shortName: '일일 변이',
+    icon: 'star',
+    bandClass: 'band-daily_ops',
+    ctaClass: 'btn-gold',
+    ctaLabel: '변이 출격!',
+    difficulty: '매일 갱신',
+    shortSub: '매일 바뀌는 특수 규칙 · 초회 보석+80 & DNA+2',
+    desc: '매일 자정 새로운 전장 변이 규칙이 적용됩니다! 하루 1회 첫 클리어 시 특급 보상을 획득합니다.',
+    tags: ['매일 새 규칙', '초회 보석+80·DNA+2', '에너지 5']
   }
 ];
 
@@ -8045,12 +8353,17 @@ const TROPHY_ROAD = [
 ];
 
 const DAILY_QUESTS = [
-  { id: 'q_kill100', name: '적 150마리 처치', goal: 150, stat: 'totalKills', rewardLabel: '보석 +40', reward: { gems: 40 } },
-  { id: 'q_run1', name: '작전 1회 출격 완수', goal: 1, stat: 'runsPlayed', rewardLabel: '옥수수 +300', reward: { coins: 300 } },
-  { id: 'q_boss1', name: '보스 1회 이상 처치', goal: 1, stat: 'bossesKilled', rewardLabel: 'DNA +2', reward: { dna: 2 } },
-  { id: 'q_kill500', name: '적 500마리 누적 격파', goal: 500, stat: 'totalKills', rewardLabel: '옥수수 +650', reward: { coins: 650 } },
-  { id: 'q_surv180', name: '한 판 3분(180초) 이상 생존', goal: 180, stat: 'bestAnyTime', rewardLabel: '보석 +80', reward: { gems: 80 } },
-  { id: 'q_ducks3', name: '특공 오리 3종 이상 해금', goal: 3, stat: 'ownedDuckCount', rewardLabel: 'DNA +3', reward: { dna: 3 } }
+  { id: 'dq_run1', name: '오늘 작전 1회 출격', goal: 1, stat: 'runs', pts: 25, rewardLabel: '옥수수 +300', reward: { coins: 300 } },
+  { id: 'dq_kill150', name: '오늘 적 150마리 처치', goal: 150, stat: 'kills', pts: 25, rewardLabel: '보석 +35', reward: { gems: 35 } },
+  { id: 'dq_boss1', name: '오늘 보스 1마리 처치', goal: 1, stat: 'bosses', pts: 25, rewardLabel: 'DNA +2', reward: { dna: 2 } },
+  { id: 'dq_lv6', name: '오늘 전투 레벨업 6회', goal: 6, stat: 'levelUps', pts: 25, rewardLabel: '옥수수 +450', reward: { coins: 450 } },
+  { id: 'dq_ops_shop', name: '오늘 상점 구매·변이 작전 1회', goal: 1, stat: 'opsOrShop', pts: 25, rewardLabel: '보석 +45', reward: { gems: 45 } }
+];
+
+const DAILY_ACTIVITY_CHESTS = [
+  { id: 'dact_30', pts: 30, label: '30pt', rewardLabel: '옥수수 +400', icon: 'chest', reward: { coins: 400 } },
+  { id: 'dact_60', pts: 60, label: '60pt', rewardLabel: '보석 +60 · DNA +1', icon: 'chest_epic', reward: { gems: 60, dna: 1 } },
+  { id: 'dact_100', pts: 100, label: '100pt', rewardLabel: '보석 +120 · DNA +2 · 조각 +3', icon: 'chest_s', reward: { gems: 120, dna: 2, shards: 3 } }
 ];
 
 const CHECKIN_REWARDS = [
@@ -8074,8 +8387,8 @@ const ACHIEVEMENTS = [
   { id: 'ach_star2', name: '오리 ★2 승급 달성', goal: 2, type: 'maxStar', icon: 'crown', rewardLabel: 'DNA +2', reward: { dna: 2 } }
 ];
 
-// 정식 출시 시 enableSandbox를 false로 전환하면 체험 모드 버튼·배지·설정 항목이 모두 숨겨집니다.
-const RELEASE_CONFIG = { enableSandbox: true };
+// 정식 출시 완성본: 샌드박스/체험 모드 비활성화 (공정한 성장·랭킹 기준)
+const RELEASE_CONFIG = { enableSandbox: false };
 
 const BP_XP_PER_LV = 100;
 const BP_PREMIUM_COST = 300;
@@ -8283,7 +8596,12 @@ function computeSquadPower(save) {
     + (starLv - 1) * 38;
   const eq = s.equipLevels || {};
   const eqSum = Object.values(eq).reduce((acc, v) => acc + Math.max(0, (Number(v) || 1) - 1), 0);
-  const eqCp = eqSum * 11;
+  const eqMilestoneCount = EQUIPMENT_SLOTS.reduce((acc, slot) => {
+    const lv = Math.min(MAX_EQUIP_LV, (eq[slot.id]) || 1);
+    const list = EQUIP_SLOT_PASSIVES[slot.id] || [];
+    return acc + list.filter(ms => lv >= ms.lv).length;
+  }, 0);
+  const eqCp = eqSum * 11 + eqMilestoneCount * 12;
   const talCp = Object.values(s.talents || {}).filter(Boolean).length * 14;
   const wmCp = (sq.wingmen || []).reduce((acc, w) => {
     const wr = RARITY_COMBAT_BONUS[w.rarity] || RARITY_COMBAT_BONUS.COMMON;
@@ -8292,7 +8610,9 @@ function computeSquadPower(save) {
   }, 0);
   const synBonusMap = { thermal_shock: 30, superconduct: 28, royal_commando: 26, gale_wing: 22, commando_bond: 20, duo_combo: 12 };
   const synCp = (sq.synergy && synBonusMap[sq.synergy.id]) || 0;
-  return Math.max(80, Math.round(leaderCp + eqCp + talCp + wmCp + synCp));
+  const cb = computeCodexBonus(s);
+  const codexCp = Math.floor(Math.max(0, cb.wCount - 1) * 1.5 + cb.mCount * 1.5);
+  return Math.max(80, Math.round(leaderCp + eqCp + talCp + wmCp + synCp + codexCp));
 }
 
 function getChapterRiskInfo(cp, recCp) {
@@ -8344,6 +8664,12 @@ const SaveManager = {
       gameMode: 'normal',
       bestEndlessSec: 0,
       bossRushClears: 0,
+      selectedDifficulty: 'normal',
+      chapterMastery: { park: 0, city: 0, beach: 0, desert: 0, glacier: 0, volcano: 0, night: 0, void: 0 },
+      dailyOpsClearedDay: '',
+      dailyQuestDayKey: '',
+      dailyQuestStats: { runs: 0, kills: 0, bosses: 0, levelUps: 0, opsOrShop: 0 },
+      dailyChestClaimed: [],
       unlockedDucks: ['yellow'],
       realUnlockedDucks: null,
       sandbox: false,
@@ -8421,6 +8747,15 @@ const SaveManager = {
       data.shopDailySeed = Math.floor(Number(data.shopDailySeed) || 0);
       data.shopRerollsUsed = Math.max(0, Math.floor(Number(data.shopRerollsUsed) || 0));
       data.shopExchangeCounts = (data.shopExchangeCounts && typeof data.shopExchangeCounts === 'object' && !Array.isArray(data.shopExchangeCounts)) ? data.shopExchangeCounts : {};
+      if (!['normal', 'elite', 'nightmare'].includes(data.selectedDifficulty)) data.selectedDifficulty = 'normal';
+      data.chapterMastery = Object.assign({ park: 0, city: 0, beach: 0, desert: 0, glacier: 0, volcano: 0, night: 0, void: 0 }, parsed.chapterMastery || {});
+      (data.firstClearedChapters || []).forEach(cid => {
+        if (data.chapterMastery[cid] !== undefined) data.chapterMastery[cid] = Math.max(1, Math.floor(Number(data.chapterMastery[cid]) || 0));
+      });
+      data.dailyOpsClearedDay = typeof data.dailyOpsClearedDay === 'string' ? data.dailyOpsClearedDay : '';
+      data.dailyQuestDayKey = typeof data.dailyQuestDayKey === 'string' ? data.dailyQuestDayKey : '';
+      data.dailyQuestStats = Object.assign({ runs: 0, kills: 0, bosses: 0, levelUps: 0, opsOrShop: 0 }, parsed.dailyQuestStats || {});
+      if (!Array.isArray(data.dailyChestClaimed)) data.dailyChestClaimed = [];
       data.seenTutorial = !!data.seenTutorial;
       if (!RELEASE_CONFIG.enableSandbox) data.sandbox = false;
       if (typeof data.bgmEnabled !== 'boolean') data.bgmEnabled = true;
@@ -8445,7 +8780,7 @@ const SaveManager = {
           return null;
         });
       }
-      if (!['normal', 'boss_rush', 'endless'].includes(data.gameMode)) data.gameMode = 'normal';
+      if (!['normal', 'boss_rush', 'endless', 'daily_ops'].includes(data.gameMode)) data.gameMode = 'normal';
       const now = Date.now();
       const prevE = Number(data.lastEnergyTime) || now;
       const minsPassed = Math.floor((now - prevE) / 120000);
@@ -8485,6 +8820,12 @@ const SaveManager = {
       merged.shopDailySeed = Math.floor(Number(merged.shopDailySeed) || 0);
       merged.shopRerollsUsed = Math.max(0, Math.floor(Number(merged.shopRerollsUsed) || 0));
       merged.shopExchangeCounts = (merged.shopExchangeCounts && typeof merged.shopExchangeCounts === 'object' && !Array.isArray(merged.shopExchangeCounts)) ? merged.shopExchangeCounts : {};
+      if (!['normal', 'elite', 'nightmare'].includes(merged.selectedDifficulty)) merged.selectedDifficulty = 'normal';
+      merged.chapterMastery = Object.assign({ park: 0, city: 0, beach: 0, desert: 0, glacier: 0, volcano: 0, night: 0, void: 0 }, parsed.chapterMastery || {});
+      merged.dailyOpsClearedDay = typeof merged.dailyOpsClearedDay === 'string' ? merged.dailyOpsClearedDay : '';
+      merged.dailyQuestDayKey = typeof merged.dailyQuestDayKey === 'string' ? merged.dailyQuestDayKey : '';
+      merged.dailyQuestStats = Object.assign({ runs: 0, kills: 0, bosses: 0, levelUps: 0, opsOrShop: 0 }, parsed.dailyQuestStats || {});
+      if (!Array.isArray(merged.dailyChestClaimed)) merged.dailyChestClaimed = [];
       merged.playerName = typeof parsed.playerName === 'string' ? Array.from(parsed.playerName.trim()).slice(0, 20).join('') : '';
       this.save(merged);
       return merged;
@@ -8546,6 +8887,19 @@ const SaveManager = {
     base.shopDailySeed = Math.floor(Number(primary.shopDailySeed) || 0);
     base.shopRerollsUsed = Math.max(0, Math.floor(Number(primary.shopRerollsUsed) || 0));
     base.shopExchangeCounts = (primary.shopExchangeCounts && typeof primary.shopExchangeCounts === 'object' && !Array.isArray(primary.shopExchangeCounts)) ? Object.assign({}, primary.shopExchangeCounts) : {};
+    base.selectedDifficulty = ['normal', 'elite', 'nightmare'].includes(localData.selectedDifficulty) ? localData.selectedDifficulty : 'normal';
+    base.chapterMastery = Object.assign({ park: 0, city: 0, beach: 0, desert: 0, glacier: 0, volcano: 0, night: 0, void: 0 }, primary.chapterMastery || {});
+    Object.keys(base.chapterMastery).forEach(k => {
+      base.chapterMastery[k] = Math.max(
+        Math.floor(Number(localData.chapterMastery && localData.chapterMastery[k]) || 0),
+        Math.floor(Number(cloudData.chapterMastery && cloudData.chapterMastery[k]) || 0),
+        base.firstClearedChapters.includes(k) ? 1 : 0
+      );
+    });
+    base.dailyOpsClearedDay = [localData.dailyOpsClearedDay || '', cloudData.dailyOpsClearedDay || ''].sort().pop() || '';
+    base.dailyQuestDayKey = typeof primary.dailyQuestDayKey === 'string' ? primary.dailyQuestDayKey : '';
+    base.dailyQuestStats = Object.assign({ runs: 0, kills: 0, bosses: 0, levelUps: 0, opsOrShop: 0 }, primary.dailyQuestStats || {});
+    base.dailyChestClaimed = Array.isArray(primary.dailyChestClaimed) ? Array.from(new Set(primary.dailyChestClaimed)) : [];
     base.playerName = Array.from(String(primary.playerName || secondary.playerName || '').trim()).slice(0, 20).join('');
     base.leftHanded = !!(localData.leftHanded);
     base.sandbox = false;
@@ -12670,7 +13024,7 @@ const GameEngine = {
   },
 
   computePermanentMods(saveData) {
-    const mods = { atkFlat: 0, hpFlat: 0, armor: 0, coinMult: 1, spdMult: 1, critChance: 0, atkPct: 0, xpPct: 0, pickupPct: 0, quackCdMult: 1, quackDmgMult: 1, bossMult: 1 };
+    const mods = { atkFlat: 0, hpFlat: 0, armor: 0, regen: 0, coinMult: 1, spdMult: 1, critChance: 0, critMultAdd: 0, atkPct: 0, xpPct: 0, pickupPct: 0, cdMult: 1, dashCdMult: 1, quackCdMult: 1, quackDmgMult: 1, bossMult: 1 };
     const t = saveData.talents || {};
     TALENT_LEFT.forEach(n => {
       if (!t[n.id]) return;
@@ -12690,6 +13044,24 @@ const GameEngine = {
       if (eq.hpFlat) mods.hpFlat += Math.round(eq.hpFlat * scale);
       if (eq.coinPct) mods.coinMult += eq.coinPct * scale;
       if (eq.spdPct) mods.spdMult += eq.spdPct * scale;
+      const slotPassives = EQUIP_SLOT_PASSIVES[eq.id] || [];
+      slotPassives.forEach(ms => {
+        if (lv < ms.lv) return;
+        if (ms.atkPct) mods.atkPct += ms.atkPct;
+        if (ms.hpFlat) mods.hpFlat += ms.hpFlat;
+        if (ms.armor) mods.armor += ms.armor;
+        if (ms.regen) mods.regen += ms.regen;
+        if (ms.critChance) mods.critChance += ms.critChance;
+        if (ms.critMultAdd) mods.critMultAdd += ms.critMultAdd;
+        if (ms.bossPct) mods.bossMult += ms.bossPct;
+        if (ms.pickupPct) mods.pickupPct += ms.pickupPct;
+        if (ms.xpPct) mods.xpPct += ms.xpPct;
+        if (ms.coinPct) mods.coinMult += ms.coinPct;
+        if (ms.spdPct) mods.spdMult += ms.spdPct;
+        if (ms.cdMult) mods.cdMult *= ms.cdMult;
+        if (ms.dashCdMult) mods.dashCdMult *= ms.dashCdMult;
+        if (ms.quackCdMult) mods.quackCdMult *= ms.quackCdMult;
+      });
     });
     const minEqLv = Math.min(...EQUIPMENT_SLOTS.map(eq => (saveData.equipLevels && saveData.equipLevels[eq.id]) || 1));
     EQUIP_SET_TIERS.forEach(tier => {
@@ -12701,6 +13073,9 @@ const GameEngine = {
         if (tier.quackCdMult && tier.quackCdMult < 1) mods.quackCdMult *= tier.quackCdMult;
       }
     });
+    const cb = computeCodexBonus(saveData);
+    mods.atkPct += cb.atkPct;
+    mods.hpFlat += cb.hpFlat;
     if (t.dna_greedy) mods.coinMult += 0.25;
     if (t.dna_magnet) mods.pickupPct += 0.45;
     if (t.dna_quack) { mods.quackCdMult *= 0.8; mods.quackDmgMult += 0.6; }
@@ -12720,8 +13095,21 @@ const GameEngine = {
     this.onRunEnd = callbacks.onRunEnd || null;
 
     Terrain.setBiome(this.chapter.biome);
-    const mode = ['normal', 'boss_rush', 'endless'].includes(saveData.gameMode) ? saveData.gameMode : 'normal';
+    const mode = ['normal', 'boss_rush', 'endless', 'daily_ops'].includes(saveData.gameMode) ? saveData.gameMode : 'normal';
     this.mode = mode;
+    const dObjNow = new Date();
+    const todayKey = `${dObjNow.getFullYear()}-${String(dObjNow.getMonth() + 1).padStart(2, '0')}-${String(dObjNow.getDate()).padStart(2, '0')}`;
+    this.dailyMutator = mode === 'daily_ops' ? getDailyMutatorByDayKey(todayKey) : null;
+    const rawDiff = (mode === 'normal' || mode === 'daily_ops') ? (saveData.selectedDifficulty || 'normal') : 'normal';
+    const masteryLv = Math.floor(Number(saveData.chapterMastery && saveData.chapterMastery[this.chapter.id]) || 0);
+    const effDiffKey = (rawDiff === 'nightmare' && masteryLv >= 2) ? 'nightmare' : ((rawDiff === 'elite' || rawDiff === 'nightmare') && masteryLv >= 1) ? 'elite' : 'normal';
+    const diffCfg = CHAPTER_DIFFICULTIES[effDiffKey] || CHAPTER_DIFFICULTIES.normal;
+    this.difficultyId = diffCfg.id;
+    this.diffMult = { hp: diffCfg.hpMult, dmg: diffCfg.dmgMult, reward: diffCfg.rewardMult };
+    this.banishedSkills = {};
+    this.banishesLeft = 2;
+    this.activeElementSynergies = [];
+    this.elSynMap = {};
     if (mode === 'boss_rush') {
       this.runLimit = Infinity;
       this.bossSchedule = [10, 42, 74, 106, 138];
@@ -12951,6 +13339,10 @@ const GameEngine = {
     }));
 
     this.syncPassivesToPlayer();
+    if (this.dailyMutator && this.dailyMutator.mods && this.dailyMutator.mods.startRelic && RELICS.length > 0) {
+      const startRel = RELICS[Math.floor(Math.random() * RELICS.length)];
+      this.applyRelic(startRel);
+    }
     // Immediate opening wave ring so combat action starts right away (no barren 3-second empty start)
     for (let oi = 0; oi < 5; oi++) {
       const oAng = (oi * Math.PI * 2) / 5 + 0.35;
@@ -12986,15 +13378,51 @@ const GameEngine = {
     }
   },
 
+  computeElementSynergies() {
+    const counts = {};
+    Object.keys(this.weapons || {}).forEach(wid => {
+      const w = WEAPONS[wid];
+      if (!w || !w.element) return;
+      counts[w.element] = (counts[w.element] || 0) + 1;
+    });
+    const active = [];
+    const map = {};
+    Object.entries(counts).forEach(([el, cnt]) => {
+      if (cnt >= 2 && ELEMENT_SYNERGIES[el]) {
+        active.push(ELEMENT_SYNERGIES[el]);
+        map[el] = true;
+      }
+    });
+    this.activeElementSynergies = active;
+    this.elSynMap = map;
+    return active;
+  },
+
   syncPassivesToPlayer() {
     if (!this.player) return;
     const p = this.player;
     const baseStats = this.duck.stats || {};
     const perms = this.computePermanentMods(this.saveData);
     const sqMods = (this.squadSynergy && this.squadSynergy.mods) || {};
+    const elSyns = this.computeElementSynergies();
+    const mutMods = (this.dailyMutator && this.dailyMutator.mods) || {};
+    let elAtkPct = 0, elAreaPct = 0, elKbPct = 0, elCdMult = 1, elHpFlat = 0, elRegen = 0, elCritChance = 0, elCritMultAdd = 0, elBossPct = 0;
+    elSyns.forEach(syn => {
+      const m = syn.mods || {};
+      if (m.atkPct) elAtkPct += m.atkPct;
+      if (m.areaPct) elAreaPct += m.areaPct;
+      if (m.kbPct) elKbPct += m.kbPct;
+      if (m.cdMult) elCdMult *= m.cdMult;
+      if (m.hpFlat) elHpFlat += m.hpFlat;
+      if (m.regen) elRegen += m.regen;
+      if (m.critChance) elCritChance += m.critChance;
+      if (m.critMultAdd) elCritMultAdd += m.critMultAdd;
+      if (m.bossPct) elBossPct += m.bossPct;
+    });
     const ironLv = this.passives.iron_feather || 0;
     const prevMaxHp = p.maxHp;
-    const baseHpRaw = (p.baseMaxHp || Math.round((baseStats.maxHp || 120) + perms.hpFlat)) + ironLv * 25;
+    const vampBonus = this.hasRelic('vamp_berry') ? 25 : 0;
+    const baseHpRaw = (p.baseMaxHp || Math.round((baseStats.maxHp || 120) + perms.hpFlat)) + ironLv * 25 + elHpFlat + vampBonus;
     const targetMaxHp = Math.round(baseHpRaw * (1 + (sqMods.hpPct || 0)));
     if (targetMaxHp > prevMaxHp) {
       p.hp = Math.min(targetMaxHp, p.hp + (targetMaxHp - prevMaxHp));
@@ -13003,22 +13431,23 @@ const GameEngine = {
     const starLvSync = (this.saveData.duckStars && this.saveData.duckStars[this.duck.id]) || 1;
     const rBonusSync = RARITY_COMBAT_BONUS[this.duck.rarity] || RARITY_COMBAT_BONUS.COMMON;
     const starAtkBonus = (starLvSync - 1) * 0.15 + rBonusSync.atk;
-    p.atkMult = (baseStats.atkMult || 1) + perms.atkPct + starAtkBonus + (this.passives.chili || 0) * 0.14 + (this.resMap.gold ? 0.18 : 0) + (sqMods.atkPct || 0);
-    p.speed = (baseStats.speed || 215) * (perms.spdMult + (this.passives.feather_shoes || 0) * 0.12 + (this.resMap.white ? 0.1 : 0) + (sqMods.spdPct || 0));
-    p.areaMult = (baseStats.areaMult || 1) + (this.passives.garlic_corn || 0) * 0.14;
-    p.cdMult = Math.max(0.45, (baseStats.cdMult || 1) * Math.pow(0.91, this.passives.stopwatch || 0) * (sqMods.cdMult || 1));
-    p.pickupRadius = (baseStats.pickupRadius || 85) * (1 + perms.pickupPct + (this.passives.magnet_beak || 0) * 0.35 + (sqMods.magnetPct || 0));
-    p.critChance = (baseStats.critChance || 0.05) + perms.critChance + (this.passives.clover || 0) * 0.08 + (this.resMap.yellow ? 0.12 : 0) + (sqMods.critChance || 0);
-    if (sqMods.quackCdMult && p.quackMaxCd) {
-      const baseQ = (this.duck.id === 'purple' ? 14 : 11) * (baseStats.quackCdMult || 1) * (1 - (this.hasRelic('golden_horn') ? 0.25 : 0));
-      p.quackMaxCd = Math.max(4.5, baseQ * sqMods.quackCdMult);
-    }
-    if (sqMods.dashCdMult && p.dashMaxCd) {
-      const baseD = this.hasRelic('feather_boots') ? 2.45 : 3.2;
-      p.dashMaxCd = Math.max(1.8, baseD * sqMods.dashCdMult);
-    }
-    p.xpMult = (baseStats.xpMult || 1) + perms.xpPct + (this.passives.golden_egg || 0) * 0.15 + (this.resMap.rainbow ? 0.2 : 0);
-    p.coinMult = (baseStats.coinMult || 1) * perms.coinMult * this.chapter.coinMult + (this.passives.golden_egg || 0) * 0.15;
+    const bossSlayerBonus = this.hasRelic('boss_slayer') ? (this.bossesDown || 0) * 0.18 : 0;
+    p.atkMult = (baseStats.atkMult || 1) + perms.atkPct + starAtkBonus + (this.passives.chili || 0) * 0.14 + (this.resMap.gold ? 0.18 : 0) + (sqMods.atkPct || 0) + elAtkPct + (mutMods.atkPct || 0) + bossSlayerBonus;
+    p.speed = (baseStats.speed || 215) * (perms.spdMult + (this.passives.feather_shoes || 0) * 0.12 + (this.resMap.white ? 0.1 : 0) + (sqMods.spdPct || 0) + (mutMods.spdPct || 0) + (this.hasRelic('feather_boots') ? 0.14 : 0));
+    p.areaMult = (baseStats.areaMult || 1) + (this.passives.garlic_corn || 0) * 0.14 + elAreaPct + (mutMods.areaPct || 0);
+    p.knockbackMult = (baseStats.knockbackMult || 1) * (1 + elKbPct);
+    p.cdMult = Math.max(0.38, (baseStats.cdMult || 1) * perms.cdMult * Math.pow(0.91, this.passives.stopwatch || 0) * (sqMods.cdMult || 1) * elCdMult * (mutMods.cdMult || 1));
+    p.pickupRadius = (baseStats.pickupRadius || 85) * (1 + perms.pickupPct + (this.passives.magnet_beak || 0) * 0.35 + (sqMods.magnetPct || 0) + (this.hasRelic('magnet_crown') ? 0.55 : 0));
+    p.critChance = (baseStats.critChance || 0.05) + perms.critChance + (this.passives.clover || 0) * 0.08 + (this.resMap.yellow ? 0.12 : 0) + (sqMods.critChance || 0) + elCritChance + (mutMods.critChance || 0) + (this.hasRelic('void_prism') ? 0.15 : 0);
+    p.critMult = (this.duck.id === 'black' ? 2.1 : 1.75) + perms.critMultAdd + elCritMultAdd + (mutMods.critMultAdd || 0) + (this.hasRelic('void_prism') ? 0.45 : 0);
+    p.bossMult = (baseStats.bossMult || 1) * perms.bossMult + elBossPct + (this.hasRelic('boss_slayer') ? 0.35 : 0) + (this.resMap.gray ? 0.25 : 0);
+    p.regen = (baseStats.regen || 0) + perms.regen + elRegen;
+    const baseQ = (this.duck.id === 'purple' ? 14 : 11) * (baseStats.quackCdMult || 1) * perms.quackCdMult * (this.hasRelic('quack_echo') ? 0.78 : 1) * (sqMods.quackCdMult || 1);
+    p.quackMaxCd = Math.max(4.5, baseQ);
+    const baseD = 2.6 * perms.dashCdMult * (this.hasRelic('feather_boots') ? 0.68 : 1) * (sqMods.dashCdMult || 1) * (mutMods.dashCdMult || 1);
+    p.dashMaxCd = Math.max(1.2, baseD);
+    p.xpMult = (baseStats.xpMult || 1) + perms.xpPct + (this.passives.golden_egg || 0) * 0.15 + (this.resMap.rainbow ? 0.2 : 0) + (this.hasRelic('magnet_crown') ? 0.18 : 0) + (mutMods.xpPct || 0);
+    p.coinMult = (baseStats.coinMult || 1) * perms.coinMult * this.chapter.coinMult * (mutMods.coinMult || 1) + (this.passives.golden_egg || 0) * 0.15;
     p.armor = (baseStats.armor || 0) + perms.armor + ironLv * 1.5 + (this.resMap.brown ? 3 : 0);
   },
 
@@ -13302,12 +13731,18 @@ const GameEngine = {
     if (crit) dmg *= p.critMult;
     if (e.isBoss) dmg *= p.bossMult;
     if (isVoidSkill && this.passives.void_prism) dmg *= (1 + this.passives.void_prism * 0.18);
+    if (this.elSynMap && this.elSynMap.VOID && isVoidSkill) dmg *= 1.18;
     if (this.duck.id === 'mint' && e.chillTimer > 0) dmg *= 1.18;
+    if (this.elSynMap && this.elSynMap.ICE && e.chillTimer > 0) dmg *= 1.24;
 
     const finalDmg = Math.max(1, Math.round(dmg));
     e.hp -= finalDmg;
     e.hitFlash = 0.085;
     e.hitSquash = 1.0;
+    if (this.elSynMap && this.elSynMap.FIRE && !(opts && opts.isBurn) && e.hp > 0) {
+      e.burnTimer = Math.max(e.burnTimer || 0, 2.2);
+      e.burnDmg = Math.max(e.burnDmg || 0, Math.round(finalDmg * 0.22));
+    }
     if (srcId) this.weaponDamage[srcId] = (this.weaponDamage[srcId] || 0) + finalDmg;
     SoundEngine.playHit(crit);
 
@@ -13715,14 +14150,17 @@ const GameEngine = {
       : this.time < 90
         ? (1.0 + ((this.time - 50) / 40) * 0.18)
         : (1.18 + ((this.time - 90) / 30) * 0.28);
-    const hpBase = (20 + this.time * 1.15) * phaseHpMult * this.chapter.hpMult * (isElite ? 6.5 : 1) * hpMult * endlessScale;
-    const chapDmgMult = this.chapter.dmgMult || (1 + ((this.chapter.num || 1) - 1) * 0.20);
+    const dHp = (this.diffMult && this.diffMult.hp) || 1;
+    const dDmg = (this.diffMult && this.diffMult.dmg) || 1;
+    const mMods = (this.dailyMutator && this.dailyMutator.mods) || {};
+    const hpBase = (20 + this.time * 1.15) * phaseHpMult * this.chapter.hpMult * dHp * (mMods.enemyHpMult || 1) * (isElite ? 6.5 : 1) * hpMult * endlessScale;
+    const chapDmgMult = (this.chapter.dmgMult || (1 + ((this.chapter.num || 1) - 1) * 0.20)) * dDmg * (mMods.enemyDmgMult || 1);
     const baseKindSpd = (kind === 'crow' || kind === 'neon_drone' || kind === 'magnet_bat') ? 126
       : kind === 'bomber_bug' ? 132
       : (kind === 'crab' || kind === 'cactus' || kind === 'shield_turtle') ? 82
       : kind === 'sniper_owl' ? 88
       : 96;
-    const spdBase = baseKindSpd * this.chapter.spdMult * spdBoost;
+    const spdBase = baseKindSpd * this.chapter.spdMult * spdBoost * (mMods.enemySpdMult || 1);
 
     this.enemies.push({
       x, y, vx: 0, vy: 0, kbVx: 0, kbVy: 0,
@@ -13954,16 +14392,20 @@ const GameEngine = {
       crimson: '진홍 공허 괴조',
       mech_hydra: '삼두 메카 히드라'
     };
-    const chapDmgMult = this.chapter.dmgMult || (1 + ((this.chapter.num || 1) - 1) * 0.20);
+    const bDiffHp = (this.diffMult && this.diffMult.hp) || 1;
+    const bDiffDmg = (this.diffMult && this.diffMult.dmg) || 1;
+    const bMut = (this.dailyMutator && this.dailyMutator.mods) || {};
+    const bMutHp = (bMut.enemyHpMult || 1) * (bMut.bossHpMult || 1);
+    const chapDmgMult = (this.chapter.dmgMult || (1 + ((this.chapter.num || 1) - 1) * 0.20)) * bDiffDmg * (bMut.enemyDmgMult || 1);
     const normalBossHps = [1350, 3800, 7400];
     const rushBossHps = [1250, 2100, 3200, 4500, 6200];
     let hp;
     if (this.mode === 'endless') {
-      hp = Math.round(1500 * Math.pow(1.48, this.bossesDown) * this.chapter.hpMult);
+      hp = Math.round(1500 * Math.pow(1.48, this.bossesDown) * this.chapter.hpMult * bDiffHp * bMutHp);
     } else if (this.mode === 'boss_rush') {
-      hp = Math.round((rushBossHps[stepIdx] || (1250 + stepIdx * 1250)) * this.chapter.hpMult * 0.88);
+      hp = Math.round((rushBossHps[stepIdx] || (1250 + stepIdx * 1250)) * this.chapter.hpMult * 0.88 * bDiffHp * bMutHp);
     } else {
-      hp = Math.round((normalBossHps[stepIdx] || (1450 + stepIdx * 2150)) * this.chapter.hpMult);
+      hp = Math.round((normalBossHps[stepIdx] || (1450 + stepIdx * 2150)) * this.chapter.hpMult * bDiffHp * bMutHp);
     }
     const boss = {
       x: p.x + 240,
@@ -14277,6 +14719,7 @@ const GameEngine = {
     const canNewP = ownedP.length < 6;
     Object.values(WEAPONS).forEach(w => {
       if (w.isEvo) return;
+      if (this.banishedSkills && this.banishedSkills['weapon:' + w.id]) return;
       const lv = this.weapons[w.id] || 0;
       if (lv > 0 && lv < (w.maxLv || 5)) {
         candidates.push({ kind: 'weapon', id: w.id, item: w, nextLv: lv + 1, rarity: lv >= 3 ? 'EPIC' : 'RARE', label: `LV.${lv + 1} 강화` });
@@ -14285,6 +14728,7 @@ const GameEngine = {
       }
     });
     Object.values(PASSIVES).forEach(pa => {
+      if (this.banishedSkills && this.banishedSkills['passive:' + pa.id]) return;
       const lv = this.passives[pa.id] || 0;
       if (lv > 0 && lv < pa.maxLv) {
         candidates.push({ kind: 'passive', id: pa.id, item: pa, nextLv: lv + 1, rarity: lv >= 3 ? 'EPIC' : 'RARE', label: `패시브 LV.${lv + 1}` });
@@ -14366,6 +14810,17 @@ const GameEngine = {
       picked.push({ kind: 'corn', id: 'corn_bonus', item: { name: '황금 옥수수 보급', icon: 'corn', desc: '옥수수 +80 및 HP 35 회복' }, rarity: 'LEGENDARY', label: '만렙 보너스' });
     }
     return picked;
+  },
+
+  banishChoice(choice) {
+    if (!choice || this.banishesLeft <= 0) return false;
+    if (['evo', 'colormix', 'corn'].includes(choice.kind)) return false;
+    this.banishedSkills = this.banishedSkills || {};
+    const key = choice.kind + ':' + choice.id;
+    if (this.banishedSkills[key]) return false;
+    this.banishedSkills[key] = true;
+    this.banishesLeft -= 1;
+    return true;
   },
 
   applyLevelChoice(c) {
@@ -15788,19 +16243,25 @@ const GameEngine = {
     this.pendingLevelUps = 0;
     this.pendingRoulette = 0;
     this.pendingRelics = 0;
+    const rewardMult = (this.mode === 'normal' && this.diffMult && this.diffMult.reward) ? this.diffMult.reward : 1;
     const bossRushBonus = this.mode === 'boss_rush' && victory;
-    const trophies = victory ? (bossRushBonus ? 35 : 25) : Math.min(18, Math.floor(this.time / 20) + this.bossesDown * 5);
-    const gems = victory ? (bossRushBonus ? 60 : 40) : this.bossesDown * 12;
-    const acctXp = Math.round(this.time * 0.8 + this.kills * 0.25 + (victory ? 60 : 0));
+    const baseTrophies = victory ? (bossRushBonus ? 35 : 25) : Math.min(18, Math.floor(this.time / 20) + this.bossesDown * 5);
+    const baseGems = victory ? (bossRushBonus ? 60 : 40) : this.bossesDown * 12;
+    const trophies = Math.round(baseTrophies * rewardMult);
+    const gems = Math.round(baseGems * rewardMult);
+    const coins = Math.round(this.coinsEarned * rewardMult);
+    const acctXp = Math.round((this.time * 0.8 + this.kills * 0.25 + (victory ? 60 : 0)) * rewardMult);
     if (this.onRunEnd) {
       this.onRunEnd({
         victory,
         mode: this.mode,
+        difficultyId: this.difficultyId || 'normal',
+        dailyMutatorId: this.dailyMutator ? this.dailyMutator.id : null,
         maxCombo: this.maxCombo,
         bossRushBonus,
         time: this.time,
         kills: this.kills,
-        coins: this.coinsEarned,
+        coins,
         gems,
         trophies,
         acctXp,
@@ -17130,16 +17591,31 @@ const AppController = {
         count++;
       }
     });
-    const bestTimeAny = Math.max(0, ...Object.values(s.bestTimes || {}));
-    const ownedDucksCount = (s.unlockedDucks || []).length;
+    this.ensureDailyQuestState(s);
+    const dqStats = s.dailyQuestStats || {};
     DAILY_QUESTS.forEach(q => {
-      const rawStat = q.stat === 'bestAnyTime' ? bestTimeAny : q.stat === 'ownedDuckCount' ? ownedDucksCount : (s.stats[q.stat] || 0);
+      const rawStat = Number(dqStats[q.stat] || 0);
       if (!s.claimedQuests.includes(q.id) && rawStat >= q.goal) {
         s.claimedQuests.push(q.id);
         s.bpXp = (s.bpXp || 0) + 35;
         if (q.reward.coins) { s.coins += q.reward.coins; coinsGot += q.reward.coins; }
         if (q.reward.gems) { s.gems += q.reward.gems; gemsGot += q.reward.gems; }
         if (q.reward.dna) { s.dna += q.reward.dna; dnaGot += q.reward.dna; }
+        count++;
+      }
+    });
+    const actPts = this.getDailyActivityPoints(s);
+    DAILY_ACTIVITY_CHESTS.forEach(ch => {
+      if (!(s.dailyChestClaimed || []).includes(ch.id) && actPts >= ch.pts) {
+        s.dailyChestClaimed.push(ch.id);
+        if (ch.reward.coins) { s.coins += ch.reward.coins; coinsGot += ch.reward.coins; }
+        if (ch.reward.gems) { s.gems += ch.reward.gems; gemsGot += ch.reward.gems; }
+        if (ch.reward.dna) { s.dna += ch.reward.dna; dnaGot += ch.reward.dna; }
+        if (ch.reward.shards) {
+          const did = s.selectedDuck || 'yellow';
+          s.duckShards = s.duckShards || {};
+          s.duckShards[did] = (s.duckShards[did] || 0) + ch.reward.shards;
+        }
         count++;
       }
     });
@@ -17796,21 +18272,32 @@ const AppController = {
     const chapLockBadge = this.$('chapterLockBadge');
     if (chapLockBadge) chapLockBadge.style.display = unlockedChap ? 'none' : 'inline-flex';
     this.$('chapterTitleText').textContent = chap.name;
+    const masteryStarsEl = this.$('chapterMasteryStars');
+    const chapMastery = this.getChapterMastery(chap.id, s);
+    if (masteryStarsEl) {
+      masteryStarsEl.textContent = '★'.repeat(chapMastery) + '☆'.repeat(Math.max(0, 3 - chapMastery));
+    }
     const bestSec = s.bestTimes[chap.id] || 0;
     const mode = s.gameMode || 'normal';
+    const effDiffKey = this.getEffectiveDifficulty(chap.id, s);
+    const diffCfg = CHAPTER_DIFFICULTIES[effDiffKey] || CHAPTER_DIFFICULTIES.normal;
+    const todayMut = getDailyMutatorByDayKey(this.getTodayShopKey());
     const chapChestDone = [60, 120, 180].filter(sec => bestSec >= sec).length;
     this.$('chapterBestText').textContent = unlockedChap
       ? (mode === 'boss_rush'
         ? `보스 5연전 · 최다 클리어: ${s.bossRushClears || 0}회`
         : mode === 'endless'
           ? `끝없는 웨이브 · 무한 최고: ${this.fmtTime(s.bestEndlessSec || 0)}`
-          : `최장 생존: ${this.fmtTime(bestSec)} · 보상 x${chap.coinMult.toFixed(1)} · 1·2·3분 ${chapChestDone}/3`)
+          : mode === 'daily_ops'
+            ? `오늘의 변이: ${todayMut.name} · ${s.dailyOpsClearedDay === this.getTodayShopKey() ? '초회 완료' : '초회 보석+80·DNA+2'}`
+            : `[${diffCfg.label}] 최장: ${this.fmtTime(bestSec)} · 보상 x${(chap.coinMult * diffCfg.rewardMult).toFixed(1)} · 상자 ${chapChestDone}/3`)
       : `해금 조건: 트로피 ${chap.unlockTrophies} (보유 ${s.trophies})`;
     const cpEl = this.$('chapterCpText');
     const riskEl = this.$('chapterRiskPill');
     if (cpEl && riskEl) {
       const myCp = computeSquadPower(s);
-      const recCp = chap.recCp || 100;
+      const cpMult = (mode === 'normal' || mode === 'daily_ops') ? diffCfg.cpMult : 1;
+      const recCp = Math.round((chap.recCp || 100) * cpMult);
       const risk = getChapterRiskInfo(myCp, recCp);
       cpEl.textContent = `CP ${myCp} / 권장 ${recCp}`;
       riskEl.textContent = risk.label;
@@ -17833,9 +18320,9 @@ const AppController = {
 
     const modeTrigBtn = this.$('openModeSheetBtn');
     if (modeTrigBtn) modeTrigBtn.className = `mode-trigger-btn mode-${modeMeta.id}`;
-    if (this.$('modeTrigIco')) this.$('modeTrigIco').innerHTML = svgIcon(modeMeta.icon, 20);
-    if (this.$('modeTrigName')) this.$('modeTrigName').textContent = modeMeta.name;
-    if (this.$('modeTrigSub')) this.$('modeTrigSub').textContent = modeMeta.shortSub;
+    if (this.$('modeTrigIco')) this.$('modeTrigIco').innerHTML = svgIcon(mode === 'daily_ops' ? todayMut.icon : modeMeta.icon, 20);
+    if (this.$('modeTrigName')) this.$('modeTrigName').textContent = mode === 'daily_ops' ? `일일 변이 · ${todayMut.name}` : (mode === 'normal' ? `${modeMeta.name} (${diffCfg.label})` : modeMeta.name);
+    if (this.$('modeTrigSub')) this.$('modeTrigSub').textContent = mode === 'daily_ops' ? todayMut.desc : modeMeta.shortSub;
 
     const dotsWrap = this.$('chapterDots');
     if (dotsWrap) {
@@ -17927,15 +18414,13 @@ const AppController = {
     if (this.$('navDotShop')) this.$('navDotShop').classList.toggle('show', this.isFreeSupplyReady(s) || !s.claimedDeals.includes('deal_free'));
     this.$('navDotDucks').classList.toggle('show', s.coins >= 300 && s.unlockedDucks.length < DUCKS.length);
     this.$('navDotTalent').classList.toggle('show', s.dna >= 2);
-    const bestTimeAny = Math.max(0, ...Object.values(s.bestTimes || {}));
-    const ownedDucksCount = (s.unlockedDucks || []).length;
-    const hasQuestReady = DAILY_QUESTS.some(q => {
-      if (s.claimedQuests.includes(q.id)) return false;
-      const val = q.stat === 'bestAnyTime' ? bestTimeAny : q.stat === 'ownedDuckCount' ? ownedDucksCount : (s.stats[q.stat] || 0);
-      return val >= q.goal;
-    });
+    this.ensureDailyQuestState(s);
+    const dqStats = s.dailyQuestStats || {};
+    const hasQuestReady = DAILY_QUESTS.some(q => !s.claimedQuests.includes(q.id) && Number(dqStats[q.stat] || 0) >= q.goal);
+    const dqPts = this.getDailyActivityPoints(s);
+    const hasActChestReady = DAILY_ACTIVITY_CHESTS.some(ch => !(s.dailyChestClaimed || []).includes(ch.id) && dqPts >= ch.pts);
     const hasAchReady = ACHIEVEMENTS.some(a => !s.claimedAchievements.includes(a.id) && this.getAchProgress(a) >= a.goal);
-    this.$('navDotChallenge').classList.toggle('show', hasAchReady || hasQuestReady || TROPHY_ROAD.some(tr => s.trophies >= tr.trophies && !s.claimedTrophies.includes(tr.id)));
+    this.$('navDotChallenge').classList.toggle('show', hasAchReady || hasQuestReady || hasActChestReady || TROPHY_ROAD.some(tr => s.trophies >= tr.trophies && !s.claimedTrophies.includes(tr.id)));
 
     if (this.activeTab === 'Shop') this.refreshShopTab();
     if (this.activeTab === 'Ducks') this.refreshDucksTab();
@@ -17971,6 +18456,88 @@ const AppController = {
     ]);
   },
 
+  ensureDailyQuestState(s = this.save) {
+    if (!s) return false;
+    const today = this.getTodayShopKey();
+    if (s.dailyQuestDayKey === today) {
+      if (!s.dailyQuestStats || typeof s.dailyQuestStats !== 'object') {
+        s.dailyQuestStats = { runs: 0, kills: 0, bosses: 0, levelUps: 0, opsOrShop: 0 };
+      }
+      if (!Array.isArray(s.dailyChestClaimed)) s.dailyChestClaimed = [];
+      return false;
+    }
+    s.dailyQuestDayKey = today;
+    s.dailyQuestStats = { runs: 0, kills: 0, bosses: 0, levelUps: 0, opsOrShop: 0 };
+    s.claimedQuests = [];
+    s.dailyChestClaimed = [];
+    SaveManager.save(s);
+    return true;
+  },
+
+  addDailyQuestProgress(key, delta = 1, s = this.save) {
+    if (!s || !key || delta <= 0) return;
+    this.ensureDailyQuestState(s);
+    s.dailyQuestStats = s.dailyQuestStats || { runs: 0, kills: 0, bosses: 0, levelUps: 0, opsOrShop: 0 };
+    s.dailyQuestStats[key] = Math.max(0, Math.floor(Number(s.dailyQuestStats[key]) || 0) + Math.floor(delta));
+  },
+
+  getDailyActivityPoints(s = this.save) {
+    if (!s || !Array.isArray(s.claimedQuests)) return 0;
+    return DAILY_QUESTS.reduce((acc, q) => acc + (s.claimedQuests.includes(q.id) ? (q.pts || 25) : 0), 0);
+  },
+
+  claimDailyActivityChest(ch) {
+    const s = this.save;
+    this.ensureDailyQuestState(s);
+    const pts = this.getDailyActivityPoints(s);
+    if (!ch || (s.dailyChestClaimed || []).includes(ch.id) || pts < ch.pts) return;
+    s.dailyChestClaimed.push(ch.id);
+    if (ch.reward.coins) s.coins += ch.reward.coins;
+    if (ch.reward.gems) s.gems += ch.reward.gems;
+    if (ch.reward.dna) s.dna += ch.reward.dna;
+    if (ch.reward.shards) {
+      const did = s.selectedDuck || 'yellow';
+      s.duckShards = s.duckShards || {};
+      s.duckShards[did] = (s.duckShards[did] || 0) + ch.reward.shards;
+    }
+    SoundEngine.playClaim();
+    SoundEngine.vibrate([20, 25]);
+    SaveManager.save(s);
+    this.refreshLobby();
+    this.playRewardFx(`일일 활약 ${ch.pts}pt 상자!`, [{ icon: ch.icon, text: ch.rewardLabel }]);
+  },
+
+  getChapterMastery(chapId, s = this.save) {
+    const m = Math.floor(Number(s && s.chapterMastery && s.chapterMastery[chapId]) || 0);
+    const firstOk = Array.isArray(s && s.firstClearedChapters) && s.firstClearedChapters.includes(chapId);
+    return Math.max(firstOk ? 1 : 0, Math.min(3, m));
+  },
+
+  getEffectiveDifficulty(chapId, s = this.save) {
+    const req = (s && s.selectedDifficulty) || 'normal';
+    const mastery = this.getChapterMastery(chapId, s);
+    if (req === 'nightmare' && mastery >= 2) return 'nightmare';
+    if ((req === 'elite' || req === 'nightmare') && mastery >= 1) return 'elite';
+    return 'normal';
+  },
+
+  selectDifficulty(diffId) {
+    const cfg = CHAPTER_DIFFICULTIES[diffId];
+    if (!cfg) return;
+    const chap = CHAPTERS.find(c => c.id === this.save.selectedChapter) || CHAPTERS[0];
+    const mastery = this.getChapterMastery(chap.id, this.save);
+    if (mastery < cfg.reqMastery) {
+      SoundEngine.playDenied();
+      this.showToast(`이전 난이도 클리어 시 [${cfg.label}] 해금됩니다!`, 'warn');
+      return;
+    }
+    SoundEngine.playClick();
+    this.save.selectedDifficulty = cfg.id;
+    SaveManager.save(this.save);
+    this.openModeSelectModal();
+    this.refreshLobby();
+  },
+
   getModeMeta(modeId) {
     return GAME_MODES.find(m => m.id === modeId) || GAME_MODES[0];
   },
@@ -17984,9 +18551,13 @@ const AppController = {
     if (modeId === 'endless') {
       return `최고 생존 ${this.fmtTime(s.bestEndlessSec || 0)}`;
     }
+    if (modeId === 'daily_ops') {
+      const done = s.dailyOpsClearedDay === this.getTodayShopKey();
+      return done ? '오늘 초회 클리어 완료! (재도전 가능)' : '오늘 초회 보상 대기 중!';
+    }
     const bestSec = (s.bestTimes && s.bestTimes[c.id]) || 0;
-    const chestsDone = [60, 120, 180].filter(sec => bestSec >= sec).length;
-    return `${c.name} 최장 ${this.fmtTime(bestSec)} · 상자 ${chestsDone}/3`;
+    const mStars = this.getChapterMastery(c.id, s);
+    return `${c.name} · ${'★'.repeat(mStars)}${'☆'.repeat(Math.max(0, 3 - mStars))} · 최장 ${this.fmtTime(bestSec)}`;
   },
 
   openModeSelectModal() {
@@ -17995,23 +18566,50 @@ const AppController = {
     if (!list || !modal) return;
     const current = this.save.gameMode || 'normal';
     const chap = CHAPTERS.find(c => c.id === this.save.selectedChapter) || CHAPTERS[0];
+    const mastery = this.getChapterMastery(chap.id, this.save);
+    const effDiff = this.getEffectiveDifficulty(chap.id, this.save);
+    const todayMut = getDailyMutatorByDayKey(this.getTodayShopKey());
+
+    const diffWrap = this.$('modeDiffWrap');
+    if (diffWrap) {
+      diffWrap.innerHTML = `<div class="mode-diff-label">${chap.name} 난이도 (마스터리 ${'★'.repeat(mastery)}${'☆'.repeat(Math.max(0, 3 - mastery))})</div>
+        <div class="mode-diff-bar">
+          ${Object.values(CHAPTER_DIFFICULTIES).map(d => {
+            const locked = mastery < d.reqMastery;
+            const active = effDiff === d.id;
+            return `<button type="button" data-diff="${d.id}" class="mode-diff-btn ${d.cls}${active ? ' active' : ''}${locked ? ' is-locked' : ''}">
+              <span>${locked ? svgIcon('lock', 10) : '★'.repeat(d.stars)} ${d.label}</span>
+              <span class="mode-diff-sub">보상 ×${d.rewardMult.toFixed(2)}</span>
+            </button>`;
+          }).join('')}
+        </div>`;
+      diffWrap.querySelectorAll('button[data-diff]').forEach(btn => {
+        btn.onclick = () => this.selectDifficulty(btn.dataset.diff);
+      });
+    }
+
     list.innerHTML = '';
     GAME_MODES.forEach(m => {
       const selected = current === m.id;
+      const isDaily = m.id === 'daily_ops';
+      const dispIcon = isDaily ? todayMut.icon : m.icon;
+      const dispName = isDaily ? `${m.name} · ${todayMut.name}` : m.name;
+      const dispDesc = isDaily ? `[오늘의 변이] ${todayMut.desc} · 하루 1회 첫 클리어 시 보석+80·DNA+2·조각+4!` : m.desc;
+      const dispTags = isDaily ? [todayMut.badge, '초회 보석+80·DNA+2', '에너지 5'] : m.tags;
       const card = document.createElement('button');
       card.type = 'button';
       card.className = `mode-card${selected ? ' is-selected' : ''}`;
       card.innerHTML = `
         <div class="mode-card-band ${m.bandClass}">
           <div class="mode-card-band-left">
-            ${svgIcon(m.icon, 20)}
-            <span class="mode-card-title">${m.name}</span>
+            ${svgIcon(dispIcon, 20)}
+            <span class="mode-card-title">${dispName}</span>
           </div>
           <span class="mode-card-badge${selected ? ' is-active' : ''}">${selected ? `${svgIcon('check', 11)}<span>선택됨</span>` : m.difficulty}</span>
         </div>
         <div class="mode-card-body">
-          <div class="mode-card-desc">${m.desc}</div>
-          <div class="mode-tag-row">${m.tags.map(t => `<span class="mode-rule-tag">${t}</span>`).join('')}</div>
+          <div class="mode-card-desc">${dispDesc}</div>
+          <div class="mode-tag-row">${dispTags.map(t => `<span class="mode-rule-tag">${t}</span>`).join('')}</div>
           <div class="mode-record-row">
             <span>내 기록</span>
             <span class="num-tabular">${this.getModeBestLabel(m.id, chap)}</span>
@@ -18443,6 +19041,7 @@ const AppController = {
       if (item.reward.dna) s.dna += item.reward.dna;
       if (item.reward.energy) s.energy = Math.min((s.maxEnergy || 30) + 20, s.energy + item.reward.energy);
       s.shopExchangeCounts[item.id] = used + 1;
+      this.addDailyQuestProgress('opsOrShop', 1, s);
       SoundEngine.playClaim();
       SaveManager.save(s);
       this.refreshLobby();
@@ -18479,6 +19078,7 @@ const AppController = {
     s.duckShards = s.duckShards || {};
     s.duckShards[duck.id] = (s.duckShards[duck.id] || 0) + 3;
     s.shopExchangeCounts[sKey] = used + 1;
+    this.addDailyQuestProgress('opsOrShop', 1, s);
     SoundEngine.playClaim();
     SaveManager.save(s);
     this.refreshLobby();
@@ -18584,6 +19184,7 @@ const AppController = {
     this.save.coins += totalCoins;
     this.save.dna += totalDna;
     SaveManager.addAccountXp(this.save, 30 * mult * pullCount);
+    this.addDailyQuestProgress('opsOrShop', 1, this.save);
     SaveManager.save(this.save);
     this.refreshLobby();
     const firstShardId = Object.keys(shardMap)[0] || 'yellow';
@@ -18688,6 +19289,7 @@ const AppController = {
       if (dl.reward.dna) this.save.dna += dl.reward.dna;
       if (dl.reward.energy) this.save.energy = Math.min((this.save.maxEnergy || 30) + 20, this.save.energy + dl.reward.energy);
       this.save.claimedDeals.push(dl.id);
+      if (dl.currency !== 'free') this.addDailyQuestProgress('opsOrShop', 1, this.save);
       SoundEngine.playClaim();
       SaveManager.save(this.save);
       this.refreshLobby();
@@ -19028,17 +19630,21 @@ const AppController = {
         const lv = Math.min(MAX_EQUIP_LV, (this.save.equipLevels && this.save.equipLevels[eq.id]) || 1);
         const isMax = lv >= MAX_EQUIP_LV;
         const cost = Math.round(eq.baseCost * Math.pow(lv, 1.28));
+        const tier = getEquipTierInfo(lv);
+        const slotP = EQUIP_SLOT_PASSIVES[eq.id] || [];
+        const pHtml = `<div class="equip-passive-row">${slotP.map(ms => `<span class="equip-passive-chip${lv >= ms.lv ? ' unlocked' : ''}">Lv.${ms.lv}<br>${ms.label}</span>`).join('')}</div>`;
         const card = document.createElement('div');
-        card.className = `tactile-card equip-card rarity-${eq.rarity}`;
+        card.className = `tactile-card equip-card rarity-${tier.key}`;
         card.innerHTML = `
           <div class="equip-top">
             <div class="equip-slot-box">${svgIcon(eq.icon, 30)}</div>
             <div style="min-width:0;flex:1;">
-              <span class="rarity-pill pill-${eq.rarity}" style="font-size:9.5px;padding:1px 6px;">${isMax ? 'MAX LV.20' : `LV.${lv}`}</span>
+              <span class="rarity-pill ${tier.pillCls}" style="font-size:9.5px;padding:1px 6px;">${isMax ? `${tier.label} MAX` : `${tier.label} LV.${lv}`}</span>
               <div class="txt-hud" style="font-size:13.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${eq.name}</div>
             </div>
           </div>
           <div class="duck-card-desc txt-body">${eq.statText} (배수 ${(1 + (lv - 1) * 0.20).toFixed(2)}x)</div>
+          ${pHtml}
           <button class="tactile-sm ${isMax ? 'btn-gray' : this.save.coins >= cost ? 'btn-yellow' : 'btn-gray'}" style="width:100%;min-height:36px;" ${isMax ? 'disabled' : ''}>
             ${isMax ? `${svgIcon('check', 14)} <span>최대 강화</span>` : `${svgIcon('corn', 14)} <span>${cost.toLocaleString()} 강화</span>`}
           </button>`;
@@ -19335,9 +19941,10 @@ const AppController = {
 
     const codexMount = this.$('codexSummaryMount');
     if (codexMount) {
-      const wCount = (s.codexWeapons || []).length;
+      const cb = computeCodexBonus(s);
+      const wCount = cb.wCount;
       const wTotal = Object.keys(WEAPONS).length;
-      const mCount = (s.codexMobs || []).length;
+      const mCount = cb.mCount;
       const mTotal = 23;
       codexMount.innerHTML = `
         <div class="txt-hud" style="font-size:13px;display:flex;justify-content:space-between;align-items:center;">
@@ -19353,7 +19960,8 @@ const AppController = {
             <div class="txt-body num-tabular" style="font-size:11px;display:flex;justify-content:space-between;"><span>몬스터/보스</span><span>${mCount}/${mTotal}</span></div>
             <div class="quest-bar"><div class="quest-bar-fill" style="width:${Math.min(100, (mCount / mTotal) * 100)}%;background:var(--cta);"></div></div>
           </div>
-        </div>`;
+        </div>
+        <div class="codex-bonus-pill">도감 영구 보너스: 공격력 +${(cb.atkPct * 100).toFixed(1)}% · 최대 HP +${cb.hpFlat}</div>`;
     }
 
     const trList = this.$('trophyRoadList');
@@ -19436,13 +20044,44 @@ const AppController = {
         </div>`;
     }
 
+    this.ensureDailyQuestState(s);
+    const resetTag = this.$('questResetTag');
+    if (resetTag) resetTag.textContent = `자정 초기화 · ${this.fmtHms(Math.ceil(this.getMsUntilMidnight() / 1000))}`;
+    const dqStats = s.dailyQuestStats || {};
+    const actPts = this.getDailyActivityPoints(s);
+    let qReady = 0;
+    const actMount = this.$('dailyActivityChestMount');
+    if (actMount) {
+      const doneArr = s.dailyChestClaimed || [];
+      actMount.innerHTML = `
+        <div class="daily-act-box">
+          <div class="daily-act-top">
+            <span class="txt-hud">${svgIcon('gift', 15)} 오늘의 활약도</span>
+            <span class="txt-hud num-tabular" style="color:#255C2D;">${Math.min(100, actPts)} / 100pt</span>
+          </div>
+          <div class="daily-act-track"><div class="daily-act-fill" style="width:${Math.min(100, actPts)}%;"></div></div>
+          <div class="daily-act-chests">
+            ${DAILY_ACTIVITY_CHESTS.map(ch => {
+              const done = doneArr.includes(ch.id);
+              const ready = !done && actPts >= ch.pts;
+              if (ready) qReady++;
+              return `<button type="button" data-dact="${ch.id}" class="daily-act-node${ready ? ' is-ready quest-claim-bounce' : done ? ' is-done' : ''}" ${ready ? '' : 'disabled'}>
+                ${svgIcon(ch.icon, 20)}
+                <span>${ch.label} ${done ? '완료' : ready ? '받기!' : ''}</span>
+              </button>`;
+            }).join('')}
+          </div>
+        </div>`;
+      actMount.querySelectorAll('button[data-dact]').forEach(btn => {
+        const ch = DAILY_ACTIVITY_CHESTS.find(x => x.id === btn.dataset.dact);
+        if (ch) btn.onclick = () => this.claimDailyActivityChest(ch);
+      });
+    }
+
     const qList = this.$('dailyQuestList');
     qList.innerHTML = '';
-    const bestTimeAny = Math.max(0, ...Object.values(s.bestTimes || {}));
-    const ownedDucksCount = (s.unlockedDucks || []).length;
-    let qReady = 0;
     DAILY_QUESTS.forEach(q => {
-      const rawStat = q.stat === 'bestAnyTime' ? bestTimeAny : q.stat === 'ownedDuckCount' ? ownedDucksCount : (s.stats[q.stat] || 0);
+      const rawStat = Number(dqStats[q.stat] || 0);
       const prog = Math.min(q.goal, rawStat);
       const done = s.claimedQuests.includes(q.id);
       const ready = !done && prog >= q.goal;
@@ -19453,7 +20092,7 @@ const AppController = {
       card.className = 'tactile-card quest-card';
       card.innerHTML = `
         <div class="quest-left">
-          <div class="txt-hud" style="font-size:13.5px;">${q.name}</div>
+          <div class="txt-hud" style="font-size:13.5px;">${q.name} <span style="font-size:10px;color:#35783C;">+${q.pts}pt</span></div>
           <div class="quest-bar"><div class="quest-bar-fill" style="width:${(prog / q.goal) * 100}%"></div></div>
           <div class="txt-body num-tabular" style="font-size:11px;">${prog} / ${q.goal}</div>
         </div>
@@ -20900,8 +21539,11 @@ const AppController = {
       const rayBg = (c.kind === 'evo' || c.kind === 'colormix')
         ? `<svg class="choice-sunburst" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,50 40,0 60,0" fill="#FFD447"/><polygon points="50,50 100,40 100,60" fill="#FFD447"/><polygon points="50,50 60,100 40,100" fill="#FFD447"/><polygon points="50,50 0,60 0,40" fill="#FFD447"/><polygon points="50,50 85,5 95,15" fill="#FF9F2E"/><polygon points="50,50 95,85 85,95" fill="#FF9F2E"/><polygon points="50,50 15,95 5,85" fill="#FF9F2E"/><polygon points="50,50 5,15 15,5" fill="#FF9F2E"/></svg>`
         : '';
+      const canBanish = (ge.banishesLeft || 0) > 0 && !['evo', 'colormix', 'corn'].includes(c.kind);
+      const banishHtml = canBanish ? `<span class="choice-banish-btn" role="button" tabindex="0" title="이번 판 제외">제외</span>` : '';
       card.innerHTML = `
         <span class="choice-key-hint">${cIdx + 1}</span>
+        ${banishHtml}
         ${rayBg}
         <div class="choice-icon-burst">${svgIcon(c.item.icon, 36)}</div>
         <div class="choice-mid">
@@ -20917,15 +21559,34 @@ const AppController = {
           <div class="choice-desc txt-body">${c.item.desc}</div>
         </div>
         ${synHtml}`;
+      const banEl = card.querySelector('.choice-banish-btn');
+      if (banEl) {
+        banEl.onclick = ev => {
+          ev.stopPropagation();
+          if (this.levelUpLocked) return;
+          if (ge.banishChoice(c)) {
+            SoundEngine.playClick();
+            this.showLevelUpModal(ge.buildLevelUpChoices());
+          }
+        };
+      }
       card.onclick = () => {
         if (this.levelUpLocked) return;
         SoundEngine.playClick();
         this.$('levelUpModal').classList.remove('open');
         GameEngine.applyLevelChoice(c);
+        this.addDailyQuestProgress('levelUps', 1);
         this.resumeOrNextBattleModal();
       };
       mount.appendChild(card);
     });
+
+    const banBadge = this.$('levelUpBanishBadge');
+    if (banBadge) {
+      const bLeft = Math.max(0, ge.banishesLeft || 0);
+      banBadge.textContent = `제외 ${bLeft}`;
+      banBadge.classList.toggle('is-empty', bLeft <= 0);
+    }
 
     // Unified Single-Row Compact Loadout & Next-Evolution Hint Strip
     const loadoutEl = this.$('levelUpLoadout');
@@ -20967,11 +21628,16 @@ const AppController = {
           <span class="lu-evo-pill${ready || hasPair ? ' is-ready' : ''}">${ready ? '초월 가능!' : hasPair ? `→ ${evo.name}` : '짝꿍 필요'}</span>
         </div>`;
       }
+      const activeElSyns = ge.activeElementSynergies || [];
+      const elSynHtml = activeElSyns.length
+        ? `<div class="el-syn-row">${activeElSyns.map(sy => `<span class="el-syn-chip">${svgIcon(sy.icon, 11)} ${sy.name} · ${sy.desc}</span>`).join('')}</div>`
+        : '';
       loadoutEl.innerHTML = `
         <div class="lu-compact-slots-row">
           <div class="lu-slot-group"><span class="lu-slot-tag">무기</span>${makeSlotGroup(wEntries, false)}</div>
           <div class="lu-slot-group"><span class="lu-slot-tag">패시브</span>${makeSlotGroup(pEntries, true)}</div>
         </div>
+        ${elSynHtml}
         ${evoInlineHtml}`;
     }
 
@@ -21059,21 +21725,31 @@ const AppController = {
       return;
     }
     const total = entries.reduce((acc, [, v]) => acc + v, 0) || 1;
+    const runSec = Math.max(1, GameEngine.time || 1);
+    const elColors = { FIRE: '#E56738', WATER: '#4A94CC', ICE: '#38BDF8', ELECTRIC: '#E29D1D', NATURE: '#469B52', PHYSICAL: '#B45309', VOID: '#7B52C7' };
     const top = entries.slice(0, 6);
     const maxVal = top[0][1] || 1;
-    el.innerHTML = `<div class="dps-hdr txt-hud">${svgIcon('swords', 14)} <span>무기별 누적 피해 리포트</span></div>` +
-      top.map(([id, val]) => {
+    el.innerHTML = `<div class="dps-hdr txt-hud">${svgIcon('swords', 14)} <span>무기별 누적 피해 리포트 (총 ${total.toLocaleString()})</span></div>` +
+      top.map(([id, val], idx) => {
         const isQuack = id === 'quack';
+        const isGimmick = id === 'gimmick';
+        const isBomber = id === 'bomber_bug';
         const w = WEAPONS[id];
-        const name = isQuack ? 'QUACK 함성' : (w ? w.name : id);
-        const ico = isQuack ? 'quack' : (w ? w.icon : 'star');
+        const name = isQuack ? 'QUACK 함성' : isGimmick ? '필드 기믹' : isBomber ? '연쇄 폭발' : (w ? w.name : id);
+        const ico = isQuack ? 'quack' : isGimmick ? 'star' : isBomber ? 'fire' : (w ? w.icon : 'star');
         const pct = Math.round((val / total) * 100);
         const barW = Math.max(6, Math.round((val / maxVal) * 100));
+        const dps = Math.round(val / runSec);
+        const barBg = w && w.isEvo ? 'var(--cta)' : (w && elColors[w.element]) || '#469B52';
+        const rankLbl = idx === 0 ? 'MVP' : `#${idx + 1}`;
         return `<div class="dps-row">
           ${svgIcon(ico, 22)}
           <div class="dps-meta">
-            <div class="dps-top txt-hud"><span>${name}</span><span class="num-tabular">${val.toLocaleString()} (${pct}%)</span></div>
-            <div class="dps-bar-track"><div class="dps-bar-fill" style="width:${barW}%;${w && w.isEvo ? 'background:var(--cta);' : ''}"></div></div>
+            <div class="dps-top txt-hud">
+              <span><span class="dps-rank-badge${idx === 0 ? ' is-mvp' : ''}">${rankLbl}</span>${name}</span>
+              <span class="num-tabular">${val.toLocaleString()} (${pct}%)<span class="dps-rate-sub">${dps}/s</span></span>
+            </div>
+            <div class="dps-bar-track"><div class="dps-bar-fill" style="width:${barW}%;background:${barBg};"></div></div>
           </div>
         </div>`;
       }).join('');
@@ -21094,8 +21770,13 @@ const AppController = {
         const relHtml = rels.length
           ? rels.map(r => `<span class="pause-relic-chip">${svgIcon(r.icon, 12)} ${r.name}</span>`).join('')
           : `<span class="txt-body" style="font-size:11px;color:#7A6B5A;">획득한 유물 없음</span>`;
+        const elSyns = GameEngine.activeElementSynergies || [];
+        const elHtml = elSyns.length
+          ? elSyns.map(sy => `<span class="el-syn-chip">${svgIcon(sy.icon, 11)} ${sy.name}</span>`).join(' ')
+          : `<span class="txt-body" style="font-size:11px;color:#7A6B5A;">동일 속성 무기 2개 이상 시 발동</span>`;
         srMount.innerHTML = `
           <div class="pause-sr-row"><b style="font-size:11px;">스쿼드:</b> ${syn ? `<span class="squad-syn-chip">${svgIcon(syn.icon, 12)} ${syn.name} · ${syn.desc}</span>` : '<span class="txt-body" style="font-size:11px;">단독 출격</span>'}</div>
+          <div class="pause-sr-row"><b style="font-size:11px;">원소:</b> ${elHtml}</div>
           <div class="pause-sr-row"><b style="font-size:11px;">유물:</b> ${relHtml}</div>`;
       }
       this.renderDpsList('pauseDpsMount');
@@ -21143,6 +21824,29 @@ const AppController = {
       s.dna = (s.dna || 0) + 3;
       s.bossRushClears = (s.bossRushClears || 0) + 1;
     }
+    const todayKeyRes = this.getTodayShopKey();
+    let dailyOpsFirstClear = false;
+    if (sum.mode === 'daily_ops' && sum.victory && s.dailyOpsClearedDay !== todayKeyRes) {
+      s.dailyOpsClearedDay = todayKeyRes;
+      s.gems += 80;
+      s.dna = (s.dna || 0) + 2;
+      s.duckShards[runDuckId] = (s.duckShards[runDuckId] || 0) + 4;
+      dailyOpsFirstClear = true;
+    }
+    let masteryUnlocked = null;
+    if (sum.mode === 'normal' && sum.victory) {
+      const diffCfgRes = CHAPTER_DIFFICULTIES[sum.difficultyId || 'normal'] || CHAPTER_DIFFICULTIES.normal;
+      s.chapterMastery = s.chapterMastery || {};
+      const prevM = Math.floor(Number(s.chapterMastery[chapId]) || 0);
+      if (diffCfgRes.stars > prevM) {
+        s.chapterMastery[chapId] = diffCfgRes.stars;
+        masteryUnlocked = diffCfgRes.stars;
+      }
+    }
+    this.addDailyQuestProgress('runs', 1, s);
+    this.addDailyQuestProgress('kills', sum.kills || 0, s);
+    this.addDailyQuestProgress('bosses', sum.bossesDown || 0, s);
+    if (sum.mode === 'daily_ops') this.addDailyQuestProgress('opsOrShop', 1, s);
     if (sum.mode === 'endless' && sum.time > (s.bestEndlessSec || 0)) {
       s.bestEndlessSec = Math.floor(sum.time);
     }
@@ -21155,6 +21859,8 @@ const AppController = {
 
     let msgs = [];
     if (firstClearBonus) msgs.push('챕터 최초 클리어! 트로피 +35 & 보석 +50!');
+    if (dailyOpsFirstClear) msgs.push('일일 변이 초회 클리어! 보석 +80 · DNA +2 · 조각 +4!');
+    if (masteryUnlocked) msgs.push(`챕터 마스터리 ★${masteryUnlocked} 달성!`);
     if (sum.bossRushBonus) msgs.push('보스 러시 5연전 돌파 보너스! DNA +3 & 보석 60개!');
     const runDuck = DUCKS.find(d => d.id === runDuckId) || DUCKS[0];
     msgs.push(`${runDuck.name} 조각 +${shardGain}`);
