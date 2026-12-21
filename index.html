@@ -5314,6 +5314,252 @@
     .relic-ico-medallion { width: 48px; height: 48px; }
   }
 
+  /* ============================================================================
+     DESIGN SYSTEM v7.0 — IRIS WIPE, READY BANNER, TIMELINE, LEFT-HANDED,
+     PAUSE 2-TAB, RESULT RANK STAMP, CONFETTI & LIVE WEAPON DEMO STAGE
+     ============================================================================ */
+  #irisWipeOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    pointer-events: none;
+    background: #26211D;
+    clip-path: circle(0% at 50% 50%);
+    opacity: 0;
+    transition: clip-path 0.34s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.12s ease;
+  }
+  #irisWipeOverlay.is-closing {
+    opacity: 1;
+    clip-path: circle(150% at 50% 50%);
+  }
+  #irisWipeOverlay.is-opening {
+    opacity: 1;
+    clip-path: circle(0% at 50% 50%);
+  }
+
+  @keyframes readyQuackPop {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.55) rotate(-5deg); }
+    22% { opacity: 1; transform: translate(-50%, -50%) scale(1.1) rotate(2deg); }
+    40% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+    82% { opacity: 1; transform: translate(-50%, -50%) scale(1.03) rotate(0deg); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.22) rotate(0deg); }
+  }
+  #readyQuackBanner {
+    position: fixed;
+    top: 32%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.7);
+    z-index: 60;
+    pointer-events: none;
+    display: none;
+    background: #F4BE37;
+    border: 3px solid #26211D;
+    border-radius: 20px;
+    box-shadow: inset 0 3px 0 #FFF3B8, 0 6px 0 #26211D;
+    padding: 10px 26px;
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    color: #26211D;
+    white-space: nowrap;
+  }
+  #readyQuackBanner.active {
+    display: block;
+    animation: readyQuackPop 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  #resultConfettiCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 95;
+    display: none;
+  }
+
+  /* Ultra-Slim Boss & Supply Timeline Bar */
+  .hud-boss-timeline {
+    display: none;
+    width: min(320px, 86vw);
+    height: 6px;
+    margin: 3px auto 0;
+    border-radius: 999px;
+    background: rgba(38, 33, 29, 0.24);
+    border: 1.4px solid #26211D;
+    position: relative;
+    overflow: visible;
+    box-shadow: 0 1.5px 0 rgba(38, 33, 29, 0.18);
+  }
+  .hud-boss-timeline.active { display: block; }
+  .hud-bt-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: #F2B93B;
+    transition: width 0.25s linear;
+  }
+  .hud-bt-pin {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #D64C4C;
+    border: 1.5px solid #26211D;
+    box-shadow: 0 1px 0 #26211D;
+    z-index: 2;
+  }
+  .hud-bt-pin.is-supply {
+    width: 8px;
+    height: 8px;
+    background: #FFE066;
+  }
+  .hud-bt-pin.is-cleared {
+    background: #58B35E;
+  }
+
+  /* Left-Handed / Mirror Controls Layout */
+  #gameHud.is-left-handed #quackSkillBtn { left: 14px; right: auto; }
+  #gameHud.is-left-handed #dashSkillBtn { left: 104px; right: auto; }
+  #gameHud.is-left-handed .hud-bottom-loadout { right: 12px; left: auto; align-items: flex-end; }
+  #gameHud.is-left-handed .hud-bottom-loadout .hud-slot-row,
+  #gameHud.is-left-handed .hud-relic-strip { justify-content: flex-end; }
+  @media (max-width: 600px) {
+    #gameHud.is-left-handed #quackSkillBtn { left: 12px; right: auto; }
+    #gameHud.is-left-handed #dashSkillBtn { left: 92px; right: auto; }
+    #gameHud.is-left-handed .hud-bottom-loadout { right: 10px; left: auto; }
+  }
+
+  /* Slim 2-Tab Pause Modal */
+  @media (max-width: 768px), (pointer: coarse) {
+    .pause-pc-hint { display: none !important; }
+  }
+  .pause-tab-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin: 8px 0 8px;
+  }
+  .pause-tab-btn {
+    min-height: 36px !important;
+    font-size: 12.5px !important;
+    border-radius: 12px !important;
+  }
+  .pause-tab-btn.active {
+    background: #F4BE37 !important;
+    color: #26211D !important;
+    border: 2px solid #26211D !important;
+    box-shadow: inset 0 2px 0 #FFE696, 0 3px 0 #8F5B08 !important;
+  }
+  .pause-pane { display: none; }
+  .pause-pane.active { display: block; }
+  .pause-squad-strip {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    border-radius: 12px;
+    background: #F3ECDD;
+    border: 1.5px solid #CBBBA0;
+    text-align: left;
+  }
+  .pause-sr-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 11.5px;
+    color: var(--text-ink);
+  }
+  .pause-relic-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #FCE6A2;
+    border: 1.3px solid #26211D;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #26211D;
+  }
+
+  /* Result Modal Rank Rubber Stamp Finale */
+  .result-head-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 4px 0 8px;
+  }
+  .result-head-strip .result-banner {
+    flex: 1;
+    margin: 0 !important;
+    min-width: 0;
+  }
+  .result-rank-stamp {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 3px double #C83E3B;
+    background: #FCE6A2;
+    color: #C83E3B;
+    font-family: var(--font-display);
+    font-size: 27px;
+    font-weight: 900;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-10deg);
+    box-shadow: inset 0 0 0 1.5px rgba(200, 62, 59, 0.28), 0 3px 0 rgba(38, 33, 29, 0.22);
+  }
+  .result-rank-stamp.animate-stamp {
+    animation: stampSlam 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+  }
+  .result-rank-stamp.rank-S { border-color: #C83E3B; background: #FCE6A2; color: #C83E3B; }
+  .result-rank-stamp.rank-A { border-color: #6B3BA8; background: #EFE6FA; color: #6B3BA8; }
+  .result-rank-stamp.rank-B { border-color: #2B629E; background: #E3F0FC; color: #2B629E; }
+  .result-rank-stamp.rank-C { border-color: #7A6B5A; background: #F0E8DC; color: #7A6B5A; }
+
+  /* Live Weapon Demo Canvas in Duck Detail Modal */
+  .duck-demo-wrap {
+    margin: 8px 0;
+    border-radius: 14px;
+    border: 2px solid var(--ink);
+    background: #84BF6B;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.35), 0 3px 0 rgba(38,33,29,0.2);
+  }
+  .duck-demo-tag {
+    position: absolute;
+    top: 6px;
+    left: 8px;
+    z-index: 2;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(38, 33, 29, 0.78);
+    color: #F7CE5B;
+    font-family: var(--font-display);
+    font-size: 9.5px;
+    font-weight: 800;
+    pointer-events: none;
+  }
+
+  .squad-auto-btn {
+    min-height: 26px !important;
+    padding: 2px 9px !important;
+    font-size: 10.5px !important;
+    border-radius: 999px !important;
+    margin-left: auto;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   }
@@ -5321,6 +5567,9 @@
 </head>
 <body>
 <canvas id="gameCanvas"></canvas>
+<div id="irisWipeOverlay" aria-hidden="true"></div>
+<div id="readyQuackBanner" aria-hidden="true">READY!</div>
+<canvas id="resultConfettiCanvas" aria-hidden="true"></canvas>
 
 <!-- LOBBY SCREEN -->
 <div id="lobbyScreen">
@@ -5666,6 +5915,10 @@
         </button>
       </div>
     </div>
+    <div id="hudBossTimeline" class="hud-boss-timeline" aria-label="전투 진행 타임라인">
+      <div id="hudBossTimelineFill" class="hud-bt-fill"></div>
+      <div id="hudBossTimelinePins"></div>
+    </div>
 
     <div id="bossHpWrap" class="boss-hp-wrap">
       <div class="boss-plate-head">
@@ -5884,6 +6137,10 @@
     </div>
     <div id="duckDetailPassive" class="duck-detail-box txt-body" style="font-size:12px;"></div>
     <div id="duckDetailWeaponBox" class="duck-detail-box"></div>
+    <div class="duck-demo-wrap">
+      <span class="duck-demo-tag">무기 실시간 시연</span>
+      <canvas id="duckDemoCanvas" width="360" height="92" style="width:100%;height:92px;display:block;"></canvas>
+    </div>
     <div id="duckDetailStarTable" class="duck-detail-box"></div>
     <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
       <button id="duckDetailActionBtn" class="tactile-md btn-green" style="flex:1;min-width:120px;">선택하기</button>
@@ -5991,6 +6248,13 @@
     </div>
     <div class="setting-row">
       <div>
+        <div class="txt-hud" style="display:inline-flex;align-items:center;gap:6px;"><span class="ico" data-ico="boot" data-size="16"></span><span>왼손잡이 조작 반전</span></div>
+        <div class="txt-body" style="font-size:11px;">DASH · QUACK 버튼을 좌하단으로 이동</div>
+      </div>
+      <button id="leftHandedToggleBtn" class="tactile-md btn-gray toggle-switch">OFF</button>
+    </div>
+    <div class="setting-row">
+      <div>
         <div class="txt-hud" style="display:inline-flex;align-items:center;gap:6px;"><span class="ico" data-ico="book" data-size="16"></span><span>게임 가이드 · 도움말</span></div>
         <div class="txt-body" style="font-size:11px;">조작법·진화 조합표·오리 공명 안내</div>
       </div>
@@ -6095,7 +6359,7 @@
 <div id="pauseModal" class="modal-backdrop">
   <div class="tactile-card modal-box" style="max-width:560px;text-align:center;">
     <h2 class="modal-title"><span class="ico" data-ico="gear" data-size="24"></span><span>전투 설정 · 일시정지</span></h2>
-    <p class="txt-body" style="font-size:12.5px;margin:0 0 6px;">이동: WASD/드래그 · 회피: Shift/DASH! · 함성: Space/QUACK!</p>
+    <p class="txt-body pause-pc-hint" style="font-size:12.5px;margin:0 0 6px;">이동: WASD/드래그 · 회피: Shift/DASH! · 함성: Space/QUACK!</p>
     <div class="pause-quick-audio">
       <div class="pause-ctrl-cell">
         <span class="pause-ctrl-lbl txt-hud">전투 속도</span>
@@ -6110,10 +6374,19 @@
         <button id="pauseBgmBtn" class="tactile-sm btn-green" style="width:100%;min-height:36px;"><span class="ico" data-ico="star" data-size="14"></span><span>배경음 ON</span></button>
       </div>
     </div>
-    <div id="pauseDpsMount" class="dps-list"></div>
-    <div class="pause-recipe-hdr txt-hud"><span>진화 조합표</span><span>보유 무기 강조</span></div>
-    <div class="pause-recipe-wrap">
-      <div id="pauseRecipeList" class="recipe-grid"></div>
+    <div class="pause-tab-bar">
+      <button id="pauseTabBuildBtn" type="button" class="tactile-sm btn-cream pause-tab-btn active">내 빌드 · 유물</button>
+      <button id="pauseTabRecipeBtn" type="button" class="tactile-sm btn-cream pause-tab-btn">진화 조합표</button>
+    </div>
+    <div id="pauseBuildPane" class="pause-pane active">
+      <div id="pauseSquadRelicMount" class="pause-squad-strip"></div>
+      <div id="pauseDpsMount" class="dps-list"></div>
+    </div>
+    <div id="pauseRecipePane" class="pause-pane">
+      <div class="pause-recipe-hdr txt-hud"><span>진화 조합표</span><span>보유 무기 강조</span></div>
+      <div class="pause-recipe-wrap">
+        <div id="pauseRecipeList" class="recipe-grid"></div>
+      </div>
     </div>
     <div style="display:flex;gap:10px;margin-top:14px;">
       <button id="resumeBtn" class="tactile-md btn-green" style="flex:1;"><span class="ico" data-ico="play" data-size="18"></span><span>계속 싸우기</span></button>
@@ -6125,7 +6398,10 @@
 <div id="resultsModal" class="modal-backdrop">
   <div class="tactile-card modal-box" style="max-width:480px;text-align:center;">
     <h2 id="resultTitle" class="modal-title"><span class="ico" data-ico="trophy" data-size="26"></span><span>작전 완료!</span></h2>
-    <div id="resultStatusBanner" class="result-banner is-victory">VICTORY · 구역 수호 완료</div>
+    <div class="result-head-strip">
+      <div id="resultStatusBanner" class="result-banner is-victory">VICTORY · 구역 수호 완료</div>
+      <div id="resultRankStamp" class="result-rank-stamp rank-S">S</div>
+    </div>
     <div id="resultSubtitle" class="txt-body" style="font-size:13.5px;"></div>
     <div class="result-grid">
       <div class="result-cell"><div class="txt-body" style="font-size:11px;">생존 시간</div><div id="resTime" class="txt-hud" style="font-size:19px;">00:00</div></div>
@@ -6135,9 +6411,10 @@
     </div>
     <div id="resDpsMount" class="dps-list"></div>
     <div id="resUnlockBanner" class="result-tag-row"></div>
-    <div style="display:flex;gap:10px;justify-content:center;">
-      <button id="retryBtn" class="tactile-md btn-yellow" style="flex:1;"><span class="ico" data-ico="replay" data-size="18"></span><span>다시 출격</span></button>
-      <button id="resultLobbyBtn" class="tactile-md btn-blue" style="flex:1;"><span class="ico" data-ico="home" data-size="18"></span><span>로비로</span></button>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+      <button id="resultNextChapBtn" class="tactile-md btn-green" style="flex:1;min-width:110px;display:none;"><span class="ico" data-ico="play" data-size="18"></span><span>다음 챕터</span></button>
+      <button id="retryBtn" class="tactile-md btn-yellow" style="flex:1;min-width:100px;"><span class="ico" data-ico="replay" data-size="18"></span><span>다시 출격</span></button>
+      <button id="resultLobbyBtn" class="tactile-md btn-blue" style="flex:1;min-width:92px;"><span class="ico" data-ico="home" data-size="18"></span><span>로비로</span></button>
     </div>
   </div>
 </div>
@@ -7134,6 +7411,44 @@ function computeSquadSynergy(leader, wingmen) {
   };
 }
 
+function computeBestSquad(save) {
+  const s = save || {};
+  const unlocked = Array.isArray(s.unlockedDucks) && s.unlockedDucks.length ? s.unlockedDucks : ['yellow'];
+  const leader = DUCKS.find(d => d.id === s.selectedDuck) || DUCKS[0];
+  const candidates = DUCKS.filter(d => d.id !== leader.id && unlocked.includes(d.id));
+  if (!candidates.length) return { ids: [null, null], synergy: null };
+  const SYN_SCORE = {
+    thermal_shock: 100,
+    superconduct: 95,
+    royal_commando: 90,
+    gale_wing: 85,
+    commando_bond: 75,
+    duo_combo: 50
+  };
+  const RARITY_SCORE = { MYTHIC: 5, LEGENDARY: 4, EPIC: 3, RARE: 2, COMMON: 1 };
+  const duckScore = d => ((RARITY_SCORE[d.rarity] || 1) * 2) + ((s.duckStars && s.duckStars[d.id]) || 1);
+  if (candidates.length === 1) {
+    const syn = computeSquadSynergy(leader, [candidates[0]]);
+    return { ids: [candidates[0].id, null], synergy: syn };
+  }
+  let bestIds = [candidates[0].id, candidates[1].id];
+  let bestSyn = computeSquadSynergy(leader, [candidates[0], candidates[1]]);
+  let bestVal = -1;
+  for (let i = 0; i < candidates.length; i++) {
+    for (let j = i + 1; j < candidates.length; j++) {
+      const a = candidates[i], b = candidates[j];
+      const syn = computeSquadSynergy(leader, [a, b]);
+      const val = ((syn && SYN_SCORE[syn.id]) || 0) * 100 + duckScore(a) + duckScore(b);
+      if (val > bestVal) {
+        bestVal = val;
+        bestIds = [a.id, b.id];
+        bestSyn = syn;
+      }
+    }
+  }
+  return { ids: bestIds, synergy: bestSyn };
+}
+
 const SAVE_KEY = 'quack_squad_save_v1';
 
 const _B64C = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=';
@@ -7209,6 +7524,7 @@ const SaveManager = {
       soundVolume: 0.75,
       bgmEnabled: true,
       hapticEnabled: true,
+      leftHanded: false,
       showDmgNums: true,
       screenShakeEnabled: true,
       graphicsQuality: 'high',
@@ -7245,6 +7561,7 @@ const SaveManager = {
       if (!RELEASE_CONFIG.enableSandbox) data.sandbox = false;
       if (typeof data.bgmEnabled !== 'boolean') data.bgmEnabled = true;
       if (typeof data.hapticEnabled !== 'boolean') data.hapticEnabled = true;
+      if (typeof data.leftHanded !== 'boolean') data.leftHanded = false;
       if (typeof data.showDmgNums !== 'boolean') data.showDmgNums = true;
       if (typeof data.screenShakeEnabled !== 'boolean') data.screenShakeEnabled = true;
       if (!['high', 'medium'].includes(data.graphicsQuality)) data.graphicsQuality = 'high';
@@ -7356,6 +7673,7 @@ const SaveManager = {
     base.duckShards = Object.assign({}, primary.duckShards || {});
     base.talents = Object.assign({}, primary.talents || {});
     base.playerName = Array.from(String(primary.playerName || secondary.playerName || '').trim()).slice(0, 20).join('');
+    base.leftHanded = !!(localData.leftHanded);
     base.sandbox = false;
     base.realUnlockedDucks = null;
     base.schemaVersion = 2;
@@ -8041,6 +8359,8 @@ function drawDuck(ctx, x, y, opts = {}) {
   const breathe = speed > 10 ? 0 : Math.sin(time * 3.1 + idHash) * 0.025;
   const bob = speed > 10 ? Math.abs(Math.sin(walkPhase * 2)) * 2.6 : Math.sin(time * 3.1 + idHash) * 1.1;
   const tilt = speed > 10 ? Math.sin(walkPhase * 2) * 0.075 : Math.sin(time * 1.8 + idHash) * 0.02;
+  const velTilt = Number.isFinite(opts.velTilt) ? opts.velTilt : 0;
+  const mood = hitFlash > 0 ? 'hurt' : (opts.mood || 'normal');
 
   // Soft Grounded Contact Shadow + Animated Pond Ripple
   if (!isGhost) {
@@ -8059,7 +8379,7 @@ function drawDuck(ctx, x, y, opts = {}) {
   }
 
   ctx.scale(mult * squashX * (1 + breathe * 0.6), mult * squashY * (1 - breathe * 0.5));
-  ctx.rotate(tilt);
+  ctx.rotate(tilt + velTilt);
   ctx.translate(0, -bob);
 
   // Void Duck swirling astral seal behind body
@@ -8269,9 +8589,28 @@ function drawDuck(ctx, x, y, opts = {}) {
   ctx.restore();
   ctx.restore();
 
-  // Expressive Storybook Glossy Toy Eye (twin specular catchlights + iris glow crescent)
+  // Expressive Storybook Glossy Toy Eye (twin specular catchlights + mood expressions!)
   if (!isGhost) {
-    if (isBlinking) {
+    if (mood === 'hurt') {
+      ctx.beginPath();
+      ctx.moveTo(5.6, -13.1); ctx.lineTo(9.2, -11.4); ctx.lineTo(5.6, -9.7);
+      ctx.lineWidth = innerW * 1.25;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = inkCol;
+      ctx.stroke();
+    } else if (mood === 'happy') {
+      ctx.beginPath();
+      ctx.arc(7.6, -10.4, 2.7, Math.PI * 1.12, Math.PI * 1.88);
+      ctx.lineWidth = innerW * 1.3;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = isVoid ? '#f5d0fe' : inkCol;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(5.5, -7.8, 2.5, 1.4, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 118, 138, 0.55)';
+      ctx.fill();
+    } else if (isBlinking) {
       ctx.beginPath();
       ctx.arc(7.6, -11.0, 2.5, Math.PI * 1.12, Math.PI * 1.88);
       ctx.lineWidth = innerW * 1.15;
@@ -8302,6 +8641,14 @@ function drawDuck(ctx, x, y, opts = {}) {
       ctx.arc(6.9, -10.5, 0.45, 0, Math.PI * 2);
       ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
       ctx.fill();
+      if (mood === 'fierce') {
+        ctx.beginPath();
+        ctx.moveTo(4.9, -15.2); ctx.lineTo(10.3, -13.6);
+        ctx.lineWidth = innerW * 1.25;
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = isVoid ? '#f5d0fe' : inkCol;
+        ctx.stroke();
+      }
     }
   }
 
@@ -8986,10 +9333,11 @@ function drawEnemy(ctx, e, t) {
       { x: e.x + 8, y: crY + 4 }
     ], 1, '#FFD447', THEME.ink, 2);
   }
-  if (e.isBoss && (e.telegraph || 0) > 0) {
-    const warnY = e.y - r * 1.48 + Math.sin(t * 26) * 3;
-    drawRoundBox(ctx, e.x - 13, warnY - 13, 26, 26, 13, '#FF4757', THEME.ink, 2.6);
-    drawGameText(ctx, '!', e.x, warnY + 1, { size: 17, color: '#FFD447', shadowY: 1 });
+  if ((e.isBoss && (e.telegraph || 0) > 0) || (!e.isBoss && ((e.chargeTimer > 0 && e.chargeTimer < 0.55) || e.state === 'windup'))) {
+    const warnY = e.y - r * (e.isBoss ? 1.48 : 1.55) + Math.sin(t * 26) * 3;
+    const wb = e.isBoss ? 13 : 10;
+    drawRoundBox(ctx, e.x - wb, warnY - wb, wb * 2, wb * 2, wb, '#FF4757', THEME.ink, e.isBoss ? 2.6 : 2.1);
+    drawGameText(ctx, '!', e.x, warnY + 1, { size: e.isBoss ? 17 : 13.5, color: '#FFD447', shadowY: 1 });
   }
   if (chill) {
     const ca = t * 4.5 + seed;
@@ -11404,6 +11752,7 @@ const GameEngine = {
   relics: [],
   bossBeams: [],
   comicBursts: [],
+  deathPops: [],
   dashAfterimages: [],
   justDodges: 0,
   evolutionsThisRun: 0,
@@ -11590,6 +11939,7 @@ const GameEngine = {
     this.hazards = [];
     this.bossBeams = [];
     this.comicBursts = [];
+    this.deathPops = [];
     this.dashAfterimages = [];
     this.relics = [];
     this.pendingRelics = 0;
@@ -12183,6 +12533,20 @@ const GameEngine = {
     }
     if (this.puffs.length < 48) {
       this.puffs.push({ x: e.x, y: e.y, r: e.isBoss ? 34 : 13, kind: 'puff', color: '#FFFDF5', life: 0.28, maxLife: 0.28 });
+    }
+    const isHighFxDeath = !this.saveData || this.saveData.graphicsQuality !== 'medium';
+    if (this.deathPops && this.deathPops.length < (isHighFxDeath ? 18 : 8)) {
+      this.deathPops.push({
+        x: e.x, y: e.y,
+        vx: (e.kbVx || (Math.random() - 0.5) * 220) * 0.65,
+        vy: -135 - Math.random() * 60,
+        rot: 0,
+        vRot: (Math.random() < 0.5 ? -1 : 1) * (9 + Math.random() * 5),
+        r: Math.max(8, Math.min(28, e.r || 15)),
+        color: e.color || (e.isBoss ? '#F7CE5B' : '#FF7B85'),
+        life: 0.34,
+        maxLife: 0.34
+      });
     }
     if (this.saveData && Array.isArray(this.saveData.codexMobs) && !this.saveData.codexMobs.includes(e.kind)) {
       this.saveData.codexMobs.push(e.kind);
@@ -14380,6 +14744,15 @@ const GameEngine = {
       this.comicBursts[i].life -= dt;
       if (this.comicBursts[i].life <= 0) this.comicBursts.splice(i, 1);
     }
+    for (let i = (this.deathPops ? this.deathPops.length : 0) - 1; i >= 0; i--) {
+      const dp = this.deathPops[i];
+      dp.vy += 420 * dt;
+      dp.x += dp.vx * dt;
+      dp.y += dp.vy * dt;
+      dp.rot += dp.vRot * dt;
+      dp.life -= dt;
+      if (dp.life <= 0) this.deathPops.splice(i, 1);
+    }
     for (let i = this.dashAfterimages.length - 1; i >= 0; i--) {
       this.dashAfterimages[i].life -= dt;
       if (this.dashAfterimages[i].life <= 0) this.dashAfterimages.splice(i, 1);
@@ -14949,6 +15322,35 @@ const GameEngine = {
 
     const q = this._renderQueue;
     q.length = 0;
+    for (let i = 0; i < (this.deathPops ? this.deathPops.length : 0); i++) {
+      const dp = this.deathPops[i];
+      const dProg = Math.max(0, Math.min(1, dp.life / Math.max(0.01, dp.maxLife)));
+      ctx.save();
+      ctx.translate(dp.x, dp.y);
+      ctx.rotate(dp.rot);
+      ctx.globalAlpha = dProg;
+      const sx = 1 + (1 - dProg) * 0.25;
+      const sy = Math.max(0.35, dProg * 0.95);
+      ctx.scale(sx, sy);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, Math.max(2, dp.r), Math.max(2, dp.r * 0.85), 0, 0, Math.PI * 2);
+      ctx.fillStyle = dp.color;
+      ctx.fill();
+      ctx.lineWidth = 2.0;
+      ctx.strokeStyle = '#26211D';
+      ctx.stroke();
+      // Comic X knock-out eyes
+      ctx.strokeStyle = '#26211D';
+      ctx.lineWidth = 1.8;
+      ctx.lineCap = 'round';
+      [-dp.r * 0.3, dp.r * 0.3].forEach(ex => {
+        ctx.beginPath();
+        ctx.moveTo(ex - 2.5, -3.5); ctx.lineTo(ex + 2.5, 1.5);
+        ctx.moveTo(ex + 2.5, -3.5); ctx.lineTo(ex - 2.5, 1.5);
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
     for (let i = 0; i < this.enemies.length; i++) {
       const e = this.enemies[i];
       if (Math.abs(e.x - focusX) < w * 0.72 && Math.abs(e.y - focusY) < h * 0.72) {
@@ -15075,6 +15477,8 @@ const GameEngine = {
           isGiant: p.giantTimer > 0,
           isInPond: p.isInPond,
           isQuacking: p.quackMaxCd > 0 && p.quackCd > p.quackMaxCd - 0.38,
+          velTilt: Math.max(-0.13, Math.min(0.13, (p.vx || 0) / 1900)),
+          mood: p.hitFlash > 0 ? 'hurt' : (this.combo >= 30 || (p.furyTimer || 0) > 0) ? 'fierce' : 'normal',
           time: this.time
         });
       }
@@ -15494,40 +15898,69 @@ const GameEngine = {
       ctx.restore();
     }
     if (this.joy.active) {
+      const jPull = Math.hypot(this.joy.dx, this.joy.dy);
+      const jAng = Math.atan2(this.joy.dy, this.joy.dx);
       ctx.save();
+      // Warm Cotton-Paper Toy-Book Base Ring
       ctx.beginPath();
       ctx.arc(this.joy.sx, this.joy.sy, 52, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255, 253, 245, 0.22)';
+      ctx.fillStyle = 'rgba(250, 246, 237, 0.24)';
       ctx.fill();
-      ctx.lineWidth = 5;
-      ctx.strokeStyle = 'rgba(36, 41, 51, 0.36)';
+      ctx.lineWidth = 4.6;
+      ctx.strokeStyle = 'rgba(38, 33, 29, 0.34)';
       ctx.stroke();
-      ctx.lineWidth = 2.6;
-      ctx.strokeStyle = 'rgba(255, 253, 245, 0.85)';
+      ctx.lineWidth = 2.0;
+      ctx.strokeStyle = 'rgba(250, 246, 237, 0.88)';
       ctx.stroke();
-
+      // Cardinal compass notches (N / E / S / W)
+      ctx.strokeStyle = 'rgba(38, 33, 29, 0.45)';
+      ctx.lineWidth = 2.0;
+      ctx.lineCap = 'round';
+      for (let k = 0; k < 4; k++) {
+        const na = k * Math.PI * 0.5;
+        ctx.beginPath();
+        ctx.moveTo(this.joy.sx + Math.cos(na) * 41, this.joy.sy + Math.sin(na) * 41);
+        ctx.lineTo(this.joy.sx + Math.cos(na) * 47, this.joy.sy + Math.sin(na) * 47);
+        ctx.stroke();
+      }
+      // Golden directional wedge arc when actively pulling
+      if (jPull > 0.15) {
+        ctx.beginPath();
+        ctx.moveTo(this.joy.sx, this.joy.sy);
+        ctx.arc(this.joy.sx, this.joy.sy, 49, jAng - 0.48, jAng + 0.48);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(244, 190, 55, 0.28)';
+        ctx.fill();
+      }
+      // Elastic Tactile Golden Thumb Knob
+      ctx.save();
+      ctx.translate(this.joy.cx, this.joy.cy);
+      if (jPull > 0.08) {
+        ctx.rotate(jAng);
+        ctx.scale(1 + jPull * 0.14, 1 - jPull * 0.09);
+      }
       ctx.beginPath();
-      ctx.arc(this.joy.cx, this.joy.cy, 22, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255, 212, 71, 0.92)';
+      ctx.arc(0, 0, 22, 0, Math.PI * 2);
+      ctx.fillStyle = '#F4BE37';
       ctx.fill();
-      ctx.lineWidth = 3;
+      ctx.lineWidth = 2.8;
       ctx.strokeStyle = THEME.ink;
       ctx.stroke();
       ctx.beginPath();
-      ctx.ellipse(this.joy.cx - 6, this.joy.cy - 8, 5.5, 3, -0.45, 0, Math.PI * 2);
-      ctx.fillStyle = '#FFFDF5';
+      ctx.ellipse(-5, -8, 6.2, 3.1, -0.35, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 253, 245, 0.85)';
       ctx.fill();
-      if (Math.hypot(this.joy.dx, this.joy.dy) > 0.15) {
-        const jAng = Math.atan2(this.joy.dy, this.joy.dx);
+      ctx.restore();
+      if (jPull > 0.15) {
         ctx.save();
-        ctx.translate(this.joy.sx + Math.cos(jAng) * 54, this.joy.sy + Math.sin(jAng) * 54);
+        ctx.translate(this.joy.sx + Math.cos(jAng) * 55, this.joy.sy + Math.sin(jAng) * 55);
         ctx.rotate(jAng);
         ctx.beginPath();
         ctx.moveTo(9, 0);
         ctx.lineTo(-4, -6);
         ctx.lineTo(-4, 6);
         ctx.closePath();
-        ctx.fillStyle = '#FFD447';
+        ctx.fillStyle = '#F4BE37';
         ctx.fill();
         ctx.lineWidth = 2.2;
         ctx.strokeStyle = THEME.ink;
@@ -15557,8 +15990,22 @@ const AppController = {
   lastTs: 0,
   wasQuackReady: true,
   lobbyHop: 0,
+  wingmanHop: 0,
+  lobbyEmotes: [],
   lobbySpeechTimer: 0,
   lobbySpeechText: '',
+  _irisBusy: false,
+  _readyTimers: [],
+  _duckDemoDuck: null,
+  _duckDemoT: 0,
+  _duckDemoShotCd: 0.25,
+  _duckDemoShots: [],
+  _duckDemoDummyHit: 0,
+  _confettiParts: [],
+  _confettiActive: false,
+  _swipeStartX: 0,
+  _swipeStartY: 0,
+  _swipeActive: false,
   pendingChestLoot: null,
   prevCoins: null,
   prevGems: null,
@@ -15967,6 +16414,18 @@ const AppController = {
       SaveManager.save(this.save);
       this.refreshSettingsUI();
     };
+    if (this.$('leftHandedToggleBtn')) {
+      this.$('leftHandedToggleBtn').onclick = () => {
+        SoundEngine.playClick();
+        this.save.leftHanded = !this.save.leftHanded;
+        SaveManager.save(this.save);
+        this.refreshSettingsUI();
+      };
+    }
+    if (this.$('pauseTabBuildBtn') && this.$('pauseTabRecipeBtn')) {
+      this.$('pauseTabBuildBtn').onclick = () => { SoundEngine.playClick(); this.setPauseTab('build'); };
+      this.$('pauseTabRecipeBtn').onclick = () => { SoundEngine.playClick(); this.setPauseTab('recipe'); };
+    }
     this.$('exportSaveBtn').onclick = () => {
       const code = SaveManager.exportCode(this.save);
       const inp = this.$('saveCodeInput');
@@ -16165,17 +16624,49 @@ const AppController = {
     window.addEventListener('keyup', e => { GameEngine.keys[e.code] = false; });
 
     if (this.canvas) {
+      const playStageEl = document.querySelector && document.querySelector('.play-stage');
+      if (playStageEl) {
+        playStageEl.addEventListener('pointerdown', e => {
+          if (GameEngine.active || this.activeTab !== 'Play') return;
+          if (e.target && e.target.closest && e.target.closest('button')) return;
+          this._swipeActive = true;
+          this._swipeStartX = e.clientX;
+          this._swipeStartY = e.clientY;
+        });
+        playStageEl.addEventListener('pointerup', e => {
+          if (!this._swipeActive) return;
+          this._swipeActive = false;
+          if (GameEngine.active || this.activeTab !== 'Play') return;
+          const dx = e.clientX - this._swipeStartX;
+          const dy = e.clientY - this._swipeStartY;
+          if (Math.abs(dx) >= 52 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            const btn = this.$(dx < 0 ? 'nextChapterBtn' : 'prevChapterBtn');
+            if (btn && btn.click) {
+              SoundEngine.playClick();
+              btn.click();
+            }
+          }
+        });
+        playStageEl.addEventListener('pointercancel', () => { this._swipeActive = false; });
+      }
       this.canvas.addEventListener('pointerdown', e => {
         if (!GameEngine.active) {
           if (this.activeTab === 'Play') {
-            const cx = this.viewW * 0.5, cy = this.viewH * 0.46;
-            if (Math.hypot((e.clientX || cx) - cx, (e.clientY || cy) - cy) <= 100) {
+            const cx = this.viewW * 0.5, cy = Math.max(288, Math.min(this.viewH * 0.46, this.viewH - 318));
+            if (Math.hypot((e.clientX || cx) - cx, (e.clientY || cy) - cy) <= 115) {
               const duck = DUCKS.find(d => d.id === this.save.selectedDuck) || DUCKS[0];
               const quotes = DUCK_LOBBY_QUOTES[duck.id] || ['꽥! 출격 준비!', '오늘도 완벽 방어!', `${duck.title} 출동!`];
               this.lobbyQuoteIdx = ((this.lobbyQuoteIdx || 0) + 1) % quotes.length;
               this.lobbyHop = 1.0;
+              this.wingmanHop = 1.0;
               this.lobbySpeechTimer = 1.9;
               this.lobbySpeechText = quotes[this.lobbyQuoteIdx];
+              const flankDx = Math.min(98, Math.max(76, this.viewW * 0.22));
+              this.lobbyEmotes = [
+                { x: cx + 24, y: cy - 52, kind: 'heart', color: '#FF6B78', life: 0.95, maxLife: 0.95, vy: -34 },
+                { x: cx - flankDx, y: cy - 14, kind: 'star', color: '#F7CE5B', life: 0.85, maxLife: 0.85, vy: -28 },
+                { x: cx + flankDx, y: cy - 14, kind: 'star', color: '#7DD3FC', life: 0.85, maxLife: 0.85, vy: -28 }
+              ];
               SoundEngine.playQuack();
               SoundEngine.vibrate([18]);
             }
@@ -16270,8 +16761,8 @@ const AppController = {
     this.$('lobbyEnergy').textContent = `${s.energy}/${s.maxEnergy}`;
     const gemEl = this.$('lobbyGems');
     const coinEl = this.$('lobbyCoins');
-    gemEl.textContent = this.fmtCompact(s.gems);
-    coinEl.textContent = this.fmtCompact(s.coins);
+    this.animateCounter(gemEl, s.gems || 0, v => this.fmtCompact(v));
+    this.animateCounter(coinEl, s.coins || 0, v => this.fmtCompact(v));
     gemEl.title = (s.gems || 0).toLocaleString();
     coinEl.title = (s.coins || 0).toLocaleString();
     const triggerCurrPop = (el) => {
@@ -16756,6 +17247,7 @@ const AppController = {
         sqMount.innerHTML = `<div class="squad-deck-card">
           <div class="squad-deck-head">
             <span class="squad-deck-title">${svgIcon('swords', 15)}<span>3인 특공 스쿼드</span></span>
+            ${s.unlockedDucks.length >= 2 ? `<button type="button" id="squadAutoBtn" class="tactile-sm btn-yellow squad-auto-btn">추천 편성</button>` : ''}
             ${synHtml}
           </div>
           <div class="squad-slots-row">
@@ -16806,6 +17298,17 @@ const AppController = {
         });
         if (this.$('cancelSquadPickBtn')) {
           this.$('cancelSquadPickBtn').onclick = () => { this.pickingWingmanSlot = null; this.refreshLobby(); };
+        }
+        if (this.$('squadAutoBtn')) {
+          this.$('squadAutoBtn').onclick = () => {
+            const best = computeBestSquad(s);
+            s.squadWingmen = best.ids;
+            this.pickingWingmanSlot = null;
+            SoundEngine.playClaim();
+            SaveManager.save(s);
+            this.refreshLobby();
+            this.showToast(best.synergy ? `추천 편성: ${best.synergy.name}!` : '추천 편성 완료!', 'ok');
+          };
         }
       }
 
@@ -17059,6 +17562,11 @@ const AppController = {
       dctx.clearRect(0, 0, 96, 96);
       drawDuck(dctx, 48, 58, { duck: d, scale: 1.45, facing: 1 });
     }
+    this._duckDemoDuck = d;
+    this._duckDemoT = 0;
+    this._duckDemoShotCd = 0.18;
+    this._duckDemoShots = [];
+    this._duckDemoDummyHit = 0;
     this.$('duckDetailRarity').className = `rarity-pill pill-${d.rarity}`;
     this.$('duckDetailRarity').textContent = RARITY_LABEL[d.rarity] || d.rarity;
     this.$('duckDetailStars').textContent = `${'★'.repeat(star)}${'☆'.repeat(5 - star)}`;
@@ -18150,6 +18658,14 @@ const AppController = {
       this.$('hapticToggleBtn').textContent = hapOn ? 'ON' : 'OFF';
       this.$('hapticToggleBtn').className = `tactile-md toggle-switch ${hapOn ? 'btn-green' : 'btn-gray'}`;
     }
+    if (this.$('leftHandedToggleBtn')) {
+      const lhOn = !!this.save.leftHanded;
+      this.$('leftHandedToggleBtn').textContent = lhOn ? 'ON' : 'OFF';
+      this.$('leftHandedToggleBtn').className = `tactile-md toggle-switch ${lhOn ? 'btn-green' : 'btn-gray'}`;
+    }
+    if (this.$('gameHud')) {
+      this.$('gameHud').classList.toggle('is-left-handed', !!this.save.leftHanded);
+    }
     const volPct = Math.round((this.save.soundVolume || 0.75) * 100);
     this.$('volumeSlider').value = volPct;
     if (this.$('volumePctText')) this.$('volumePctText').textContent = `${volPct}%`;
@@ -18308,6 +18824,180 @@ const AppController = {
     GameEngine.paused = false;
   },
 
+  animateCounter(el, targetVal, fmtFn) {
+    if (!el) return;
+    const to = Math.round(Number(targetVal) || 0);
+    const fmt = fmtFn || (v => String(Math.round(v)));
+    if (typeof requestAnimationFrame !== 'function' || el._dispVal === undefined || el._dispVal === to) {
+      el._dispVal = to;
+      el.textContent = fmt(to);
+      return;
+    }
+    const from = el._dispVal;
+    const t0 = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+    const dur = 320;
+    const tick = (now) => {
+      const u = Math.min(1, ((now || Date.now()) - t0) / dur);
+      const eased = 1 - Math.pow(1 - u, 3);
+      const cur = from + (to - from) * eased;
+      el._dispVal = u >= 1 ? to : cur;
+      el.textContent = fmt(u >= 1 ? to : Math.round(cur));
+      if (u < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  },
+
+  playIrisTransition(midFn) {
+    const ov = this.$('irisWipeOverlay');
+    if (!ov || !ov.classList || typeof setTimeout !== 'function') {
+      if (typeof midFn === 'function') midFn();
+      return;
+    }
+    if (this._irisBusy) {
+      if (typeof midFn === 'function') midFn();
+      return;
+    }
+    this._irisBusy = true;
+    ov.classList.remove('is-opening');
+    ov.classList.add('is-closing');
+    setTimeout(() => {
+      try { if (typeof midFn === 'function') midFn(); } catch (e) {}
+      ov.classList.remove('is-closing');
+      ov.classList.add('is-opening');
+      setTimeout(() => {
+        ov.classList.remove('is-opening');
+        this._irisBusy = false;
+      }, 340);
+    }, 260);
+  },
+
+  setPauseTab(tab) {
+    const isBuild = tab !== 'recipe';
+    if (this.$('pauseTabBuildBtn')) this.$('pauseTabBuildBtn').classList.toggle('active', isBuild);
+    if (this.$('pauseTabRecipeBtn')) this.$('pauseTabRecipeBtn').classList.toggle('active', !isBuild);
+    if (this.$('pauseBuildPane')) this.$('pauseBuildPane').classList.toggle('active', isBuild);
+    if (this.$('pauseRecipePane')) this.$('pauseRecipePane').classList.toggle('active', !isBuild);
+  },
+
+  renderBossTimelinePins() {
+    const bar = this.$('hudBossTimeline');
+    const pinsEl = this.$('hudBossTimelinePins');
+    if (!bar || !pinsEl) return;
+    const ge = GameEngine;
+    if (!ge.active || ge.mode === 'boss_rush') {
+      bar.classList.remove('active');
+      pinsEl.innerHTML = '';
+      return;
+    }
+    bar.classList.add('active');
+    if (ge.mode === 'endless') {
+      pinsEl.innerHTML = `<span class="hud-bt-pin" style="left:100%;" title="다음 보스"></span>`;
+      return;
+    }
+    const lim = Math.max(1, ge.runLimit || 180);
+    const bPins = (ge.bossSchedule || []).map((bt, idx) =>
+      `<span class="hud-bt-pin" data-bt-boss="${idx}" style="left:${Math.min(100, (bt / lim) * 100)}%;" title="보스 ${idx + 1}"></span>`
+    ).join('');
+    const sPins = (ge.supplySchedule || []).map((st, idx) =>
+      `<span class="hud-bt-pin is-supply" data-bt-sup="${idx}" style="left:${Math.min(100, (st / lim) * 100)}%;" title="공중 보급"></span>`
+    ).join('');
+    pinsEl.innerHTML = sPins + bPins;
+  },
+
+  startVictoryConfetti() {
+    const cv = this.$('resultConfettiCanvas');
+    if (!cv || !cv.getContext) return;
+    cv.width = this.viewW || 390;
+    cv.height = this.viewH || 844;
+    cv.style.display = 'block';
+    const cols = ['#F4BE37', '#D64C4C', '#469B52', '#3D7BC4', '#E879F9', '#FAF6ED'];
+    this._confettiParts = Array.from({ length: 36 }, (_, i) => ({
+      x: (cv.width * 0.5) + (Math.random() - 0.5) * 120,
+      y: cv.height * 0.28 + (Math.random() - 0.5) * 40,
+      vx: (Math.random() - 0.5) * 320,
+      vy: -220 - Math.random() * 190,
+      w: 7 + (i % 4) * 2,
+      h: 4 + (i % 3) * 1.5,
+      rot: Math.random() * Math.PI * 2,
+      vRot: (Math.random() - 0.5) * 12,
+      color: cols[i % cols.length],
+      life: 1.9 + Math.random() * 0.5
+    }));
+    this._confettiActive = true;
+  },
+
+  tickWeaponDemo(dt) {
+    const mod = this.$('duckDetailModal');
+    if (!mod || !mod.classList || !mod.classList.contains('open') || !this._duckDemoDuck) return;
+    const cv = this.$('duckDemoCanvas');
+    if (!cv || !cv.getContext) return;
+    const ctx = cv.getContext('2d');
+    const w = cv.width || 360, h = cv.height || 92;
+    this._duckDemoT = (this._duckDemoT || 0) + dt;
+    this._duckDemoShotCd = (this._duckDemoShotCd || 0) - dt;
+    if (this._duckDemoDummyHit > 0) this._duckDemoDummyHit = Math.max(0, this._duckDemoDummyHit - dt * 5);
+
+    const d = this._duckDemoDuck;
+    const wp = WEAPONS[d.startWeapon] || WEAPONS.feather_dart;
+    const elem = wp.element || 'PHYSICAL';
+    const colMap = { FIRE: '#FF7A28', ICE: '#7DD3FC', WATER: '#38BDF8', ELECTRIC: '#FACC15', NATURE: '#4ADE80', VOID: '#E879F9', PHYSICAL: d.accent || '#F7CE5B' };
+    const pCol = colMap[elem] || '#F7CE5B';
+
+    if (this._duckDemoShotCd <= 0) {
+      this._duckDemoShotCd = 0.65;
+      this._duckDemoShots.push({ x: 84, y: 50, vx: 290, r: elem === 'FIRE' ? 8 : 6.5, color: pCol, kind: elem === 'VOID' ? 'void_orb' : 'dart' });
+    }
+    for (let i = this._duckDemoShots.length - 1; i >= 0; i--) {
+      const sh = this._duckDemoShots[i];
+      sh.x += sh.vx * dt;
+      if (sh.x >= 282) {
+        this._duckDemoDummyHit = 1.0;
+        this._duckDemoShots.splice(i, 1);
+      }
+    }
+
+    // Mini storybook meadow strip
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#B8E0F0';
+    ctx.fillRect(0, 0, w, 46);
+    ctx.fillStyle = '#84BF6B';
+    ctx.fillRect(0, 44, w, h - 44);
+    ctx.strokeStyle = '#5E9B4B';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, 44); ctx.lineTo(w, 44); ctx.stroke();
+
+    // Bouncy target dummy goose on right
+    const hitSq = this._duckDemoDummyHit > 0 ? Math.sin(this._duckDemoDummyHit * Math.PI) * 0.22 : 0;
+    ctx.save();
+    ctx.translate(298, 56);
+    ctx.scale(1 + hitSq, 1 - hitSq * 0.8);
+    drawRoundBox(ctx, -16, -24, 32, 34, 8, this._duckDemoDummyHit > 0.3 ? '#FFFDF5' : '#D9A86C', '#26211D', 2);
+    ctx.beginPath(); ctx.arc(0, -10, 9, 0, Math.PI * 2); ctx.fillStyle = '#FAF6ED'; ctx.fill(); ctx.lineWidth = 1.6; ctx.strokeStyle = '#26211D'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, -10, 4, 0, Math.PI * 2); ctx.fillStyle = '#D64C4C'; ctx.fill();
+    ctx.restore();
+    if (this._duckDemoDummyHit > 0.25) {
+      drawFourPointStar(ctx, 280, 44, 9 * this._duckDemoDummyHit, 3.6 * this._duckDemoDummyHit, '#FFD447', '#26211D');
+    }
+
+    // Firing duck on left
+    const bob = Math.abs(Math.sin(this._duckDemoT * 4.5)) * 2.5;
+    drawDuck(ctx, 56, 56 - bob, { duck: d, scale: 1.15, facing: 1, walkPhase: this._duckDemoT * 4, speed: 40, time: this._duckDemoT });
+
+    // Demo projectiles
+    for (let i = 0; i < this._duckDemoShots.length; i++) {
+      const sh = this._duckDemoShots[i];
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(sh.x, sh.y, Math.max(2, sh.r * 1.45), Math.max(2, sh.r * 0.8), 0, 0, Math.PI * 2);
+      ctx.fillStyle = sh.color;
+      ctx.fill();
+      ctx.lineWidth = 1.8;
+      ctx.strokeStyle = '#26211D';
+      ctx.stroke();
+      ctx.restore();
+    }
+  },
+
   launchRun() {
     const chap = CHAPTERS.find(c => c.id === this.save.selectedChapter) || CHAPTERS[0];
     if (!this.save.sandbox && this.save.trophies < chap.unlockTrophies) return;
@@ -18315,30 +19005,53 @@ const AppController = {
     const duck = DUCKS.find(d => d.id === this.save.selectedDuck) || DUCKS[0];
     SaveManager.save(this.save);
     SoundEngine.init();
-    SoundEngine.playQuack();
-    this.closeAllBattleModals();
+    this.playIrisTransition(() => {
+      SoundEngine.playQuack();
+      this.closeAllBattleModals();
 
-    GameEngine.simSpeed = 1;
-    if (this.$('hudSpeedBtn')) {
-      this.$('hudSpeedBtn').textContent = '1x';
-      this.$('hudSpeedBtn').classList.remove('is-fast');
-    }
-    this.$('lobbyScreen').style.display = 'none';
-    this.$('gameHud').classList.add('active');
-    this.$('quackSkillBtn').classList.toggle('is-void', duck.id === 'purple');
-    this.$('quackBtnIcon').innerHTML = svgIcon(duck.id === 'purple' ? 'void_hole' : 'quack', 28);
-    this.$('quackBtnLabel').textContent = duck.id === 'purple' ? 'VOID!' : 'QUACK!';
-    this.wasQuackReady = true;
-    this.wasDashReady = true;
-    if (this.$('evoCutinBanner')) this.$('evoCutinBanner').classList.remove('active');
+      GameEngine.simSpeed = 1;
+      if (this.$('hudSpeedBtn')) {
+        this.$('hudSpeedBtn').textContent = '1x';
+        this.$('hudSpeedBtn').classList.remove('is-fast');
+      }
+      this.$('lobbyScreen').style.display = 'none';
+      const hudEl = this.$('gameHud');
+      hudEl.classList.add('active');
+      hudEl.classList.toggle('is-left-handed', !!this.save.leftHanded);
+      this.$('quackSkillBtn').classList.toggle('is-void', duck.id === 'purple');
+      this.$('quackBtnIcon').innerHTML = svgIcon(duck.id === 'purple' ? 'void_hole' : 'quack', 28);
+      this.$('quackBtnLabel').textContent = duck.id === 'purple' ? 'VOID!' : 'QUACK!';
+      this.wasQuackReady = true;
+      this.wasDashReady = true;
+      if (this.$('evoCutinBanner')) this.$('evoCutinBanner').classList.remove('active');
 
-    GameEngine.startRun(duck, chap, this.save, {
-      onHudUpdate: () => this.syncGameHud(),
-      onLevelUpReady: choices => this.showLevelUpModal(choices),
-      onRouletteReady: () => this.showRouletteModal(),
-      onRelicReady: choices => this.showRelicModal(choices),
-      onEvolution: (item, isColorMix) => this.triggerEvoCutin(item, isColorMix),
-      onRunEnd: summary => this.showResultsModal(summary)
+      GameEngine.startRun(duck, chap, this.save, {
+        onHudUpdate: () => this.syncGameHud(),
+        onLevelUpReady: choices => this.showLevelUpModal(choices),
+        onRouletteReady: () => this.showRouletteModal(),
+        onRelicReady: choices => this.showRelicModal(choices),
+        onEvolution: (item, isColorMix) => this.triggerEvoCutin(item, isColorMix),
+        onRunEnd: summary => this.showResultsModal(summary)
+      });
+      this.renderBossTimelinePins();
+
+      // 0.8s "READY -> QUACK!" Launch Ribbon
+      (this._readyTimers || []).forEach(tid => clearTimeout(tid));
+      this._readyTimers = [];
+      const rq = this.$('readyQuackBanner');
+      if (rq && rq.classList && typeof setTimeout === 'function') {
+        rq.textContent = 'READY!';
+        rq.classList.remove('active');
+        void rq.offsetWidth;
+        rq.classList.add('active');
+        this._readyTimers.push(setTimeout(() => {
+          rq.textContent = 'QUACK! 출격!';
+          if (SoundEngine.playQuack) SoundEngine.playQuack();
+        }, 380));
+        this._readyTimers.push(setTimeout(() => {
+          rq.classList.remove('active');
+        }, 920));
+      }
     });
   },
 
@@ -18351,6 +19064,22 @@ const AppController = {
     timerEl.textContent = this.fmtTime(ge.time);
     const nextBoss = ge.mode === 'endless' ? ge.nextEndlessBossAt : ge.bossSchedule[ge.bossStep];
     timerEl.classList.toggle('boss-soon', !!(nextBoss && nextBoss - ge.time <= 4 && nextBoss > ge.time && !ge.currentBoss));
+    const btFill = this.$('hudBossTimelineFill');
+    if (btFill && ge.mode !== 'boss_rush') {
+      const denom = ge.mode === 'endless' ? Math.max(1, ge.nextEndlessBossAt || 75) : Math.max(1, ge.runLimit || 180);
+      btFill.style.width = `${Math.min(100, (ge.time / denom) * 100)}%`;
+      const pinsEl = this.$('hudBossTimelinePins');
+      if (pinsEl && ge.mode === 'normal') {
+        (ge.bossSchedule || []).forEach((bt, idx) => {
+          const pEl = pinsEl.querySelector(`[data-bt-boss="${idx}"]`);
+          if (pEl) pEl.classList.toggle('is-cleared', idx < ge.bossStep || (ge.time >= bt && !ge.currentBoss));
+        });
+        (ge.supplySchedule || []).forEach((st, idx) => {
+          const sEl = pinsEl.querySelector(`[data-bt-sup="${idx}"]`);
+          if (sEl) sEl.classList.toggle('is-cleared', idx < ge.supplyStep);
+        });
+      }
+    }
 
     this.$('hudCoins').textContent = this.fmtCompact(ge.coinsEarned);
     this.$('hudKills').textContent = this.fmtCompact(ge.kills);
@@ -18793,6 +19522,18 @@ const AppController = {
     modal.classList.toggle('open', GameEngine.paused);
     if (GameEngine.paused) {
       this.refreshSettingsUI();
+      this.setPauseTab('build');
+      const srMount = this.$('pauseSquadRelicMount');
+      if (srMount) {
+        const syn = GameEngine.squadSynergy;
+        const rels = (GameEngine.relics || []).map(id => RELICS.find(r => r.id === id)).filter(Boolean);
+        const relHtml = rels.length
+          ? rels.map(r => `<span class="pause-relic-chip">${svgIcon(r.icon, 12)} ${r.name}</span>`).join('')
+          : `<span class="txt-body" style="font-size:11px;color:#7A6B5A;">획득한 유물 없음</span>`;
+        srMount.innerHTML = `
+          <div class="pause-sr-row"><b style="font-size:11px;">스쿼드:</b> ${syn ? `<span class="squad-syn-chip">${svgIcon(syn.icon, 12)} ${syn.name} · ${syn.desc}</span>` : '<span class="txt-body" style="font-size:11px;">단독 출격</span>'}</div>
+          <div class="pause-sr-row"><b style="font-size:11px;">유물:</b> ${relHtml}</div>`;
+      }
       this.renderDpsList('pauseDpsMount');
       const list = this.$('pauseRecipeList');
       list.innerHTML = '';
@@ -18866,6 +19607,16 @@ const AppController = {
       window.FirebaseBridge.syncAfterRun(s);
     }
 
+    const rank = (sum.victory || (sum.mode === 'endless' && sum.time >= 180) || sum.kills >= 400) ? 'S'
+      : (sum.time >= 120 || sum.bossesDown >= 2) ? 'A'
+      : (sum.time >= 60 || sum.kills >= 100) ? 'B' : 'C';
+    const stampEl = this.$('resultRankStamp');
+    if (stampEl && stampEl.classList) {
+      stampEl.textContent = rank;
+      stampEl.className = `result-rank-stamp rank-${rank}`;
+      void stampEl.offsetWidth;
+      stampEl.classList.add('animate-stamp');
+    }
     this.$('resultTitle').innerHTML = `${svgIcon('trophy', 26)} <span>${sum.victory ? '작전 대성공!' : '작전 종료'}</span>`;
     const stBanner = this.$('resultStatusBanner');
     if (stBanner) {
@@ -18873,25 +19624,53 @@ const AppController = {
       stBanner.textContent = sum.victory ? 'VICTORY · 구역 수호 완료' : 'TACTICAL RETREAT · 전리품 회수';
     }
     this.$('resultSubtitle').textContent = (sum.victory ? '모든 보스를 격파하고 구역을 수호했습니다!' : '아쉽게 쓰러졌지만 전리품은 모두 회수했습니다!') + ` (최대 콤보 ${sum.maxCombo || 0})`;
-    this.$('resTime').textContent = this.fmtTime(sum.time);
-    this.$('resKills').textContent = sum.kills.toLocaleString();
-    this.$('resCoins').textContent = `+${sum.coins} / +${sum.gems + extraGems}`;
-    this.$('resTrophies').textContent = `+${sum.trophies + extraTrophies} / +${sum.acctXp}`;
+    const runTotalGems = sum.gems + extraGems;
+    const runTotalTroph = sum.trophies + extraTrophies;
+    this.animateCounter(this.$('resTime'), Math.floor(sum.time || 0), v => this.fmtTime(v));
+    this.animateCounter(this.$('resKills'), sum.kills || 0, v => Math.round(v).toLocaleString());
+    this.animateCounter(this.$('resCoins'), sum.coins || 0, v => `+${Math.round(v)} / +${runTotalGems}`);
+    this.animateCounter(this.$('resTrophies'), runTotalTroph || 0, v => `+${Math.round(v)} / +${sum.acctXp}`);
     this.renderDpsList('resDpsMount');
     this.$('resUnlockBanner').innerHTML = msgs.map(m => `<span class="result-tag">${m}</span>`).join('');
+    const nextChapBtn = this.$('resultNextChapBtn');
+    if (nextChapBtn) {
+      const curIdx = CHAPTERS.findIndex(c => c.id === chapId);
+      const nextChap = curIdx >= 0 ? CHAPTERS[curIdx + 1] : null;
+      const canGoNext = sum.victory && GameEngine.mode === 'normal' && !!nextChap && (s.sandbox || s.trophies >= nextChap.unlockTrophies);
+      nextChapBtn.style.display = canGoNext ? '' : 'none';
+      if (canGoNext) {
+        nextChapBtn.onclick = () => {
+          SoundEngine.playClick();
+          this.save.selectedChapter = nextChap.id;
+          SaveManager.save(this.save);
+          this.$('resultsModal').classList.remove('open');
+          this.launchRun();
+        };
+      }
+    }
+    if (sum.victory) this.startVictoryConfetti();
     this.closeAllBattleModals();
     this.$('resultsModal').classList.add('open');
   },
 
   returnToLobby() {
-    this.closeAllBattleModals();
-    ['bossWarningBanner', 'bossCutinBanner', 'waveEventBanner', 'tutBanner', 'evoCutinBanner', 'supplyEdgeChip'].forEach(id => {
-      const b = this.$(id);
-      if (b && b.classList) b.classList.remove('active');
+    (this._readyTimers || []).forEach(tid => clearTimeout(tid));
+    this._readyTimers = [];
+    this._confettiActive = false;
+    const confCv = this.$('resultConfettiCanvas');
+    if (confCv && confCv.style) confCv.style.display = 'none';
+    const rq = this.$('readyQuackBanner');
+    if (rq && rq.classList) rq.classList.remove('active');
+    this.playIrisTransition(() => {
+      this.closeAllBattleModals();
+      ['bossWarningBanner', 'bossCutinBanner', 'waveEventBanner', 'tutBanner', 'evoCutinBanner', 'supplyEdgeChip', 'hudBossTimeline'].forEach(id => {
+        const b = this.$(id);
+        if (b && b.classList) b.classList.remove('active');
+      });
+      this.$('gameHud').classList.remove('active');
+      this.$('lobbyScreen').style.display = 'flex';
+      this.refreshLobby();
     });
-    this.$('gameHud').classList.remove('active');
-    this.$('lobbyScreen').style.display = 'flex';
-    this.refreshLobby();
   },
 
   renderLobbyScene(tSec) {
@@ -19626,6 +20405,8 @@ const AppController = {
     // 8. 3-Duck Commando Squad Wingmen on Flanking Sculpted Mini Pads (safely inside side rails)
     const flankDx = Math.min(98, Math.max(76, w * 0.22));
     const allies = resolveSquad(this.save).wingmen;
+    const wmHopOff = this.wingmanHop > 0 ? Math.sin(Math.max(0, this.wingmanHop - 0.12) * Math.PI) * 18 : 0;
+    const lobbyMood = this.lobbyHop > 0.15 ? 'happy' : 'normal';
     if (allies[0]) {
       ctx.beginPath();
       ctx.ellipse(cx - flankDx, cy + 38, 25, 8.5, 0, 0, Math.PI * 2);
@@ -19635,7 +20416,7 @@ const AppController = {
       ctx.ellipse(cx - flankDx, cy + 34, 24, 8, 0, 0, Math.PI * 2);
       ctx.fillStyle = pal.podiumTop; ctx.fill();
       ctx.stroke();
-      drawDuck(ctx, cx - flankDx, cy + 18, { duck: allies[0], scale: 1.12, facing: 1, walkPhase: tSec * 3.4, speed: 42, time: tSec });
+      drawDuck(ctx, cx - flankDx, cy + 18 - wmHopOff, { duck: allies[0], scale: 1.12, facing: 1, walkPhase: tSec * 3.4, speed: 42, mood: lobbyMood, time: tSec });
     }
     if (allies[1]) {
       ctx.beginPath();
@@ -19646,7 +20427,7 @@ const AppController = {
       ctx.ellipse(cx + flankDx, cy + 34, 23, 8, 0, 0, Math.PI * 2);
       ctx.fillStyle = pal.podiumTop; ctx.fill();
       ctx.stroke();
-      drawDuck(ctx, cx + flankDx, cy + 18, { duck: allies[1], scale: 1.08, facing: -1, walkPhase: tSec * 3.1 + 1, speed: 42, time: tSec });
+      drawDuck(ctx, cx + flankDx, cy + 18 - wmHopOff, { duck: allies[1], scale: 1.08, facing: -1, walkPhase: tSec * 3.1 + 1, speed: 42, mood: lobbyMood, time: tSec });
     }
 
     // 9. Bold Hero Duck Centerpiece (Chunky Collectible Scale 2.55x)
@@ -19671,8 +20452,34 @@ const AppController = {
       walkPhase: tSec * 3.6,
       speed: 60,
       isQuacking: this.lobbyHop > 0.22 && this.lobbyHop < 0.80,
+      mood: lobbyMood,
       time: tSec
     });
+
+    // Floating heart/star emotes on 3-duck lobby tap
+    for (let i = 0; i < (this.lobbyEmotes ? this.lobbyEmotes.length : 0); i++) {
+      const em = this.lobbyEmotes[i];
+      const ea = Math.max(0, Math.min(1, em.life / em.maxLife));
+      ctx.save();
+      ctx.globalAlpha = ea;
+      ctx.translate(em.x, em.y);
+      const es = 0.75 + (1 - ea) * 0.45;
+      ctx.scale(es, es);
+      if (em.kind === 'heart') {
+        ctx.fillStyle = em.color;
+        ctx.strokeStyle = '#26211D';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(0, 6);
+        ctx.bezierCurveTo(-10, -1, -10, -10, 0, -4);
+        ctx.bezierCurveTo(10, -10, 10, -1, 0, 6);
+        ctx.fill();
+        ctx.stroke();
+      } else {
+        drawFourPointStar(ctx, 0, 0, 8, 3.2, em.color, '#26211D');
+      }
+      ctx.restore();
+    }
 
     // Fluttering Golden Storybook 4-Wing Butterfly (Park / Beach)
     if (bio === 'park' || bio === 'beach') {
@@ -19759,7 +20566,43 @@ const AppController = {
     this.lastTs = ts;
     const tSec = ts * 0.001;
     if (this.lobbyHop > 0) this.lobbyHop = Math.max(0, this.lobbyHop - dt * 2.8);
+    if (this.wingmanHop > 0) this.wingmanHop = Math.max(0, this.wingmanHop - dt * 2.6);
     if (this.lobbySpeechTimer > 0) this.lobbySpeechTimer = Math.max(0, this.lobbySpeechTimer - dt);
+    for (let i = (this.lobbyEmotes ? this.lobbyEmotes.length : 0) - 1; i >= 0; i--) {
+      const em = this.lobbyEmotes[i];
+      em.y += em.vy * dt;
+      em.life -= dt;
+      if (em.life <= 0) this.lobbyEmotes.splice(i, 1);
+    }
+    if (this._confettiActive) {
+      const cCv = this.$('resultConfettiCanvas');
+      if (cCv && cCv.getContext) {
+        const cctx = cCv.getContext('2d');
+        cctx.clearRect(0, 0, cCv.width, cCv.height);
+        for (let i = this._confettiParts.length - 1; i >= 0; i--) {
+          const cf = this._confettiParts[i];
+          cf.vy += 420 * dt;
+          cf.vx *= (1 - dt * 0.6);
+          cf.x += cf.vx * dt;
+          cf.y += cf.vy * dt;
+          cf.rot += cf.vRot * dt;
+          cf.life -= dt;
+          if (cf.life <= 0) { this._confettiParts.splice(i, 1); continue; }
+          cctx.save();
+          cctx.translate(cf.x, cf.y);
+          cctx.rotate(cf.rot);
+          cctx.globalAlpha = Math.min(1, cf.life * 1.6);
+          cctx.fillStyle = cf.color;
+          cctx.fillRect(-cf.w * 0.5, -cf.h * 0.5, cf.w, cf.h);
+          cctx.restore();
+        }
+        if (!this._confettiParts.length) {
+          this._confettiActive = false;
+          cCv.style.display = 'none';
+        }
+      }
+    }
+    this.tickWeaponDemo(dt);
 
     SoundEngine.setBgmMode(GameEngine.active ? (GameEngine.currentBoss ? 'boss' : 'battle') : 'lobby');
     SoundEngine.tickBgm(dt);
