@@ -6721,6 +6721,119 @@
     .mode-trigger-btn { min-height: 44px; padding: 4px 9px 4px 7px; }
   }
 
+  /* ===== v12.0 Visual Clarity, High-Contrast HUD & UI/UX Declutter ===== */
+  :root { --text-muted: #52483E; }
+
+  /* 1. Ultra-Slim Lobby Home Breathing Room */
+  #chapterBestText { display: none !important; }
+  #heroTitleText, #heroPassiveSummary { display: none !important; }
+  .hero-dock-card { padding: 7px 10px; min-height: 46px; }
+  .hero-dock-title { gap: 6px; align-items: center; }
+  .sticker-rail-btn span:last-child { font-size: 11px; font-weight: 900; }
+
+  /* Hub Sheet Modals (보급함 / 패스·도장) */
+  .hub-sheet-list { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
+  .hub-row-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 14px;
+    border: 2px solid #26211D;
+    background: #FFFBF0;
+    box-shadow: 0 3px 0 #26211D;
+    text-align: left;
+    cursor: pointer;
+    color: #26211D;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+  .hub-row-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #26211D; }
+  .hub-row-ico {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    border: 2px solid #26211D;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .hub-row-ico.st-sky { background: #7EC3F5; }
+  .hub-row-ico.st-green { background: #84CC62; }
+  .hub-row-ico.st-gold { background: #F4C44E; }
+  .hub-row-ico.st-plum { background: #B08AE0; }
+  .hub-row-ico.st-crimson { background: #EE7A78; }
+  .hub-row-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .hub-row-title { font-family: var(--font-display); font-size: 14.5px; font-weight: 900; color: #26211D; }
+  .hub-row-sub { font-size: 11.5px; font-weight: 700; color: #52483E; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hub-row-btn .rail-badge { top: 8px; right: 10px; }
+
+  /* 2. High-Contrast Clean Battle HUD (Zero Low-Contrast Dark Cut-In!) */
+  .boss-cutin-banner {
+    background-color: #FFF6DC !important;
+    border: 2.5px solid #26211D !important;
+    box-shadow: 0 4px 0 #26211D, 0 8px 18px rgba(38, 33, 29, 0.28) !important;
+    color: #26211D !important;
+  }
+  .boss-cutin-banner #bossCutinCanvas {
+    background: #F4E6C3 !important;
+    border: 2px solid #26211D !important;
+  }
+  .boss-cutin-eyebrow {
+    color: #C93B3B !important;
+    font-size: 11px !important;
+    font-weight: 900 !important;
+  }
+  .boss-cutin-banner #bossCutinName {
+    color: #26211D !important;
+    font-size: 18px !important;
+    font-weight: 900 !important;
+  }
+  .boss-name-lbl { font-size: 13.5px; color: #26211D; }
+  .boss-hp-pct-lbl { font-size: 12.5px; color: #C93B3B; font-weight: 900; }
+  .boss-hp-outer { height: 13px; }
+  .hud-hp-compact .hp-text { font-size: 11.5px; font-weight: 900; }
+  .hud-timer { font-size: 20px; }
+  @media (max-width: 768px), (pointer: coarse) {
+    #hudPassiveSlots, #hudRelicSlots { display: none !important; }
+    .hud-bottom-loadout { gap: 0; bottom: calc(12px + env(safe-area-inset-bottom)); }
+  }
+
+  /* 3. Slim 1-Line Subtab Banners & Legibility Floor (11px-12.5px+) */
+  .toy-tab-banner { padding: 8px 12px; margin-bottom: 8px; min-height: 42px; }
+  .toy-tab-banner-sub { display: none !important; }
+  .toy-tab-banner-title { font-size: 15.5px; }
+
+  .mode-trig-name { font-size: 14px; }
+  .mode-trig-sub { font-size: 11.5px; color: #4A423A; }
+  .mode-card-desc { font-size: 12.5px; color: #26211D; }
+  .mode-rule-tag { font-size: 11px; }
+  .mode-record-row { font-size: 11.5px; color: #3A332D; }
+
+  .equip-slot-lbl { font-size: 10.5px; color: #3A332D; }
+  .equip-slot-lv { font-size: 10.5px; }
+  .equip-insp-ms { font-size: 12px; }
+  .equip-insp-ms-lv { font-size: 10.5px; }
+
+  .duck-card-desc { font-size: 11.5px; color: #3A332D; line-height: 1.38; }
+  .duck-shard-txt { font-size: 11px; color: #4A423A; font-weight: 800; }
+  .deal-card .txt-body, .exchange-card .txt-body, .quest-card .txt-body {
+    font-size: 11.5px !important;
+    color: #3E362E !important;
+  }
+  .shop-toolbar-info { font-size: 11.5px; color: #3A332D; }
+  .exchange-cap { font-size: 11px; color: #4A423A; }
+  .choice-desc { font-size: 11.5px; color: #3A332D; line-height: 1.35; }
+  .choice-delta-chip { font-size: 11px; }
+  .daily-act-node { font-size: 11px; }
+
+  /* 4. Card Declutter (4-Element Clarity: Icon · Name · Core Value · CTA) */
+  @media (max-width: 640px) {
+    .duck-card .duck-stat-bars { display: none !important; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   }
@@ -6892,34 +7005,19 @@
           <div id="chapterDots" class="chap-dots" aria-label="Chapter selector"></div>
         </div>
 
-        <div class="play-side-rail is-left" aria-label="보급 및 출석 메뉴">
-          <button id="openPatrolBtn" class="sticker-rail-btn st-sky" title="순찰 보상">
-            <span id="patrolRailBadge" class="rail-badge"></span>
-            <span class="sticker-rail-ico"><span class="ico" data-ico="clock" data-size="17"></span></span>
-            <span>순찰</span>
-          </button>
-          <button id="openCheckInBtn" class="sticker-rail-btn st-green" title="7일 출석 체크">
-            <span id="checkInRailBadge" class="rail-badge"></span>
-            <span class="sticker-rail-ico"><span class="ico" data-ico="calendar" data-size="17"></span></span>
-            <span>출석</span>
-          </button>
-          <button id="openChapterChestsBtn" class="sticker-rail-btn st-gold" title="챕터 보급 상자">
-            <span id="chapChestRailBadge" class="rail-badge"></span>
-            <span class="sticker-rail-ico"><span class="ico" data-ico="chest" data-size="17"></span></span>
-            <span>상자</span>
+        <div class="play-side-rail is-left" aria-label="보급함 메뉴">
+          <button id="openSupplyHubBtn" type="button" class="sticker-rail-btn st-gold" title="보급함 (순찰 · 출석 · 챕터 상자)">
+            <span id="supplyHubRailBadge" class="rail-badge"></span>
+            <span class="sticker-rail-ico"><span class="ico" data-ico="gift" data-size="18"></span></span>
+            <span>보급함</span>
           </button>
         </div>
 
-        <div class="play-side-rail is-right" aria-label="시즌 패스 및 도장판">
-          <button id="openBattlePassBtn" class="sticker-rail-btn st-plum" title="특공 시즌 패스">
-            <span id="bpRailBadge" class="rail-badge"></span>
-            <span class="sticker-rail-ico"><span class="ico" data-ico="crown" data-size="17"></span></span>
-            <span>패스</span>
-          </button>
-          <button id="openStampBookBtn" class="sticker-rail-btn st-crimson" title="특공대 스탬프 북">
-            <span id="stampRailBadge" class="rail-badge"></span>
-            <span class="sticker-rail-ico"><span class="ico" data-ico="star" data-size="17"></span></span>
-            <span>도장판</span>
+        <div class="play-side-rail is-right" aria-label="시즌 패스 및 도장판 메뉴">
+          <button id="openSeasonHubBtn" type="button" class="sticker-rail-btn st-plum" title="패스 &amp; 도장판">
+            <span id="seasonHubRailBadge" class="rail-badge"></span>
+            <span class="sticker-rail-ico"><span class="ico" data-ico="crown" data-size="18"></span></span>
+            <span>패스·도장</span>
           </button>
         </div>
 
@@ -7203,7 +7301,7 @@
 
   <div id="tutBanner" class="tut-banner txt-hud">
     <span class="notice-ico-ring is-sky"><span class="ico" data-ico="boot" data-size="13"></span></span>
-    <span>WASD 이동 · Shift/DASH 저스트 회피 · Space/QUACK 충격파!</span>
+    <span id="tutBannerText">화면을 드래그해 이동 · DASH 저스트 회피 · QUACK 충격파!</span>
   </div>
 
   <div id="supplyEdgeChip" aria-live="polite">
@@ -7294,6 +7392,75 @@
     <div class="shop-confirm-btns">
       <button id="shopConfirmCancelBtn" type="button" class="tactile-md btn-gray">취소</button>
       <button id="shopConfirmOkBtn" type="button" class="tactile-md btn-green">구매 확정</button>
+    </div>
+  </div>
+</div>
+
+<div id="supplyHubModal" class="modal-backdrop">
+  <div class="tactile-card modal-box" style="max-width:380px;">
+    <button id="closeX_supplyHubModal" class="modal-close-x" type="button" aria-label="닫기">&times;</button>
+    <h2 class="modal-title"><span class="ico" data-ico="gift" data-size="22"></span><span>보급함</span></h2>
+    <div class="hub-sheet-list">
+      <button id="openPatrolBtn" type="button" class="hub-row-btn">
+        <span id="patrolRailBadge" class="rail-badge"></span>
+        <span class="hub-row-ico st-sky"><span class="ico" data-ico="clock" data-size="21"></span></span>
+        <span class="hub-row-meta">
+          <span class="hub-row-title">오프라인 순찰 보급</span>
+          <span id="patrolHubSub" class="hub-row-sub">방치 보상을 수령하세요</span>
+        </span>
+        <span class="ico" data-ico="chev_right" data-size="16"></span>
+      </button>
+      <button id="openCheckInBtn" type="button" class="hub-row-btn">
+        <span id="checkInRailBadge" class="rail-badge"></span>
+        <span class="hub-row-ico st-green"><span class="ico" data-ico="calendar" data-size="21"></span></span>
+        <span class="hub-row-meta">
+          <span class="hub-row-title">7일 출석 체크</span>
+          <span id="checkInHubSub" class="hub-row-sub">매일 출석 보상 지급</span>
+        </span>
+        <span class="ico" data-ico="chev_right" data-size="16"></span>
+      </button>
+      <button id="openChapterChestsBtn" type="button" class="hub-row-btn">
+        <span id="chapChestRailBadge" class="rail-badge"></span>
+        <span class="hub-row-ico st-gold"><span class="ico" data-ico="chest" data-size="21"></span></span>
+        <span class="hub-row-meta">
+          <span class="hub-row-title">챕터 생존 마일스톤 상자</span>
+          <span id="chapChestHubSub" class="hub-row-sub">1·2·3분 생존 보상</span>
+        </span>
+        <span class="ico" data-ico="chev_right" data-size="16"></span>
+      </button>
+    </div>
+    <div style="text-align:center;margin-top:12px;">
+      <button id="closeSupplyHubBtn" type="button" class="tactile-md btn-cream" style="min-width:130px;">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div id="seasonHubModal" class="modal-backdrop">
+  <div class="tactile-card modal-box" style="max-width:380px;">
+    <button id="closeX_seasonHubModal" class="modal-close-x" type="button" aria-label="닫기">&times;</button>
+    <h2 class="modal-title"><span class="ico" data-ico="crown" data-size="22"></span><span>시즌 패스 &amp; 도장판</span></h2>
+    <div class="hub-sheet-list">
+      <button id="openBattlePassBtn" type="button" class="hub-row-btn">
+        <span id="bpRailBadge" class="rail-badge"></span>
+        <span class="hub-row-ico st-plum"><span class="ico" data-ico="crown" data-size="21"></span></span>
+        <span class="hub-row-meta">
+          <span class="hub-row-title">시즌 1 · 꽥꽥 패스</span>
+          <span id="bpHubSub" class="hub-row-sub">경험치로 특별 보상 획득</span>
+        </span>
+        <span class="ico" data-ico="chev_right" data-size="16"></span>
+      </button>
+      <button id="openStampBookBtn" type="button" class="hub-row-btn">
+        <span id="stampRailBadge" class="rail-badge"></span>
+        <span class="hub-row-ico st-crimson"><span class="ico" data-ico="star" data-size="21"></span></span>
+        <span class="hub-row-meta">
+          <span class="hub-row-title">특공대 스탬프 북</span>
+          <span id="stampHubSub" class="hub-row-sub">미션 도장을 모아 보상 수령</span>
+        </span>
+        <span class="ico" data-ico="chev_right" data-size="16"></span>
+      </button>
+    </div>
+    <div style="text-align:center;margin-top:12px;">
+      <button id="closeSeasonHubBtn" type="button" class="tactile-md btn-cream" style="min-width:130px;">닫기</button>
     </div>
   </div>
 </div>
@@ -18049,11 +18216,15 @@ const AppController = {
     if (this.$('topGemPill')) this.$('topGemPill').onclick = () => { SoundEngine.playClick(); this.switchTab('Shop'); };
     if (this.$('topCornPill')) this.$('topCornPill').onclick = () => { SoundEngine.playClick(); this.switchTab('Shop'); };
     if (this.$('heroDockMetaBtn')) this.$('heroDockMetaBtn').onclick = () => { SoundEngine.playClick(); this.openDuckDetailModal(this.save.selectedDuck); };
-    this.$('openPatrolBtn').onclick = () => this.openPatrolModal();
-    this.$('openCheckInBtn').onclick = () => this.openCheckInModal();
-    this.$('openChapterChestsBtn').onclick = () => this.openChapterChestsModal();
-    if (this.$('openBattlePassBtn')) this.$('openBattlePassBtn').onclick = () => { SoundEngine.playClick(); this.openBattlePassModal(); };
-    if (this.$('openStampBookBtn')) this.$('openStampBookBtn').onclick = () => { SoundEngine.playClick(); this.openStampBookModal(); };
+    if (this.$('openSupplyHubBtn')) this.$('openSupplyHubBtn').onclick = () => { SoundEngine.playClick(); this.openSupplyHubModal(); };
+    if (this.$('openSeasonHubBtn')) this.$('openSeasonHubBtn').onclick = () => { SoundEngine.playClick(); this.openSeasonHubModal(); };
+    if (this.$('closeSupplyHubBtn')) this.$('closeSupplyHubBtn').onclick = () => { SoundEngine.playClick(); this.$('supplyHubModal').classList.remove('open'); };
+    if (this.$('closeSeasonHubBtn')) this.$('closeSeasonHubBtn').onclick = () => { SoundEngine.playClick(); this.$('seasonHubModal').classList.remove('open'); };
+    this.$('openPatrolBtn').onclick = () => { if (this.$('supplyHubModal')) this.$('supplyHubModal').classList.remove('open'); this.openPatrolModal(); };
+    this.$('openCheckInBtn').onclick = () => { if (this.$('supplyHubModal')) this.$('supplyHubModal').classList.remove('open'); this.openCheckInModal(); };
+    this.$('openChapterChestsBtn').onclick = () => { if (this.$('supplyHubModal')) this.$('supplyHubModal').classList.remove('open'); this.openChapterChestsModal(); };
+    if (this.$('openBattlePassBtn')) this.$('openBattlePassBtn').onclick = () => { if (this.$('seasonHubModal')) this.$('seasonHubModal').classList.remove('open'); SoundEngine.playClick(); this.openBattlePassModal(); };
+    if (this.$('openStampBookBtn')) this.$('openStampBookBtn').onclick = () => { if (this.$('seasonHubModal')) this.$('seasonHubModal').classList.remove('open'); SoundEngine.playClick(); this.openStampBookModal(); };
     if (this.$('chalOpenStampBtn')) this.$('chalOpenStampBtn').onclick = () => { SoundEngine.playClick(); this.openStampBookModal(); };
     if (this.$('closeStampBookBtn')) this.$('closeStampBookBtn').onclick = () => { SoundEngine.playClick(); this.$('stampBookModal').classList.remove('open'); };
     if (this.$('closeX_stampBookModal')) this.$('closeX_stampBookModal').onclick = () => { SoundEngine.playClick(); this.$('stampBookModal').classList.remove('open'); };
@@ -18266,7 +18437,7 @@ const AppController = {
     this.$('claimPatrolBtn').onclick = () => this.claimPatrol();
 
     // Dismissible Lobby Modals: Backdrop tap + Top-Right Close X
-    const dismissibleModalIds = ['duckPickerModal', 'modeSelectModal', 'shopConfirmModal', 'checkInModal', 'patrolModal', 'chapterChestModal', 'battlePassModal', 'duckDetailModal', 'resonanceModal', 'codexModal', 'settingsModal', 'guideModal'];
+    const dismissibleModalIds = ['duckPickerModal', 'modeSelectModal', 'shopConfirmModal', 'supplyHubModal', 'seasonHubModal', 'checkInModal', 'patrolModal', 'chapterChestModal', 'battlePassModal', 'duckDetailModal', 'resonanceModal', 'codexModal', 'settingsModal', 'guideModal'];
     dismissibleModalIds.forEach(mId => {
       const mEl = this.$(mId);
       if (mEl) {
@@ -18375,7 +18546,7 @@ const AppController = {
         if (GameEngine.active && !GameEngine.gameOver) {
           this.togglePause();
         } else if (!GameEngine.active) {
-          ['guideModal', 'codexModal', 'duckDetailModal', 'resonanceModal', 'battlePassModal', 'chapterChestModal', 'patrolModal', 'checkInModal', 'duckPickerModal', 'modeSelectModal', 'shopConfirmModal', 'settingsModal', 'stampBookModal'].forEach(mId => {
+          ['guideModal', 'codexModal', 'duckDetailModal', 'resonanceModal', 'battlePassModal', 'chapterChestModal', 'patrolModal', 'checkInModal', 'duckPickerModal', 'modeSelectModal', 'shopConfirmModal', 'supplyHubModal', 'seasonHubModal', 'settingsModal', 'stampBookModal'].forEach(mId => {
             const mEl = this.$(mId);
             if (mEl && mEl.classList && mEl.classList.contains('open')) mEl.classList.remove('open');
           });
@@ -18690,13 +18861,18 @@ const AppController = {
 
     // Badges
     const patrolMins = Math.floor((Date.now() - (s.lastPatrolTime || Date.now())) / 60000);
-    this.$('patrolRailBadge').classList.toggle('show', patrolMins >= 10);
+    const patrolReady = patrolMins >= 10;
+    this.$('patrolRailBadge').classList.toggle('show', patrolReady);
     const canCheck = Date.now() - (s.lastCheckInTime || 0) >= 3600000;
     this.$('checkInRailBadge').classList.toggle('show', canCheck);
     const hasChapChest = [60, 120, 180].some(sec => bestSec >= sec && !s.claimedChapterChests.includes(`${chap.id}_${sec}`));
     if (this.$('chapChestRailBadge')) this.$('chapChestRailBadge').classList.toggle('show', hasChapChest);
-    if (this.$('bpRailBadge')) this.$('bpRailBadge').classList.toggle('show', this.getBattlePassReadyCount(s) > 0);
-    if (this.$('stampRailBadge')) this.$('stampRailBadge').classList.toggle('show', this.getStampReadyCount(s) > 0);
+    if (this.$('supplyHubRailBadge')) this.$('supplyHubRailBadge').classList.toggle('show', patrolReady || canCheck || hasChapChest);
+    const bpReadyCnt = this.getBattlePassReadyCount(s);
+    const stampReadyCnt = this.getStampReadyCount(s);
+    if (this.$('bpRailBadge')) this.$('bpRailBadge').classList.toggle('show', bpReadyCnt > 0);
+    if (this.$('stampRailBadge')) this.$('stampRailBadge').classList.toggle('show', stampReadyCnt > 0);
+    if (this.$('seasonHubRailBadge')) this.$('seasonHubRailBadge').classList.toggle('show', bpReadyCnt > 0 || stampReadyCnt > 0);
     if (this.$('ducksBannerCount')) this.$('ducksBannerCount').textContent = `${(s.unlockedDucks || []).length} / ${DUCKS.length}`;
     this.ensureShopDailyState(s);
     if (this.$('navDotShop')) this.$('navDotShop').classList.toggle('show', this.isFreeSupplyReady(s) || !s.claimedDeals.includes('deal_free'));
@@ -18824,6 +19000,32 @@ const AppController = {
     SaveManager.save(this.save);
     this.openModeSelectModal();
     this.refreshLobby();
+  },
+
+  openSupplyHubModal() {
+    const s = this.save || {};
+    const chap = CHAPTERS.find(c => c.id === s.selectedChapter) || CHAPTERS[0];
+    const bestSec = (s.bestTimes && s.bestTimes[chap.id]) || 0;
+    const patrolMins = Math.max(0, Math.floor((Date.now() - (s.lastPatrolTime || Date.now())) / 60000));
+    const canCheck = Date.now() - (s.lastCheckInTime || 0) >= 3600000;
+    const chapChestDone = [60, 120, 180].filter(sec => bestSec >= sec).length;
+    const hasChapChest = [60, 120, 180].some(sec => bestSec >= sec && !(s.claimedChapterChests || []).includes(`${chap.id}_${sec}`));
+    if (this.$('patrolHubSub')) this.$('patrolHubSub').textContent = patrolMins >= 10 ? `순찰 ${patrolMins}분 누적 · 수령 가능!` : `순찰 진행 중 (${patrolMins}분 / 10분)`;
+    if (this.$('checkInHubSub')) this.$('checkInHubSub').textContent = canCheck ? '오늘 출석 보상 수령 가능!' : '출석 완료 · 다음 보급 대기 중';
+    if (this.$('chapChestHubSub')) this.$('chapChestHubSub').textContent = hasChapChest ? `${chap.name} 생존 상자 수령 가능!` : `${chap.name} 1·2·3분 달성 (${chapChestDone}/3)`;
+    const modal = this.$('supplyHubModal');
+    if (modal) modal.classList.add('open');
+  },
+
+  openSeasonHubModal() {
+    const s = this.save || {};
+    const bpLv = Math.min(BATTLE_PASS_TIERS.length, Math.floor((s.bpXp || 0) / BP_XP_PER_LV));
+    const bpReady = this.getBattlePassReadyCount(s);
+    const stampReady = this.getStampReadyCount(s);
+    if (this.$('bpHubSub')) this.$('bpHubSub').textContent = bpReady > 0 ? `LV.${bpLv} · 미수령 보상 ${bpReady}개!` : `현재 LV.${bpLv} / ${BATTLE_PASS_TIERS.length}`;
+    if (this.$('stampHubSub')) this.$('stampHubSub').textContent = stampReady > 0 ? `미수령 도장 ${stampReady}개!` : '특공대 미션 도장 수집';
+    const modal = this.$('seasonHubModal');
+    if (modal) modal.classList.add('open');
   },
 
   getModeMeta(modeId) {
@@ -19147,12 +19349,11 @@ const AppController = {
           const priceText = claimed ? '완료' : dl.currency === 'free' ? '무료!' : `${dl.cost}`;
           const priceIco = dl.currency === 'coins' ? 'corn' : dl.currency === 'gems' ? 'gem' : 'gift';
           card.innerHTML = `
-            <div class="deal-ribbon${claimed ? ' is-done' : ''}">${claimed ? '완료' : (dl.tag || '특가')}</div>
-            ${!claimed && dl.discount ? `<span class="deal-discount-tag">${dl.discount}</span>` : ''}
+            <div class="deal-ribbon${claimed ? ' is-done' : ''}">${claimed ? '완료' : (dl.discount || dl.tag || '특가')}</div>
             <div class="deal-ico-pad">${svgIcon(dl.icon, 28)}</div>
-            <div class="txt-hud" style="font-size:12.5px;">${dl.name}</div>
-            <div class="txt-body" style="font-size:10.5px;color:#2F6CA3;">${dl.sub}</div>
-            <button type="button" class="tactile-sm ${claimed ? 'btn-gray' : dl.currency === 'free' ? 'btn-yellow' : 'btn-green'}" style="width:100%;min-height:35px;" ${claimed ? 'disabled' : ''}>
+            <div class="txt-hud" style="font-size:13px;">${dl.name}</div>
+            <div class="txt-body" style="font-size:11.5px;color:#3E362E;">${dl.sub}</div>
+            <button type="button" class="tactile-sm ${claimed ? 'btn-gray' : dl.currency === 'free' ? 'btn-yellow' : 'btn-green'}" style="width:100%;min-height:36px;" ${claimed ? 'disabled' : ''}>
               ${claimed ? svgIcon('check', 14) : svgIcon(priceIco, 14)} <span>${priceText}</span>
             </button>`;
           if (!claimed) card.querySelector('button').onclick = () => this.buyDeal(dl);
@@ -21623,6 +21824,13 @@ const AppController = {
       this.$('quackSkillBtn').classList.toggle('is-void', duck.id === 'purple');
       this.$('quackBtnIcon').innerHTML = svgIcon(duck.id === 'purple' ? 'void_hole' : 'quack', 28);
       this.$('quackBtnLabel').textContent = duck.id === 'purple' ? 'VOID!' : 'QUACK!';
+      const tutTxt = this.$('tutBannerText');
+      if (tutTxt) {
+        const isTouchUi = (typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches) || window.innerWidth <= 768;
+        tutTxt.textContent = isTouchUi
+          ? '화면을 드래그해 이동 · DASH 저스트 회피 · QUACK 충격파!'
+          : 'WASD 이동 · Shift/DASH 저스트 회피 · Space/QUACK 충격파!';
+      }
       this.wasQuackReady = true;
       this.wasDashReady = true;
       if (this.$('evoCutinBanner')) this.$('evoCutinBanner').classList.remove('active');
