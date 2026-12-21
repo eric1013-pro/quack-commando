@@ -1058,6 +1058,8 @@
     font-weight: 900;
     margin-bottom: 2px;
   }
+  #levelUpChoices .choice-rec-pill.is-double { background: #E05252; color: #FFFDF5; }
+  #levelUpChoices .choice-card.is-double { outline: 3px solid #E05252; outline-offset: -1px; }
   .choice-cat-colormix .choice-rec-pill { background: #E879F9; color: #FFFDF5; }
 
   /* Battle Pass Hero Banner & Spine Track */
@@ -5270,11 +5272,7 @@
 
   /* Supply Drop Edge Indicator Chip (Clean Non-Intrusive Mobile Pill) */
   #supplyEdgeChip {
-    position: fixed;
-    top: calc(114px + env(safe-area-inset-top));
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 18;
+    align-self: center;
     display: none;
     align-items: center;
     gap: 5px;
@@ -7258,6 +7256,11 @@
       <span id="waveEventText">포위 군단 출현!</span>
     </div>
 
+    <div id="supplyEdgeChip" aria-live="polite">
+      <span class="ico" data-ico="gift" data-size="13"></span>
+      <span id="supplyEdgeText">보급 투하!</span>
+    </div>
+
     <div class="hud-cond-row">
       <div class="hud-gauges-right">
         <div id="hudZoneWarn" class="hud-zone-pill txt-hud">
@@ -7302,11 +7305,6 @@
   <div id="tutBanner" class="tut-banner txt-hud">
     <span class="notice-ico-ring is-sky"><span class="ico" data-ico="boot" data-size="13"></span></span>
     <span id="tutBannerText">화면을 드래그해 이동 · DASH 저스트 회피 · QUACK 충격파!</span>
-  </div>
-
-  <div id="supplyEdgeChip" aria-live="polite">
-    <span class="ico" data-ico="gift" data-size="13"></span>
-    <span id="supplyEdgeText">보급 투하!</span>
   </div>
 
   <button id="dashSkillBtn" class="is-ready" aria-label="DASH 회피 스킬">
@@ -7728,7 +7726,7 @@
         <div class="guide-card-title txt-hud"><span class="ico" data-ico="star" data-size="18"></span><span>2. 38종 무기 · 초월 &amp; 색채 조합 진화</span></div>
         <ul class="guide-list txt-body">
           <li>주무기 <b>Lv.5</b> 달성 후 <b>짝꿍 패시브</b>를 보유하면 레벨업 시 <b>초월 진화 무기</b>가 등장합니다.</li>
-          <li>특수 색채 조합: <b>화염 + 물 = 초고열 스팀 폭발</b>, <b>물 + 공허 = 보이드 쓰나미</b>를 개방할 수 있습니다.</li>
+          <li>특수 색채 조합: <b>화염 + 물 = 초고열 스팀 폭발</b>, <b>물 + 공허 = 보이드 쓰나미</b>를 개방할 수 있습니다. (두 원소 무기 모두 Lv.3 이상)</li>
           <li>바닥의 빵 경험치가 140개를 넘으면 고효율 <b>황금 식빵</b>으로 자동 병합되어 쾌적하게 수집됩니다.</li>
         </ul>
       </div>
@@ -8095,7 +8093,7 @@ const CHAPTERS = [
     biome: 'park',
     unlockTrophies: 0,
     hpMult: 1.0,
-    dmgMult: 1.0,
+    dmgMult: 0.72,
     recCp: 100,
     spdMult: 1.0,
     coinMult: 1.0,
@@ -8110,8 +8108,8 @@ const CHAPTERS = [
     sub: '아스팔트 도로 · 횡단보도 격전',
     biome: 'city',
     unlockTrophies: 40,
-    hpMult: 1.38,
-    dmgMult: 1.18,
+    hpMult: 1.15,
+    dmgMult: 1.05,
     recCp: 145,
     spdMult: 1.06,
     coinMult: 1.25,
@@ -8126,13 +8124,13 @@ const CHAPTERS = [
     sub: '열대 라군 · 야자수 백사장',
     biome: 'beach',
     unlockTrophies: 90,
-    hpMult: 1.85,
-    dmgMult: 1.36,
+    hpMult: 1.25,
+    dmgMult: 1.08,
     recCp: 205,
     spdMult: 1.1,
     coinMult: 1.45,
     pondCount: 2,
-    mobPool: ['crab', 'worm', 'shield_turtle', 'cactus', 'crow', 'slime_splitter', 'robo_duck'],
+    mobPool: ['worm', 'crab', 'crow', 'cactus', 'slime_splitter', 'shield_turtle', 'robo_duck'],
     bossPool: ['pharaoh', 'goose']
   },
   {
@@ -8142,8 +8140,8 @@ const CHAPTERS = [
     sub: '사막 오아시스 · 고대 사암 유적',
     biome: 'desert',
     unlockTrophies: 150,
-    hpMult: 2.45,
-    dmgMult: 1.56,
+    hpMult: 1.42,
+    dmgMult: 1.3,
     recCp: 280,
     spdMult: 1.14,
     coinMult: 1.7,
@@ -8158,8 +8156,8 @@ const CHAPTERS = [
     sub: '얼음 호수 · 극한 서리 돌풍',
     biome: 'glacier',
     unlockTrophies: 220,
-    hpMult: 3.15,
-    dmgMult: 1.78,
+    hpMult: 1.6,
+    dmgMult: 1.6,
     recCp: 370,
     spdMult: 1.12,
     coinMult: 1.95,
@@ -8174,8 +8172,8 @@ const CHAPTERS = [
     sub: '불타는 흑요석 · 마그마 지대',
     biome: 'volcano',
     unlockTrophies: 300,
-    hpMult: 3.95,
-    dmgMult: 2.02,
+    hpMult: 2.15,
+    dmgMult: 2.2,
     recCp: 475,
     spdMult: 1.14,
     coinMult: 2.25,
@@ -8190,8 +8188,8 @@ const CHAPTERS = [
     sub: '황혼의 공원 · 네온 글로우 돌격',
     biome: 'night',
     unlockTrophies: 390,
-    hpMult: 4.85,
-    dmgMult: 2.28,
+    hpMult: 2.3,
+    dmgMult: 2.4,
     recCp: 590,
     spdMult: 1.16,
     coinMult: 2.6,
@@ -8206,8 +8204,8 @@ const CHAPTERS = [
     sub: '시공간 왜곡 · 진홍 괴조 강림',
     biome: 'void',
     unlockTrophies: 500,
-    hpMult: 5.90,
-    dmgMult: 2.58,
+    hpMult: 2.9,
+    dmgMult: 3,
     recCp: 720,
     spdMult: 1.18,
     coinMult: 3.2,
@@ -8491,7 +8489,7 @@ const DUCKS = [
     rarity: 'MYTHIC',
     unlockType: 'TROPHY_OR_KILL',
     unlockCost: 0,
-    unlockNote: '300 트로피 또는 누적 2,500 처치 달성 시 해금 (샌드박스 무료 체험)',
+    unlockNote: '300 트로피 또는 누적 7,500 처치 달성 시 해금 (샌드박스 무료 체험)',
     color: '#a855f7',
     bodyColor: '#9333ea',
     wingColor: '#581c87',
@@ -8651,8 +8649,8 @@ function computeCodexBonus(saveData) {
 
 const CHAPTER_DIFFICULTIES = {
   normal:    { id: 'normal', label: '일반', stars: 1, hpMult: 1.0,  dmgMult: 1.0,  rewardMult: 1.0,  cpMult: 1.0,  reqMastery: 0, cls: 'is-normal' },
-  elite:     { id: 'elite', label: '정예', stars: 2, hpMult: 1.55, dmgMult: 1.30, rewardMult: 1.45, cpMult: 1.45, reqMastery: 1, cls: 'is-elite' },
-  nightmare: { id: 'nightmare', label: '악몽', stars: 3, hpMult: 2.35, dmgMult: 1.65, rewardMult: 2.10, cpMult: 2.05, reqMastery: 2, cls: 'is-nightmare' }
+  elite:     { id: 'elite', label: '정예', stars: 2, hpMult: 1.35, dmgMult: 1.20, rewardMult: 1.45, cpMult: 1.45, reqMastery: 1, cls: 'is-elite' },
+  nightmare: { id: 'nightmare', label: '악몽', stars: 3, hpMult: 1.80, dmgMult: 1.45, rewardMult: 2.10, cpMult: 2.05, reqMastery: 2, cls: 'is-nightmare' }
 };
 
 const DAILY_OPS_MUTATORS = [
@@ -8808,7 +8806,7 @@ const TROPHY_ROAD = [
 
 const DAILY_QUESTS = [
   { id: 'dq_run1', name: '오늘 작전 1회 출격', goal: 1, stat: 'runs', pts: 25, rewardLabel: '옥수수 +300', reward: { coins: 300 } },
-  { id: 'dq_kill150', name: '오늘 적 150마리 처치', goal: 150, stat: 'kills', pts: 25, rewardLabel: '보석 +35', reward: { gems: 35 } },
+  { id: 'dq_kill150', name: '오늘 적 500마리 처치', goal: 500, stat: 'kills', pts: 25, rewardLabel: '보석 +35', reward: { gems: 35 } },
   { id: 'dq_boss1', name: '오늘 보스 1마리 처치', goal: 1, stat: 'bosses', pts: 25, rewardLabel: 'DNA +2', reward: { dna: 2 } },
   { id: 'dq_lv6', name: '오늘 전투 레벨업 6회', goal: 6, stat: 'levelUps', pts: 25, rewardLabel: '옥수수 +450', reward: { coins: 450 } },
   { id: 'dq_ops_shop', name: '오늘 상점 구매·변이 작전 1회', goal: 1, stat: 'opsOrShop', pts: 25, rewardLabel: '보석 +45', reward: { gems: 45 } }
@@ -8832,8 +8830,8 @@ const CHECKIN_REWARDS = [
 
 const ACHIEVEMENTS = [
   { id: 'ach_boss1', name: '첫 보스 토벌', goal: 1, type: 'bosses', icon: 'skull', rewardLabel: '보석 +40', reward: { gems: 40 } },
-  { id: 'ach_combo50', name: '50 콤보 피버!', goal: 50, type: 'combo', icon: 'fire', rewardLabel: '보석 +35', reward: { gems: 35 } },
-  { id: 'ach_combo100', name: '100 콤보 질풍', goal: 100, type: 'combo', icon: 'star', rewardLabel: '보석 +70', reward: { gems: 70 } },
+  { id: 'ach_combo50', name: '150 콤보 피버!', goal: 150, type: 'combo', icon: 'fire', rewardLabel: '보석 +35', reward: { gems: 35 } },
+  { id: 'ach_combo100', name: '500 콤보 질풍', goal: 500, type: 'combo', icon: 'star', rewardLabel: '보석 +70', reward: { gems: 70 } },
   { id: 'ach_rush1', name: '보스 러시 1회 정복', goal: 1, type: 'rush', icon: 'swords', rewardLabel: 'DNA +3', reward: { dna: 3 } },
   { id: 'ach_endless180', name: '무한 생존 3분 돌파', goal: 180, type: 'endless', icon: 'infinity', rewardLabel: '보석 +60', reward: { gems: 60 } },
   { id: 'ach_ducks5', name: '오리 특공대 5종 영입', goal: 5, type: 'ducks', icon: 'duck', rewardLabel: '보석 +50', reward: { gems: 50 } },
@@ -8913,10 +8911,10 @@ const RELICS = [
   { id: 'crit_bolt', name: '번개 깃털 브로치', icon: 'bolt', rarity: 'EPIC', tag: '치명타 연쇄', desc: '치명타 적중 시 주변 적에게 85% 피해의 연쇄 번개 발사' },
   { id: 'dash_fury', name: '질풍 깃털 망토', icon: 'wind_gust', rarity: 'EPIC', tag: '대시 폭주', desc: 'DASH! 사용 후 2.4초간 모든 무기 발사 속도 +55%' },
   { id: 'dodge_nova', name: '반격의 황금 방울', icon: 'star', rarity: 'LEGENDARY', tag: '저스트 반격', desc: 'JUST DODGE! 성공 시 주변에 강력한 황금 충격파 폭발' },
-  { id: 'combo_missile', name: '콤보 옥수수 포대', icon: 'missile', rarity: 'EPIC', tag: '콤보 화력', desc: '20 콤보 달성마다 유도 옥수수 미사일 3발 자동 발사' },
+  { id: 'combo_missile', name: '콤보 옥수수 포대', icon: 'missile', rarity: 'EPIC', tag: '콤보 화력', desc: '40 콤보 달성마다 유도 옥수수 미사일 3발 자동 발사' },
   { id: 'boss_slayer', name: '군단장 토벌 훈장', icon: 'crown', rarity: 'LEGENDARY', tag: '보스 킬러', desc: '보스 피해량 +35% · 보스 처치마다 영구 공격력 +18%' },
   { id: 'feather_boots', name: '날개 달린 장화', icon: 'boot', rarity: 'RARE', tag: '기동 회피', desc: 'DASH! 쿨타임 32% 감소 · 이동속도 +14%' },
-  { id: 'vamp_berry', name: '보태니컬 꿀열매', icon: 'heart', rarity: 'RARE', tag: '생존 회복', desc: '최대 HP +25 · 적 35마리 처치마다 최대 HP 8% 회복' },
+  { id: 'vamp_berry', name: '보태니컬 꿀열매', icon: 'heart', rarity: 'RARE', tag: '생존 회복', desc: '최대 HP +25 · 적 80마리 처치마다 최대 HP 8% 회복' },
   { id: 'magnet_crown', name: '황금 자석 나침반', icon: 'magnet', rarity: 'RARE', tag: '성장 가속', desc: '획득 반경 +55% · 경험치 획득량 +18%' },
   { id: 'quack_echo', name: '울림의 메아리 나팔', icon: 'quack', rarity: 'EPIC', tag: '함성 강화', desc: 'QUACK! 쿨타임 -22% · 충격파 범위 +30%' },
   { id: 'void_prism', name: '심연의 크리스탈', icon: 'void_orb', rarity: 'MYTHIC', tag: '신화 치명', desc: '치명타 확률 +15% · 치명타 피해 배율 +0.45x' }
@@ -8927,7 +8925,7 @@ const STAMP_MISSIONS = [
   { id: 'st_just_dodge', title: '저스트 회피 달인', desc: 'DASH로 JUST DODGE! 누적 3회', goal: 3, val: s => (s.stats && s.stats.totalJustDodges) || 0, reward: { gems: 45, dna: 1 }, rewardText: '보석 45 · DNA +1', stampText: '신속 회피' },
   { id: 'st_relic_hunter', title: '고대 유물 수집가', desc: '전투 유물 누적 3회 획득', goal: 3, val: s => (s.stats && s.stats.totalRelics) || 0, reward: { gems: 40, shards: 2 }, rewardText: '보석 40 · 조각 +2', stampText: '유물 획득' },
   { id: 'st_evo_master', title: '초월 무기 각성자', desc: '무기 초월 진화 누적 1회 달성', goal: 1, val: s => (s.stats && s.stats.totalEvos) || 0, reward: { gems: 50, dna: 1 }, rewardText: '보석 50 · DNA +1', stampText: '초월 각성' },
-  { id: 'st_combo_30', title: '피버 콤보 폭주', desc: '단일 런 최대 30 콤보 달성', goal: 30, val: s => s.maxComboEver || 0, reward: { gems: 35, coins: 250 }, rewardText: '보석 35 · 옥수수 250', stampText: '피버 달성' },
+  { id: 'st_combo_30', title: '피버 콤보 폭주', desc: '단일 런 최대 150 콤보 달성', goal: 150, val: s => s.maxComboEver || 0, reward: { gems: 35, coins: 250 }, rewardText: '보석 35 · 옥수수 250', stampText: '피버 달성' },
   { id: 'st_boss_slayer', title: '보스 토벌 훈장', desc: '보스 누적 5마리 격파', goal: 5, val: s => (s.stats && s.stats.bossesKilled) || 0, reward: { gems: 60, dna: 2 }, rewardText: '보석 60 · DNA +2', stampText: '보스 격파' },
   { id: 'st_kill_500', title: '500마리 소탕 작전', desc: '적 누적 500마리 처치', goal: 500, val: s => (s.stats && s.stats.totalKills) || 0, reward: { gems: 50, shards: 3 }, rewardText: '보석 50 · 조각 +3', stampText: '대량 소탕' },
   { id: 'st_boss_rush', title: '보스 러시 돌파!', desc: '보스 러시 5연전 1회 클리어', goal: 1, val: s => s.bossRushClears || 0, reward: { gems: 80, dna: 2 }, rewardText: '보석 80 · DNA +2', stampText: '러시 제패' }
@@ -9078,6 +9076,9 @@ function getChapterRiskInfo(cp, recCp) {
 }
 
 const SAVE_KEY = 'quack_squad_save_v1';
+const RUN_ENERGY_COST = 5;
+const ENERGY_REGEN_MS = 120000;
+const PURPLE_UNLOCK_KILLS = 7500;
 
 const _B64C = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=';
 function safeEncodeB64(str) {
@@ -9235,19 +9236,24 @@ const SaveManager = {
         });
       }
       if (!['normal', 'boss_rush', 'endless', 'daily_ops'].includes(data.gameMode)) data.gameMode = 'normal';
-      const now = Date.now();
-      const prevE = Number(data.lastEnergyTime) || now;
-      const minsPassed = Math.floor((now - prevE) / 120000);
-      if (minsPassed > 0 && data.energy < data.maxEnergy) {
-        data.energy = Math.min(data.maxEnergy, data.energy + minsPassed);
-        data.lastEnergyTime = now;
-      } else if (!data.lastEnergyTime) {
-        data.lastEnergyTime = now;
-      }
+      this.tickEnergy(data);
       return data;
     } catch (e) {
       return def;
     }
+  },
+
+  // 에너지 자동 회복 (2분당 1). 회복됐으면 true
+  tickEnergy(data) {
+    const now = Date.now();
+    const max = data.maxEnergy || 30;
+    const prev = Math.min(now, Number(data.lastEnergyTime) || now);
+    if (data.energy >= max) { data.lastEnergyTime = now; return false; }
+    const gained = Math.floor((now - prev) / ENERGY_REGEN_MS);
+    if (gained <= 0) { data.lastEnergyTime = prev; return false; }
+    data.energy = Math.min(max, data.energy + gained);
+    data.lastEnergyTime = data.energy >= max ? now : prev + gained * ENERGY_REGEN_MS;
+    return true;
   },
 
   exportCode(data) {
@@ -13313,6 +13319,30 @@ function drawBiomeBoundary(ctx, cx, cy, rad, biome, t, focusX, focusY, w, h, isB
   }
 }
 
+/* 전투 템포 조절값 — 바꾼 뒤에는 `node tools/balance-sim.js`로 확인할 것 */
+const PACING = {
+  FEVER_COMBO: 150,         // 이만큼 콤보를 쌓을 때마다 피버 발동
+  FEVER_SEC: 7,             // 피버 지속 시간(초)
+  COMBO_HOLD: 2.0,          // 콤보 유지 시간(초)
+  DOUBLE_UP_CHANCE: 0.30,   // 레벨업 카드가 한 번에 2레벨 오를 확률
+  ELITE_RELIC_GAP: 70,      // 엘리트가 다시 유물을 줄 때까지 걸리는 시간(초)
+  RELIC_CAP: 4,             // 한 판 유물 상한 (무한 생존은 상한 없음)
+  MOB_CAP: 150,
+  // t초에 화면 주변에 유지하려는 적 수 / 초당 최대 스폰 수 / 잡몹 기본 체력
+  mobsWanted: t => 16 + Math.min(t, 240) * 0.45,
+  spawnRate: t => 7 + Math.min(t, 240) * 0.13,
+  mobHp: t => 16 + t * 0.5 + t * t * 0.0055,
+  mobDmg: t => 5 + t * 0.055 + t * t * 0.0002,
+  SWARM_HP: 0.5,            // 무리 몹 체력 배율
+  xpNeed: lv => 12 + lv * 30 + lv * lv * 14,
+  BOSS_HP: [8000, 27000, 50000],
+  BOSS_GUARD: 0.06,         // 보스가 초당 최대 체력의 이 비율을 넘게 맞으면 초과 피해는 20%만 적용
+  BOSS_TIRE_AT: 30,         // 보스전이 이 시간(초)을 넘기면 1초마다 받는 피해 +5%
+  RUSH_BOSS_HP: [5000, 10000, 16000, 23000, 30000],
+  ENDLESS_BOSS_HP: 9000,
+  ENDLESS_BOSS_GROWTH: 1.8
+};
+
 const GameEngine = {
   active: false,
   paused: false,
@@ -13364,7 +13394,7 @@ const GameEngine = {
   motes: [],
   camZoom: 1,
   targetZoom: 1,
-  feverAnnounced: false,
+  feverTimer: 0,
 
   hash: new SpatialHash(90),
   queryBuf: [],
@@ -13455,7 +13485,7 @@ const GameEngine = {
   onRunEnd: null,
 
   calcXpNeed(lv) {
-    return Math.round(14 + lv * 10 + Math.pow(lv, 1.55) * 2.15);
+    return Math.round(PACING.xpNeed(lv));
   },
 
   activateMagnet(radius = 650, maxLvUps = 2) {
@@ -13630,7 +13660,9 @@ const GameEngine = {
       voidSlashTimer: 0,
       giantGauge: 0,
       giantTimer: 0,
+      gaugeRoom: 6,
       furyTimer: 0,
+      hasteTimer: 0,
       trail: [],
       isInPond: false
     };
@@ -13712,7 +13744,7 @@ const GameEngine = {
     const initZoom = this.viewW > 560 ? 1.15 : 1.08;
     this.camZoom = initZoom;
     this.targetZoom = initZoom;
-    this.feverAnnounced = false;
+    this.feverTimer = 0;
     this.motes = [];
     for (let i = 0; i < 28; i++) {
       this.motes.push({
@@ -13743,13 +13775,16 @@ const GameEngine = {
     this.pendingLevelUps = this.mode === 'boss_rush' ? 3 : 0;
     this.pendingRoulette = 0;
     this.spawnTimer = 0.3;
+    this.spawnBudget = 4;
+    this.eliteRelicAt = 0;
+    this.bossDoubleReady = false;
     this.eliteTimer = 24;
     this.crateTimer = 10;
     this.shrineTimer = 18;
     this.gimmickTimer = 15;
     this.fieldGimmicks = [];
     this.supplyDrop = null;
-    this.supplySchedule = this.mode === 'boss_rush' ? [] : [50, 130];
+    this.supplySchedule = this.mode === 'boss_rush' ? [] : [22, 86];
     this.supplyStep = 0;
     this.goblinTimer = 45;
     this.endlessWaveTimer = 120;
@@ -13972,6 +14007,11 @@ const GameEngine = {
     return Array.isArray(this.relics) && this.relics.includes(id);
   },
 
+  canGainRelic() {
+    const cap = this.mode === 'endless' ? RELICS.length : PACING.RELIC_CAP;
+    return !!this.onRelicReady && this.relics.length + this.pendingRelics < cap;
+  },
+
   buildRelicChoices() {
     const owned = new Set(this.relics || []);
     const avail = RELICS.filter(r => !owned.has(r.id));
@@ -14003,9 +14043,6 @@ const GameEngine = {
     this.addDmgText(p.x, p.y - 38, `유물: ${relic.name}!`, '#F7CE5B', 17, true);
     if (SoundEngine.playRelic) SoundEngine.playRelic();
     else SoundEngine.playClaim();
-    // Spawn 2 opening Biome Interactive Field Gimmicks so every map feels alive immediately
-    this.spawnBiomeGimmick(true);
-    this.spawnBiomeGimmick(true);
     if (this.onHudUpdate) this.onHudUpdate();
   },
 
@@ -14189,6 +14226,13 @@ const GameEngine = {
     if (this.duck.id === 'mint' && e.chillTimer > 0) dmg *= 1.18;
     if (this.elSynMap && this.elSynMap.ICE && e.chillTimer > 0) dmg *= 1.24;
 
+    if (e.isBoss) {
+      if (e.fightT > PACING.BOSS_TIRE_AT) dmg *= 1 + (e.fightT - PACING.BOSS_TIRE_AT) * 0.05;
+      const full = Math.min(dmg, e.guardRoom);
+      e.guardRoom -= full;
+      dmg = full + (dmg - full) * 0.2;
+    }
+
     const finalDmg = Math.max(1, Math.round(dmg));
     e.hp -= finalDmg;
     e.hitFlash = 0.085;
@@ -14228,7 +14272,7 @@ const GameEngine = {
     }
     // Relic: Crit Chain Lightning
     if (crit && this.hasRelic('crit_bolt') && !(opts && opts.fromRelicBolt)) {
-      const nb = this.hash.query(e.x, e.y, 175, this.queryBuf);
+      const nb = this.hash.query(e.x, e.y, 175, []);
       let best = null, bestD = 175;
       for (let bi = 0; bi < nb.length; bi++) {
         const cand = nb[bi];
@@ -14260,11 +14304,15 @@ const GameEngine = {
     // Void Gauge charge
     if (this.duck.id === 'purple' && p.voidTime <= 0) {
       const rate = 2.8 * (this.resMap.orange ? 1.25 : 1) * (1 + (this.passives.void_prism || 0) * 0.12);
-      p.voidGauge = Math.min(100, p.voidGauge + rate);
+      const vAdd = Math.min(rate, p.gaugeRoom);
+      p.gaugeRoom -= vAdd;
+      p.voidGauge = Math.min(100, p.voidGauge + vAdd);
       if (p.voidGauge >= 100) this.activateVoidTime();
     }
     if (this.duck.id === 'gold' && p.giantTimer <= 0) {
-      p.giantGauge = Math.min(100, p.giantGauge + 3.2);
+      const gAdd = Math.min(3.2, p.gaugeRoom);
+      p.gaugeRoom -= gAdd;
+      p.giantGauge = Math.min(100, p.giantGauge + gAdd);
     }
 
     if (e.hp <= 0 && !e.dead) {
@@ -14293,24 +14341,24 @@ const GameEngine = {
   onEnemyKilled(e) {
     this.kills += 1;
     this.combo += 1;
-    this.comboTimer = 2.6;
+    this.comboTimer = PACING.COMBO_HOLD;
     if (this.combo > this.maxCombo) this.maxCombo = this.combo;
     const p = this.player;
-    if (this.combo >= 30 && !this.feverAnnounced) {
-      this.feverAnnounced = true;
+    if (this.combo % PACING.FEVER_COMBO === 0) {
+      this.feverTimer = PACING.FEVER_SEC;
       this.spawnShockwave(p.x, p.y, 145, '#FFD447', 0.34, 5);
       this.spawnParticles(p.x, p.y, '#FFD447', 8, 185, 'star');
       this.addDmgText(p.x, p.y - 44, 'FEVER! 공속·이속 UP!', '#FFD447', 18, true);
       SoundEngine.playClaim();
     }
-    // Relic: Vamp Berry heal every 35 kills
-    if (this.hasRelic('vamp_berry') && this.kills > 0 && this.kills % 35 === 0) {
+    // Relic: Vamp Berry heal every 80 kills
+    if (this.hasRelic('vamp_berry') && this.kills > 0 && this.kills % 80 === 0) {
       const vh = Math.max(8, Math.round(p.maxHp * 0.08));
       p.hp = Math.min(p.maxHp, p.hp + vh);
       this.addDmgText(p.x, p.y - 26, '+' + vh + ' 꿀열매', '#58B35E', 14);
     }
-    // Relic: Combo Missile barrage every 20 combo
-    if (this.hasRelic('combo_missile') && this.combo > 0 && this.combo % 20 === 0) {
+    // Relic: Combo Missile barrage every 40 combo
+    if (this.hasRelic('combo_missile') && this.combo > 0 && this.combo % 40 === 0) {
       const mDmg = (55 + this.lv * 8 + p.atkFlat) * p.atkMult;
       for (let mi = 0; mi < 3; mi++) {
         const ma = (mi * Math.PI * 2) / 3 + this.time;
@@ -14353,7 +14401,7 @@ const GameEngine = {
 
     // XP gem drop (with auto-merge above 85 gems!)
     const tier = e.isBoss ? 4 : e.isElite ? 3 : Math.random() < 0.2 ? 2 : 1;
-    const val = e.isBoss ? 50 : e.isElite ? 16 : tier === 2 ? 7 : 3;
+    const val = e.isBoss ? 50 : e.isElite ? 16 : tier === 2 ? 7 : e.isSwarm ? 2 : 3;
     this.xpGems.push({ x: e.x, y: e.y, tier, val, age: 0, magnet: false });
     if (this.xpGems.length > 85) this.mergeXpGems();
 
@@ -14365,7 +14413,7 @@ const GameEngine = {
     if ((this.duck.id === 'mint' || (this.duck.id === 'purple' && this.resMap.mint)) && e.chillTimer > 0 && !e.isBoss) {
       this.spawnShockwave(e.x, e.y, 58, '#67e8f9', 0.24, 3.2);
       this.spawnParticles(e.x, e.y, '#bae6fd', 5, 165, 'star');
-      const nearIce = this.hash.query(e.x, e.y, 64, this.queryBuf);
+      const nearIce = this.hash.query(e.x, e.y, 64, []);
       for (let k = 0; k < nearIce.length; k++) {
         const ne = nearIce[k];
         if (ne !== e && !ne.dead && Math.hypot(ne.x - e.x, ne.y - e.y) <= 58 + ne.r) {
@@ -14407,9 +14455,9 @@ const GameEngine = {
     }
 
     // DNA Predator perk or elite coin/heal drops
-    if (this.saveData.talents && this.saveData.talents.dna_predator && Math.random() < 0.055) {
+    if (this.saveData.talents && this.saveData.talents.dna_predator && Math.random() < 0.022) {
       this.items.push({ x: e.x + 8, y: e.y, kind: 'heal' });
-    } else if (Math.random() < 0.065) {
+    } else if (Math.random() < (e.isSwarm ? 0.012 : 0.035)) {
       this.items.push({ x: e.x, y: e.y, kind: 'coin', val: Math.round(4 * p.coinMult) });
     }
 
@@ -14443,14 +14491,19 @@ const GameEngine = {
         if (this.mode === 'boss_rush') {
           const healAmt = Math.round(p.maxHp * 0.35);
           p.hp = Math.min(p.maxHp, p.hp + healAmt);
-          this.pendingLevelUps += 2;
+          this.pendingLevelUps += 1;
+          if (this.canGainRelic()) this.pendingRelics += 1;
           this.addDmgText(p.x, p.y - 28, '+' + healAmt, '#4ade80', 17);
           if (this.bossStep < this.bossSchedule.length) {
             this.bossSchedule[this.bossStep] = Math.min(this.bossSchedule[this.bossStep], this.time + 4.0);
           }
         }
         this.items.push({ x: e.x, y: e.y, kind: 'crate' });
-        if (this.onRouletteReady) {
+        // 보스 처치 보상: 다음 레벨업 카드가 전부 더블
+        this.bossDoubleReady = true;
+        this.waveBannerText = '보스 격파! 다음 레벨업 카드가 모두 더블!';
+        this.waveBannerTimer = 3.0;
+        if (this.onRouletteReady && this.mode !== 'boss_rush') {
           this.pendingRoulette += 1;
         }
       }
@@ -14460,7 +14513,8 @@ const GameEngine = {
       this.spawnParticles(e.x, e.y, '#FFD447', 8, 195, 'star');
       this.spawnParticles(e.x, e.y, '#FF9F2E', 6, 210, 'spark');
       this.items.push({ x: e.x, y: e.y, kind: 'crate' });
-      if (this.onRelicReady && this.relics.length < RELICS.length) {
+      if (this.time >= this.eliteRelicAt && this.canGainRelic()) {
+        this.eliteRelicAt = this.time + PACING.ELITE_RELIC_GAP;
         this.pendingRelics += 1;
       }
     }
@@ -14471,7 +14525,7 @@ const GameEngine = {
     this.spawnDecal(x, y, Math.min(62, rad * 0.65), color === '#38bdf8' ? 'frost' : 'scorch');
     this.spawnParticles(x, y, color, 8, 195, 'spark');
     this.spawnParticles(x, y, '#FFFDF5', 4, 100, 'smoke');
-    const near = this.hash.query(x, y, rad + 36, this.queryBuf);
+    const near = this.hash.query(x, y, rad + 36, []); // 다른 순회 도중 호출되므로 queryBuf 공유 금지
     for (let i = 0; i < near.length; i++) {
       const en = near[i];
       if (!en.dead && Math.hypot(en.x - x, en.y - y) <= rad + en.r) {
@@ -14498,7 +14552,13 @@ const GameEngine = {
       finalTaken = Math.max(1, Math.round(finalTaken * 0.85));
     }
     p.hp -= finalTaken;
-    p.invuln = 0.46;
+    p.invuln = 0.55;
+    // 맞는 순간 붙어 있던 잡몹을 밀어내 빠져나갈 틈을 만듦
+    const touching = this.hash.query(p.x, p.y, 84, []);
+    for (let i = 0; i < touching.length; i++) {
+      const te = touching[i];
+      if (!te.dead && !te.isBoss && Math.hypot(te.x - p.x, te.y - p.y) <= 66 + te.r) this.applyKnockback(te, te.x - p.x, te.y - p.y, 260);
+    }
     p.hitFlash = 0.14;
     p.squashX = 1.24;
     p.squashY = 0.78;
@@ -14561,8 +14621,45 @@ const GameEngine = {
     this.xpGems = keep;
   },
 
-  spawnWaveEnemy(isElite = false, forcedAng = null, spdBoost = 1.0) {
-    if (this.enemies.length > 165) return;
+  // 작고 약한 적이 한 덩어리로 몰려오는 무리
+  spawnSwarm(count) {
+    const p = this.player;
+    const ang = p.lastSpeed > 40 && Math.random() < 0.6
+      ? Math.atan2(p.vy || 0, p.vx || 1) + (Math.random() - 0.5) * 1.2
+      : Math.random() * Math.PI * 2;
+    for (let i = 0; i < count; i++) {
+      const before = this.enemies.length;
+      this.spawnWaveEnemy(false, ang, 1.12, true);
+      const e = this.enemies[before];
+      if (!e) return;
+      e.x += (Math.random() - 0.5) * 92;
+      e.y += (Math.random() - 0.5) * 92;
+    }
+  },
+
+  mobsWanted() {
+    if (this.mode === 'boss_rush') return 9;
+    const areaK = Math.max(1, Math.min(1.6, Math.sqrt((this.viewW * this.viewH) / (390 * 844))));
+    const pulse = 0.86 + 0.26 * Math.sin(this.time * 0.3); // 약 21초 주기의 밀물·썰물
+    return Math.min(PACING.MOB_CAP - 30, PACING.mobsWanted(this.time) * areaK * pulse);
+  },
+
+  // 보스 등장 시 잡몹을 정리해 보스 패턴이 보이게 함
+  clearFieldForBoss() {
+    for (let i = this.enemies.length - 1; i >= 0; i--) {
+      const e = this.enemies[i];
+      if (e.isBoss || e.isElite || e.kind === 'treasure_goblin') continue;
+      if (this.isOnScreen(e.x, e.y)) {
+        if (this.puffs.length < 48) this.puffs.push({ x: e.x, y: e.y, r: 13, kind: 'puff', color: '#FFFDF5', life: 0.28, maxLife: 0.28 });
+        this.xpGems.push({ x: e.x, y: e.y, tier: 1, val: e.isSwarm ? 1 : 3, age: 0, magnet: false });
+      }
+      this.enemies.splice(i, 1);
+    }
+    if (this.xpGems.length > 85) this.mergeXpGems();
+  },
+
+  spawnWaveEnemy(isElite = false, forcedAng = null, spdBoost = 1.0, isSwarm = false) {
+    if (this.enemies.length > PACING.MOB_CAP) return;
     const p = this.player;
     let ang = forcedAng;
     if (ang === null) {
@@ -14573,14 +14670,13 @@ const GameEngine = {
         ang = Math.random() * Math.PI * 2;
       }
     }
-    const dist = this.arenaLocked ? Math.min(this.arenaR - 30, 320) : Math.max(this.viewW, this.viewH) * 0.56 + 60;
-    let x = p.x + Math.cos(ang) * dist;
-    let y = p.y + Math.sin(ang) * dist;
+    let { x, y } = this.edgeSpawnPoint(ang, 34 + Math.random() * 46);
     if (this.arenaLocked) {
       const aAng = Math.random() * Math.PI * 2;
       x = this.arenaX + Math.cos(aAng) * (this.arenaR - 28);
       y = this.arenaY + Math.sin(aAng) * (this.arenaR - 28);
     } else {
+      if (Math.hypot(x, y) > this.MAP_RADIUS - 24) ({ x, y } = this.edgeSpawnPoint(ang + Math.PI, 60));
       const md = Math.hypot(x, y);
       if (md > this.MAP_RADIUS - 24) {
         x = (x / md) * (this.MAP_RADIUS - 24);
@@ -14591,38 +14687,29 @@ const GameEngine = {
     const minT = this.time / 60;
     const cPool = this.chapter.mobPool || ['rat', 'worm', 'crow', 'crab', 'robo_duck'];
     const sliceMax = minT < 0.65 ? Math.min(2, cPool.length) : minT < 1.5 ? Math.min(4, cPool.length) : cPool.length;
-    const kind = isElite ? 'robo_duck' : cPool[Math.floor(Math.random() * sliceMax)];
+    const kind = isElite ? 'robo_duck' : cPool[Math.floor(Math.random() * (isSwarm ? Math.min(2, cPool.length) : sliceMax))];
     const hpMult = kind === 'shield_turtle' ? 2.15 : kind === 'bomber_bug' ? 0.82 : kind === 'slime_splitter' ? 1.25 : 1.0;
     const endlessScale = (this.mode === 'endless' && this.time > 210) ? Math.pow(1.22, (this.time - 210) / 30) : 1.0;
-    const phaseHpMult = this.time < 50
-      ? (0.78 + (this.time / 50) * 0.22)
-      : this.time < 90
-        ? (1.0 + ((this.time - 50) / 40) * 0.45)
-        : (1.45 * Math.pow(1.42, (this.time - 90) / 30));
-    const phaseDmgMult = this.time < 50
-      ? 0.80
-      : this.time < 90
-        ? (1.0 + ((this.time - 50) / 40) * 0.18)
-        : (1.18 + ((this.time - 90) / 30) * 0.28);
     const dHp = (this.diffMult && this.diffMult.hp) || 1;
     const dDmg = (this.diffMult && this.diffMult.dmg) || 1;
     const mMods = (this.dailyMutator && this.dailyMutator.mods) || {};
-    const hpBase = (20 + this.time * 1.15) * phaseHpMult * this.chapter.hpMult * dHp * (mMods.enemyHpMult || 1) * (isElite ? 6.5 : 1) * hpMult * endlessScale;
+    const hpBase = PACING.mobHp(this.time) * (isSwarm ? PACING.SWARM_HP : 1) * this.chapter.hpMult * dHp * (mMods.enemyHpMult || 1) * (isElite ? 6.5 : 1) * hpMult * endlessScale;
     const chapDmgMult = (this.chapter.dmgMult || (1 + ((this.chapter.num || 1) - 1) * 0.20)) * dDmg * (mMods.enemyDmgMult || 1);
     const baseKindSpd = (kind === 'crow' || kind === 'neon_drone' || kind === 'magnet_bat') ? 126
       : kind === 'bomber_bug' ? 132
       : (kind === 'crab' || kind === 'cactus' || kind === 'shield_turtle') ? 82
       : kind === 'sniper_owl' ? 88
       : 96;
-    const spdBase = baseKindSpd * this.chapter.spdMult * spdBoost * (mMods.enemySpdMult || 1);
+    const spdBase = baseKindSpd * this.chapter.spdMult * spdBoost * (mMods.enemySpdMult || 1) * (1 + Math.min(0.22, this.time * 0.0012));
 
     this.enemies.push({
       x, y, vx: 0, vy: 0, kbVx: 0, kbVy: 0,
-      r: isElite ? 26 : (kind === 'robo_duck' || kind === 'shield_turtle' || kind === 'slime_splitter') ? 20 : 15,
+      r: isElite ? 26 : isSwarm ? 11.5 : (kind === 'robo_duck' || kind === 'shield_turtle' || kind === 'slime_splitter') ? 20 : 15,
       hp: hpBase, maxHp: hpBase,
       speed: spdBase,
-      dmg: Math.round((8 + this.time * 0.085) * phaseDmgMult * chapDmgMult * (isElite ? 1.38 : 1)),
+      dmg: Math.round(PACING.mobDmg(this.time) * chapDmgMult * (isElite ? 1.38 : isSwarm ? 0.6 : 1)),
       kind,
+      isSwarm,
       isElite,
       isBoss: false,
       shootCd: kind === 'neon_drone' ? 2.4 + Math.random() * 1.5 : kind === 'sniper_owl' ? 2.8 + Math.random() : 0,
@@ -14700,7 +14787,7 @@ const GameEngine = {
       void: ['void_portal', 'rift_crystal']
     };
     const pool = pairMap[bio] || pairMap.park;
-    const kind = pool[this.fieldGimmicks.length % pool.length];
+    const kind = pool[(this.gimmickSeq = (this.gimmickSeq || 0) + 1) % pool.length];
     const isDestructible = ['honey_pot', 'tnt_barrel', 'coconut_bomb', 'sand_totem', 'ice_bomb', 'magma_barrel', 'emp_gen', 'rift_crystal'].includes(kind);
     for (let attempt = 0; attempt < 10; attempt++) {
       const ang = Math.random() * Math.PI * 2;
@@ -14805,7 +14892,7 @@ const GameEngine = {
       this.addDmgText(gm.x, gm.y - 24, 'EMP 연쇄 감전!', '#38BDF8', 15, true);
       SoundEngine.playExplosion();
     } else if (gm.kind === 'rift_crystal') {
-      this.blackholes.push({ x: gm.x, y: gm.y, r: 165, life: 1.9, maxLife: 1.9, dmgTick: 0.15, dmg: baseDmg * 0.42 });
+      this.blackholes.push({ x: gm.x, y: gm.y, r: 165, life: 1.9, maxLife: 1.9, tickCd: 0, dmg: baseDmg * 0.42, srcId: 'gimmick' });
       this.spawnShockwave(gm.x, gm.y, 170, '#E879F9', 0.40, 4.5);
       this.addDmgText(gm.x, gm.y - 24, '차원 균열 흡입!', '#E879F9', 15, true);
       SoundEngine.playVoidQuack();
@@ -14849,13 +14936,14 @@ const GameEngine = {
     const bDiffHp = (this.diffMult && this.diffMult.hp) || 1;
     const bDiffDmg = (this.diffMult && this.diffMult.dmg) || 1;
     const bMut = (this.dailyMutator && this.dailyMutator.mods) || {};
-    const bMutHp = (bMut.enemyHpMult || 1) * (bMut.bossHpMult || 1);
+    // 후반 챕터는 치명타·보스 추가 피해가 쌓이므로 보스 체력을 조금 더 올림
+    const bMutHp = (bMut.enemyHpMult || 1) * (bMut.bossHpMult || 1) * (1 + ((this.chapter.num || 1) - 1) * 0.09);
     const chapDmgMult = (this.chapter.dmgMult || (1 + ((this.chapter.num || 1) - 1) * 0.20)) * bDiffDmg * (bMut.enemyDmgMult || 1);
-    const normalBossHps = [1350, 3800, 7400];
-    const rushBossHps = [1250, 2100, 3200, 4500, 6200];
+    const normalBossHps = PACING.BOSS_HP;
+    const rushBossHps = PACING.RUSH_BOSS_HP;
     let hp;
     if (this.mode === 'endless') {
-      hp = Math.round(1500 * Math.pow(1.48, this.bossesDown) * this.chapter.hpMult * bDiffHp * bMutHp);
+      hp = Math.round(PACING.ENDLESS_BOSS_HP * Math.pow(PACING.ENDLESS_BOSS_GROWTH, this.bossesDown) * this.chapter.hpMult * bDiffHp * bMutHp);
     } else if (this.mode === 'boss_rush') {
       hp = Math.round((rushBossHps[stepIdx] || (1250 + stepIdx * 1250)) * this.chapter.hpMult * 0.88 * bDiffHp * bMutHp);
     } else {
@@ -14867,6 +14955,8 @@ const GameEngine = {
       vx: 0, vy: 0, kbVx: 0, kbVy: 0,
       r: 44,
       hp, maxHp: hp,
+      guardRoom: hp * PACING.BOSS_GUARD,
+      fightT: 0,
       speed: (kind === 'crimson' || kind === 'mech_hydra' ? 138 : 116) * this.chapter.spdMult,
       dmg: Math.round((18 + stepIdx * 6) * chapDmgMult),
       kind,
@@ -14888,6 +14978,7 @@ const GameEngine = {
       chillTimer: 0,
       dead: false
     };
+    this.clearFieldForBoss();
     this.enemies.push(boss);
     this.currentBoss = boss;
     this.arenaLocked = true;
@@ -14996,7 +15087,7 @@ const GameEngine = {
     if (id === 'storm_cloud' || id === 'thunder_god') {
       const strikes = count;
       const chainCount = id === 'thunder_god' ? 3 : ((this.resMap.orange || this.duck.id === 'orange') ? 2 : 1);
-      const pool = this.enemies.filter(e => !e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= (w.range || 460));
+      const pool = this.enemies.filter(e => !e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= (w.range || 460) && this.isOnScreen(e.x, e.y));
       if (pool.length > 0) SoundEngine.playWeaponShot('zap');
       for (let s = 0; s < strikes && pool.length > 0; s++) {
         const tgt = pool[Math.floor(Math.random() * pool.length)];
@@ -15131,6 +15222,21 @@ const GameEngine = {
     }
   },
 
+  isOnScreen(x, y, margin = 20) {
+    const z = this.camZoom || 1;
+    return Math.abs(x - this.camFocusX) <= this.viewW * 0.5 / z + margin
+      && Math.abs(y - this.camFocusY) <= this.viewH * 0.5 / z + margin;
+  },
+
+  // 화면 가장자리 바로 바깥 지점 (세로로 긴 모바일에서도 적이 바로 보이게)
+  edgeSpawnPoint(ang, margin = 44) {
+    const z = this.camZoom || 1, p = this.player;
+    const hw = this.viewW * 0.5 / z + margin, hh = this.viewH * 0.5 / z + margin;
+    const c = Math.cos(ang), s = Math.sin(ang);
+    const k = Math.min(hw / Math.max(1e-4, Math.abs(c)), hh / Math.max(1e-4, Math.abs(s)));
+    return { x: p.x + c * k, y: p.y + s * k };
+  },
+
   findNearestEnemy(x, y, maxR = 600) {
     let best = null;
     let bestD2 = maxR * maxR;
@@ -15138,7 +15244,7 @@ const GameEngine = {
       const e = this.enemies[i];
       if (e.dead) continue;
       const d2 = (e.x - x) * (e.x - x) + (e.y - y) * (e.y - y);
-      if (d2 < bestD2) {
+      if (d2 < bestD2 && this.isOnScreen(e.x, e.y)) {
         bestD2 = d2;
         best = e;
       }
@@ -15160,7 +15266,7 @@ const GameEngine = {
       }
     }
     // Color-Mix Dual Evolutions: FIRE + WATER -> steam_blast, WATER + VOID -> void_tsunami
-    const hasEl = el => ownedW.some(id => WEAPONS[id] && WEAPONS[id].element === el);
+    const hasEl = el => ownedW.some(id => WEAPONS[id] && WEAPONS[id].element === el && (this.weapons[id] || 0) >= 3);
     if (hasEl('FIRE') && hasEl('WATER') && !this.weapons.steam_blast) {
       candidates.push({ kind: 'colormix', id: 'steam_blast', item: WEAPONS.steam_blast, rarity: 'LEGENDARY', label: '색채 조합 진화' });
     }
@@ -15263,6 +15369,14 @@ const GameEngine = {
     if (!picked.length) {
       picked.push({ kind: 'corn', id: 'corn_bonus', item: { name: '황금 옥수수 보급', icon: 'corn', desc: '옥수수 +80 및 HP 35 회복' }, rarity: 'LEGENDARY', label: '만렙 보너스' });
     }
+    const dblChance = this.bossDoubleReady ? 1 : PACING.DOUBLE_UP_CHANCE + (this.passives.clover || 0) * 0.03;
+    picked.forEach(c => {
+      if (c.kind !== 'weapon' && c.kind !== 'passive') return;
+      if (c.nextLv < (c.item.maxLv || 5) && Math.random() < dblChance) {
+        c.nextLv += 1;
+        c.isDouble = true;
+      }
+    });
     return picked;
   },
 
@@ -15279,6 +15393,7 @@ const GameEngine = {
 
   applyLevelChoice(c) {
     if (!c) return;
+    this.bossDoubleReady = false;
     if (c.kind === 'evo') {
       delete this.weapons[c.replaceId];
       this.weapons[c.id] = 6;
@@ -15340,10 +15455,7 @@ const GameEngine = {
     }
     if (this.hitstopTimer > 0) {
       this.hitstopTimer = Math.max(0, this.hitstopTimer - rawStep);
-      // Spawn 2 opening Biome Interactive Field Gimmicks so every map feels alive immediately
-    this.spawnBiomeGimmick(true);
-    this.spawnBiomeGimmick(true);
-    if (this.onHudUpdate) this.onHudUpdate();
+      if (this.onHudUpdate) this.onHudUpdate();
       return;
     }
     const dt = this.slowMoTimer > 0 ? rawStep * 0.35 : rawStep;
@@ -15355,13 +15467,15 @@ const GameEngine = {
       this.comboTimer -= dt;
       if (this.comboTimer <= 0) {
         this.combo = 0;
-        this.feverAnnounced = false;
+        this.feverTimer = 0;
       }
     }
-    const isFever = this.combo >= 30;
+    if (this.feverTimer > 0) this.feverTimer = Math.max(0, this.feverTimer - dt);
+    const isFever = this.feverTimer > 0;
 
     // Regenerate HP & Decay Timers
     if (p.regen > 0) p.hp = Math.min(p.maxHp, p.hp + p.regen * dt);
+    p.gaugeRoom = Math.min(6, p.gaugeRoom + 7 * dt); // 필살 게이지는 초당 최대 7씩만 충전
     if (p.quackCd > 0) p.quackCd = Math.max(0, p.quackCd - dt);
     if (p.dashCd > 0) p.dashCd = Math.max(0, p.dashCd - dt);
     if (p.dashHasteTimer > 0) p.dashHasteTimer = Math.max(0, p.dashHasteTimer - dt);
@@ -15370,6 +15484,7 @@ const GameEngine = {
     if (p.hitFlash > 0) p.hitFlash = Math.max(0, p.hitFlash - dt);
     if (p.giantTimer > 0) p.giantTimer = Math.max(0, p.giantTimer - dt);
     if (p.furyTimer > 0) p.furyTimer = Math.max(0, p.furyTimer - dt);
+    if (p.hasteTimer > 0) p.hasteTimer = Math.max(0, p.hasteTimer - dt);
     const isFury = (p.furyTimer || 0) > 0;
     const isDashHaste = (p.dashHasteTimer || 0) > 0;
     p.squashX += (1 - p.squashX) * Math.min(1, dt * 14);
@@ -15390,7 +15505,7 @@ const GameEngine = {
 
     p.isInPond = Terrain.isNearPond(p.x, p.y, -4);
     const pondSpdBoost = p.isInPond && this.duck.id === 'white' ? 1.24 : 1.0;
-    const moveSpd = p.speed * pondSpdBoost * (p.giantTimer > 0 ? 1.15 : 1) * (isFever ? 1.15 : 1) * (isDashHaste ? 1.18 : 1);
+    const moveSpd = p.speed * pondSpdBoost * (p.giantTimer > 0 ? 1.15 : 1) * (isFever ? 1.15 : 1) * (isDashHaste ? 1.18 : 1) * (p.hasteTimer > 0 ? 1.35 : 1);
     if (p.dashTimer > 0) {
       p.dashTimer = Math.max(0, p.dashTimer - dt);
       p.vx = p.dashVx;
@@ -15556,17 +15671,17 @@ const GameEngine = {
       }
       if (bh.tickCd <= 0) {
         bh.tickCd = 0.25;
-        const tickDmg = (26 + this.lv * 5) * p.atkMult;
+        const tickDmg = bh.dmg || (26 + this.lv * 5) * p.atkMult;
         for (let j = this.enemies.length - 1; j >= 0; j--) {
           const e = this.enemies[j];
-          if (Math.hypot(e.x - bh.x, e.y - bh.y) <= bh.r * 0.72) this.damageEnemy(e, tickDmg, true, true, 'quack');
+          if (Math.hypot(e.x - bh.x, e.y - bh.y) <= bh.r * 0.72) this.damageEnemy(e, tickDmg, true, true, bh.srcId || 'quack');
         }
       }
       if (bh.life <= 0) {
         const boomDmg = (110 + this.lv * 18) * p.atkMult;
         for (let j = this.enemies.length - 1; j >= 0; j--) {
           const e = this.enemies[j];
-          if (Math.hypot(e.x - bh.x, e.y - bh.y) <= bh.r) this.damageEnemy(e, boomDmg, true, true, 'quack');
+          if (Math.hypot(e.x - bh.x, e.y - bh.y) <= bh.r) this.damageEnemy(e, boomDmg, true, true, bh.srcId || 'quack');
         }
         this.spawnDecal(bh.x, bh.y, Math.min(72, bh.r * 0.42), 'void');
         this.spawnParticles(bh.x, bh.y, '#e879f9', 16, 260, 'spark');
@@ -15754,13 +15869,14 @@ const GameEngine = {
     });
 
     // Mid-run Horde Swarm Wave Events (40s / 95s / 145s)
-    const waveMarks = this.mode === 'endless' ? [45, 95, 145] : [40, 95, 145];
+    const waveMarks = this.mode === 'endless' ? [40, 100, 150] : [38, 98, 150];
     if (this.mode !== 'boss_rush' && !this.arenaLocked && this.waveEventStep < waveMarks.length && this.time >= waveMarks[this.waveEventStep]) {
       this.waveEventStep += 1;
       const ringN = 10 + this.waveEventStep * 2;
       for (let k = 0; k < ringN; k++) {
         this.spawnWaveEnemy(false, (k * Math.PI * 2) / ringN, 1.15);
       }
+      this.spawnSwarm(8);
       this.waveBannerText = '포위 군단 돌격!';
       this.waveBannerTimer = 2.6;
     }
@@ -15780,7 +15896,7 @@ const GameEngine = {
         this.waveBannerTimer = 3.2;
         this.spawnWaveEnemy(true);
         SoundEngine.playBossWarn();
-      } else if (this.time >= 140 && this.dangerWaveStep < 2) {
+      } else if (this.time >= 148 && this.dangerWaveStep < 2) {
         this.dangerWaveStep = 2;
         this.dangerPulseTimer = 3.0;
         this.waveBannerText = '최종 결전 웨이브! 진화 무기로 돌파!';
@@ -15803,11 +15919,26 @@ const GameEngine = {
     // Enemy, Crate, Shrine & Treasure Goblin Spawning
     this.spawnTimer -= dt;
     if (this.spawnTimer <= 0) {
-      const waveRate = Math.max(0.18, 0.68 - this.time * 0.0021);
-      this.spawnTimer = this.arenaLocked ? 1.75 : waveRate;
-      if (!this.arenaLocked || this.enemies.length < 13) {
-        const batch = this.arenaLocked ? 1 : (this.time > 85 ? 2 : 1);
-        for (let b = 0; b < batch; b++) this.spawnWaveEnemy(false);
+      if (this.arenaLocked) {
+        this.spawnTimer = 1.3;
+        for (let b = 0; b < 2 && this.enemies.length < 12; b++) this.spawnWaveEnemy(false);
+      } else {
+        // 목표 적 수보다 모자란 만큼 채우되, 초당 스폰 수는 spawnRate로 제한
+        const step = 0.25;
+        this.spawnTimer = step;
+        this.spawnBudget = Math.min(10, this.spawnBudget + PACING.spawnRate(this.time) * step);
+        let lack = Math.floor(this.mobsWanted() - this.enemies.length);
+        while (lack > 0 && this.spawnBudget >= 1) {
+          if (lack >= 6 && this.time > 12 && this.spawnBudget >= 5 && Math.random() < 0.4) {
+            this.spawnSwarm(7);
+            this.spawnBudget -= 5;
+            lack -= 7;
+          } else {
+            this.spawnWaveEnemy(false);
+            this.spawnBudget -= 1;
+            lack -= 1;
+          }
+        }
       }
     }
     this.eliteTimer -= dt;
@@ -15837,7 +15968,7 @@ const GameEngine = {
     }
     this.gimmickTimer -= dt;
     if (this.gimmickTimer <= 0 && !this.arenaLocked) {
-      this.gimmickTimer = 16;
+      this.gimmickTimer = 11;
       this.spawnBiomeGimmick(false);
     }
     if (this.supplySchedule && this.supplyStep < this.supplySchedule.length && !this.arenaLocked && !this.currentBoss && !this.supplyDrop && this.time >= this.supplySchedule[this.supplyStep]) {
@@ -15918,7 +16049,7 @@ const GameEngine = {
     // Biome Interactive Field Gimmicks Update (8 Biomes × 2 Tactical Objects)
     for (let i = this.fieldGimmicks.length - 1; i >= 0; i--) {
       const gm = this.fieldGimmicks[i];
-      if (gm.dead) { this.fieldGimmicks.splice(i, 1); continue; }
+      if (gm.dead || Math.hypot(p.x - gm.x, p.y - gm.y) > 900) { this.fieldGimmicks.splice(i, 1); continue; }
       if (gm.cd > 0) gm.cd = Math.max(0, gm.cd - dt);
       if (gm.hitFlash > 0) gm.hitFlash = Math.max(0, gm.hitFlash - dt);
       const distP = Math.hypot(p.x - gm.x, p.y - gm.y);
@@ -15953,7 +16084,7 @@ const GameEngine = {
           const mvLen = Math.hypot(p.vx || 0, p.vy || 0);
           const dx = mvLen > 8 ? p.vx / mvLen : p.facing;
           const dy = mvLen > 8 ? p.vy / mvLen : 0;
-          p.dashDirX = dx; p.dashDirY = dy;
+          p.dashVx = dx * 720; p.dashVy = dy * 720;
           p.dashTimer = 0.24; p.invuln = Math.max(p.invuln, 0.32);
           p.squashX = 0.78; p.squashY = 1.28;
           this.spawnShockwave(gm.x, gm.y, 130, '#FF6B78', 0.34, 4);
@@ -16021,7 +16152,7 @@ const GameEngine = {
           SoundEngine.playExplosion();
         }
       } else {
-        sd.ttl -= dt;
+        if (!this.arenaLocked) sd.ttl -= dt; // 보스전 중에는 갈 수 없으므로 시간 정지
         if (Math.hypot(p.x - sd.x, p.y - sd.y) <= sd.r) {
           sd.prog += dt;
           if (sd.prog >= sd.needProg) {
@@ -16029,11 +16160,11 @@ const GameEngine = {
             this.spawnShockwave(sd.x, sd.y, 220, '#F7CE5B', 0.45, 5.5);
             this.spawnComicBurst(sd.x, sd.y, '#F7CE5B', 1.5, '보급 점령!');
             this.coinsEarned += 120;
-            this.activateMagnet(650, 2);
+            this.activateMagnet(650, 1);
             this.addDmgText(p.x, p.y - 38, '+120 옥수수 · 주변 회수!', '#FFD447', 16, true);
             this.supplyDrop = null;
-            const rc = this.buildRelicChoices();
-            if (rc.length > 0 && this.onRelicReady) {
+            const rc = this.canGainRelic() ? this.buildRelicChoices() : [];
+            if (rc.length > 0) {
               this.paused = true;
               this.onRelicReady(rc);
             } else {
@@ -16075,9 +16206,6 @@ const GameEngine = {
             this.coinsEarned += cBonus;
             for (let k = 0; k < this.xpGems.length; k++) this.xpGems[k].magnet = true;
             this.addDmgText(p.x, p.y - 34, `황금 자석! +${cBonus}`, '#FFD447', 18);
-          }
-          if (this.onRelicReady && this.relics.length < RELICS.length) {
-            this.pendingRelics += 1;
           }
           this.shrines.splice(i, 1);
         }
@@ -16123,11 +16251,11 @@ const GameEngine = {
         this.enemies.splice(i, 1);
         continue;
       }
-      if (!e.isBoss && e.kind !== 'treasure_goblin' && d > 1050) {
-        const wAng = Math.random() * Math.PI * 2;
-        e.x = p.x + Math.cos(wAng) * 520;
-        e.y = p.y + Math.sin(wAng) * 520;
-        continue;
+      // 따돌린 적은 진행 방향 앞쪽으로 다시 배치해 압박을 유지
+      if (!e.isBoss && e.kind !== 'treasure_goblin' && !this.arenaLocked && !this.isOnScreen(e.x, e.y, 130)) {
+        const wAng = p.lastSpeed > 40 ? Math.atan2(p.vy || 0, p.vx || 1) + (Math.random() - 0.5) * 2.2 : Math.random() * Math.PI * 2;
+        const wp = this.edgeSpawnPoint(wAng, 40 + Math.random() * 60);
+        if (Math.hypot(wp.x, wp.y) < this.MAP_RADIUS - 24) { e.x = wp.x; e.y = wp.y; }
       }
 
       const chillMult = e.chillTimer > 0 ? 0.65 : 1.0;
@@ -16194,7 +16322,7 @@ const GameEngine = {
       // Ranged Cyber Drone Bolt & Sniper Owl Aimed Shot
       if (!e.isBoss && e.kind === 'neon_drone') {
         e.shootCd -= dt;
-        if (e.shootCd <= 0 && d < 390) {
+        if (e.shootCd <= 0 && d < 390 && this.isOnScreen(e.x, e.y, 0)) {
           e.shootCd = 3.2;
           const bp = this.projPool.acquire();
           bp.x = e.x; bp.y = e.y;
@@ -16220,7 +16348,7 @@ const GameEngine = {
           }
         } else {
           e.shootCd -= dt;
-          if (e.shootCd <= 0 && d < 420) {
+          if (e.shootCd <= 0 && d < 420 && this.isOnScreen(e.x, e.y, 0)) {
             e.aimTimer = 0.72;
             e.aimAng = Math.atan2(dy, dx);
           }
@@ -16244,6 +16372,13 @@ const GameEngine = {
 
       // Boss Multi-Pattern Signature Attacks + Phase 2 Enrage
       if (e.isBoss) {
+        const wasFresh = e.fightT <= PACING.BOSS_TIRE_AT;
+        e.fightT += dt;
+        if (wasFresh && e.fightT > PACING.BOSS_TIRE_AT) {
+          this.waveBannerText = '보스가 지쳤어요! 받는 피해 증가!';
+          this.waveBannerTimer = 2.6;
+        }
+        e.guardRoom = Math.min(e.maxHp * PACING.BOSS_GUARD, e.guardRoom + e.maxHp * PACING.BOSS_GUARD * dt);
         if ((e.telegraph || 0) > 0) {
           e.telegraph -= dt;
           if (e.telegraph > 0.26) e.telegraphAng = Math.atan2(dy, dx);
@@ -16548,7 +16683,7 @@ const GameEngine = {
           this.addDmgText(p.x, p.y - 24, '+' + c, '#ffe047', 15);
           SoundEngine.playPickup(false);
         } else if (it.kind === 'magnet') {
-          this.activateMagnet(650, 2);
+          this.activateMagnet(650, 1);
           this.addDmgText(p.x, p.y - 28, 'MAGNET! (주변 회수)', '#38bdf8', 17);
         } else if (it.kind === 'bomb') {
           this.flashColor = '#ffffff';
@@ -16657,9 +16792,6 @@ const GameEngine = {
     this.camZoom += (this.targetZoom - this.camZoom) * Math.min(1, rawStep * 9);
     this.camX = this.camFocusX - this.viewW / 2;
     this.camY = this.camFocusY - this.viewH / 2;
-    // Spawn 2 opening Biome Interactive Field Gimmicks so every map feels alive immediately
-    this.spawnBiomeGimmick(true);
-    this.spawnBiomeGimmick(true);
     if (this.onHudUpdate) this.onHudUpdate();
     if (!this.paused) this.dispatchNextModal();
   },
@@ -16704,7 +16836,7 @@ const GameEngine = {
     const trophies = Math.round(baseTrophies * rewardMult);
     const gems = Math.round(baseGems * rewardMult);
     const coins = Math.round(this.coinsEarned * rewardMult);
-    const acctXp = Math.round((this.time * 0.8 + this.kills * 0.25 + (victory ? 60 : 0)) * rewardMult);
+    const acctXp = Math.round((this.time * 0.8 + this.kills * 0.11 + (victory ? 60 : 0)) * rewardMult);
     if (this.onRunEnd) {
       this.onRunEnd({
         victory,
@@ -17327,7 +17459,7 @@ const GameEngine = {
           ctx.stroke();
           ctx.restore();
         }
-        if (this.combo >= 30) {
+        if (this.feverTimer > 0) {
           ctx.save();
           ctx.translate(p.x, p.y + 8);
           ctx.rotate(this.time * 2.8);
@@ -17381,7 +17513,7 @@ const GameEngine = {
           isInPond: p.isInPond,
           isQuacking: p.quackMaxCd > 0 && p.quackCd > p.quackMaxCd - 0.38,
           velTilt: Math.max(-0.13, Math.min(0.13, (p.vx || 0) / 1900)),
-          mood: p.hitFlash > 0 ? 'hurt' : (this.combo >= 30 || (p.furyTimer || 0) > 0) ? 'fierce' : 'normal',
+          mood: p.hitFlash > 0 ? 'hurt' : (this.feverTimer > 0 || (p.furyTimer || 0) > 0) ? 'fierce' : 'normal',
           time: this.time
         });
       }
@@ -19816,7 +19948,7 @@ const AppController = {
         return `<span class="res-pip${active ? ' active' : ''}" title="${d.name}: ${d.resDesc}" style="color:${d.color};">${svgIcon('res_crest', 15, d.color)}</span>`;
       }).join('');
       const trophyPct = Math.min(100, (s.trophies / 300) * 100);
-      const killPct = Math.min(100, ((s.stats.totalKills || 0) / 2500) * 100);
+      const killPct = Math.min(100, ((s.stats.totalKills || 0) / PURPLE_UNLOCK_KILLS) * 100);
       const bottomActionHtml = voidUnlocked
         ? `<button id="voidSelectBtn" class="tactile-sm ${s.selectedDuck === 'purple' ? 'btn-yellow' : 'btn-purple'}" style="width:100%;min-height:38px;">
             ${s.selectedDuck === 'purple' ? '출격 대기중' : '보라색 오리 선택'}
@@ -19827,7 +19959,7 @@ const AppController = {
               <div class="void-prog-bar"><div class="void-prog-fill" style="width:${trophyPct}%"></div></div>
             </div>
             <div>
-              <div class="txt-hud" style="font-size:10.5px;color:#F5D0FE;display:flex;justify-content:space-between;"><span>누적 처치 해금</span><span>${Math.min(2500, s.stats.totalKills || 0).toLocaleString()}/2,500</span></div>
+              <div class="txt-hud" style="font-size:10.5px;color:#F5D0FE;display:flex;justify-content:space-between;"><span>누적 처치 해금</span><span>${Math.min(PURPLE_UNLOCK_KILLS, s.stats.totalKills || 0).toLocaleString()}/${PURPLE_UNLOCK_KILLS.toLocaleString()}</span></div>
               <div class="void-prog-bar"><div class="void-prog-fill" style="width:${killPct}%"></div></div>
             </div>
            </div>`;
@@ -21804,7 +21936,18 @@ const AppController = {
   launchRun() {
     const chap = CHAPTERS.find(c => c.id === this.save.selectedChapter) || CHAPTERS[0];
     if (!this.save.sandbox && this.save.trophies < chap.unlockTrophies) return;
-    if (this.save.energy >= 5) this.save.energy -= 5;
+    SaveManager.tickEnergy(this.save);
+    if (!this.save.sandbox) {
+      if (this.save.energy < RUN_ENERGY_COST) {
+        const waitMs = (RUN_ENERGY_COST - this.save.energy) * ENERGY_REGEN_MS - (Date.now() - this.save.lastEnergyTime);
+        this.showToast(`에너지 부족! ${this.fmtTime(Math.ceil(waitMs / 1000))} 뒤 출격 (상점에서 충전)`, 'warn');
+        // 결과창의 다시하기/다음 챕터에서 막히면 로비로 돌아감
+        if (this.$('lobbyScreen').style.display === 'none') this.returnToLobby();
+        else this.refreshLobby();
+        return;
+      }
+      this.save.energy -= RUN_ENERGY_COST;
+    }
     const duck = DUCKS.find(d => d.id === this.save.selectedDuck) || DUCKS[0];
     SaveManager.save(this.save);
     SoundEngine.init();
@@ -21892,7 +22035,7 @@ const AppController = {
     }
 
     this.$('hudCoins').textContent = this.fmtCompact(ge.coinsEarned);
-    this.$('hudKills').textContent = this.fmtCompact(ge.kills);
+    this.$('hudKills').textContent = ge.kills >= 1000 ? (Math.floor(ge.kills / 100) / 10).toFixed(1) + 'k' : ge.kills;
     this.$('hudLvNum').textContent = ge.lv;
     const xpPct = Math.min(100, (ge.xp / ge.xpNeed) * 100);
     const xpFillEl = this.$('hudXpFill');
@@ -21916,7 +22059,7 @@ const AppController = {
     const hpOuter = this.$('hudHpFill') && this.$('hudHpFill').parentElement;
     if (hpOuter && hpOuter.classList) hpOuter.classList.toggle('hp-low', hpPct > 0 && hpPct <= 30);
     if (this.$('hudLowHpFrame')) this.$('hudLowHpFrame').classList.toggle('active', hpPct > 0 && hpPct <= 30);
-    if (this.$('hudFeverFrame')) this.$('hudFeverFrame').classList.toggle('active', ge.combo >= 30 && !(hpPct > 0 && hpPct <= 30));
+    if (this.$('hudFeverFrame')) this.$('hudFeverFrame').classList.toggle('active', ge.feverTimer > 0 && !(hpPct > 0 && hpPct <= 30));
     this.$('hudHpText').textContent = `${Math.ceil(p.hp)} / ${p.maxHp}`;
 
     // Weapon & Passive 30x30 Mini Sticker Slots (key-cached to prevent per-frame DOM thrashing)
@@ -21955,8 +22098,8 @@ const AppController = {
     const comboPill = this.$('hudComboPill');
     if (comboPill) {
       comboPill.classList.toggle('active', ge.combo >= 3);
-      comboPill.classList.toggle('is-fever', ge.combo >= 30);
-      this.$('hudComboText').textContent = ge.combo >= 30 ? `${ge.combo} FEVER!` : `${ge.combo} COMBO`;
+      comboPill.classList.toggle('is-fever', ge.feverTimer > 0);
+      this.$('hudComboText').textContent = ge.feverTimer > 0 ? `${ge.combo} FEVER!` : `${ge.combo} COMBO`;
     }
     // Exclusive Single-Slot Event Banner Priority (bossCutin > bossWarning > waveEvent) — ZERO overlapping banners!
     const cutinActive = ge.bossCutinTimer > 0 && !!ge.currentBoss;
@@ -22068,7 +22211,7 @@ const AppController = {
     const supChip = this.$('supplyEdgeChip');
     if (supChip) {
       const sd = ge.supplyDrop;
-      supChip.classList.toggle('active', !!sd);
+      supChip.classList.toggle('active', !!sd && !ge.arenaLocked && !cutinActive && !warnSoon);
       if (sd && ge.player && this.$('supplyEdgeText')) {
         const dx = sd.x - ge.player.x, dy = sd.y - ge.player.y;
         const dist = Math.round(Math.hypot(dx, dy));
@@ -22120,7 +22263,9 @@ const AppController = {
         : c.kind === 'passive' ? (c.nextLv === 1 ? '패시브' : `LV.${c.nextLv}`)
         : (c.nextLv === 1 ? '신규' : `LV.${c.nextLv}`);
 
-      const deltaText = (c.kind === 'evo' || c.kind === 'colormix')
+      const deltaText = c.isDouble
+        ? '한 번에 2레벨!'
+        : (c.kind === 'evo' || c.kind === 'colormix')
         ? '초월 화력 UP!'
         : c.kind === 'weapon'
           ? (c.nextLv === 1 ? '새 무기 장착' : (c.id === 'croissant_field' ? '피해 +22% · 범위 +9%' : c.nextLv % 2 === 1 ? '피해 +22% · 탄수 +1' : '피해 +22%'))
@@ -22148,11 +22293,12 @@ const AppController = {
 
       const card = document.createElement('button');
       card.type = 'button';
-      card.className = `choice-card ${catCls}`;
-      const curLv = Math.max(0, (c.nextLv || 1) - 1);
+      card.className = `choice-card ${catCls}${c.isDouble ? ' is-double' : ''}`;
+      if (c.isDouble) recBadge = `<span class="choice-rec-pill is-double">더블!</span>`;
+      const curLv = Math.max(0, (c.nextLv || 1) - (c.isDouble ? 2 : 1));
       const maxPips = 5;
       const lvPips = c.kind === 'corn' ? '' : `<span class="choice-lv-pips" aria-label="레벨 ${c.nextLv || 5}">${Array.from({ length: maxPips }, (_, i) => {
-        const cls = (c.kind === 'evo' || c.kind === 'colormix') ? 'on' : (i < curLv ? 'on' : (i === curLv ? 'next' : ''));
+        const cls = (c.kind === 'evo' || c.kind === 'colormix') ? 'on' : (i < curLv ? 'on' : (i < c.nextLv ? 'next' : ''));
         return `<span class="choice-lv-pip ${cls}"></span>`;
       }).join('')}</span>`;
       const rayBg = (c.kind === 'evo' || c.kind === 'colormix')
@@ -22487,7 +22633,7 @@ const AppController = {
     if ((sum.justDodges || 0) > 0) msgs.push(`JUST DODGE ${sum.justDodges}회!`);
     if ((sum.relicsCollected || 0) > 0) msgs.push(`유물 ${sum.relicsCollected}종 획득`);
     if (this.getStampReadyCount(s) > 0) msgs.push('스탬프 북 보상 수령 가능!');
-    if (!s.unlockedDucks.includes('purple') && (s.trophies >= 300 || s.stats.totalKills >= 2500)) {
+    if (!s.unlockedDucks.includes('purple') && (s.trophies >= 300 || s.stats.totalKills >= PURPLE_UNLOCK_KILLS)) {
       s.unlockedDucks.push('purple');
       msgs.push('축하합니다! 신화 [보라색 오리] 가 해금되었습니다!');
     }
@@ -22496,9 +22642,9 @@ const AppController = {
       window.FirebaseBridge.syncAfterRun(s);
     }
 
-    const rank = (sum.victory || (sum.mode === 'endless' && sum.time >= 180) || sum.kills >= 400) ? 'S'
+    const rank = (sum.victory || (sum.mode === 'endless' && sum.time >= 180) || sum.kills >= 3000) ? 'S'
       : (sum.time >= 120 || sum.bossesDown >= 2) ? 'A'
-      : (sum.time >= 60 || sum.kills >= 100) ? 'B' : 'C';
+      : (sum.time >= 60 || sum.kills >= 300) ? 'B' : 'C';
     const stampEl = this.$('resultRankStamp');
     if (stampEl && stampEl.classList) {
       stampEl.textContent = rank;
@@ -23555,6 +23701,13 @@ const AppController = {
       }
       if (this.ctx) GameEngine.render(this.ctx, this.viewW, this.viewH);
     } else if (this.activeTab === 'Play') {
+      if (this.save && Math.floor(tSec) !== this._lastEnergySec) {
+        this._lastEnergySec = Math.floor(tSec);
+        if (SaveManager.tickEnergy(this.save)) {
+          SaveManager.save(this.save, { skipCloud: true });
+          this.$('lobbyEnergy').textContent = `${this.save.energy}/${this.save.maxEnergy}`;
+        }
+      }
       this.renderLobbyScene(tSec);
     } else if (this.activeTab === 'Shop') {
       const sci = this.$('shopScientistCanvas');
