@@ -6434,6 +6434,293 @@
     text-align: center;
   }
 
+  /* ===== v11.0 Mobile-First Equipment Paper-Doll Bay & All-Tab Polish ===== */
+  #equipLoadoutGrid.equip-bay-root {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+  }
+  .equip-doll-stage {
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1fr) 74px;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 8px;
+    background: #FFFBF0;
+    border: 2.2px solid #26211D;
+    border-radius: 16px;
+    box-shadow: 0 4px 0 #26211D;
+  }
+  .equip-doll-col {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .equip-doll-slot {
+    position: relative;
+    width: 74px;
+    min-height: 68px;
+    padding: 6px 4px 5px;
+    border-radius: 13px;
+    border: 2px solid #26211D;
+    background: #F6EFE0;
+    box-shadow: 0 3px 0 #26211D;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+  .equip-doll-slot:active { transform: translateY(2px); box-shadow: 0 1px 0 #26211D; }
+  .equip-doll-slot.tier-COMMON { background: #F6EFE0; }
+  .equip-doll-slot.tier-RARE { background: #E6F2FD; }
+  .equip-doll-slot.tier-EPIC { background: #F1E9FC; }
+  .equip-doll-slot.tier-LEGENDARY { background: #FFF3CF; }
+  .equip-doll-slot.is-selected {
+    background: #FFE79A;
+    box-shadow: 0 0 0 2.5px #26211D, 0 4px 0 #26211D;
+    transform: translateY(-2px);
+  }
+  .equip-slot-lv {
+    font-family: var(--font-display);
+    font-size: 9.5px;
+    font-weight: 900;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #26211D;
+    color: #FAF6ED;
+    line-height: 1.35;
+  }
+  .equip-slot-lbl {
+    font-size: 9px;
+    font-weight: 800;
+    color: #5C5248;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .equip-upg-dot {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #469B52;
+    border: 1.5px solid #26211D;
+  }
+  .equip-doll-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+    text-align: center;
+  }
+  .equip-hero-pedestal {
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    background: #F4E7C5;
+    border: 2px dashed #9E8F79;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 -4px 0 rgba(38, 33, 29, 0.08);
+  }
+  .equip-hero-name {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 900;
+    color: #26211D;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .equip-total-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+  }
+  .equip-total-pill {
+    font-family: var(--font-display);
+    font-size: 9.5px;
+    font-weight: 900;
+    color: #26211D;
+    background: #EFE4CA;
+    border: 1.3px solid #26211D;
+    border-radius: 999px;
+    padding: 1px 6px;
+    white-space: nowrap;
+  }
+
+  /* Full-Width Equipment Inspector Card */
+  .equip-inspector-card {
+    padding: 11px 12px;
+    background: #FFFBF0;
+    border: 2.2px solid #26211D;
+    border-radius: 16px;
+    box-shadow: 0 4px 0 #26211D;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .equip-insp-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .equip-insp-stat-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: #F4ECDC;
+    border: 1.6px solid #26211D;
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 900;
+    color: #26211D;
+  }
+  .equip-insp-arrow { color: #35783C; font-size: 13px; }
+  .equip-insp-passives {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .equip-insp-ms {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 8px;
+    border-radius: 9px;
+    border: 1.4px solid #C6BAA5;
+    background: #F7F1E3;
+    font-size: 11px;
+    font-weight: 800;
+    color: #6E6256;
+  }
+  .equip-insp-ms.unlocked {
+    border-color: #26211D;
+    background: #E0F5E2;
+    color: #1F5B28;
+  }
+  .equip-insp-ms-left { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+  .equip-insp-ms-lv {
+    font-family: var(--font-display);
+    font-size: 9.5px;
+    font-weight: 900;
+    padding: 1px 6px;
+    border-radius: 999px;
+    border: 1.2px solid #26211D;
+    background: #FAF6ED;
+    color: #26211D;
+    flex-shrink: 0;
+  }
+  .equip-insp-ms.unlocked .equip-insp-ms-lv { background: #469B52; color: #FAF6ED; }
+  .equip-insp-actions {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 7px;
+  }
+  .equip-insp-actions button { min-height: 40px; font-size: 12px; gap: 4px; }
+
+  /* Sleek Ducks Tab Segmented Subtab Bar & Uniform Cards */
+  .subtab-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 4px;
+    background: #EAE0CA;
+    border: 2px solid #26211D;
+    border-radius: 14px;
+    box-shadow: inset 0 2px 0 rgba(38, 33, 29, 0.1);
+    margin-bottom: 10px;
+  }
+  .subtab-bar .subtab-btn {
+    min-height: 36px;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    border-radius: 10px;
+    border: 1.6px solid transparent;
+    background: transparent;
+    box-shadow: none;
+    color: #5C5248;
+  }
+  .subtab-bar .subtab-btn.active {
+    background: #FFFBF0;
+    border-color: #26211D;
+    color: #26211D;
+    box-shadow: 0 2.5px 0 #26211D;
+  }
+  .duck-grid { align-items: stretch; }
+  .duck-card { height: 100%; }
+  .duck-card-actions { margin-top: auto; padding-top: 2px; }
+  .duck-card-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 28px;
+  }
+  .duck-stat-bars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .duck-stat-bars .mini-stat {
+    justify-content: center;
+    font-size: 9.5px;
+    padding: 2px 2px;
+    white-space: nowrap;
+  }
+  .squad-deck-head { flex-wrap: wrap; row-gap: 4px; }
+
+  /* Zero-Overlap Inline Banish Pill inside Level-Up Meta Row */
+  .choice-meta-row { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; }
+  .choice-banish-btn {
+    position: static;
+    margin-left: auto;
+    flex-shrink: 0;
+    padding: 2px 7px;
+    white-space: nowrap;
+  }
+
+  /* Global Mobile Polish (360px - 480px) */
+  #chapterTitleText {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  @media (max-width: 480px) {
+    #chapterTitleText { font-size: 14.5px; }
+    .mini-seg-bar { gap: 3px; }
+    .mini-seg-btn { font-size: 11px; padding: 6px 2px; white-space: nowrap; }
+    .quest-card { padding: 9px 9px; gap: 8px; }
+    .quest-claim-btn { min-width: 64px; padding: 0 8px; font-size: 11px; }
+    .equip-doll-stage { grid-template-columns: 66px minmax(0, 1fr) 66px; gap: 6px; padding: 9px 6px; }
+    .equip-doll-slot { width: 66px; min-height: 64px; padding: 5px 3px 4px; }
+    .equip-hero-pedestal { width: 96px; height: 96px; }
+  }
+  @media (max-width: 400px) {
+    .topbar-currencies { gap: 4px; }
+    .curr-pill { padding: 3px 6px; font-size: 11px; gap: 3px; }
+    .talent-dual-grid { grid-template-columns: 1fr 40px 1fr; gap: 4px; }
+    .talent-node { width: 48px; height: 48px; }
+  }
+  @media (max-height: 750px) {
+    .hero-dock-card { padding: 7px 9px; }
+    .mode-trigger-btn { min-height: 44px; padding: 4px 9px 4px 7px; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   }
@@ -17429,6 +17716,7 @@ const AppController = {
   save: null,
   activeTab: 'Play',
   ducksSubTab: 'ducks',
+  selectedEquipSlot: 'weapon',
   shopSubTab: 'deals',
   shopSelectedShardDuck: 'yellow',
   openChestInfoIds: {},
@@ -19603,6 +19891,8 @@ const AppController = {
     } else {
       const setBanner = this.$('equipSetBanner');
       const minEqLv = Math.min(...EQUIPMENT_SLOTS.map(eq => (this.save.equipLevels && this.save.equipLevels[eq.id]) || 1));
+      const eqMap = this.save.equipLevels || {};
+      if (!EQUIPMENT_SLOTS.some(eq => eq.id === this.selectedEquipSlot)) this.selectedEquipSlot = 'weapon';
       if (setBanner) {
         const chipsHtml = EQUIP_SET_TIERS.map(t => {
           const reached = minEqLv >= t.minLv;
@@ -19613,11 +19903,11 @@ const AppController = {
         }).join('');
         setBanner.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <div>
+            <div style="min-width:0;">
               <div class="txt-hud" style="font-size:13.5px;">장비 세트 공명 (최소 LV.${minEqLv})</div>
-              <div class="txt-body" style="font-size:11px;color:#70665B;">모든 슬롯을 균일하게 강화하면 추가 세트 보너스 발동!</div>
+              <div class="txt-body" style="font-size:10.5px;color:#70665B;">슬롯을 탭해 상세 확인 · 균일 강화 시 세트 발동!</div>
             </div>
-            <button id="equipUpgradeAllBtn" class="tactile-sm btn-green" style="min-height:36px;flex-shrink:0;">
+            <button id="equipUpgradeAllBtn" type="button" class="tactile-sm btn-green" style="min-height:36px;flex-shrink:0;">
               ${svgIcon('corn', 14)}<span>일괄 강화</span>
             </button>
           </div>
@@ -19625,46 +19915,167 @@ const AppController = {
         if (this.$('equipUpgradeAllBtn')) this.$('equipUpgradeAllBtn').onclick = () => this.upgradeAllEquip();
       }
       const eGrid = this.$('equipLoadoutGrid');
-      eGrid.innerHTML = '';
-      EQUIPMENT_SLOTS.forEach(eq => {
-        const lv = Math.min(MAX_EQUIP_LV, (this.save.equipLevels && this.save.equipLevels[eq.id]) || 1);
-        const isMax = lv >= MAX_EQUIP_LV;
-        const cost = Math.round(eq.baseCost * Math.pow(lv, 1.28));
+      eGrid.classList.add('equip-bay-root');
+      const leader = DUCKS.find(d => d.id === this.save.selectedDuck) || DUCKS[0];
+      const permsEq = GameEngine.computePermanentMods(this.save);
+      const makeDollSlot = slotId => {
+        const eq = EQUIPMENT_SLOTS.find(x => x.id === slotId);
+        if (!eq) return '';
+        const lv = Math.min(MAX_EQUIP_LV, eqMap[eq.id] || 1);
         const tier = getEquipTierInfo(lv);
-        const slotP = EQUIP_SLOT_PASSIVES[eq.id] || [];
-        const pHtml = `<div class="equip-passive-row">${slotP.map(ms => `<span class="equip-passive-chip${lv >= ms.lv ? ' unlocked' : ''}">Lv.${ms.lv}<br>${ms.label}</span>`).join('')}</div>`;
-        const card = document.createElement('div');
-        card.className = `tactile-card equip-card rarity-${tier.key}`;
-        card.innerHTML = `
-          <div class="equip-top">
-            <div class="equip-slot-box">${svgIcon(eq.icon, 30)}</div>
-            <div style="min-width:0;flex:1;">
-              <span class="rarity-pill ${tier.pillCls}" style="font-size:9.5px;padding:1px 6px;">${isMax ? `${tier.label} MAX` : `${tier.label} LV.${lv}`}</span>
-              <div class="txt-hud" style="font-size:13.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${eq.name}</div>
+        const cost = this.getEquipCost(eq, lv);
+        const canUpg = lv < MAX_EQUIP_LV && this.save.coins >= cost;
+        const selected = this.selectedEquipSlot === eq.id;
+        const shortName = eq.id === 'weapon' ? '주무기' : eq.id === 'necklace' ? '목걸이' : eq.id === 'glove' ? '장갑' : eq.id === 'vest' ? '조끼' : eq.id === 'belt' ? '벨트' : '장화';
+        return `<button type="button" data-eq-slot="${eq.id}" class="equip-doll-slot tier-${tier.key}${selected ? ' is-selected' : ''}" aria-label="${eq.name}">
+          ${canUpg ? '<span class="equip-upg-dot" title="강화 가능"></span>' : ''}
+          ${svgIcon(eq.icon, 26)}
+          <span class="equip-slot-lv num-tabular">${lv >= MAX_EQUIP_LV ? 'MAX' : `LV.${lv}`}</span>
+          <span class="equip-slot-lbl">${shortName}</span>
+        </button>`;
+      };
+
+      const selEq = EQUIPMENT_SLOTS.find(x => x.id === this.selectedEquipSlot) || EQUIPMENT_SLOTS[0];
+      const selLv = Math.min(MAX_EQUIP_LV, eqMap[selEq.id] || 1);
+      const selMax = selLv >= MAX_EQUIP_LV;
+      const selTier = getEquipTierInfo(selLv);
+      const selCost = this.getEquipCost(selEq, selLv);
+      const maxInfo = this.getEquipMaxUpgradeInfo(selEq, selLv, this.save.coins);
+      const nextMs = (EQUIP_SLOT_PASSIVES[selEq.id] || []).find(ms => selLv < ms.lv);
+      const nextTierHint = selMax ? '최고 등급 달성' : (nextMs ? `Lv.${nextMs.lv} 승급까지 ${nextMs.lv - selLv}레벨` : `MAX까지 ${MAX_EQUIP_LV - selLv}레벨`);
+      const msRows = (EQUIP_SLOT_PASSIVES[selEq.id] || []).map(ms => {
+        const unl = selLv >= ms.lv;
+        return `<div class="equip-insp-ms${unl ? ' unlocked' : ''}">
+          <span class="equip-insp-ms-left"><span class="equip-insp-ms-lv">Lv.${ms.lv}</span><span>${ms.label}</span></span>
+          <span>${unl ? '✓ 활성' : '잠김'}</span>
+        </div>`;
+      }).join('');
+
+      eGrid.innerHTML = `
+        <div class="equip-doll-stage">
+          <div class="equip-doll-col">${makeDollSlot('weapon')}${makeDollSlot('necklace')}${makeDollSlot('glove')}</div>
+          <div class="equip-doll-center">
+            <div class="equip-hero-pedestal"><canvas id="equipHeroCanvas" width="96" height="96" style="width:92px;height:92px;"></canvas></div>
+            <div class="equip-hero-name">${leader.name}</div>
+            <div class="equip-total-pills">
+              <span class="equip-total-pill num-tabular">공 +${Math.round(permsEq.atkPct * 100)}%</span>
+              <span class="equip-total-pill num-tabular">HP +${Math.round(permsEq.hpFlat)}</span>
             </div>
           </div>
-          <div class="duck-card-desc txt-body">${eq.statText} (배수 ${(1 + (lv - 1) * 0.20).toFixed(2)}x)</div>
-          ${pHtml}
-          <button class="tactile-sm ${isMax ? 'btn-gray' : this.save.coins >= cost ? 'btn-yellow' : 'btn-gray'}" style="width:100%;min-height:36px;" ${isMax ? 'disabled' : ''}>
-            ${isMax ? `${svgIcon('check', 14)} <span>최대 강화</span>` : `${svgIcon('corn', 14)} <span>${cost.toLocaleString()} 강화</span>`}
-          </button>`;
-        card.querySelector('button').onclick = () => {
-          if (isMax) return;
-          if (this.save.coins < cost) {
-            SoundEngine.playDenied();
-            this.showToast(`강화에 옥수수 ${(cost - this.save.coins).toLocaleString()}개가 더 필요합니다.`, 'warn');
-            return;
-          }
-          this.save.coins -= cost;
-          this.save.equipLevels[eq.id] = lv + 1;
-          SoundEngine.playClaim();
-          SaveManager.save(this.save);
-          this.refreshLobby();
-          this.showToast(`${eq.name} LV.${lv + 1} 강화 완료!`, 'good');
+          <div class="equip-doll-col">${makeDollSlot('vest')}${makeDollSlot('belt')}${makeDollSlot('boots')}</div>
+        </div>
+        <div id="equipInspectorCard" class="equip-inspector-card">
+          <div class="equip-insp-head">
+            <div class="equip-slot-box">${svgIcon(selEq.icon, 30)}</div>
+            <div style="min-width:0;flex:1;">
+              <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                <span class="rarity-pill ${selTier.pillCls}" style="font-size:9.5px;padding:1px 6px;">${selMax ? `${selTier.label} MAX` : `${selTier.label} LV.${selLv}`}</span>
+                <span class="txt-body" style="font-size:10px;color:#6E6256;">${nextTierHint}</span>
+              </div>
+              <div class="txt-hud" style="font-size:15px;margin-top:2px;">${selEq.name}</div>
+            </div>
+          </div>
+          <div class="equip-insp-stat-bar num-tabular">
+            <span>현재: ${this.formatEquipStatValue(selEq, selLv)}</span>
+            ${selMax ? '<span style="color:#35783C;">최고 단계</span>' : `<span class="equip-insp-arrow">→ ${this.formatEquipStatValue(selEq, selLv + 1)}</span>`}
+          </div>
+          <div class="equip-insp-passives">${msRows}</div>
+          <div class="equip-insp-actions">
+            <button id="equipUpgradeOneBtn" type="button" class="tactile-sm ${selMax ? 'btn-gray' : this.save.coins >= selCost ? 'btn-yellow' : 'btn-gray'}" ${selMax ? 'disabled' : ''}>
+              ${selMax ? `${svgIcon('check', 14)}<span>최대 강화</span>` : `${svgIcon('corn', 14)}<span>1회 (${selCost.toLocaleString()})</span>`}
+            </button>
+            <button id="equipUpgradeMaxBtn" type="button" class="tactile-sm ${(!selMax && maxInfo.count >= 2) ? 'btn-green' : 'btn-gray'}" ${(!selMax && maxInfo.count >= 1) ? '' : 'disabled'}>
+              ${selMax ? '<span>MAX</span>' : maxInfo.count >= 2 ? `<span>최대 +${maxInfo.count} (${maxInfo.totalCost.toLocaleString()})</span>` : '<span>연속 강화</span>'}
+            </button>
+          </div>
+        </div>`;
+
+      const heroCv = this.$('equipHeroCanvas');
+      const hctx = heroCv && heroCv.getContext && heroCv.getContext('2d');
+      if (hctx) drawDuck(hctx, 48, 58, { duck: leader, scale: 1.38, facing: 1 });
+
+      eGrid.querySelectorAll('button[data-eq-slot]').forEach(btn => {
+        btn.onclick = () => {
+          SoundEngine.playClick();
+          this.selectedEquipSlot = btn.dataset.eqSlot;
+          this.refreshDucksTab();
         };
-        eGrid.appendChild(card);
       });
+      if (!selMax && this.$('equipUpgradeOneBtn')) {
+        this.$('equipUpgradeOneBtn').onclick = () => this.upgradeEquipSlot(selEq.id, false);
+      }
+      if (!selMax && maxInfo.count >= 1 && this.$('equipUpgradeMaxBtn')) {
+        this.$('equipUpgradeMaxBtn').onclick = () => this.upgradeEquipSlot(selEq.id, true);
+      }
     }
+  },
+
+  getEquipCost(eq, lv) {
+    return Math.round(eq.baseCost * Math.pow(lv, 1.28));
+  },
+
+  formatEquipStatValue(eq, lv) {
+    const scale = 1 + (lv - 1) * 0.20;
+    if (eq.atkPct) return `공격력 +${(eq.atkPct * scale * 100).toFixed(1)}%`;
+    if (eq.xpPct) return `경험치 +${(eq.xpPct * scale * 100).toFixed(1)}%`;
+    if (eq.critPct) return `치명타 +${(eq.critPct * scale * 100).toFixed(1)}%`;
+    if (eq.hpFlat) return `최대 HP +${Math.round(eq.hpFlat * scale)}`;
+    if (eq.coinPct) return `코인 +${(eq.coinPct * scale * 100).toFixed(1)}%`;
+    if (eq.spdPct) return `이속 +${(eq.spdPct * scale * 100).toFixed(1)}%`;
+    return eq.statText;
+  },
+
+  getEquipMaxUpgradeInfo(eq, lv, coins) {
+    let curLv = lv;
+    let rem = Number(coins) || 0;
+    let count = 0;
+    let totalCost = 0;
+    while (curLv < MAX_EQUIP_LV) {
+      const c = this.getEquipCost(eq, curLv);
+      if (rem < c) break;
+      rem -= c;
+      totalCost += c;
+      curLv += 1;
+      count += 1;
+    }
+    return { count, totalCost, targetLv: curLv };
+  },
+
+  upgradeEquipSlot(eqId, maxMode = false) {
+    const eq = EQUIPMENT_SLOTS.find(x => x.id === eqId);
+    if (!eq) return;
+    this.save.equipLevels = this.save.equipLevels || { weapon: 1, necklace: 1, glove: 1, vest: 1, belt: 1, boots: 1 };
+    const lv = Math.min(MAX_EQUIP_LV, this.save.equipLevels[eq.id] || 1);
+    if (lv >= MAX_EQUIP_LV) return;
+    if (maxMode) {
+      const info = this.getEquipMaxUpgradeInfo(eq, lv, this.save.coins);
+      if (info.count <= 0) {
+        const need = this.getEquipCost(eq, lv) - this.save.coins;
+        SoundEngine.playDenied();
+        this.showToast(`강화에 옥수수 ${need.toLocaleString()}개가 더 필요합니다.`, 'warn');
+        return;
+      }
+      this.save.coins -= info.totalCost;
+      this.save.equipLevels[eq.id] = info.targetLv;
+      SoundEngine.playClaim();
+      SoundEngine.vibrate([18, 22]);
+      SaveManager.save(this.save);
+      this.refreshLobby();
+      this.showToast(`${eq.name} LV.${lv} → LV.${info.targetLv} 강화 완료!`, 'good');
+      return;
+    }
+    const cost = this.getEquipCost(eq, lv);
+    if (this.save.coins < cost) {
+      SoundEngine.playDenied();
+      this.showToast(`강화에 옥수수 ${(cost - this.save.coins).toLocaleString()}개가 더 필요합니다.`, 'warn');
+      return;
+    }
+    this.save.coins -= cost;
+    this.save.equipLevels[eq.id] = lv + 1;
+    SoundEngine.playClaim();
+    SaveManager.save(this.save);
+    this.refreshLobby();
+    this.showToast(`${eq.name} LV.${lv + 1} 강화 완료!`, 'good');
   },
 
   upgradeAllEquip() {
@@ -21543,7 +21954,6 @@ const AppController = {
       const banishHtml = canBanish ? `<span class="choice-banish-btn" role="button" tabindex="0" title="이번 판 제외">제외</span>` : '';
       card.innerHTML = `
         <span class="choice-key-hint">${cIdx + 1}</span>
-        ${banishHtml}
         ${rayBg}
         <div class="choice-icon-burst">${svgIcon(c.item.icon, 36)}</div>
         <div class="choice-mid">
@@ -21555,6 +21965,7 @@ const AppController = {
           <div class="choice-meta-row">
             ${lvPips}
             <span class="choice-delta-chip">${deltaText}</span>
+            ${banishHtml}
           </div>
           <div class="choice-desc txt-body">${c.item.desc}</div>
         </div>
