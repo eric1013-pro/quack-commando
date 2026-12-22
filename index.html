@@ -602,15 +602,14 @@
   }
   .hud-stats > span { display: inline-flex; align-items: center; gap: 3px; }
 
-  .hud-combo { position: absolute; right: 14px; top: calc(84px + var(--sat)); text-align: right; opacity: 0; }
+  .hud-combo { position: absolute; right: 74px; top: calc(20px + var(--sat)); height: 52px; display: grid; align-content: center; justify-items: end; gap: 1px; opacity: 0; }
   .hud-combo.active { opacity: 1; }
-  .has-boss .hud-combo { top: calc(206px + var(--sat)); }
-  #hudComboText { font: 900 40px/1 var(--title); -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; }
-  #hudComboTag { display: inline-block; margin-top: 2px; padding: 0 8px; border-radius: 6px; background: var(--ink); font: 900 15px/1.4 var(--display); }
-  .hud-combo.is-fever #hudComboText { font-size: 54px; color: var(--yellow); }
-  .hud-combo.is-fever #hudComboTag { background: var(--tomato); font-size: 23px; animation: wiggle .35s ease-in-out infinite; }
+  #hudComboText { font: 900 34px/1 var(--title); -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; }
+  #hudComboTag { padding: 0 7px; border-radius: 6px; background: var(--ink); font: 900 12px/1.45 var(--display); }
+  .hud-combo.is-fever #hudComboText { font-size: 38px; color: var(--yellow); }
+  .hud-combo.is-fever #hudComboTag { background: var(--tomato); font-size: 14px; animation: wiggle .35s ease-in-out infinite; }
 
-  .hud-banners { position: absolute; left: 0; right: 0; top: calc(120px + var(--sat)); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .hud-banners { position: absolute; left: 0; right: 0; top: calc(108px + var(--sat)); display: flex; flex-direction: column; align-items: center; gap: 6px; }
   .hud-tag { display: none; padding: 4px 16px; border-radius: 10px; font: 900 18px/1.4 var(--display); white-space: nowrap; }
   .hud-tag.active { display: block; animation: tag-in .3s var(--slam) backwards; }
   @keyframes tag-in { from { transform: translateY(-16px); opacity: 0; } }
@@ -619,7 +618,7 @@
   .hud-tag.is-event { background: var(--teal); color: var(--ink); text-align: center; line-height: 1.25; } .hud-tag.is-event b { display: block; } .hud-tag.is-event small { display: block; font: 700 13px/1.35 var(--body); }
   #bossWarningBanner.active { font-size: 22px; }
 
-  .boss-bar { display: none; width: min(86vw, 460px); margin-top: 22px; }
+  .boss-bar { display: none; width: min(86vw, 460px); margin-top: 6px; }
   .boss-bar.active { display: block; animation: slam-soft .26s var(--out) backwards; }
   .boss-bar-head { display: flex; justify-content: space-between; align-items: flex-end; font: 900 18px/1.3 var(--display); -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; }
   .boss-bar-track { position: relative; height: 18px; margin-top: 2px; background: var(--ink); border-radius: 9px; overflow: hidden; }
@@ -638,8 +637,8 @@
   }
   .boss-cutin canvas { width: 138px; height: 138px; margin: -26px 0; flex-shrink: 0; }
   .boss-cutin-eyebrow { font: 900 21px/1.2 var(--display); }
-  #bossCutinName { font: 900 40px/1.05 var(--title); color: var(--yellow);   }
-  .evo-cutin { top: 26%; }
+  #bossCutinName { margin-top: 3px; font: 900 40px/1.2 var(--title); color: var(--yellow); }
+  .evo-cutin { top: 26%; } .boss-cutin.active ~ .evo-cutin { display: none; }
   .evo-cutin-band { background: var(--yellow); color: var(--ink); }
   .evo-cutin.is-colormix .evo-cutin-band { background: var(--mythic); color: #fff; }
   #evoCutinIcon { flex-shrink: 0; animation: slam .4s var(--slam) .15s backwards; }
@@ -696,11 +695,11 @@
     .hud-weapons { max-width: 420px; } .hud-passives { max-width: 420px; }
     .hud-timer { font-size: 42px; } .hud-plate { height: 58px; }
     .hud-stats { top: calc(87px + var(--sat)); font-size: 16px; }
-    #hudComboText { font-size: 50px; } .hud-combo.is-fever #hudComboText { font-size: 66px; }
+    .hud-combo { right: 80px; height: 58px; } #hudComboText { font-size: 42px; } .hud-combo.is-fever #hudComboText { font-size: 46px; }
     #bossCutinName { font-size: 64px; } #evoCutinName { font-size: 52px; }
   }
   @media (min-width: 1040px) {
-    .hud-banners { top: calc(24px + var(--sat)); } .boss-bar { margin-top: 0; } .has-boss .hud-combo { top: calc(84px + var(--sat)); }
+    .hud-banners { top: calc(24px + var(--sat)); } .boss-bar { margin-top: 0; }
   }
 
   /* ---------- 팝업 ---------- */
@@ -900,6 +899,8 @@
   .codex.is-mix { background: #F9D3E6; }
   .codex.is-locked { color: var(--mute); } .codex.is-locked .codex-art { opacity: .35; }
   .codex .recipe-line { margin-top: 5px; font-weight: 900; }
+  #pauseModal .seg { flex-shrink: 0; } #pauseModal .seg-btn { min-height: 42px; }
+
   /* 판 모양 공통 */
   .mode-row, .diff-btn, .hub-row, .checkin, .big-gain div, .chest-row, .loot, .chest-pity, .confirm-bal, .bp-row > b, .bp-cell, .evo-row > div, .detail-demo,
   .reso, .toggle, .quick-btn, .input-row input, .mini-duck-chip, .recipe, .codex { border-radius: var(--rad); }
@@ -1033,6 +1034,11 @@
   }
 
   @media (max-width: 380px) {
+    .lobby-topbar { gap: 8px; padding-left: 12px; padding-right: 12px; } .money-plate { padding: 0 5px; gap: 2px; font-size: 13px; } .money { gap: 2px; min-width: 41px; justify-content: center; }
+    .chest { grid-template-columns: 80px 1fr; } .chest-main { padding: 10px; } .chest-main .two-btn { gap: 6px; } .chest-main .two-btn .btn { padding: 4px 2px; font-size: 15px; gap: 3px; }
+    .feat { grid-template-columns: 84px 1fr; } .feat-meta b { font-size: 21px; }
+    .rank-row { grid-template-columns: 34px 40px 1fr auto; gap: 6px; padding-right: 10px; } .rank-pos { font-size: 21px; } .rank-who b { font-size: 14px; } .rank-val { font-size: 17px; gap: 3px; }
+    .res-strip { right: 12px; width: 96px; } #tabPlay.has-reso .name-slab { min-width: 0; } #tabPlay.has-reso .name-text { font-size: 28px; } #tabPlay.has-reso .name-swap { padding: 0 11px; font-size: 16px; }
     .result-loot { padding: 12px 10px; gap: 8px 6px; } .result-loot span { font-size: 17px; gap: 2px; }
   }
   @media (max-height: 720px) {
@@ -1050,6 +1056,30 @@
 
   /* ---------- 가로로 돌린 휴대폰 ---------- */
   @media (max-height: 480px) and (orientation: landscape) {
+    /* 메뉴: 머리말과 탭을 한 줄로, 아래 메뉴는 낮게. 내용이 보이는 높이를 늘린다 */
+    :root { --nav: 48px; }
+    .lobby-topbar { padding-top: calc(8px + var(--sat)); padding-bottom: 6px; }
+    .nav-tab-btn { display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 13px; } .nav-tab-btn.active { height: calc(var(--nav) - 8px); margin-bottom: 4px; }
+    .nav-tab-btn .dot, .nav-tab-btn.active .dot { right: calc(50% - 48px); top: 6px; }
+    .tab-pane:not(#tabPlay) { top: calc(58px + var(--sat)); }
+    .tab-inner { max-width: 812px; padding-bottom: 18px; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 18px; }
+    .tab-inner > * { grid-column: 1 / -1; min-width: 0; }
+    .tab-head { grid-column: 1; min-height: 0; padding: 4px 0 8px; display: flex; align-items: center; gap: 12px; } .tab-head::before { display: none; }
+    .tab-head h2 { font-size: 30px; } .tab-head p { margin: 0; font-size: 13px; } .head-actions { position: static; } #shopScientistCanvas { display: none; }
+    .tab-inner > .seg { grid-column: 2; margin: 0 0 8px; } #tabTalent .tab-head { grid-column: 1 / -1; }
+    #tabChallenge .tab-head p { display: none; }
+    .album { grid-template-columns: repeat(6, 1fr); } .squad { display: grid; grid-template-columns: 1.5fr 1fr; gap: 12px; align-items: center; } .squad-foot { margin: 0; flex-direction: column; align-items: flex-start; }
+    .doll { grid-template-columns: 78px 1fr 78px; } .doll-col { gap: 5px; } .doll-slot { gap: 0; padding: 4px 2px 9px; } .doll-slot svg { width: 22px; height: 22px; } .doll-slot b { font-size: 14px; } .doll-slot span:last-child { font-size: 12px; } .doll-mid canvas { max-width: 118px; }
+    #equipLoadoutGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; } .insp { margin: 0; } #equipLoadoutGrid > :nth-child(n+3) { grid-column: 1 / -1; }
+    .chest-list { grid-template-columns: 1fr 1fr; } .row-list, .trophy-road { grid-template-columns: 1fr 1fr; } .row-list { display: grid; }
+    .talent-buy { padding: 7px 16px; margin-bottom: -18px; }
+    /* 팝업: 넓게 쓰고 카드를 여러 줄로 */
+    .modal-backdrop { padding: 8px 14px; } .modal-title { padding-top: 8px; padding-bottom: 8px; font-size: 22px; } .modal-x { height: 44px; margin-bottom: -44px; } .modal-x::before, .modal-x::after { top: 20px; }
+    #modeSelectModal .modal-box, #checkInModal .modal-box, #settingsModal .modal-box { width: min(100%, 780px); }
+    .mode-list { grid-template-columns: 1fr 1fr; } .rule-list { grid-template-columns: repeat(3, 1fr); }
+    .checkin-grid { grid-template-columns: repeat(4, 1fr); } .checkin { padding: 6px; } .checkin.is-last { grid-column: span 2; } .checkin svg { width: 34px; height: 34px; } .checkin .btn { min-height: 40px; }
+    .detail-head canvas { width: 116px; height: 116px; } .detail-head { grid-template-columns: 116px 1fr; padding-top: 8px; }
+
     .chapter-head { left: 16px; right: auto; width: 38vw; top: calc(64px + var(--sat)); gap: 9px; }
     .chapter-num { font-size: 58px; } .chapter-meta h1 { font-size: 23px; max-width: none; } .chapter-line { margin-top: 4px; font-size: 13px; }
     .chapter-nav { position: absolute; left: 0; top: 78px; flex-direction: row-reverse; } .chapter-nav .plate-btn { width: 48px; height: 42px; }
@@ -1061,8 +1091,8 @@
     .mode-slab { flex-basis: 96px; } .mode-name { font-size: 17px; }
     .res-strip { bottom: 100px; }
 
+    .boss-cutin, .evo-cutin { top: 30%; } .boss-cutin-band, .evo-cutin-band { padding: 8px 40px; } .boss-cutin canvas { width: 96px; height: 96px; margin: -14px 0; } #bossCutinName, #evoCutinName { font-size: 34px; }
     .hud-banners { top: calc(22px + var(--sat)); } .boss-bar { width: min(42vw, 400px); margin-top: 0; } .hud-tag { font-size: 16px; }
-    .hud-combo, .has-boss .hud-combo { top: calc(80px + var(--sat)); }
     .quack-btn { width: 88px; height: 88px; }
 
     /* 카드 세 장을 옆으로 나란히 놓는다 */
@@ -11348,6 +11378,7 @@ const AppController = {
     const totalRes = DUCKS.length - 1;
     const otherUnlocked = DUCKS.filter(d => d.id !== 'purple' && s.unlockedDucks.includes(d.id)).length;
     this.$('playResonanceStrip').style.display = duck.id === 'purple' ? 'block' : 'none';
+    this.$('tabPlay').classList.toggle('has-reso', duck.id === 'purple');
     this.$('playResCountText').textContent = `${otherUnlocked}/${totalRes}`;
     this.$('playResBarFill').style.width = `${(otherUnlocked / totalRes) * 100}%`;
 
