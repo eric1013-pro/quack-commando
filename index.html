@@ -497,7 +497,7 @@
   .quest .bar > span { background: var(--yellow); }
   .quest .quest-num { font-size: 13px; color: #C9C4B6; }
   .quest-side { grid-column: 2; grid-row: 1 / span 3; display: grid; justify-items: center; gap: 5px; min-width: 78px; }
-  .quest-reward { display: inline-flex; align-items: center; gap: 4px; font: 900 19px/1 var(--display); }
+  .quest-reward { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 3px 5px; max-width: 128px; font: 900 16px/1 var(--display); }
   .quest-side .btn { min-height: 44px; }
   .quest.is-ready { background: #fff; color: var(--ink); }
   .quest.is-ready .quest-num { color: var(--ink); }
@@ -845,16 +845,7 @@
   .evo-row > i { font: 900 22px/1 var(--display); font-style: normal; }
   .detail-demo { display: block; width: 100%; height: auto; margin-top: 4px; }
 
-  .stamp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .stamp { position: relative; display: flex; flex-direction: column; gap: 3px; min-height: 128px; padding: 11px 11px 10px; background: var(--paper); font-size: 13px; line-height: 1.35; }
-  .stamp b { font: 900 18px/1.2 var(--display); }
-  .stamp p { flex: 1; }
-  .stamp .btn { min-height: 44px; font-size: 17px; margin-top: 4px; }
-  .stamp.is-ready { background: var(--yellow); }
-  .stamp-mark { position: absolute; right: 8px; bottom: 8px; width: 82px; height: 82px; border: 6px solid var(--tomato); border-radius: 50%; display: grid; place-items: center; text-align: center; color: var(--tomato); font: 900 18px/1.05 var(--display); transform: rotate(-8deg); }
-  .stamp-mark.is-new { animation: stamp-in .4s var(--slam) backwards; }
   @keyframes stamp-in { from { transform: scale(2.4); opacity: 0; } }
-  .stamp.is-claimed > :not(.stamp-mark) { opacity: .4; }
 
   .reso-grid { display: grid; gap: 4px; }
   .reso { display: grid; grid-template-columns: 52px 1fr; align-items: center; gap: 10px; padding: 5px 10px 5px 6px; background: var(--paper); font-size: 13px; line-height: 1.35; }
@@ -909,7 +900,7 @@
   .codex .recipe-line { margin-top: 5px; font-weight: 900; }
   /* 판 모양 공통 */
   .mode-row, .diff-btn, .hub-row, .checkin, .big-gain div, .chest-row, .loot, .chest-pity, .confirm-bal, .bp-row > b, .bp-cell, .evo-row > div, .detail-demo,
-  .stamp, .reso, .toggle, .quick-btn, .input-row input, .mini-duck-chip, .recipe, .codex { border-radius: var(--rad); }
+  .reso, .toggle, .quick-btn, .input-row input, .mini-duck-chip, .recipe, .codex { border-radius: var(--rad); }
   .toggle, .quick-btn, .hub-row, .mode-row, .diff-btn { box-shadow: var(--edge); }
   .cloud-pill { border-radius: 99px; }
 
@@ -1123,7 +1114,6 @@
         </div>
         <div id="shopPaneDeals" class="pane">
           <div id="shopFeaturedDealMount"></div>
-          <div id="freeSupplyMount"></div>
           <div id="dailyDealGrid" class="deal-grid"></div>
           <div class="reroll-row">
             <span id="shopDealsInfoText">매일 자정에 바뀌어요</span>
@@ -1225,7 +1215,6 @@
           <p id="trophyBannerMount"></p>
           <div class="head-actions">
             <button id="claimAllChallengeBtn" type="button" class="btn btn-yellow" style="display:none;">모두 받기</button>
-            <button id="chalOpenStampBtn" type="button" class="btn btn-dim">도장판</button>
           </div>
         </header>
         <div class="seg" role="tablist">
@@ -1450,27 +1439,6 @@
   </div>
 </div>
 
-<div id="seasonHubModal" class="modal-backdrop">
-  <div class="modal-box" style="--w:400px" role="dialog" aria-modal="true">
-    <button id="closeX_seasonHubModal" class="modal-x" type="button" aria-label="닫기"></button>
-    <h2 class="modal-title">시즌 1</h2>
-    <div class="hub-list">
-      <button id="openBattlePassBtn" type="button" class="hub-row">
-        <span id="bpRailBadge" class="dot"></span>
-        <span class="hub-ico"><span class="ico" data-ico="crown" data-size="38"></span></span>
-        <span class="hub-meta"><b>꽥꽥 패스</b><span id="bpHubSub"></span></span>
-        <span class="chev is-right"></span>
-      </button>
-      <button id="openStampBookBtn" type="button" class="hub-row">
-        <span id="stampRailBadge" class="dot"></span>
-        <span class="hub-ico"><span class="ico" data-ico="star" data-size="38"></span></span>
-        <span class="hub-meta"><b>도장판</b><span id="stampHubSub"></span></span>
-        <span class="chev is-right"></span>
-      </button>
-    </div>
-  </div>
-</div>
-
 <div id="checkInModal" class="modal-backdrop">
   <div class="modal-box" style="--w:460px" role="dialog" aria-modal="true">
     <button id="closeX_checkInModal" class="modal-x" type="button" aria-label="닫기"></button>
@@ -1568,15 +1536,6 @@
     <div class="roulette-window"><div id="rouletteStrip" class="roulette-strip"></div><div class="roulette-pointer"></div></div>
     <div id="rouletteResult" class="roulette-result"></div>
     <div class="sheet-foot"><button id="rouletteClaimBtn" type="button" class="btn btn-ink">받고 계속하기</button></div>
-  </div>
-</div>
-
-<div id="stampBookModal" class="modal-backdrop">
-  <div class="modal-box" style="--w:520px" role="dialog" aria-modal="true">
-    <button id="closeX_stampBookModal" class="modal-x" type="button" aria-label="닫기"></button>
-    <h2 class="modal-title">도장판</h2>
-    <div id="stampBookSummary" class="stat-line num"></div>
-    <div id="stampBookGrid" class="stamp-grid"></div>
   </div>
 </div>
 
@@ -2583,7 +2542,7 @@ const SHOP_CHESTS = [
 ];
 
 const DAILY_DEALS = [
-  { id: 'deal_free', tag: '무료', name: '연구소 무료 보급', sub: '보석 25 + 옥수수 120', icon: 'gift', currency: 'free', cost: 0, reward: { gems: 25, coins: 120 } },
+  { id: 'deal_free', tag: '무료', name: '오늘의 무료 보급', sub: '보석 60 + 옥수수 400', icon: 'gift', currency: 'free', cost: 0, reward: { gems: 60, coins: 400 } },
   { id: 'deal_coins', tag: '인기', name: '황금 옥수수 자루', sub: '옥수수 +600', icon: 'corn', currency: 'gems', cost: 40, reward: { coins: 600 } },
   { id: 'deal_dna', tag: 'DNA', name: '농축 DNA 캡슐', sub: 'DNA +3', icon: 'dna', currency: 'coins', cost: 260, reward: { dna: 3 } },
   { id: 'deal_energy', tag: '특가', name: '고에너지 배터리', sub: '에너지 +15', icon: 'bolt', currency: 'gems', cost: 30, reward: { energy: 15 } },
@@ -2670,7 +2629,6 @@ const RELEASE_CONFIG = { enableSandbox: false };
 
 const BP_XP_PER_LV = 100;
 const BP_PREMIUM_COST = 300;
-const FREE_SUPPLY_CD_MS = 600000;
 const BATTLE_PASS_TIERS = [
   { lv: 1,  free: { label: '옥수수 +250', icon: 'corn', reward: { coins: 250 } },      premium: { label: '보석 +60', icon: 'gem', reward: { gems: 60 } } },
   { lv: 2,  free: { label: '보석 +30', icon: 'gem', reward: { gems: 30 } },           premium: { label: '조각 +3', icon: 'shard', reward: { shards: 3 } } },
@@ -10529,14 +10487,10 @@ const AppController = {
         count++;
       }
     });
-    ACHIEVEMENTS.forEach(a => {
-      if (!(s.claimedAchievements || []).includes(a.id) && this.getAchProgress(a) >= a.goal) {
-        s.claimedAchievements.push(a.id);
-        s.bpXp = (s.bpXp || 0) + 50;
-        if (a.reward.gems) { s.gems += a.reward.gems; gemsGot += a.reward.gems; }
-        if (a.reward.dna) { s.dna += a.reward.dna; dnaGot += a.reward.dna; }
-        count++;
-      }
+    this.feats(s).filter(f => f.ready).forEach(f => {
+      const got = this.claimFeat(f, s);
+      coinsGot += got.coins || 0; gemsGot += got.gems || 0; dnaGot += got.dna || 0;
+      count++;
     });
     if (count <= 0) {
       SoundEngine.playDenied();
@@ -10681,14 +10635,10 @@ const AppController = {
     if (this.$('topCornPill')) this.$('topCornPill').onclick = () => { SoundEngine.playClick(); this.switchTab('Shop'); };
     if (this.$('heroDockMetaBtn')) this.$('heroDockMetaBtn').onclick = () => { SoundEngine.playClick(); this.openDuckDetailModal(this.save.selectedDuck); };
     if (this.$('openSupplyHubBtn')) this.$('openSupplyHubBtn').onclick = () => { SoundEngine.playClick(); this.openSupplyHubModal(); };
-    if (this.$('openSeasonHubBtn')) this.$('openSeasonHubBtn').onclick = () => { SoundEngine.playClick(); this.openSeasonHubModal(); };
+    this.$('openSeasonHubBtn').onclick = () => { SoundEngine.playClick(); this.openBattlePassModal(); };
     this.$('openPatrolBtn').onclick = () => { if (this.$('supplyHubModal')) this.$('supplyHubModal').classList.remove('open'); this.openPatrolModal(); };
     this.$('openCheckInBtn').onclick = () => { if (this.$('supplyHubModal')) this.$('supplyHubModal').classList.remove('open'); this.openCheckInModal(); };
     this.$('openChapterChestsBtn').onclick = () => { if (this.$('supplyHubModal')) this.$('supplyHubModal').classList.remove('open'); this.openChapterChestsModal(); };
-    if (this.$('openBattlePassBtn')) this.$('openBattlePassBtn').onclick = () => { if (this.$('seasonHubModal')) this.$('seasonHubModal').classList.remove('open'); SoundEngine.playClick(); this.openBattlePassModal(); };
-    if (this.$('openStampBookBtn')) this.$('openStampBookBtn').onclick = () => { if (this.$('seasonHubModal')) this.$('seasonHubModal').classList.remove('open'); SoundEngine.playClick(); this.openStampBookModal(); };
-    if (this.$('chalOpenStampBtn')) this.$('chalOpenStampBtn').onclick = () => { SoundEngine.playClick(); this.openStampBookModal(); };
-    if (this.$('closeX_stampBookModal')) this.$('closeX_stampBookModal').onclick = () => { SoundEngine.playClick(); this.$('stampBookModal').classList.remove('open'); };
     if (this.$('bpBuyPremBtn')) this.$('bpBuyPremBtn').onclick = () => this.buyBattlePassPremium();
     if (this.$('bpClaimAllBtn')) this.$('bpClaimAllBtn').onclick = () => this.claimAllBattlePassRewards();
     this.$('openDuckPickerBtn').onclick = () => { SoundEngine.playClick(); this.$('duckPickerModal').classList.add('open'); };
@@ -10890,7 +10840,7 @@ const AppController = {
     this.$('claimPatrolBtn').onclick = () => this.claimPatrol();
 
     // Dismissible Lobby Modals: Backdrop tap + Top-Right Close X
-    const dismissibleModalIds = ['duckPickerModal', 'modeSelectModal', 'shopConfirmModal', 'supplyHubModal', 'seasonHubModal', 'checkInModal', 'patrolModal', 'chapterChestModal', 'battlePassModal', 'duckDetailModal', 'resonanceModal', 'codexModal', 'settingsModal', 'guideModal'];
+    const dismissibleModalIds = ['duckPickerModal', 'modeSelectModal', 'shopConfirmModal', 'supplyHubModal', 'checkInModal', 'patrolModal', 'chapterChestModal', 'battlePassModal', 'duckDetailModal', 'resonanceModal', 'codexModal', 'settingsModal', 'guideModal'];
     dismissibleModalIds.forEach(mId => {
       const mEl = this.$(mId);
       if (mEl) {
@@ -10997,7 +10947,7 @@ const AppController = {
         if (GameEngine.active && !GameEngine.gameOver) {
           this.togglePause();
         } else if (!GameEngine.active) {
-          ['guideModal', 'codexModal', 'duckDetailModal', 'resonanceModal', 'battlePassModal', 'chapterChestModal', 'patrolModal', 'checkInModal', 'duckPickerModal', 'modeSelectModal', 'shopConfirmModal', 'supplyHubModal', 'seasonHubModal', 'settingsModal', 'stampBookModal'].forEach(mId => {
+          ['guideModal', 'codexModal', 'duckDetailModal', 'resonanceModal', 'battlePassModal', 'chapterChestModal', 'patrolModal', 'checkInModal', 'duckPickerModal', 'modeSelectModal', 'shopConfirmModal', 'supplyHubModal', 'settingsModal'].forEach(mId => {
             const mEl = this.$(mId);
             if (mEl && mEl.classList && mEl.classList.contains('open')) mEl.classList.remove('open');
           });
@@ -11278,19 +11228,16 @@ const AppController = {
     const patrolMins = Math.floor((Date.now() - (s.lastPatrolTime || Date.now())) / 60000);
     const patrolReady = patrolMins >= 10;
     this.$('patrolRailBadge').classList.toggle('show', patrolReady);
-    const canCheck = Date.now() - (s.lastCheckInTime || 0) >= 3600000;
+    const canCheck = this.canCheckIn(s);
     this.$('checkInRailBadge').classList.toggle('show', canCheck);
     const hasChapChest = [60, 120, 180].some(sec => bestSec >= sec && !s.claimedChapterChests.includes(`${chap.id}_${sec}`));
     if (this.$('chapChestRailBadge')) this.$('chapChestRailBadge').classList.toggle('show', hasChapChest);
     if (this.$('supplyHubRailBadge')) this.$('supplyHubRailBadge').classList.toggle('show', patrolReady || canCheck || hasChapChest);
     const bpReadyCnt = this.getBattlePassReadyCount(s);
-    const stampReadyCnt = this.getStampReadyCount(s);
-    if (this.$('bpRailBadge')) this.$('bpRailBadge').classList.toggle('show', bpReadyCnt > 0);
-    if (this.$('stampRailBadge')) this.$('stampRailBadge').classList.toggle('show', stampReadyCnt > 0);
-    if (this.$('seasonHubRailBadge')) this.$('seasonHubRailBadge').classList.toggle('show', bpReadyCnt > 0 || stampReadyCnt > 0);
+    if (this.$('seasonHubRailBadge')) this.$('seasonHubRailBadge').classList.toggle('show', bpReadyCnt > 0);
     if (this.$('ducksBannerCount')) this.$('ducksBannerCount').textContent = `${(s.unlockedDucks || []).length} / ${DUCKS.length}`;
     this.ensureShopDailyState(s);
-    if (this.$('navDotShop')) this.$('navDotShop').classList.toggle('show', this.isFreeSupplyReady(s) || !s.claimedDeals.includes('deal_free'));
+    if (this.$('navDotShop')) this.$('navDotShop').classList.toggle('show', !s.claimedDeals.includes('deal_free'));
     this.$('navDotDucks').classList.toggle('show', DUCKS.some(d => this.canUpgradeDuck(d, s) || this.canUnlockDuck(d, s)));
     this.$('navDotTalent').classList.toggle('show', this.hasAffordableTalent(s));
     this.ensureDailyQuestState(s);
@@ -11298,41 +11245,13 @@ const AppController = {
     const hasQuestReady = DAILY_QUESTS.some(q => !s.claimedQuests.includes(q.id) && Number(dqStats[q.stat] || 0) >= q.goal);
     const dqPts = this.getDailyActivityPoints(s);
     const hasActChestReady = DAILY_ACTIVITY_CHESTS.some(ch => !(s.dailyChestClaimed || []).includes(ch.id) && dqPts >= ch.pts);
-    const hasAchReady = ACHIEVEMENTS.some(a => !s.claimedAchievements.includes(a.id) && this.getAchProgress(a) >= a.goal);
+    const hasAchReady = this.feats(s).some(f => f.ready);
     this.$('navDotChallenge').classList.toggle('show', hasAchReady || hasQuestReady || hasActChestReady || TROPHY_ROAD.some(tr => s.trophies >= tr.trophies && !s.claimedTrophies.includes(tr.id)));
 
     if (this.activeTab === 'Shop') this.refreshShopTab();
     if (this.activeTab === 'Ducks') this.refreshDucksTab();
     if (this.activeTab === 'Challenge') this.refreshChallengeTab();
     if (this.activeTab === 'Talent') this.refreshTalentTab();
-  },
-
-  isFreeSupplyReady(s = this.save) {
-    return Date.now() - ((s && s.lastFreeSupplyTime) || 0) >= FREE_SUPPLY_CD_MS;
-  },
-
-  claimFreeSupply() {
-    const s = this.save;
-    const elapsed = Date.now() - (s.lastFreeSupplyTime || 0);
-    if (elapsed < FREE_SUPPLY_CD_MS) {
-      const remSec = Math.ceil((FREE_SUPPLY_CD_MS - elapsed) / 1000);
-      SoundEngine.playDenied();
-      this.showToast(`다음 무료 보급까지 ${this.fmtTime(remSec)} 남았어요`, 'warn');
-      return;
-    }
-    this.grantReward({ coins: 150, gems: 20, shards: 2 });
-    s.bpXp = (s.bpXp || 0) + 20;
-    s.lastFreeSupplyTime = Date.now();
-    SoundEngine.playClaim();
-    SoundEngine.vibrate([20, 25]);
-    SaveManager.save(s);
-    this.refreshLobby();
-    this.playRewardFx('10분 무료 긴급 보급!', [
-      { icon: 'corn', text: '+150' },
-      { icon: 'gem', text: '+20' },
-      { icon: 'duck', text: '+2조각' },
-      { icon: 'crown', text: '패스 +20XP' }
-    ]);
   },
 
   ensureDailyQuestState(s = this.save) {
@@ -11422,7 +11341,7 @@ const AppController = {
     const chap = CHAPTERS.find(c => c.id === s.selectedChapter) || CHAPTERS[0];
     const bestSec = (s.bestTimes && s.bestTimes[chap.id]) || 0;
     const patrolMins = Math.max(0, Math.floor((Date.now() - (s.lastPatrolTime || Date.now())) / 60000));
-    const canCheck = Date.now() - (s.lastCheckInTime || 0) >= 3600000;
+    const canCheck = this.canCheckIn(s);
     const chapChestDone = [60, 120, 180].filter(sec => bestSec >= sec).length;
     const hasChapChest = [60, 120, 180].some(sec => bestSec >= sec && !(s.claimedChapterChests || []).includes(`${chap.id}_${sec}`));
     const row = (btn, sub, ready, text) => {
@@ -11430,22 +11349,9 @@ const AppController = {
       this.$(btn).classList.toggle('is-ready', ready);
     };
     row('openPatrolBtn', 'patrolHubSub', patrolMins >= 10, patrolMins >= 10 ? `${patrolMins >= 60 ? Math.floor(patrolMins / 60) + '시간 ' : ''}${patrolMins % 60}분 동안 모았어요` : `${10 - patrolMins}분 뒤에 받을 수 있어요`);
-    row('openCheckInBtn', 'checkInHubSub', canCheck, canCheck ? '지금 받을 수 있어요' : '이미 받았어요');
+    row('openCheckInBtn', 'checkInHubSub', canCheck, canCheck ? '오늘 보상을 받을 수 있어요' : '내일 다시 받을 수 있어요');
     row('openChapterChestsBtn', 'chapChestHubSub', hasChapChest, hasChapChest ? '열 수 있는 상자가 있어요' : `${chapLabel(chap)} ${chapChestDone}/3 달성`);
     const modal = this.$('supplyHubModal');
-    if (modal) modal.classList.add('open');
-  },
-
-  openSeasonHubModal() {
-    const s = this.save || {};
-    const bpLv = Math.min(BATTLE_PASS_TIERS.length, Math.floor((s.bpXp || 0) / BP_XP_PER_LV));
-    const bpReady = this.getBattlePassReadyCount(s);
-    const stampReady = this.getStampReadyCount(s);
-    this.$('bpHubSub').textContent = bpReady > 0 ? `받을 보상 ${bpReady}개` : `LV ${bpLv} / ${BATTLE_PASS_TIERS.length}`;
-    this.$('stampHubSub').textContent = stampReady > 0 ? `찍을 도장 ${stampReady}개` : '임무를 끝내고 도장을 모아요';
-    this.$('openBattlePassBtn').classList.toggle('is-ready', bpReady > 0);
-    this.$('openStampBookBtn').classList.toggle('is-ready', stampReady > 0);
-    const modal = this.$('seasonHubModal');
     if (modal) modal.classList.add('open');
   },
 
@@ -11571,7 +11477,7 @@ const AppController = {
 
   getActiveDailyDeals(s = this.save) {
     const seedBase = Math.abs(Math.floor(Number(s && s.shopDailySeed) || 0));
-    const freeDeal = { id: 'deal_free', tag: '무료', discount: '', name: '연구소 무료 보급', sub: '보석 25 + 옥수수 120', icon: 'gift', currency: 'free', cost: 0, reward: { gems: 25, coins: 120 } };
+    const freeDeal = { id: 'deal_free', tag: '무료', discount: '', name: '오늘의 무료 보급', sub: '보석 60 + 옥수수 400', icon: 'gift', currency: 'free', cost: 0, reward: { gems: 60, coins: 400 } };
     const pool = DAILY_DEAL_POOL.slice();
     let rng = (seedBase + 17) * 16807 % 2147483647;
     const nextRand = () => { rng = (rng * 16807) % 2147483647; return rng / 2147483647; };
@@ -11672,7 +11578,7 @@ const AppController = {
       this.$(`shopSub${n}Btn`).classList.toggle('active', sub === k);
       this.$(`shopPane${n}`).style.display = sub === k ? '' : 'none';
     });
-    this.$('shopSubDealsDot').classList.toggle('show', !s.claimedDeals.includes('deal_free') || this.isFreeSupplyReady(s));
+    this.$('shopSubDealsDot').classList.toggle('show', !s.claimedDeals.includes('deal_free'));
 
     const can = it => it.currency === 'free' || (it.currency === 'coins' ? s.coins : s.gems) >= it.cost;
     const price = it => it.currency === 'free' ? '무료' : `${svgIcon(it.currency === 'coins' ? 'corn' : 'gem', 21)}${it.cost.toLocaleString()}`;
@@ -11689,15 +11595,6 @@ const AppController = {
         ${featured.discount && !fDone ? `<span class="burst num">${featured.discount}</span>` : ''}
       </div>`;
       if (!fDone) fMount.querySelector('button').onclick = () => this.buyDeal(featured);
-
-      const ready = this.isFreeSupplyReady(s);
-      const remSec = Math.max(0, Math.ceil((FREE_SUPPLY_CD_MS - (Date.now() - (s.lastFreeSupplyTime || 0))) / 1000));
-      this.$('freeSupplyMount').innerHTML = `<div class="slab slab-row">
-        ${svgIcon('gift', 50)}
-        <div class="grow"><b>10분마다 무료 보급</b><span>옥수수 150 · 보석 20 · 조각 2</span></div>
-        <button id="claimFreeSupplyBtn" type="button" class="btn ${ready ? 'btn-yellow' : ''}" ${ready ? '' : 'disabled'}>${ready ? '받기' : `<span id="freeSupplyCdText" class="num">${this.fmtTime(remSec)}</span>`}</button>
-      </div>`;
-      if (ready) this.$('claimFreeSupplyBtn').onclick = () => this.claimFreeSupply();
 
       const grid = this.$('dailyDealGrid');
       grid.innerHTML = '';
@@ -12661,29 +12558,21 @@ const AppController = {
     let aReady = 0;
     if (achList) {
       achList.innerHTML = '';
-      ACHIEVEMENTS.forEach(a => {
-        const prog = Math.min(a.goal, this.getAchProgress(a));
-        const done = (s.claimedAchievements || []).includes(a.id);
-        const ready = !done && prog >= a.goal;
-        if (ready) aReady++;
-        const rwIcon = a.reward.dna ? 'dna' : 'gem';
-        const rwVal = a.reward.dna ? `+${a.reward.dna}` : `+${a.reward.gems}`;
+      const GAIN = { gems: 'gem', dna: 'dna', coins: 'corn', shards: 'shard' };
+      this.feats(s).sort((p, q) => q.ready - p.ready || p.done - q.done).forEach(f => {
+        const prog = Math.min(f.goal, f.cur);
+        if (f.ready) aReady++;
         const card = document.createElement('div');
-        card.className = `quest${ready ? ' is-ready' : done ? ' is-done' : ''}`;
-        card.innerHTML = `<b>${a.name}</b>${bar(prog, a.goal)}<span class="quest-num num">${prog.toLocaleString()}/${a.goal.toLocaleString()}</span>
-        <div class="quest-side"><span class="quest-reward num">${svgIcon(rwIcon, 26)}${rwVal}</span>${ready ? '<button type="button" class="btn btn-yellow">받기</button>' : `<span>${done ? '달성' : ''}</span>`}</div>`;
-        if (ready) {
-          card.querySelector('button').onclick = () => {
-            s.claimedAchievements.push(a.id);
-            s.bpXp = (s.bpXp || 0) + 50;
-            if (a.reward.gems) s.gems += a.reward.gems;
-            if (a.reward.dna) s.dna += a.reward.dna;
-            SoundEngine.playClaim();
-            SaveManager.save(s);
-            this.refreshLobby();
-            this.playRewardFx(`${a.name} 달성!`, [{ icon: rwIcon, text: rwVal }, { icon: 'crown', text: '패스 +50' }]);
-          };
-        }
+        card.className = `quest${f.ready ? ' is-ready' : f.done ? ' is-done' : ''}`;
+        card.innerHTML = `<b>${f.name}</b>${bar(prog, f.goal)}<span class="quest-num num">${prog.toLocaleString()}/${f.goal.toLocaleString()}</span>
+        <div class="quest-side"><span class="quest-reward num">${Object.entries(f.gain).map(([k, v]) => svgIcon(GAIN[k], 22) + v).join(' ')}</span>${f.ready ? '<button type="button" class="btn btn-yellow">받기</button>' : `<span>${f.done ? '달성' : ''}</span>`}</div>`;
+        if (f.ready) card.querySelector('button').onclick = () => {
+          const got = this.claimFeat(f, s);
+          SoundEngine.playClaim();
+          SaveManager.save(s);
+          this.refreshLobby();
+          this.playRewardFx(`${f.name} 달성!`, Object.entries(got).map(([k, v]) => ({ icon: GAIN[k], text: `+${v}` })).concat({ icon: 'crown', text: '패스 +50' }));
+        };
         achList.appendChild(card);
       });
     }
@@ -12917,10 +12806,16 @@ const AppController = {
     };
   },
 
+  /** 오늘 출석 보상을 아직 받지 않았는지. 날짜가 바뀌면 다시 받을 수 있다 */
+  canCheckIn(s = this.save) {
+    const day = ms => { const d = new Date(ms); return d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate(); };
+    return day(Date.now()) > day((s && s.lastCheckInTime) || 0);
+  },
+
   openCheckInModal() {
     const grid = this.$('checkInGrid');
     grid.innerHTML = '';
-    const canClaim = Date.now() - (this.save.lastCheckInTime || 0) >= 3600000;
+    const canClaim = this.canCheckIn();
     CHECKIN_REWARDS.forEach((rw, idx) => {
       const claimed = idx < this.save.checkInDay;
       const isNext = idx === this.save.checkInDay && canClaim;
@@ -13249,57 +13144,35 @@ const AppController = {
     });
   },
 
-  getStampReadyCount(s = this.save) {
-    const claimed = (s && Array.isArray(s.claimedStamps)) ? s.claimedStamps : [];
-    return STAMP_MISSIONS.filter(m => !claimed.includes(m.id) && m.val(s) >= m.goal).length;
-  },
-
-  openStampBookModal() {
-    this.renderStampBook(null);
-    this.$('stampBookModal').classList.add('open');
-  },
-
-  renderStampBook(justClaimedId = null) {
-    const s = this.save;
-    s.claimedStamps = Array.isArray(s.claimedStamps) ? s.claimedStamps : [];
-    const claimedCount = s.claimedStamps.length;
-    if (this.$('stampBookSummary')) {
-      this.$('stampBookSummary').innerHTML = `<span>모은 도장 <b>${claimedCount}/${STAMP_MISSIONS.length}</b></span>`;
-    }
-    const grid = this.$('stampBookGrid');
-    if (!grid) return;
-    grid.innerHTML = '';
+  /** 업적 목록. 예전 도장판의 임무도 함께 넣고, 조건이 같던 것은 한 줄로 합친다. 받은 기록은 예전 두 목록에 그대로 쓴다 */
+  feats(s = this.save) {
+    const same = { st_combo_30: 'ach_combo50', st_boss_rush: 'ach_rush1' };
+    const rows = ACHIEVEMENTS.map(x => ({ id: x.id, name: x.name, icon: x.icon, goal: x.goal, cur: this.getAchProgress(x), parts: [{ list: 'claimedAchievements', id: x.id, reward: x.reward }] }));
     STAMP_MISSIONS.forEach(m => {
-      const cur = Math.min(m.goal, m.val(s));
-      const pct = Math.min(100, Math.round((cur / m.goal) * 100));
-      const isClaimed = s.claimedStamps.includes(m.id);
-      const canClaim = !isClaimed && cur >= m.goal;
-      const card = document.createElement('div');
-      card.className = `stamp${isClaimed ? ' is-claimed' : canClaim ? ' is-ready' : ''}`;
-      card.innerHTML = `<b>${m.title}</b><p>${m.desc}</p>${isClaimed ? '' : `<span class="bar"><span style="width:${pct}%"></span></span><span class="num">${cur}/${m.goal} · ${m.rewardText}</span>`}${canClaim ? '<button type="button" class="btn btn-ink">도장 찍기</button>' : ''}${isClaimed ? `<span class="stamp-mark${justClaimedId === m.id ? ' is-new' : ''}">${m.stampText.replace(' ', '<br>')}</span>` : ''}`;
-      if (canClaim) {
-        const btn = card.querySelector('button');
-        btn.onclick = () => {
-          if (s.claimedStamps.includes(m.id)) return;
-          s.claimedStamps.push(m.id);
-          if (m.reward.gems) s.gems += m.reward.gems;
-          if (m.reward.coins) s.coins += m.reward.coins;
-          if (m.reward.dna) s.dna = (s.dna || 0) + m.reward.dna;
-          if (m.reward.shards) {
-            s.duckShards = s.duckShards || {};
-            const did = s.selectedDuck || 'yellow';
-            s.duckShards[did] = (s.duckShards[did] || 0) + m.reward.shards;
-          }
-          SaveManager.save(s);
-          if (SoundEngine.playStamp) SoundEngine.playStamp();
-          else SoundEngine.playClaim();
-          this.showToast(`도장 쾅! ${m.rewardText}`, 'good');
-          this.renderStampBook(m.id);
-          this.refreshLobby();
-        };
-      }
-      grid.appendChild(card);
+      const part = { list: 'claimedStamps', id: m.id, reward: m.reward }, twin = rows.find(r => r.id === same[m.id]);
+      if (twin) twin.parts.push(part);
+      else rows.push({ id: m.id, name: m.title, icon: 'star', goal: m.goal, cur: m.val(s), parts: [part] });
     });
+    rows.forEach(r => {
+      const left = r.parts.filter(q => !(s[q.list] || []).includes(q.id));
+      r.done = !left.length;
+      r.ready = !r.done && r.cur >= r.goal;
+      r.left = left;
+      r.gain = {};
+      (r.done ? r.parts : left).forEach(q => Object.entries(q.reward).forEach(([k, v]) => { r.gain[k] = (r.gain[k] || 0) + v; }));
+    });
+    return rows;
+  },
+
+  /** 업적 보상을 받는다. 받은 재화를 돌려준다 */
+  claimFeat(row, s = this.save) {
+    row.left.forEach(q => { s[q.list] = (s[q.list] || []).concat(q.id); });
+    s.bpXp = (s.bpXp || 0) + 50;
+    s.gems += row.gain.gems || 0;
+    s.coins += row.gain.coins || 0;
+    s.dna += row.gain.dna || 0;
+    if (row.gain.shards) { const id = s.selectedDuck || 'yellow'; s.duckShards[id] = (s.duckShards[id] || 0) + row.gain.shards; }
+    return row.gain;
   },
 
   triggerEvoCutin(item, isColorMix = false) {
@@ -14098,7 +13971,7 @@ const AppController = {
     msgs.push(`계정 경험치 +${sum.acctXp}`, `패스 경험치 +${bpGain}`);
     if ((sum.perfectQuacks || 0) > 0) msgs.push(`딱 맞춘 꽥! ${sum.perfectQuacks}번`);
     if ((sum.relicsCollected || 0) > 0) msgs.push(`유물 ${sum.relicsCollected}개`);
-    if (this.getStampReadyCount(s) > 0) msgs.push('도장판 보상 있음');
+    if (this.feats(s).some(f => f.ready)) msgs.push('업적 보상 있음');
     if (!s.unlockedDucks.includes('purple') && (s.trophies >= 300 || s.stats.totalKills >= PURPLE_UNLOCK_KILLS)) {
       s.unlockedDucks.push('purple');
       hot.push('보라색 오리가 합류했어요!');
@@ -14426,15 +14299,6 @@ const AppController = {
         }
         if (this.save && this.save.shopDayKey && this.save.shopDayKey !== this.getTodayShopKey()) {
           this.refreshShopTab();
-        }
-      }
-      const cdEl = this.$('freeSupplyCdText');
-      if (cdEl && this.save) {
-        const rem = Math.max(0, FREE_SUPPLY_CD_MS - (Date.now() - (this.save.lastFreeSupplyTime || 0)));
-        if (rem <= 0) {
-          this.refreshShopTab();
-        } else {
-          cdEl.textContent = `${this.fmtTime(Math.ceil(rem / 1000))} 남음`;
         }
       }
     }

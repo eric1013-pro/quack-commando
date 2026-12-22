@@ -29,6 +29,8 @@
 | `firestore.indexes.json` | Firestore 인덱스 설정 (`saves.saveJson` 인덱싱 제외) |
 | `README.md` | 게임 소개 및 조작법 |
 | `tools/balance-sim.js` | 전투 밸런스 시뮬레이터 (Node 전용, 배포와 무관). `index.html`의 `GameEngine`을 봇으로 플레이해 승률·보스 시간·선택창 횟수를 표로 출력. `--lab`(무기별 초당 피해), `--career`(성장 속도), `--hurt`(무엇에 맞았는지) |
+| `tools/save-check.js` / `tools/rules-check.js` | 세이브 안전 시험(43개) / `firestore.rules` 논리 시험(36개). 저장 항목이나 규칙을 바꾸면 반드시 실행 |
+| `ROUNDS.md` | 개선 라운드 기록과 **남은 일**. 이어서 작업할 때 먼저 읽을 것 |
 
 ---
 
