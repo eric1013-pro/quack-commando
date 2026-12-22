@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; script-src-attr 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2922,7 +2923,111 @@ function safeDecodeB64(b64) {
   return decodeURIComponent(Array.from(bytes, ch => '%' + ch.charCodeAt(0).toString(16).padStart(2, '0')).join(''));
 }
 
+/* ---------------------------------------------------------------------------
+   세이브 검사. 기기 저장·백업 코드·클라우드 기록은 모두 이 표를 거친다.
+   표에 없는 항목은 버리고, 숫자 자리에 글자가 오는 일이 없게 해 화면에 태그가 끼어들지 못하게 한다.
+   새 저장 항목을 만들면 createDefault와 이 표에 함께 추가할 것.
+   --------------------------------------------------------------------------- */
+const SAVE_ID = /^[A-Za-z0-9_:.-]{1,40}$/;
+const _own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const _isMap = v => !!v && typeof v === 'object' && !Array.isArray(v);
+/** 각 규칙은 (값, 기본값) → [고친 값, 문제 없음 여부] */
+const SAVE_KIND = {
+  int: (lo, hi) => (v, d) => (typeof v === 'number' && Number.isFinite(v)) ? [Math.floor(Math.max(lo, Math.min(hi, v))), v >= lo && v < hi + 1] : [d, false],
+  num: (lo, hi) => (v, d) => (typeof v === 'number' && Number.isFinite(v)) ? [Math.max(lo, Math.min(hi, v)), v >= lo && v <= hi] : [d, false],
+  bool: () => (v, d) => typeof v === 'boolean' ? [v, true] : [d, false],
+  pick: list => (v, d) => list().includes(v) ? [v, true] : [d, false],
+  text: max => (v, d) => typeof v === 'string' ? [Array.from(v.trim()).slice(0, max).join(''), Array.from(v).length <= max] : [d, false],
+  // 시각은 미래일 수 없다. 기기 시계가 달라 생기는 차이라 문제로 치지는 않는다
+  time: () => (v, d) => (typeof v === 'number' && Number.isFinite(v)) ? [Math.floor(Math.max(0, Math.min(Date.now(), v))), true] : [d, false],
+  // 이름표 목록. known을 주면 게임에 있는 것만 남긴다(예전에 없어진 항목은 조용히 버린다)
+  ids: (max, known) => (v, d) => {
+    if (!Array.isArray(v)) return [d, false];
+    const clean = v.filter(x => typeof x === 'string' && SAVE_ID.test(x)), set = known ? new Set(known()) : null;
+    return [Array.from(new Set(set ? clean.filter(x => set.has(x)) : clean)).slice(0, max), clean.length === v.length && v.length <= max * 4];
+  },
+  map: (rule, known) => (v, d) => {
+    if (!_isMap(v)) return [Object.assign({}, d), false];
+    const out = Object.assign({}, d), set = known ? new Set(known()) : null;
+    let ok = true;
+    for (const k of Object.keys(v).slice(0, 200)) {
+      if (!SAVE_ID.test(k)) { ok = false; continue; }
+      if (set && !set.has(k)) continue;
+      const [val, fine] = rule(v[k], _own(out, k) ? out[k] : undefined);
+      if (!fine) ok = false;
+      if (val !== undefined) out[k] = val;
+    }
+    return [out, ok];
+  },
+  wing: () => v => Array.isArray(v) ? [[0, 1].map(i => DUCKS.some(d => d.id === v[i]) ? v[i] : null), v.length <= 2 && v.every(x => x === null || typeof x === 'string')] : [undefined, false]
+};
+const _duckIds = () => DUCKS.map(d => d.id), _chapIds = () => CHAPTERS.map(c => c.id);
+const SAVE_RULES = (() => {
+  const { int, num, bool, pick, text, time, ids, map, wing } = SAVE_KIND, on = bool();
+  return {
+    coins: int(0, 1e9), gems: int(0, 1e8), dna: int(0, 1e7), energy: int(0, 999), maxEnergy: int(30, 200),
+    trophies: int(0, 1e6), accountLv: int(1, 999), accountXp: int(0, 1e9),
+    selectedDuck: pick(_duckIds), selectedChapter: pick(_chapIds),
+    gameMode: pick(() => GAME_MODES.map(m => m.id)), selectedDifficulty: pick(() => Object.keys(CHAPTER_DIFFICULTIES)),
+    bestEndlessSec: int(0, 86400), bossRushClears: int(0, 1e5), maxComboEver: int(0, 1e7),
+    chapterMastery: map(int(0, 3), _chapIds), bestTimes: map(int(0, 86400), _chapIds), firstClearedChapters: ids(8, _chapIds),
+    dailyOpsClearedDay: text(10), dailyQuestDayKey: text(10), shopDayKey: text(10),
+    dailyQuestStats: map(int(0, 1e7), () => ['runs', 'kills', 'bosses', 'levelUps', 'opsOrShop']), dailyChestClaimed: ids(10),
+    unlockedDucks: ids(15, _duckIds), realUnlockedDucks: v => [null, v === null || Array.isArray(v)], sandbox: on,
+    duckStars: map(int(1, 5), _duckIds), duckShards: map(int(0, 1e6), _duckIds), squadWingmen: wing(),
+    talents: map(on, () => TALENT_LEFT.concat(TALENT_RIGHT).map(t => t.id)),
+    equipLevels: map(int(1, MAX_EQUIP_LV), () => EQUIPMENT_SLOTS.map(e => e.id)),
+    claimedTrophies: ids(40), claimedQuests: ids(40), claimedAchievements: ids(60), claimedStamps: ids(40), claimedDeals: ids(60), claimedChapterChests: ids(60),
+    codexWeapons: ids(80, () => Object.keys(WEAPONS)), codexMobs: ids(80, () => MOB_CODEX_INFO.map(m => m.kind)),
+    chestPityCount: int(0, 9), shopDailySeed: int(0, 1e6), shopRerollsUsed: int(0, 99), shopExchangeCounts: map(int(0, 99)),
+    bpXp: int(0, 1e7), bpPremium: on, bpClaimedFree: (v, d) => SAVE_KIND.levels(v, d), bpClaimedPrem: (v, d) => SAVE_KIND.levels(v, d),
+    lastFreeSupplyTime: time(), lastCheckInTime: time(), lastPatrolTime: time(), lastEnergyTime: time(), updatedAt: time(),
+    seenTutorial: on, checkInDay: int(0, 6),
+    stats: map(int(0, 1e8), () => ['totalKills', 'runsPlayed', 'bossesKilled', 'totalJustDodges', 'totalRelics', 'totalEvos']),
+    soundMuted: on, soundVolume: num(0, 1), bgmEnabled: on, hapticEnabled: on, leftHanded: on, showDmgNums: on, screenShakeEnabled: on,
+    graphicsQuality: pick(() => ['high', 'medium']), playerName: text(20), schemaVersion: int(1, 2)
+  };
+})();
+SAVE_KIND.levels = (v, d) => Array.isArray(v) ? [Array.from(new Set(v.filter(n => Number.isInteger(n) && n >= 1 && n <= 99))), v.length <= 99 && v.every(n => Number.isInteger(n))] : [d, false];
+const SAVE_CODE_MAX = 60000;        // 백업 코드 길이 상한 (정상 세이브는 1만 자 안쪽)
+const SAVE_KEEP_KEY = SAVE_KEY + '_keep';     // 백업 코드를 불러오기 직전의 기록
+const SAVE_BROKEN_KEY = SAVE_KEY + '_broken'; // 읽지 못한 기록 원본
+
 const SaveManager = {
+  /** 믿을 수 없는 기록을 깨끗한 새 객체로 옮긴다. bad에는 형식이나 범위가 틀린 항목 이름이 담긴다. fallback을 주면 틀린 항목은 그 값을 쓴다 */
+  inspect(raw, fallback) {
+    const def = this.createDefault(), data = {}, bad = [];
+    if (!_isMap(raw)) return { data: def, bad: ['전체'] };
+    for (const key of Object.keys(SAVE_RULES)) {
+      if (!_own(raw, key)) { data[key] = def[key]; continue; }
+      const [val, ok] = SAVE_RULES[key](raw[key], def[key]);
+      data[key] = val === undefined ? def[key] : val;
+      if (!ok) { bad.push(key); if (fallback && _own(fallback, key)) data[key] = fallback[key]; }
+    }
+    if (!_own(raw, 'squadWingmen') || bad.includes('squadWingmen')) data.squadWingmen = null;
+    return { data: this.settle(data), bad };
+  },
+
+  /** 항목끼리 앞뒤가 맞게 정리한다 (없는 오리를 고른 상태, 중복 윙맨 등) */
+  settle(data) {
+    if (!data.unlockedDucks.includes('yellow')) data.unlockedDucks.unshift('yellow');
+    if (!data.unlockedDucks.includes(data.selectedDuck)) data.selectedDuck = 'yellow';
+    if (!data.codexWeapons.includes('feather_dart')) data.codexWeapons.unshift('feather_dart');
+    data.firstClearedChapters.forEach(id => { data.chapterMastery[id] = Math.max(1, data.chapterMastery[id] || 0); });
+    const used = new Set([data.selectedDuck]);
+    const wings = data.squadWingmen || data.unlockedDucks.filter(id => id !== data.selectedDuck).slice(0, 2);
+    data.squadWingmen = [0, 1].map(i => {
+      const id = wings[i];
+      if (id && !used.has(id) && data.unlockedDucks.includes(id)) { used.add(id); return id; }
+      return null;
+    });
+    if (!RELEASE_CONFIG.enableSandbox) data.sandbox = false;
+    data.realUnlockedDucks = null;
+    data.schemaVersion = 2;
+    data.updatedAt = data.updatedAt || Date.now();
+    return data;
+  },
+
   createDefault() {
     return {
       coins: 500,
@@ -2994,71 +3099,17 @@ const SaveManager = {
   },
 
   load() {
-    const def = this.createDefault();
+    let raw = null;
     try {
-      const raw = localStorage.getItem(SAVE_KEY);
-      if (!raw) return def;
-      const parsed = JSON.parse(raw);
-      const data = Object.assign(def, parsed);
-      data.bestTimes = Object.assign({ park: 0, city: 0, beach: 0, desert: 0, glacier: 0, volcano: 0, night: 0, void: 0 }, parsed.bestTimes || {});
-      data.stats = Object.assign({ totalKills: 0, runsPlayed: 0, bossesKilled: 0, totalJustDodges: 0, totalRelics: 0, totalEvos: 0 }, parsed.stats || {});
-      data.equipLevels = Object.assign({ weapon: 1, necklace: 1, glove: 1, vest: 1, belt: 1, boots: 1 }, parsed.equipLevels || {});
-      data.duckStars = Object.assign({ yellow: 1 }, parsed.duckStars || {});
-      data.duckShards = parsed.duckShards || {};
-      data.talents = parsed.talents || {};
-      if (!Array.isArray(data.claimedAchievements)) data.claimedAchievements = [];
-      if (!Array.isArray(data.claimedStamps)) data.claimedStamps = [];
-      if (!Array.isArray(data.firstClearedChapters)) data.firstClearedChapters = [];
-      if (!Array.isArray(data.codexWeapons)) data.codexWeapons = ['feather_dart'];
-      if (!Array.isArray(data.codexMobs)) data.codexMobs = [];
-      data.bpXp = Number(data.bpXp) || 0;
-      data.bpPremium = !!data.bpPremium;
-      if (!Array.isArray(data.bpClaimedFree)) data.bpClaimedFree = [];
-      if (!Array.isArray(data.bpClaimedPrem)) data.bpClaimedPrem = [];
-      data.lastFreeSupplyTime = Number(data.lastFreeSupplyTime) || 0;
-      data.chestPityCount = Math.max(0, Math.min(9, Math.floor(Number(data.chestPityCount) || 0)));
-      data.shopDayKey = typeof data.shopDayKey === 'string' ? data.shopDayKey : '';
-      data.shopDailySeed = Math.floor(Number(data.shopDailySeed) || 0);
-      data.shopRerollsUsed = Math.max(0, Math.floor(Number(data.shopRerollsUsed) || 0));
-      data.shopExchangeCounts = (data.shopExchangeCounts && typeof data.shopExchangeCounts === 'object' && !Array.isArray(data.shopExchangeCounts)) ? data.shopExchangeCounts : {};
-      if (!['normal', 'elite', 'nightmare'].includes(data.selectedDifficulty)) data.selectedDifficulty = 'normal';
-      data.chapterMastery = Object.assign({ park: 0, city: 0, beach: 0, desert: 0, glacier: 0, volcano: 0, night: 0, void: 0 }, parsed.chapterMastery || {});
-      (data.firstClearedChapters || []).forEach(cid => {
-        if (data.chapterMastery[cid] !== undefined) data.chapterMastery[cid] = Math.max(1, Math.floor(Number(data.chapterMastery[cid]) || 0));
-      });
-      data.dailyOpsClearedDay = typeof data.dailyOpsClearedDay === 'string' ? data.dailyOpsClearedDay : '';
-      data.dailyQuestDayKey = typeof data.dailyQuestDayKey === 'string' ? data.dailyQuestDayKey : '';
-      data.dailyQuestStats = Object.assign({ runs: 0, kills: 0, bosses: 0, levelUps: 0, opsOrShop: 0 }, parsed.dailyQuestStats || {});
-      if (!Array.isArray(data.dailyChestClaimed)) data.dailyChestClaimed = [];
-      data.seenTutorial = !!data.seenTutorial;
-      if (!RELEASE_CONFIG.enableSandbox) data.sandbox = false;
-      if (typeof data.bgmEnabled !== 'boolean') data.bgmEnabled = true;
-      if (typeof data.hapticEnabled !== 'boolean') data.hapticEnabled = true;
-      if (typeof data.leftHanded !== 'boolean') data.leftHanded = false;
-      if (typeof data.showDmgNums !== 'boolean') data.showDmgNums = true;
-      if (typeof data.screenShakeEnabled !== 'boolean') data.screenShakeEnabled = true;
-      if (!['high', 'medium'].includes(data.graphicsQuality)) data.graphicsQuality = 'high';
-      data.playerName = typeof parsed.playerName === 'string' ? Array.from(parsed.playerName.trim()).slice(0, 20).join('') : '';
-      data.schemaVersion = 2;
-      data.updatedAt = Number(data.updatedAt) || Date.now();
-      if (!Array.isArray(data.unlockedDucks) || !data.unlockedDucks.length) data.unlockedDucks = ['yellow'];
-      if (!data.unlockedDucks.includes('yellow')) data.unlockedDucks.unshift('yellow');
-      if (!Array.isArray(parsed.squadWingmen)) {
-        const autoW = data.unlockedDucks.filter(id => id !== data.selectedDuck).slice(0, 2);
-        data.squadWingmen = [autoW[0] || null, autoW[1] || null];
-      } else {
-        const usedW = new Set([data.selectedDuck]);
-        data.squadWingmen = [0, 1].map(i => {
-          const id = parsed.squadWingmen[i];
-          if (id && !usedW.has(id) && data.unlockedDucks.includes(id)) { usedW.add(id); return id; }
-          return null;
-        });
-      }
-      if (!['normal', 'boss_rush', 'endless', 'daily_ops'].includes(data.gameMode)) data.gameMode = 'normal';
+      raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return this.createDefault();
+      const { data } = this.inspect(JSON.parse(raw));
       this.tickEnergy(data);
       return data;
     } catch (e) {
-      return def;
+      // 읽지 못한 기록은 덮어쓰기 전에 따로 남겨 둔다
+      try { if (raw) localStorage.setItem(SAVE_BROKEN_KEY, raw.slice(0, 200000)); } catch (e2) { /* 저장 공간 없음 */ }
+      return this.createDefault();
     }
   },
 
@@ -3083,34 +3134,21 @@ const SaveManager = {
     }
   },
 
+  /** 백업 코드를 읽는다. 형식·범위가 하나라도 틀리면 null을 돌려주고 지금 기록은 건드리지 않는다. 이유는 importError */
   importCode(code) {
-    try {
-      const trimmed = String(code || '').trim();
-      if (!trimmed.startsWith('QS1_')) return null;
-      const parsed = JSON.parse(safeDecodeB64(trimmed.slice(4)));
-      if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.unlockedDucks)) return null;
-      const merged = Object.assign(this.createDefault(), parsed);
-      merged.bestTimes = Object.assign({ park: 0, city: 0, beach: 0, desert: 0, glacier: 0, volcano: 0, night: 0, void: 0 }, parsed.bestTimes || {});
-      merged.stats = Object.assign({ totalKills: 0, runsPlayed: 0, bossesKilled: 0 }, parsed.stats || {});
-      merged.equipLevels = Object.assign({ weapon: 1, necklace: 1, glove: 1, vest: 1, belt: 1, boots: 1 }, parsed.equipLevels || {});
-      merged.duckStars = Object.assign({ yellow: 1 }, parsed.duckStars || {});
-      merged.chestPityCount = Math.max(0, Math.min(9, Math.floor(Number(merged.chestPityCount) || 0)));
-      merged.shopDayKey = typeof merged.shopDayKey === 'string' ? merged.shopDayKey : '';
-      merged.shopDailySeed = Math.floor(Number(merged.shopDailySeed) || 0);
-      merged.shopRerollsUsed = Math.max(0, Math.floor(Number(merged.shopRerollsUsed) || 0));
-      merged.shopExchangeCounts = (merged.shopExchangeCounts && typeof merged.shopExchangeCounts === 'object' && !Array.isArray(merged.shopExchangeCounts)) ? merged.shopExchangeCounts : {};
-      if (!['normal', 'elite', 'nightmare'].includes(merged.selectedDifficulty)) merged.selectedDifficulty = 'normal';
-      merged.chapterMastery = Object.assign({ park: 0, city: 0, beach: 0, desert: 0, glacier: 0, volcano: 0, night: 0, void: 0 }, parsed.chapterMastery || {});
-      merged.dailyOpsClearedDay = typeof merged.dailyOpsClearedDay === 'string' ? merged.dailyOpsClearedDay : '';
-      merged.dailyQuestDayKey = typeof merged.dailyQuestDayKey === 'string' ? merged.dailyQuestDayKey : '';
-      merged.dailyQuestStats = Object.assign({ runs: 0, kills: 0, bosses: 0, levelUps: 0, opsOrShop: 0 }, parsed.dailyQuestStats || {});
-      if (!Array.isArray(merged.dailyChestClaimed)) merged.dailyChestClaimed = [];
-      merged.playerName = typeof parsed.playerName === 'string' ? Array.from(parsed.playerName.trim()).slice(0, 20).join('') : '';
-      this.save(merged);
-      return merged;
-    } catch (e) {
-      return null;
-    }
+    this.importError = '';
+    const fail = why => { this.importError = why; return null; };
+    const trimmed = String(code || '').trim();
+    if (!trimmed.startsWith('QS1_')) return fail('QS1_로 시작하는 코드 전체를 붙여 넣었는지 확인해 주세요.');
+    if (trimmed.length > SAVE_CODE_MAX) return fail('코드가 너무 길어요. 이 게임에서 만든 코드가 아니에요.');
+    let parsed;
+    try { parsed = JSON.parse(safeDecodeB64(trimmed.slice(4))); } catch (e) { return fail('코드 일부가 빠졌거나 바뀌었어요. 처음부터 끝까지 다시 복사해 주세요.'); }
+    if (!_isMap(parsed) || !Array.isArray(parsed.unlockedDucks)) return fail('이 게임의 기록이 아니에요.');
+    const { data, bad } = this.inspect(parsed);
+    if (bad.length) return fail(`올바르지 않은 값이 들어 있어 불러오지 않았어요. 지금 기록은 그대로예요. (${bad.slice(0, 3).join(', ')})`);
+    try { const now = localStorage.getItem(SAVE_KEY); if (now) localStorage.setItem(SAVE_KEEP_KEY, now); } catch (e) { /* 저장 공간 없음 */ }
+    this.save(data);
+    return data;
   },
 
   cloudSyncHook: null,
@@ -3120,8 +3158,10 @@ const SaveManager = {
     this.cloudSyncHook = typeof fn === 'function' ? fn : null;
   },
 
-  mergeCloudSave(localData, cloudData) {
-    if (!cloudData || typeof cloudData !== 'object') return localData;
+  /** 기기 기록과 클라우드 기록을 합친다. 클라우드에서 형식·범위가 틀린 항목은 기기 값을 쓴다 */
+  mergeCloudSave(localData, cloudRaw) {
+    if (!_isMap(cloudRaw) || !Array.isArray(cloudRaw.unlockedDucks)) return localData;
+    const cloudData = this.inspect(cloudRaw, localData).data;
     const localRuns = (localData.stats && localData.stats.runsPlayed) || 0;
     const cloudRuns = (cloudData.stats && cloudData.stats.runsPlayed) || 0;
     const localScore = (localData.trophies || 0) * 10 + localRuns * 25 + (localData.accountLv || 1) * 50;
@@ -3185,7 +3225,7 @@ const SaveManager = {
     base.realUnlockedDucks = null;
     base.schemaVersion = 2;
     base.updatedAt = Math.max(Number(localData.updatedAt) || 0, Number(cloudData.updatedAt) || 0, Date.now());
-    return base;
+    return this.settle(base);
   },
 
   save(data, opts) {
@@ -10256,6 +10296,7 @@ const AppController = {
     };
     this.$('importSaveBtn').onclick = () => {
       const inp = this.$('saveCodeInput');
+      const before = SaveManager.exportCode(this.save);
       const restored = SaveManager.importCode(inp ? inp.value : '');
       if (restored) {
         this.save = restored;
@@ -10264,11 +10305,12 @@ const AppController = {
         this.refreshSettingsUI();
         this.refreshLobby();
         this.showToast('기록을 불러왔어요', 'good');
-        if (this.$('saveCodeStatus')) this.$('saveCodeStatus').textContent = '';
+        if (inp) inp.value = before;
+        this.$('saveCodeStatus').textContent = '칸에 적힌 것은 방금 전 기록의 코드예요. 되돌리려면 불러오기를 한 번 더 누르세요.';
       } else {
         SoundEngine.playDenied();
         this.showToast('코드를 읽을 수 없어요', 'warn');
-        if (this.$('saveCodeStatus')) this.$('saveCodeStatus').textContent = 'QS1_로 시작하는 코드 전체를 붙여 넣었는지 확인해 주세요.';
+        if (this.$('saveCodeStatus')) this.$('saveCodeStatus').textContent = SaveManager.importError;
       }
     };
     this.$('volumeSlider').oninput = e => {
@@ -12169,7 +12211,7 @@ const AppController = {
     }
     const nickInp = this.$('cloudNicknameInput');
     if (nickInp && document.activeElement !== nickInp) {
-      const currentNick = (this.save && this.save.playerName) || st.displayName || (st.uid ? `특공대 #${st.uid.slice(-4).toUpperCase()}` : '');
+      const currentNick = (this.save && this.save.playerName) || (st.uid ? `특공대 #${st.uid.slice(-4).toUpperCase()}` : '');
       nickInp.value = Array.from(String(currentNick || '')).slice(0, 20).join('');
     }
     const gBtn = this.$('cloudGoogleBtn');
@@ -12222,7 +12264,7 @@ const AppController = {
     const st = bridge && typeof bridge.getState === 'function' ? bridge.getState() : { uid: null, isGoogle: false };
     const s = this.save;
     const myDuck = DUCKS.find(d => d.id === s.selectedDuck) || DUCKS[0];
-    const myName = this.escapeHtml((s.playerName || st.displayName || (st.uid ? `특공대 #${st.uid.slice(-4).toUpperCase()}` : '나')));
+    const myName = this.escapeHtml((s.playerName || (st.uid ? `특공대 #${st.uid.slice(-4).toUpperCase()}` : '나')));
     const myEntry = {
       trophies: s.trophies || 0,
       bestEndlessSec: s.bestEndlessSec || 0,
@@ -13919,7 +13961,8 @@ function sanitizeDuck(id) {
 
 function sanitizeNickname(rawName, user) {
   const fallback = user && user.uid ? `특공대 #${user.uid.slice(-4).toUpperCase()}` : '오리 특공대';
-  const candidate = String(rawName || (user && user.displayName) || fallback).trim();
+  // Google 계정의 실제 이름은 쓰지 않는다. 랭킹은 누구나 볼 수 있다
+  const candidate = String(rawName || fallback).replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '').trim();
   const sliced = Array.from(candidate).slice(0, 20).join('').trim();
   return sliced || fallback;
 }
@@ -14067,11 +14110,15 @@ const FirebaseBridge = {
         if (remoteDoc && typeof remoteDoc.saveJson === 'string') {
           try { cloudData = JSON.parse(remoteDoc.saveJson); } catch (e) {}
         }
-        if (cloudData && typeof cloudData === 'object') {
+        const readable = !!cloudData && typeof cloudData === 'object' && Array.isArray(cloudData.unlockedDucks);
+        if (!readable && !((this.controller.save.stats || {}).runsPlayed > 0)) {
+          this.state.status = 'error';
+          this.state.errorMsg = '계정 기록이 손상돼 불러오지 못했어요. 덮어쓰지 않고 그대로 두었어요.';
+          this._notifyUI();
+          return;
+        }
+        if (readable) {
           const merged = SaveMgr.mergeCloudSave(this.controller.save, cloudData);
-          if (!merged.playerName && user.displayName) {
-            merged.playerName = sanitizeNickname(user.displayName, user);
-          }
           this.controller.save = merged;
           SaveMgr.save(merged, { skipCloud: true, preserveTimestamp: true });
           if (typeof this.controller.refreshLobby === 'function') this.controller.refreshLobby();
@@ -14082,9 +14129,6 @@ const FirebaseBridge = {
             shouldUpload = false;
           }
         }
-      } else if (!this.controller.save.playerName && user.displayName) {
-        this.controller.save.playerName = sanitizeNickname(user.displayName, user);
-        SaveMgr.save(this.controller.save, { skipCloud: true });
       }
 
       if (shouldUpload) {
