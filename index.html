@@ -3895,7 +3895,16 @@ function drawStickerDuck(ctx, x, y, opts = {}, border = 0) {
     ctx.stroke();
     ctx.restore();
   }
-  drawSticker(ctx, x, y, 38 * mult, border, c => drawDuck(c, 0, 0, Object.assign({}, opts, { bare: true, ghostAlpha: 1 })), { alpha: opts.ghostAlpha, silhouette: opts.silhouette });
+  const bare = Object.assign({}, opts, { bare: true, ghostAlpha: 1 });
+  if (!border && !opts.silhouette && !(opts.hitFlash > 0) && (opts.ghostAlpha ?? 1) >= 1) {
+    // 테두리도 효과도 없으면 임시 판을 거치지 않고 바로 그린다 (훨씬 빠르다)
+    ctx.save();
+    ctx.translate(x, y);
+    drawDuck(ctx, 0, 0, bare);
+    ctx.restore();
+    return;
+  }
+  drawSticker(ctx, x, y, 38 * mult, border, c => drawDuck(c, 0, 0, bare), { alpha: opts.ghostAlpha, silhouette: opts.silhouette });
 }
 
 /** 메뉴용 작은 캔버스에 선명하게(기기 배율 반영) 오리 스티커를 그린다 */
@@ -10557,7 +10566,15 @@ const AppController = {
   leaderboardLoading: false,
   _initialized: false,
 
-  $(id) { return document.getElementById(id); },
+  /** 화면 요소 찾기. 한 번 찾은 것은 기억한다. 다시 그려져 떨어져 나간 요소는 새로 찾는다 */
+  $(id) {
+    const known = this._els.get(id);
+    if (known && known.isConnected) return known;
+    const el = document.getElementById(id);
+    if (el) this._els.set(id, el);
+    return el;
+  },
+  _els: new Map(),
 
   escapeHtml(str) {
     return String(str == null ? '' : str)
@@ -13632,7 +13649,7 @@ const AppController = {
 
       GameEngine.startRun(duck, chap, this.save, {
         rules: this.runRules,
-        onHudUpdate: () => this.syncGameHud(),
+        onHudUpdate: () => this.tickHud(),
         onLevelUpReady: choices => this.showLevelUpModal(choices),
         onRouletteReady: () => this.showRouletteModal(),
         onRelicReady: choices => this.showRelicModal(choices),
@@ -13662,6 +13679,37 @@ const AppController = {
         }, 920));
       }
     });
+  },
+
+  /** 전투 중 매 프레임 불린다. 타이밍이 중요한 꽥! 버튼만 매번 갱신하고, 나머지는 1초에 14번만 다시 쓴다 */
+  tickHud() {
+    this.syncQuackButton();
+    const now = performance.now();
+    if (now - (this._hudAt || 0) < 70) return;
+    this._hudAt = now;
+    this.syncGameHud();
+  },
+
+  syncQuackButton() {
+    const ge = GameEngine, p = ge.player;
+    if (!p) return;
+    // 꽥! 버튼: 테두리가 차오르고, 지금 누르면 딱 맞는 순간에는 하얗게 번쩍인다
+    const qBtn = this.$('quackSkillBtn');
+    const isReady = p.quackCd <= 0.01;
+    qBtn.classList.toggle('is-ready', isReady);
+    qBtn.classList.toggle('is-cooldown', !isReady);
+    if (isReady && !this.wasQuackReady) {
+      qBtn.classList.remove('just-ready');
+      void qBtn.offsetWidth;
+      qBtn.classList.add('just-ready');
+    }
+    this.wasQuackReady = isReady;
+    const cdText = isReady ? '' : String(Math.ceil(p.quackCd));
+    if (this._cdText !== cdText) { this._cdText = cdText; this.$('quackCdNum').textContent = cdText; }
+    const ratio = isReady ? 1 : Math.max(0, 1 - p.quackCd / p.quackMaxCd);
+    const fill = ratio.toFixed(2);
+    if (this._quackFill !== fill) { this._quackFill = fill; qBtn.style.setProperty('--fill', fill); }
+    qBtn.classList.toggle('is-cue', ge.hitCue >= 0);
   },
 
   syncGameHud() {
@@ -13796,21 +13844,7 @@ const AppController = {
       }
     }
 
-    // 꽥! 버튼: 테두리가 차오르고, 지금 누르면 딱 맞는 순간에는 하얗게 번쩍인다
-    const qBtn = this.$('quackSkillBtn');
-    const isReady = p.quackCd <= 0.01;
-    qBtn.classList.toggle('is-ready', isReady);
-    qBtn.classList.toggle('is-cooldown', !isReady);
-    if (isReady && !this.wasQuackReady) {
-      qBtn.classList.remove('just-ready');
-      void qBtn.offsetWidth;
-      qBtn.classList.add('just-ready');
-    }
-    this.wasQuackReady = isReady;
-    this.$('quackCdNum').textContent = isReady ? '' : Math.ceil(p.quackCd);
-    const ratio = isReady ? 1 : Math.max(0, 1 - p.quackCd / p.quackMaxCd);
-    qBtn.style.setProperty('--fill', ratio.toFixed(3));
-    qBtn.classList.toggle('is-cue', ge.hitCue >= 0);
+    this.syncQuackButton();
 
     // Acquired Run Relics Mini Tray (key-cached)
     const rWrap = this.$('hudRelicSlots');
