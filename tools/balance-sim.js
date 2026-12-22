@@ -111,6 +111,8 @@ function steer(skilled) {
         if (d < 110) score -= (e.isBoss ? 6 : e.isElite ? 3 : 1.4) * Math.exp(-Math.max(0, d) / 22);
       }
       for (const h of G.hazards) if (Math.hypot(h.x - nx, h.y - ny) < h.r + p.r + 8) score -= 8;
+      for (const m of G.embers || []) if (Math.hypot(m.x - nx, m.y - ny) < m.r + p.r * 0.6) score -= 2;
+      for (const e of nearby) if (e.hop > 0 || (e.wind > 0 && e.kind === 'yeti_slime')) { if (Math.hypot(e.hx - nx, e.hy - ny) < 62) score -= 4; }
       for (const b of G.bossBeams) {
         const ba = b.ang + (b.state === 'fire' ? (b.rotSpeed || 0) * look * step : 0), al = (nx - b.x) * Math.cos(ba) + (ny - b.y) * Math.sin(ba), off = Math.abs((nx - b.x) * Math.sin(ba) - (ny - b.y) * Math.cos(ba));
         if (al > -10 && al < b.len + 10 && off < (b.width || 22) / 2 + p.r + 12) score -= 7;
