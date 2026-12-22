@@ -12,6 +12,7 @@
  * --mode  normal|boss_rush|endless|daily_ops
  * --bot   casual(반응 0.25초, 꽥!은 둘러싸였을 때만) | novice(casual처럼 움직이고 카드는 아무거나 선택) | skilled(반응 0.08초, 탄을 피하고 꽥!을 딱 맞춰 씀)
  * --cp    new(새 계정) | rec(챕터 권장 전투력까지 성장)
+ * --rules few,glass,...  도전 규칙을 켠다
  * --diff  normal|elite|nightmare  (--cp rec이면 권장 전투력도 난이도에 맞춤)
  * --pacing "{ mobHp: t => 20 + t }"  PACING 값을 임시로 바꿔 시험
  * --duck  오리 id    --n 판 수    --max 최대 초    --view 390x844    --timeline  --dmg(무기별 피해 비중)    --hurt(무엇에 맞았는지)
@@ -101,6 +102,8 @@ function steer(skilled) {
   if (gem) goals.push([gem, 1.2]);
   const ev = G.event && G.event.st, evId = ev && G.chapter.id;
   if (ev && G.event.def.points && evId !== 'void') { const pts = G.event.def.points(ev).map(([x, y]) => ({ x, y })).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y)); if (pts[0]) goals.push([pts[0], 2.4]); }
+  // 상인이 나오면 절반은 들러서 아무 거래나 맺는다
+  if (G.trader) { if (G.trader.want === undefined) G.trader.want = rand() < 0.5 ? Math.floor(rand() * 3) : -1; if (G.trader.want >= 0) goals.push([G.trader.mats[G.trader.want], 3]); }
   const nearby = G.enemies.filter(e => Math.abs(e.x - p.x) < 270 && Math.abs(e.y - p.y) < 270);
   let best = -1, bestScore = -Infinity;
   for (let i = 0; i <= 16; i++) {
@@ -153,6 +156,7 @@ function run(chap, opts) {
     G.paused = false;
   };
   G.startRun(DUCKS.find(d => d.id === opts.duck), chap, save, {
+    rules: args.rules ? String(args.rules).split(',') : [],
     onLevelUpReady: ch => { m.lvUp++; m.pauses.push(G.time); pick(ch); },
     onRelicReady: ch => { m.relic++; m.pauses.push(G.time); G.applyRelic(ch[Math.floor(rand() * ch.length)]); G.paused = false; },
     onRouletteReady: () => { m.roulette++; m.pauses.push(G.time); pick(G.buildLevelUpChoices()); },
