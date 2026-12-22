@@ -2923,6 +2923,14 @@ function safeDecodeB64(b64) {
   return decodeURIComponent(Array.from(bytes, ch => '%' + ch.charCodeAt(0).toString(16).padStart(2, '0')).join(''));
 }
 
+/** 화면과 랭킹에 쓰는 이름. 태그 기호, 보이지 않는 글자, 글자 방향을 뒤집는 문자, 겹겹이 쌓은 기호를 없애고 20자로 자른다 */
+function cleanName(raw) {
+  const s = String(raw == null ? '' : raw).normalize('NFC')
+    .replace(/[<>\u0000-\u001f\u007f-\u009f\u00ad\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g, '')
+    .replace(/(\p{M}{2})\p{M}+/gu, '$1').replace(/\s+/g, ' ').trim();
+  return Array.from(s).slice(0, 20).join('').trim();
+}
+
 /* ---------------------------------------------------------------------------
    세이브 검사. 기기 저장·백업 코드·클라우드 기록은 모두 이 표를 거친다.
    표에 없는 항목은 버리고, 숫자 자리에 글자가 오는 일이 없게 해 화면에 태그가 끼어들지 못하게 한다.
@@ -10178,7 +10186,7 @@ const AppController = {
     if (this.$('cloudSaveNickBtn')) {
       this.$('cloudSaveNickBtn').onclick = async () => {
         const inp = this.$('cloudNicknameInput');
-        const cleaned = Array.from(String(inp ? inp.value : '').trim()).slice(0, 20).join('');
+        const cleaned = cleanName(inp ? inp.value : '');
         if (!cleaned) {
           SoundEngine.playDenied();
           this.showToast('닉네임을 1~20자로 적어 주세요', 'warn');
@@ -12264,7 +12272,7 @@ const AppController = {
     const st = bridge && typeof bridge.getState === 'function' ? bridge.getState() : { uid: null, isGoogle: false };
     const s = this.save;
     const myDuck = DUCKS.find(d => d.id === s.selectedDuck) || DUCKS[0];
-    const myName = this.escapeHtml((s.playerName || (st.uid ? `특공대 #${st.uid.slice(-4).toUpperCase()}` : '나')));
+    const myName = this.escapeHtml((cleanName(s.playerName) || (st.uid ? `특공대 #${st.uid.slice(-4).toUpperCase()}` : '나')));
     const myEntry = {
       trophies: s.trophies || 0,
       bestEndlessSec: s.bestEndlessSec || 0,
@@ -12298,7 +12306,7 @@ const AppController = {
         const isMe = !!(st.uid && row.uid === st.uid);
         if (isMe) myRankNum = pos;
         const duck = DUCKS.find(d => d.id === row.selectedDuck) || DUCKS[0];
-        return `<div class="rank-row${pos <= 3 ? ' is-p' + pos : ''}${isMe ? ' is-me' : ''}">${rowHtml(pos, duck, this.escapeHtml(row.nickname || '이름 없는 오리'), `LV ${Number(row.accountLv) || 1} · ${duck.name}${row.isGoogle ? ' · 인증' : ''}`, this.formatRankValue(metric, row))}</div>`;
+        return `<div class="rank-row${pos <= 3 ? ' is-p' + pos : ''}${isMe ? ' is-me' : ''}">${rowHtml(pos, duck, this.escapeHtml(cleanName(row.nickname) || '이름 없는 오리'), `LV ${Number(row.accountLv) || 1} · ${duck.name}${row.isGoogle ? ' · 인증' : ''}`, this.formatRankValue(metric, row))}</div>`;
       }).join('');
       paintAll(listEl);
       renderMyCard(myRankNum);
@@ -13902,7 +13910,7 @@ const AppController = {
   }
 };
 
-window.QuackGame = { AppController, SaveManager, DUCKS, RELEASE_CONFIG };
+window.QuackGame = { cleanName, AppController, SaveManager, DUCKS, RELEASE_CONFIG };
 document.addEventListener('DOMContentLoaded', () => {
   AppController.init();
   if (window.FirebaseBridge && typeof window.FirebaseBridge.init === 'function') {
@@ -13962,9 +13970,7 @@ function sanitizeDuck(id) {
 function sanitizeNickname(rawName, user) {
   const fallback = user && user.uid ? `특공대 #${user.uid.slice(-4).toUpperCase()}` : '오리 특공대';
   // Google 계정의 실제 이름은 쓰지 않는다. 랭킹은 누구나 볼 수 있다
-  const candidate = String(rawName || fallback).replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '').trim();
-  const sliced = Array.from(candidate).slice(0, 20).join('').trim();
-  return sliced || fallback;
+  return window.QuackGame.cleanName(rawName) || fallback;
 }
 
 const FirebaseBridge = {

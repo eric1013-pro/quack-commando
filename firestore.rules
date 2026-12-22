@@ -103,10 +103,11 @@ service cloud.firestore {
         val.size() <= maxLen;
     }
 
-    // Validate player nickname (1..20 chars, not whitespace-only)
+    // Validate player nickname (1..20 chars, not whitespace-only, no tag or control characters)
     function isValidNickname(val) {
       return isValidString(val, 1, 20) &&
-        val.trim().size() >= 1;
+        val.trim().size() >= 1 &&
+        !val.matches('(?s).*[<>\\x00-\\x1f\\x7f].*');
     }
 
     // Validate selected duck ID against the 15 game ducks
