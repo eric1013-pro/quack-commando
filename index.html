@@ -2117,7 +2117,7 @@ const DUCKS = [
     startWeapon: 'wing_wind',
     passiveName: '순풍 가속',
     passiveDesc: '이동 속도 +16%. 연못에서는 더 빨라지고 25% 확률로 공격을 피함',
-    stats: { maxHp: 118, speed: 245, atkMult: 1.14, pickupRadius: 82, quackCdMult: 1.0, xpMult: 1.0 },
+    stats: { maxHp: 130, speed: 245, atkMult: 1.16, pickupRadius: 82, quackCdMult: 1.0, xpMult: 1.0 },
     resTitle: '순백 질풍 공명',
     resDesc: '그림자 뒤뚱 분신 생성 간격 -20%, 이동 속도 +10%'
   },
@@ -2230,7 +2230,7 @@ const DUCKS = [
     accent: '#64748b',
     startWeapon: 'ninja_shuriken',
     passiveName: '암살자의 눈',
-    passiveDesc: '치명타 확률 +20%, 치명타 피해 배수 2.1x',
+    passiveDesc: '치명타 확률 +20%, 치명타 피해 2.1배',
     stats: { maxHp: 115, speed: 228, atkMult: 1.12, critChance: 0.2, pickupRadius: 84, quackCdMult: 0.95, xpMult: 1.0 },
     resTitle: '칠흑 암살 공명',
     resDesc: '그림자 에코 폭발 치명타 100% + 피해 1.8배'
@@ -2249,7 +2249,7 @@ const DUCKS = [
     accent: '#fdba74',
     startWeapon: 'storm_cloud',
     passiveName: '과부하 충전',
-    passiveDesc: '공격 쿨타임 15% 단축, 연쇄 번개 감전 지속',
+    passiveDesc: '무기 쿨타임 -15%, 벼락이 한 번 더 번짐',
     stats: { maxHp: 120, speed: 218, atkMult: 1.12, cdMult: 0.85, pickupRadius: 86, quackCdMult: 0.92, xpMult: 1.0 },
     resTitle: '벼락 가속 공명',
     resDesc: '공허 게이지 충전 속도 +25%, 번개 연쇄 2회 추가'
@@ -2268,7 +2268,7 @@ const DUCKS = [
     accent: '#5eead4',
     startWeapon: 'ice_shard',
     passiveName: '영하의 오라',
-    passiveDesc: '피격 적 빙결 감속(-35%) + 빙결 대상 추가 피해 +18% · 자석 +40%',
+    passiveDesc: '맞은 적이 35% 느려지고, 느려진 적에게 피해 +18%. 자석 +40%',
     stats: { maxHp: 122, speed: 215, atkMult: 1.08, pickupRadius: 120, quackCdMult: 0.95, xpMult: 1.08 },
     resTitle: '서리 정지 공명',
     resDesc: '보이드 타임 감속 60%에서 75% 강화 및 빙결 쇄빙'
@@ -2325,7 +2325,7 @@ const DUCKS = [
     accent: '#fff3b0',
     startWeapon: 'baguette_orbit',
     passiveName: '미다스의 황금',
-    passiveDesc: '옥수수 획득량 +60%, 거대화 함성 게이지 보유',
+    passiveDesc: '옥수수 획득량 +60%. 게이지가 차면 꽥!으로 7.5초 동안 거대해짐',
     stats: { maxHp: 140, speed: 216, atkMult: 1.24, coinMult: 1.6, giantGauge: true, pickupRadius: 100, quackCdMult: 0.9, xpMult: 1.1 },
     resTitle: '황금 왕관 공명',
     resDesc: '보스 처치 시 보너스 옥수수 +100%, 공허 오리 공격력 +18%'
@@ -2344,7 +2344,7 @@ const DUCKS = [
     accent: '#c084fc',
     startWeapon: 'prism_beam',
     passiveName: '프리즘 시너지',
-    passiveDesc: '경험치 +20%, 치명타 +12%, 쿨타임 -10%, 꽥!을 쓰면 7색 프리즘 광선 발사',
+    passiveDesc: '경험치 +20%, 치명타 +12%, 무기 쿨타임 -10%',
     stats: { maxHp: 136, speed: 222, atkMult: 1.16, critChance: 0.12, cdMult: 0.9, pickupRadius: 96, quackCdMult: 0.92, xpMult: 1.2 },
     resTitle: '칠색 프리즘 공명',
     resDesc: '보라색 오리 경험치 +20%, 꽥! 쿨타임 -15%'
@@ -2388,7 +2388,7 @@ const WEAPONS = {
   feather_dart: { id: 'feather_dart', name: '깃털 다트', icon: 'feather', element: 'PHYSICAL', dmg: 33, cd: 0.45, count: 1, spd: 570, range: 470, maxLv: 5, evo: 'wing_storm', evoPassive: 'chili', desc: '가까운 적 하나를 빠르게 연속으로 쏴요', up: {3:'깃털이 하나 늘고, 하나 더 꿰뚫어요',5:'깃털이 하나 더 늘어요'} },
   wing_storm: { id: 'wing_storm', name: '날개 폭풍', icon: 'wing_storm', element: 'PHYSICAL', isEvo: true, dmg: 60, cd: 0.25, count: 3, spd: 700, range: 560, pierce: 3, desc: '깃털 세 줄기를 쏟아붓고, 여섯 번마다 사방으로 터뜨려요' },
 
-  wing_wind: { id: 'wing_wind', name: '날개 강풍', icon: 'wind_gust', element: 'PHYSICAL', dmg: 31, bossK: 2.6, cd: 0.88, count: 2, spd: 470, range: 400, pierce: 3, maxLv: 5, evo: 'hurricane_blade', evoPassive: 'feather_shoes', desc: '날아갈수록 커지는 바람으로 적을 밀어내요', up: {3:'바람이 더 커져요',5:'바람이 더 커져요'} },
+  wing_wind: { id: 'wing_wind', name: '날개 강풍', icon: 'wind_gust', element: 'PHYSICAL', dmg: 31, bossK: 2.6, cd: 0.88, count: 2, spd: 470, range: 400, pierce: 3, maxLv: 5, evo: 'hurricane_blade', evoPassive: 'feather_shoes', desc: '날아갈수록 커지는 바람을 앞뒤로 보내 밀어내요', up: {3:'바람이 더 커져요',5:'바람이 더 커져요'} },
   hurricane_blade: { id: 'hurricane_blade', name: '허리케인 칼날', icon: 'wing_storm', element: 'PHYSICAL', isEvo: true, dmg: 52, cd: 1.5, count: 5, spd: 620, range: 540, pierce: 7, desc: '적을 빨아들이며 돌아다니는 회오리를 풀어 놔요' },
 
   bubble_pop: { id: 'bubble_pop', name: '버블 팝', icon: 'bubble', element: 'WATER', dmg: 29, cd: 0.82, count: 2, spd: 360, range: 420, maxLv: 5, evo: 'hydro_bomb', evoPassive: 'garlic_corn', desc: '둘레에 떠 있다가 적이 닿으면 터져요', up: {3:'물방울이 하나 늘어요',5:'물방울이 하나 더 늘어요'} },
@@ -4786,6 +4786,7 @@ const SHOT_ART = {
   void_orb: [26, 12, c => { cel(c, 'M2-12C9-12 13-6.6 13 0C13 6.6 9 12 2 12C-4 12-9 9-24 5C-18 3-18 1.6-22 0C-18-1.6-18-3-24-5C-9-9-4-12 2-12Z', '#A25BF5', '#5A1FA8', { lw: 2.4 }); dot(c, 3, 0, 5.4, 5.4, THEME.ink); dot(c, 3, 0, 2.8, 2.8, '#FF6BF0'); inkLine(c, 'M-2-7C0-8.4 3-8.8 5-8.2', 2, '#fff'); }],
   hydro: [28, 12, c => { cel(c, 'M20 0L4-9.6L-14-7L-24 0L-14 7L4 9.6Z', '#4C9BFA', '#1B5FC4', { lw: 2.4 }); inkLine(c, 'M-10-2.6L4-4.4L12-1', 2.6, '#fff'); }],
   steam: [24, 17, c => { cel(c, 'M14 3C19 1 18-8 10-8C8-15-4-16-7-9C-15-11-20-2-14 3C-17 10-8 15-2 11C4 16 15 12 14 3Z', '#fff', '#C9D2DE', { lw: 2.4 }); dot(c, 1, 0, 6.4, 6, '#FF9A2E'); dot(c, 2, -1, 3, 2.8, '#FFE066'); }],
+  wave: [44, 24, c => { cel(c, 'M-6-30C16-28 32-16 32 0C32 16 16 28-6 30C6 20 11 10 11 0C11-10 6-20-6-30Z', '#4C9BFA', '#1B5FC4', { lw: 3 }); inkLine(c, 'M4-25C18-20 26-11 26 0C26 11 18 20 4 25', 3.4, '#fff'); }],
   tsunami: [44, 24, c => { cel(c, 'M-6-30C16-28 32-16 32 0C32 16 16 28-6 30C6 20 11 10 11 0C11-10 6-20-6-30Z', '#7E5BF0', '#4322A3', { lw: 3 }); inkLine(c, 'M4-25C18-20 26-11 26 0C26 11 18 20 4 25', 3.4, '#fff'); }]
 };
 const PRISM_HUES = ['#F2543B', '#FF9A2E', '#FFD21F', '#5FD068', '#4C9BFA', '#B06CF5'];
@@ -4804,6 +4805,9 @@ function drawZone(ctx, z, t) {
       const a = t * 12 + i * 1.7;
       ctx.beginPath(); ctx.ellipse(sx, y, wd * 0.68, wd * 0.2, 0, a, a + 2.2); ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.strokeStyle = '#fff'; ctx.stroke();
     }
+  } else if (z.kind === 'heal') {
+    ctx.save(); ctx.scale(1, 0.6); dot(ctx, 0, 0, r, r, 'rgba(95, 208, 104, .34)'); ring(ctx, 0, 0, r, 4, '#5FD068'); ctx.restore();
+    for (let i = 0; i < 9; i++) { const a = i * 2.4 + z.seed, q = r * (0.2 + (i % 4) * 0.2), sway = Math.sin(t * 3 + i) * 0.16; ctx.save(); ctx.translate(Math.cos(a) * q, Math.sin(a) * q * 0.6); ctx.rotate(sway); putStamp(ctx, 'zone-sprout', 12, c => { cel(c, 'M0 8C-1 2-8 2-9-5C-3-6 0-3 0 1C0-4 4-8 9-7C9 0 2 2 0 8Z', '#74DB5A', '#1F9444', { lw: 2 }); }); ctx.restore(); }
   } else if (z.kind === 'flame') {
     ctx.save(); ctx.scale(1, 0.56); dot(ctx, 0, 0, r, r, 'rgba(216, 67, 12, .5)'); dot(ctx, 0, 0, r * 0.7, r * 0.7, 'rgba(255, 154, 46, .65)'); ctx.restore();
     for (let i = 0; i < 7; i++) {
@@ -5498,6 +5502,25 @@ const BOSS_MOVES = {
   mech_hydra: ['세 머리 연사!', '화염 휩쓸기!', '지뢰 살포!']
 };
 
+/** 오리마다 다른 꽥!. 공통 효과(밀어내기·탄환 지우기·잠깐 무적) 뒤에 GameEngine.duckQuack이 고유 효과를 얹는다 */
+const DUCK_QUACK = {
+  yellow: ['메아리 꽥!', '반 박자 뒤에 한 번 더 울려요'],
+  white: ['바람 꽥!', '회오리 둘을 풀고 3초 동안 빨라져요'],
+  skyblue: ['방울 꽥!', '다음 공격 한 번을 막는 방울을 둘러요'],
+  green: ['치유 꽥!', '4초 동안 체력을 채워 주는 풀밭이 돋아요'],
+  red: ['불꽃 꽥!', '둘레에 불길 여섯 개를 남겨요'],
+  blue: ['해일 꽥!', '보는 쪽으로 큰 물결을 보내 무리를 쓸어요'],
+  brown: ['철벽 꽥!', '3초 동안 받는 피해가 70% 줄어요'],
+  black: ['그림자 꽥!', '2.5초 동안 적이 나를 놓치고, 모든 공격이 치명타가 돼요'],
+  orange: ['벼락 꽥!', '맞은 적마다 벼락이 한 번 더 떨어져요'],
+  mint: ['얼음 꽥!', '주변 적을 2초 동안 꽁꽁 얼려요'],
+  pink: ['총출동 꽥!', '아기 오리들이 세 번 연달아 쏴요'],
+  gray: ['포격 꽥!', '적이 몰린 곳 여덟 군데에 포탄이 떨어져요'],
+  gold: ['황금 꽥!', '화면의 경험치와 옥수수를 모두 끌어와요'],
+  rainbow: ['무지개 꽥!', '갈라지는 빛줄기 일곱 개를 쏴요'],
+  purple: ['블랙홀 꽥!', '적을 빨아들이고 터지는 블랙홀을 만들어요']
+};
+
 const GameEngine = {
   active: false,
   paused: false,
@@ -5543,6 +5566,8 @@ const GameEngine = {
   zones: [],    // 바닥에 남거나 떠다니며 계속 피해를 주는 것(회오리, 불길, 증기)
   strikes: [],  // 잠시 뒤 떨어지는 폭격
   volley: 0,
+  echoT: 0,
+  salvo: null,
   tug: null,    // 보스가 주인공을 끌어당기는 중 { e, t, v }
   lightnings: [],
   explosions: [],
@@ -5808,6 +5833,11 @@ const GameEngine = {
       quackCd: 0,
       quackMaxCd: Math.max(4.5, 9 * (ds.quackCdMult || 1) * perms.quackCdMult),
       quackDmgMult: perms.quackDmgMult,
+      shield: 0,      // 방울 방패가 남은 시간
+      guardT: 0,      // 철벽
+      stealthT: 0,    // 그림자: 적이 decoy 위치를 쫓는다
+      decoyX: 0,
+      decoyY: 0,
       launchTimer: 0, // 버섯 대도약으로 날아가는 시간
       launchVx: 0,
       launchVy: 0,
@@ -5897,6 +5927,8 @@ const GameEngine = {
     this.strikes = [];
     this.volley = 0;
     this.tug = null;
+    this.echoT = 0;
+    this.salvo = null;
     this.lightnings = [];
     this.explosions = [];
     this.shockwaves = [];
@@ -6203,6 +6235,53 @@ const GameEngine = {
     this.comicBursts.push({ x, y, color, scale: safeScale, label, rot: (Math.random() - 0.5) * 0.5, life: 0.28, maxLife: 0.28 });
   },
 
+  /** 오리 고유 꽥! 효과. rad·dmg는 공통 충격파의 반경과 피해 */
+  duckQuack(rad, dmg) {
+    const p = this.player, near = () => this.enemies.filter(e => !e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= rad + e.r);
+    switch (this.duck.id) {
+      case 'yellow': this.echoT = 0.5; return;
+      case 'white':
+        p.hasteTimer = Math.max(p.hasteTimer, 3);
+        for (const k of [-1, 1]) this.addZone('quack', 'tornado', p.x, p.y, 54, 3, dmg * 0.22, 0.3, { ang: (p.facing >= 0 ? 0 : Math.PI) + k * 0.8, spd: 165, seek: true, pull: 110 });
+        return;
+      case 'skyblue': p.shield = 8; return;
+      case 'green': this.addZone('quack', 'heal', p.x, p.y, 92, 4, 0, 0.5, { heal: 0.022 }); return;
+      case 'red': for (let i = 0; i < 6; i++) { const a = i * 1.047; this.addZone('quack', 'flame', p.x + Math.cos(a) * 112, p.y + Math.sin(a) * 112, 44, 3.2, dmg * 0.2, 0.4, { burn: 0.3 }); } return;
+      case 'blue': {
+        const mv = Math.hypot(p.vx || 0, p.vy || 0) > 20, a = mv ? Math.atan2(p.vy, p.vx) : p.facing >= 0 ? 0 : Math.PI;
+        for (let i = -3; i <= 3; i++) this.shoot('water_cannon', p.x - Math.sin(a) * i * 42, p.y + Math.cos(a) * i * 42, a, { dmg: dmg * 0.7, kind: 'wave', color: '#4C9BFA', r: 25, spd: 380, life: 1.2, pierce: 99, knockback: 520 });
+        return;
+      }
+      case 'brown': p.guardT = 3; return;
+      case 'black': p.stealthT = 2.5; p.decoyX = p.x; p.decoyY = p.y; return;
+      case 'orange': near().slice(0, 12).forEach(e => { this.lightnings.push({ x1: e.x + 14, y1: e.y - 170, x2: e.x, y2: e.y, color: '#ffe047', life: 0.24, maxLife: 0.24 }); this.damageEnemy(e, dmg * 0.9, true, false, 'quack'); }); return;
+      case 'mint': near().forEach(e => { e.chillTimer = Math.max(e.chillTimer || 0, 3); if (!e.isBoss) e.freeze = 2; }); return;
+      case 'pink': this.salvo = { n: 3, t: 0 }; return;
+      case 'gray': for (let i = 0; i < 8; i++) { const c = this.findCluster(420, i) || { x: p.x + Math.cos(i) * 130, y: p.y + Math.sin(i) * 130 }, t = 0.35 + i * 0.08; this.strikes.push({ x: c.x + (Math.random() - 0.5) * 70, y: c.y + (Math.random() - 0.5) * 70, t, maxT: t, r: 74 * p.areaMult, dmg: dmg * 0.75, src: 'quack' }); } return;
+      case 'gold': this.activateMagnet(900, 2); this.items.forEach(it => { if (it.kind !== 'crate') it.pulled = true; }); p.giantGauge = Math.min(100, p.giantGauge + 20); return;
+      case 'rainbow': for (let i = 0; i < 7; i++) this.shoot('prism_beam', p.x, p.y, i * 0.8976, { dmg: dmg * 0.7, kind: 'prism', hueIdx: i, r: 13, spd: 580, life: 0.85, pierce: 4, split: 2 }); return;
+    }
+  },
+
+  /** 꽥!이 남긴 효과의 시간 흐름 (메아리, 총출동) */
+  updateQuackAfter(dt) {
+    const p = this.player;
+    for (const k of ['shield', 'guardT', 'stealthT']) if (p[k] > 0) p[k] = Math.max(0, p[k] - dt);
+    if (this.echoT > 0 && (this.echoT -= dt) <= 0) {
+      const r = 210 * p.areaMult, dmg = (50 + this.lv * 9 + p.atkFlat) * p.atkMult * p.quackDmgMult;
+      SoundEngine.playQuack();
+      this.spawnShockwave(p.x, p.y, r, '#FFE98A', 0.34, 5);
+      for (const e of [...this.enemies]) { const dx = e.x - p.x, dy = e.y - p.y; if (!e.dead && Math.hypot(dx, dy) <= r + e.r) { this.damageEnemy(e, dmg, true, false, 'quack'); this.applyKnockback(e, dx, dy, 260 * p.knockbackMult); } }
+      for (const pr of this.projs) if (pr.fromEnemy && Math.hypot(pr.x - p.x, pr.y - p.y) <= r) pr.life = 0;
+    }
+    if (this.salvo && (this.salvo.t -= dt) <= 0) {
+      this.salvo.t = 0.28;
+      const from = this.ducklings.length ? this.ducklings : [p], dmg = (24 + this.lv * 4 + p.atkFlat * 0.5) * p.atkMult * (this.duck.stats.minionDmgMult || 1);
+      for (let i = 0; i < Math.max(7, from.length * 2); i++) { const d = from[i % from.length]; this.shoot('duckling_whistle', d.x, d.y, i * 0.9, { dmg, kind: 'dart', color: '#FF86BA', homing: true, pierce: 2, r: 9, life: 1.3 }); }
+      if (--this.salvo.n <= 0) this.salvo = null;
+    }
+  },
+
   /**
    * 곧 맞을 공격이 있으면 남은 시간(초), 없으면 -1.
    * 탄환·바닥 폭발·레이저·보스 돌진을 본다. 이때 꽥!을 누르면 "딱 맞춘 꽥!"이 된다.
@@ -6326,23 +6405,8 @@ const GameEngine = {
       this.spawnShockwave(p.x, p.y, rad * 0.64, '#ffffff', 0.24, 3.5);
       this.spawnParticles(p.x, p.y, '#FFC91F', 12, 230, 'spark');
       this.spawnParticles(p.x, p.y, '#FFF6BF', 7, 195, 'star');
-      this.addDmgText(p.x, p.y - 34, '꽥!!', '#FFC91F', 44, true);
-      if (this.duck.id === 'rainbow') {
-        const pDmg = (48 + this.lv * 9 + p.atkFlat) * p.atkMult;
-        for (let b = 0; b < 7; b++) {
-          const a = (b * Math.PI * 2) / 7;
-          const pr = this.projPool.acquire();
-          pr.x = p.x; pr.y = p.y;
-          pr.tx1 = p.x; pr.ty1 = p.y; pr.tx2 = p.x; pr.ty2 = p.y;
-          pr.vx = Math.cos(a) * 580; pr.vy = Math.sin(a) * 580;
-          pr.r = 12 * p.areaMult; pr.dmg = pDmg; pr.pierce = 4;
-          pr.life = 0.85; pr.maxLife = 0.85;
-          pr.kind = 'prism'; pr.hueIdx = b; pr.color = '#f472b6';
-          pr.srcId = 'quack';
-          pr.fromEnemy = false; pr.hitIds = new Set();
-          this.projs.push(pr);
-        }
-      }
+      this.addDmgText(p.x, p.y - 34, DUCK_QUACK[this.duck.id][0], '#FFC91F', 30, true);
+      this.duckQuack(rad, baseDmg);
     }
     if (perfect) this.perfectQuack();
     return true;
@@ -6353,7 +6417,7 @@ const GameEngine = {
     const p = this.player;
     let dmg = rawDmg;
     let crit = !!(opts && opts.forceCrit);
-    if (!crit && canCrit && Math.random() < p.critChance + ((opts && opts.critAdd) || 0)) {
+    if (!crit && canCrit && (p.stealthT > 0 || Math.random() < p.critChance + ((opts && opts.critAdd) || 0))) {
       crit = true;
     }
     if (crit) dmg *= p.critMult;
@@ -6486,7 +6550,6 @@ const GameEngine = {
       this.feverTimer = PACING.FEVER_SEC;
       this.spawnShockwave(p.x, p.y, 145, '#FFC91F', 0.34, 5);
       this.spawnParticles(p.x, p.y, '#FFC91F', 8, 185, 'star');
-      this.addDmgText(p.x, p.y - 44, '피버!', '#FFC91F', 38, true);
       SoundEngine.playClaim();
     }
     // Relic: Vamp Berry heal every 80 kills
@@ -6685,7 +6748,16 @@ const GameEngine = {
       SoundEngine.playWeaponShot('wind');
       return false;
     }
-    let finalTaken = taken;
+    if (p.shield > 0) {
+      p.shield = 0;
+      p.invuln = 0.8;
+      this.spawnShockwave(p.x, p.y, 120, '#8FE3FF', 0.3, 5);
+      this.spawnParticles(p.x, p.y, '#BDEBFF', 10, 190, 'spark');
+      this.addDmgText(p.x, p.y - 28, '막았다!', '#8FE3FF', 22, true);
+      SoundEngine.playWeaponShot('bubble');
+      return false;
+    }
+    let finalTaken = p.guardT > 0 ? Math.max(1, Math.round(taken * 0.3)) : taken;
     if (fromBoss && this.duck.id === 'purple' && this.resMap.brown) {
       finalTaken = Math.max(1, Math.round(finalTaken * 0.85));
     }
@@ -7314,7 +7386,8 @@ const GameEngine = {
       /* 날개 강풍: 날아갈수록 커지는 초승달 하나. 초월하면 적을 빨아들이는 회오리 */
       case 'wing_wind':
         SoundEngine.playWeaponShot('wind');
-        this.shoot(id, p.x, p.y, aim, { dmg: dmg * (0.9 + count * 0.2), kind: 'wind', r: 15 + count * 2, grow: 30 + count * 7, pierce: 99, knockback: 130 * pushKb });
+        // 앞으로 하나, 뒤로 작은 것 하나
+        for (const [turn, k] of [[0, 1], [Math.PI, 0.7]]) this.shoot(id, p.x, p.y, aim + turn, { dmg: dmg * (0.9 + count * 0.2) * k, kind: 'wind', r: (15 + count * 2) * k, grow: (32 + count * 7) * k, pierce: 99, knockback: 90 * pushKb });
         return;
       case 'hurricane_blade': {
         SoundEngine.playWeaponShot('wind');
@@ -7621,6 +7694,14 @@ const GameEngine = {
       z.tickT -= dt;
       const tick = z.tickT <= 0;
       if (tick) z.tickT = z.every;
+      if (z.heal) {
+        if (tick && Math.hypot(this.player.x - z.x, this.player.y - z.y) <= z.r + 12 && this.player.hp < this.player.maxHp) {
+          const h = Math.max(1, Math.round(this.player.maxHp * z.heal));
+          this.player.hp = Math.min(this.player.maxHp, this.player.hp + h);
+          this.addDmgText(this.player.x, this.player.y - 26, '+' + h, '#7CE86F', 17);
+        }
+        continue;
+      }
       if (!tick && !z.pull) continue;
       for (const e of this.hash.query(z.x, z.y, z.r + 40, [])) {
         if (e.dead) continue;
@@ -8662,7 +8743,8 @@ const GameEngine = {
       }
       e.walkPhase = (e.walkPhase || 0) + dt * Math.max(4, Math.hypot(e.vx || 0, e.vy || 0) * 0.085);
 
-      const dx = p.x - e.x, dy = p.y - e.y;
+      const lost = p.stealthT > 0 && !e.isBoss; // 그림자 꽥!: 적은 마지막으로 본 자리를 쫓는다
+      const dx = (lost ? p.decoyX : p.x) - e.x, dy = (lost ? p.decoyY : p.y) - e.y;
       const d = Math.hypot(dx, dy) || 1;
       if (e.kind === 'treasure_goblin' && d > 1150) {
         this.enemies.splice(i, 1);
@@ -8677,7 +8759,10 @@ const GameEngine = {
 
       const chillMult = e.chillTimer > 0 ? 0.65 : 1.0;
       const spd = e.speed * chillMult * (e.isBoss ? 1.0 : voidSlowMult);
-      if (e.kind === 'bomber_bug' && (e.fuseTimer || 0) > 0) {
+      if (e.freeze > 0) {
+        e.freeze -= dt;
+        e.vx = e.vy = 0;
+      } else if (e.kind === 'bomber_bug' && (e.fuseTimer || 0) > 0) {
         e.vx = 0;
         e.vy = 0;
         e.fuseTimer -= dt;
@@ -8838,7 +8923,7 @@ const GameEngine = {
       if (e.kind === 'bomber_bug' && !e.fuseTimer && d <= 62) {
         e.fuseTimer = 0.50;
         SoundEngine.playClick();
-      } else if (e.kind !== 'treasure_goblin' && e.kind !== 'bomber_bug' && !(e.burrow > 0) && d <= p.r + e.r - 3) {
+      } else if (e.kind !== 'treasure_goblin' && e.kind !== 'bomber_bug' && !(e.burrow > 0) && !(e.freeze > 0) && Math.hypot(p.x - e.x, p.y - e.y) <= p.r + e.r - 3) {
         if (d <= p.r + e.r - 3 && p.invuln <= 0 && p.giantTimer <= 0) {
           // 보스와 부딪힌 피해는 예고된 공격보다 약하게 하고, 빠져나갈 틈을 준다
           const ram = e.isBoss && !(e.dashTimer > 0);
@@ -8851,6 +8936,7 @@ const GameEngine = {
       }
     }
 
+    this.updateQuackAfter(dt);
     this.updateZones(dt);
 
     // Update Projectiles
@@ -9058,7 +9144,7 @@ const GameEngine = {
       const it = this.items[i];
       const dx = p.x - it.x, dy = p.y - it.y;
       const d = Math.hypot(dx, dy);
-      if (it.kind !== 'crate' && d <= p.pickupRadius * 0.9 && d > 1) {
+      if (it.kind !== 'crate' && (it.pulled || d <= p.pickupRadius * 0.9) && d > 1) {
         it.x += (dx / d) * 420 * dt;
         it.y += (dy / d) * 420 * dt;
       }
@@ -9729,8 +9815,12 @@ const GameEngine = {
       isQuacking: p.quackMaxCd > 0 && p.quackCd > p.quackMaxCd - 0.38,
       velTilt: Math.max(-0.13, Math.min(0.13, (p.vx || 0) / 1900)),
       mood: p.hitFlash > 0 ? 'hurt' : fever || fury ? 'fierce' : 'normal',
+      ghostAlpha: p.stealthT > 0 ? 0.45 : 1,
       time: t
     }, 1.5);
+
+    if (p.shield > 0) { ctx.globalAlpha = p.shield < 1.5 ? 0.5 + Math.sin(t * 16) * 0.4 : 0.9; dot(ctx, p.x, p.y - 2, 33, 33, 'rgba(143, 227, 255, .28)'); ring(ctx, p.x, p.y - 2, 33, 3.4, '#8FE3FF'); inkLine(ctx, `M${p.x - 21} ${p.y - 12}Q${p.x - 17} ${p.y - 25} ${p.x - 5} ${p.y - 28}`, 3.4, '#fff'); ctx.globalAlpha = 1; }
+    if (p.guardT > 0) { ring(ctx, p.x, p.y, 34, 8, THEME.ink); ring(ctx, p.x, p.y, 34, 4.6, '#E0975A'); }
 
     const pct = Math.max(0, Math.min(1, p.hp / p.maxHp));
     // 방금 깎인 만큼은 잠깐 흰색으로 남았다가 줄어든다
@@ -11893,11 +11983,11 @@ const AppController = {
     this.$('duckDetailStars').textContent = unl ? '★'.repeat(star) + '☆'.repeat(5 - star) : '';
     this.$('duckDetailName').textContent = d.name;
     this.$('duckDetailTitle').textContent = d.title;
-    this.$('duckDetailPassive').innerHTML = `<h3>고유 능력</h3>${d.passiveDesc}${d.id !== 'purple' && d.resDesc ? `<h3 style="margin-top:8px;">보라색 오리에게 주는 힘</h3>${d.resDesc}` : ''}`;
+    this.$('duckDetailPassive').innerHTML = `<h3>${DUCK_QUACK[d.id][0]}</h3>${DUCK_QUACK[d.id][1]}<h3 style="margin-top:8px;">고유 능력</h3>${d.passiveDesc}${d.id !== 'purple' && d.resDesc ? `<h3 style="margin-top:8px;">보라색 오리에게 주는 힘</h3>${d.resDesc}` : ''}`;
 
     // 다음 별에서 얼마나 오르는지 같은 줄에 보여 준다
-    const hpAt = n => Math.round((d.stats.maxHp || 120) * (1 + (n - 1) * 0.10));
-    const atkAt = n => Math.round(((d.stats.atkMult || 1) + (n - 1) * 0.12) * 100);
+    const hpAt = n => Math.round((d.stats.maxHp || 120) * (1 + (n - 1) * 0.13));
+    const atkAt = n => Math.round(((d.stats.atkMult || 1) + (n - 1) * 0.15) * 100);
     const up = (cur, nxt) => unl && star < 5 ? `<em>▲${nxt - cur}</em>` : '';
     this.$('duckDetailStarTable').innerHTML = `<div class="detail-stats num">
         <div>체력<b>${hpAt(star)} ${up(hpAt(star), hpAt(star + 1))}</b></div>
