@@ -10,6 +10,9 @@
 <meta name="apple-mobile-web-app-title" content="꽥꽥 특공대">
 <meta name="theme-color" content="#1B1A17">
 <title>꽥꽥 특공대</title>
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900&display=swap">
@@ -1033,6 +1036,7 @@
     100% { transform: translate(var(--ex), var(--ey)) scale(.7); }
   }
 
+  @media (max-width: 430px) { .result-loot { padding: 12px; gap: 8px 4px; } .result-loot span { font-size: 18px; gap: 2px; } }
   @media (max-width: 380px) {
     .lobby-topbar { gap: 8px; padding-left: 12px; padding-right: 12px; } .money-plate { padding: 0 5px; gap: 2px; font-size: 13px; } .money { gap: 2px; min-width: 41px; justify-content: center; }
     .chest { grid-template-columns: 80px 1fr; } .chest-main { padding: 10px; } .chest-main .two-btn { gap: 6px; } .chest-main .two-btn .btn { padding: 4px 2px; font-size: 15px; gap: 3px; }
@@ -10729,50 +10733,13 @@ const AppController = {
     return v.toLocaleString();
   },
 
+  /** 홈 화면에 설치할 때 쓰는 정보. file://에서는 브라우저가 막아 오류가 나므로 웹 주소에서만 연결한다 */
   installPwaManifest() {
-    try {
-      if (typeof document === 'undefined' || !document.head || typeof document.createElement !== 'function') return;
-      if (typeof Blob === 'undefined' || typeof URL === 'undefined' || typeof URL.createObjectURL !== 'function') return;
-      const ic = document.createElement('canvas');
-      ic.width = 192; ic.height = 192;
-      const ictx = ic.getContext && ic.getContext('2d');
-      let iconUrl = '';
-      if (ictx) {
-        ictx.fillStyle = THEME.yellow;
-        ictx.fillRect(0, 0, 192, 192);
-        ictx.fillStyle = THEME.tomato;
-        ictx.beginPath();
-        ictx.moveTo(0, 150); ictx.lineTo(192, 118); ictx.lineTo(192, 192); ictx.lineTo(0, 192);
-        ictx.fill();
-        drawStickerDuck(ictx, 97, 112, { duck: DUCKS[0], scale: 3.5, facing: 1, time: 1, shadow: null });
-        iconUrl = typeof ic.toDataURL === 'function' ? ic.toDataURL('image/png') : '';
-      }
-      if (iconUrl) {
-        const fav = document.createElement('link');
-        fav.rel = 'icon';
-        fav.type = 'image/png';
-        fav.href = iconUrl;
-        document.head.appendChild(fav);
-        const touchIco = document.createElement('link');
-        touchIco.rel = 'apple-touch-icon';
-        touchIco.href = iconUrl;
-        document.head.appendChild(touchIco);
-      }
-      const manifest = {
-        name: '꽥꽥 특공대',
-        short_name: '꽥꽥 특공대',
-        start_url: '.',
-        display: 'standalone',
-        background_color: THEME.yellow,
-        theme_color: THEME.ink,
-        icons: iconUrl ? [{ src: iconUrl, sizes: '192x192', type: 'image/png' }] : []
-      };
-      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-      const link = document.createElement('link');
-      link.rel = 'manifest';
-      link.href = URL.createObjectURL(blob);
-      document.head.appendChild(link);
-    } catch (e) {}
+    if (typeof location === 'undefined' || !/^https?:$/.test(location.protocol)) return;
+    const link = document.createElement('link');
+    link.rel = 'manifest';
+    link.href = 'manifest.webmanifest';
+    document.head.appendChild(link);
   },
 
   init() {
