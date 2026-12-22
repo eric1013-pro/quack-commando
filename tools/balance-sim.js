@@ -99,6 +99,8 @@ function steer(skilled) {
   let gem = null, bd = 420;
   for (const g of G.xpGems) { const d = Math.hypot(g.x - p.x, g.y - p.y); if (d < bd) { bd = d; gem = g; } }
   if (gem) goals.push([gem, 1.2]);
+  const ev = G.event && G.event.st, evId = ev && G.chapter.id;
+  if (ev && G.event.def.points && evId !== 'void') { const pts = G.event.def.points(ev).map(([x, y]) => ({ x, y })).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y)); if (pts[0]) goals.push([pts[0], 2.4]); }
   const nearby = G.enemies.filter(e => Math.abs(e.x - p.x) < 270 && Math.abs(e.y - p.y) < 270);
   let best = -1, bestScore = -Infinity;
   for (let i = 0; i <= 16; i++) {
@@ -111,6 +113,9 @@ function steer(skilled) {
         if (d < 110) score -= (e.isBoss ? 6 : e.isElite ? 3 : 1.4) * Math.exp(-Math.max(0, d) / 22);
       }
       for (const h of G.hazards) if (Math.hypot(h.x - nx, h.y - ny) < h.r + p.r + 8) score -= 8;
+      if (evId === 'city') for (const c of ev.cars) if (Math.abs(ny - c.y) < 50) score -= 5;
+      if (evId === 'volcano') for (const b of ev.bombs) if (Math.hypot(b.x - nx, b.y - ny) < 78) score -= 5;
+      if (evId === 'beach') for (const w of ev.waves) if (w.wait <= 0 && (w.x - p.x) * w.dir < 0 && Math.abs(w.x - p.x) < 330) score -= Math.abs(ny - w.gap) / 40;
       for (const m of G.embers || []) if (Math.hypot(m.x - nx, m.y - ny) < m.r + p.r * 0.6) score -= 2;
       for (const e of nearby) if (e.hop > 0 || (e.wind > 0 && e.kind === 'yeti_slime')) { if (Math.hypot(e.hx - nx, e.hy - ny) < 62) score -= 4; }
       for (const b of G.bossBeams) {

@@ -614,6 +614,7 @@
   @keyframes tag-in { from { transform: translateY(-16px); opacity: 0; } }
   .hud-tag.is-red { background: var(--tomato); } .hud-tag.is-ink { background: var(--ink); color: var(--yellow); }
   .hud-tag.is-blue { background: var(--blue); } .hud-tag.is-yellow { background: var(--yellow); color: var(--ink); }
+  .hud-tag.is-event { background: var(--teal); color: var(--ink); text-align: center; line-height: 1.25; } .hud-tag.is-event b { display: block; } .hud-tag.is-event small { display: block; font: 700 13px/1.35 var(--body); }
   #bossWarningBanner.active { font-size: 22px; }
 
   .boss-bar { display: none; width: min(86vw, 460px); margin-top: 22px; }
@@ -1317,6 +1318,7 @@
     </div>
     <div id="bossWarningBanner" class="hud-tag is-red"><span id="bossWarningText">보스 접근</span></div>
     <div id="waveEventBanner" class="hud-tag is-ink"><span id="waveEventText">적 무리 출현!</span></div>
+      <div id="eventBanner" class="hud-tag is-event"><span id="eventBannerText"></span></div>
     <div id="supplyEdgeChip" class="hud-tag is-blue" aria-live="polite"><span id="supplyEdgeText">보급 투하!</span></div>
     <div id="hudZoneWarn" class="hud-tag is-red">안전 구역 밖!</div>
     <div id="hudFuryPill" class="hud-tag is-yellow num"><span id="hudFuryText">광폭 0.0초</span></div>
@@ -5519,6 +5521,185 @@ const BOSS_MOVES = {
   mech_hydra: ['세 머리 연사!', '화염 휩쓸기!', '지뢰 살포!']
 };
 
+/* ---------------------------------------------------------------------------
+   챕터 고유 이벤트. 정규 판에서 29초와 86초에 시작한다(무한 생존은 90초마다).
+   start로 상태를 만들고, update(st, G, dt)가 true를 돌려주면 일찍 끝난다. under는 바닥에, over는 캐릭터 위에 그린다.
+   --------------------------------------------------------------------------- */
+const CHAPTER_EVENTS = {
+  park: {
+    name: '길 잃은 아기 오리', hint: '데려오면 끝까지 함께 싸워요', dur: 20,
+    start: G => { const a = Math.random() * 6.28, r = 250; return { x: G.player.x + Math.cos(a) * r, y: G.player.y + Math.sin(a) * r, near: 0 }; },
+    update(s, G, dt) {
+      const p = G.player, d = Math.hypot(p.x - s.x, p.y - s.y);
+      s.near = d < 74 ? s.near + dt : Math.max(0, s.near - dt);
+      if (s.near < 1.2) return false;
+      G.rescued += 1; G.syncDucklings();
+      p.hp = Math.min(p.maxHp, p.hp + p.maxHp * 0.15);
+      G.spawnShockwave(s.x, s.y, 130, '#FFC91F', 0.36, 5); G.spawnParticles(s.x, s.y, '#FFC91F', 14, 190, 'star');
+      G.addDmgText(p.x, p.y - 40, '아기 오리 합류!', '#FFC91F', 24, true); SoundEngine.playClaim();
+      return true;
+    },
+    points: s => [[s.x, s.y, '#FFC91F']],
+    under(ctx, s, G, t) { ctx.save(); ctx.translate(s.x, s.y + 8); ctx.scale(1, 0.6); dot(ctx, 0, 0, 74, 74, 'rgba(255, 201, 31, .2)'); ctx.setLineDash([12, 9]); ctx.lineDashOffset = -t * 24; ring(ctx, 0, 0, 74, 4, '#FFC91F'); ctx.setLineDash([]); ctx.restore(); },
+    over(ctx, s, G, t) {
+      drawStickerDuck(ctx, s.x, s.y - Math.abs(Math.sin(t * 6)) * 5, { duck: DUCKS[0], scale: 0.62, time: t, facing: G.player.x > s.x ? 1 : -1, mood: 'hurt' }, 1.2);
+      drawGameText(ctx, s.near > 0 ? '꽥?' : '엄마…', s.x, s.y - 34, { size: 15 });
+      if (s.near > 0) { ctx.fillStyle = THEME.ink; ctx.fillRect(s.x - 24, s.y + 20, 48, 9); ctx.fillStyle = '#FFC91F'; ctx.fillRect(s.x - 22, s.y + 22, 44 * Math.min(1, s.near / 1.2), 5); }
+    }
+  },
+  city: {
+    name: '트럭이 지나가요!', hint: '적을 도로로 꾀어내세요', dur: 17,
+    start: () => ({ next: 0.4, cars: [] }),
+    update(s, G, dt) {
+      const p = G.player;
+      if ((s.next -= dt) <= 0) { s.next = 1.9; const dir = Math.random() < 0.5 ? 1 : -1; s.cars.push({ y: p.y + (Math.random() - 0.35) * 190, x: p.x - dir * 620, dir, wait: 1.1, hit: new Set(), col: s.cars.length % 3 }); }
+      for (let i = s.cars.length - 1; i >= 0; i--) {
+        const c = s.cars[i];
+        if (c.wait > 0) { c.wait -= dt; c.x = p.x - c.dir * 620; if (c.wait <= 0) SoundEngine.playWeaponShot('wind'); continue; }
+        c.x += c.dir * 680 * dt;
+        for (const e of G.hash.query(c.x, c.y, 90, [])) if (!e.dead && !c.hit.has(e) && Math.abs(e.x - c.x) < 62 + e.r && Math.abs(e.y - c.y) < 26 + e.r) { c.hit.add(e); G.damageEnemy(e, (170 + G.lv * 26) * G.player.atkMult, false, false, 'gimmick'); G.applyKnockback(e, c.dir, (e.y - c.y) / 40, 460); }
+        if (!c.hit.has(p) && Math.abs(p.x - c.x) < 62 + p.r && Math.abs(p.y - c.y) < 24 + p.r * 0.6 && p.invuln <= 0) { c.hit.add(p); if (G.onPlayerDamaged(Math.round(p.maxHp * 0.16), false)) return true; p.launchTimer = 0.2; p.launchVx = c.dir * 420; p.launchVy = 0; }
+        if (Math.abs(c.x - p.x) > 900) s.cars.splice(i, 1);
+      }
+      return false;
+    },
+    under(ctx, s, G, t) { for (const c of s.cars) { const x = G.player.x - 620, k = c.wait > 0 ? 0.34 + Math.sin(t * 18) * 0.1 : 0.14; ctx.fillStyle = `rgba(213, 54, 30, ${k})`; ctx.fillRect(x, c.y - 28, 1240, 56); if (c.wait > 0) { ctx.fillStyle = '#FFC91F'; for (let q = ((t * 260) % 90); q < 1240; q += 90) { const ax = c.dir > 0 ? x + q : x + 1240 - q; ctx.beginPath(); ctx.moveTo(ax, c.y - 13); ctx.lineTo(ax + c.dir * 17, c.y); ctx.lineTo(ax, c.y + 13); ctx.fill(); } } } },
+    over(ctx, s) { for (const c of s.cars) if (c.wait <= 0) { ctx.save(); ctx.translate(c.x, c.y); ctx.scale(c.dir, 1); dot(ctx, 0, 26, 62, 9, 'rgba(27,26,23,.28)'); putStamp(ctx, 'truck' + c.col, 72, q => { const [a, b] = [['#F2543B', '#B32512'], ['#4C9BFA', '#1F5FC9'], ['#5FD068', '#25A348']][c.col]; cel(q, 'M-60-34L22-34L22 18L-60 18Z', '#fff', '#C9D2DE', { lw: 3.2 }); cel(q, 'M22-22L46-22L60-4L60 18L22 18Z', a, b, { lw: 3.2 }); cel(q, 'M30-16L43-16L52-3L30-3Z', '#BDEBFF', '#7CC6EA', { lw: 2.4 }); [[-38, 20], [40, 20]].forEach(([x, y]) => { dot(q, x, y, 11, 11, THEME.ink); dot(q, x, y, 5, 5, '#D3DCE8'); }); inkLine(q, 'M-50-8L12-8', 3, a); }); ctx.restore(); } }
+  },
+  beach: {
+    name: '큰 물결!', hint: '물결 사이 빈틈으로 빠져나가세요', dur: 15,
+    start: () => ({ next: 0.5, waves: [] }),
+    update(s, G, dt) {
+      const p = G.player;
+      if (s.waves.length < 3 && (s.next -= dt) <= 0) { s.next = 4.2; const dir = Math.random() < 0.5 ? 1 : -1; s.waves.push({ x: p.x - dir * 330, dir, gap: p.y + (Math.random() < 0.5 ? 1 : -1) * (90 + Math.random() * 70), wait: 1.5, hit: new Set() }); }
+      for (const w of s.waves) {
+        if (w.wait > 0) { w.wait -= dt; w.x = p.x - w.dir * 330; continue; }
+        w.x += w.dir * 205 * dt;
+        for (const e of G.enemies) if (!e.dead && Math.abs(e.x - w.x) < 26 + e.r && Math.abs(e.y - w.gap) > 62) { if (!e.isBoss) e.x += w.dir * 190 * dt; if (!w.hit.has(e)) { w.hit.add(e); G.damageEnemy(e, (70 + G.lv * 13) * p.atkMult, false, false, 'gimmick'); } }
+        if (Math.abs(p.x - w.x) < 30 && Math.abs(p.y - w.gap) > 58) { p.x += w.dir * 190 * dt; if (!w.hit.has(p) && p.invuln <= 0) { w.hit.add(p); if (G.onPlayerDamaged(Math.round(p.maxHp * 0.1), false)) return true; } }
+      }
+      return false;
+    },
+    over(ctx, s, G, t) {
+      for (const w of s.waves) {
+        if (w.wait <= 0 && Math.abs(w.x - G.player.x) > 720) continue;
+        const y0 = G.player.y - 620, y1 = G.player.y + 620;
+        for (const [a, b] of [[y0, w.gap - 62], [w.gap + 62, y1]]) {
+          if (b <= a) continue;
+          ctx.globalAlpha = w.wait > 0 ? 0.35 + Math.sin(t * 12) * 0.12 : 0.92;
+          ctx.beginPath(); ctx.moveTo(w.x - w.dir * 34, a);
+          for (let y = a; y <= b; y += 20) ctx.lineTo(w.x + w.dir * (16 + Math.sin(y * 0.09 + t * 7) * 9), Math.min(y, b));
+          ctx.lineTo(w.x - w.dir * 34, b); ctx.closePath(); ctx.fillStyle = '#2CC4DD'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = THEME.ink; ctx.stroke();
+          ctx.beginPath(); for (let y = a; y <= b; y += 20) ctx.lineTo(w.x + w.dir * (6 + Math.sin(y * 0.09 + t * 7) * 9), Math.min(y, b)); ctx.lineWidth = 7; ctx.strokeStyle = '#fff'; ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+        if (w.wait > 0) { ctx.fillStyle = 'rgba(95, 208, 104, .4)'; ctx.fillRect(G.player.x - 330, w.gap - 58, 660, 116); }
+      }
+    }
+  },
+  desert: {
+    name: '모래 폭풍', hint: '바람을 타고 날아오는 보석을 주우세요', dur: 16,
+    start: G => ({ ang: Math.atan2(-G.player.y, -G.player.x) + (Math.random() - 0.5) * 1.2, next: 0.4, k: 0 }), // 구역 안쪽으로 분다
+    update(s, G, dt) {
+      const p = G.player, vx = Math.cos(s.ang), vy = Math.sin(s.ang);
+      s.k = Math.min(1, s.k + dt * 1.5);
+      p.x += vx * 62 * s.k * dt; p.y += vy * 62 * s.k * dt;
+      for (const e of G.enemies) if (!e.dead && !e.isBoss) { e.x += vx * 58 * dt; e.y += vy * 58 * dt; }
+      if ((s.next -= dt) <= 0) { s.next = 0.55; const off = (Math.random() - 0.5) * 420; G.xpGems.push({ x: p.x - vx * 300 - vy * off, y: p.y - vy * 300 + vx * off, tier: 2, val: 6, age: 14, magnet: false, wind: s }); }
+      for (const g of G.xpGems) if (g.wind === s && !g.magnet) { g.x += vx * 150 * dt; g.y += vy * 150 * dt; }
+      return false;
+    },
+    screen(ctx, s, G, t, w, h, px, py) {
+      ctx.save(); ctx.globalAlpha = 0.34 * s.k; ctx.fillStyle = '#E8A94C'; ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.arc(px, py, 150, 0, 6.29, true); ctx.fill(); ctx.globalAlpha = 0.2 * s.k; ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.arc(px, py, 215, 0, 6.29, true); ctx.fill();
+      ctx.globalAlpha = 0.6 * s.k; ctx.strokeStyle = '#FFF1CB'; ctx.lineWidth = 3; ctx.lineCap = 'round'; const L = Math.max(w, h) * 1.3;
+      ctx.translate(w / 2, h / 2); ctx.rotate(s.ang); ctx.beginPath(); for (let i = 0; i < 14; i++) { const y = (i / 13 - 0.5) * L, x = ((t * (520 + i * 37) + i * 211) % L) - L / 2; ctx.moveTo(x, y); ctx.lineTo(x + 60 + (i % 3) * 30, y); } ctx.stroke(); ctx.restore();
+    }
+  },
+  glacier: {
+    name: '눈보라', hint: '모닥불 곁에서는 얼지 않고 더 빨리 쏴요', dur: 17,
+    start: G => ({ cold: 0, fires: [0, 1, 2].map(i => { const a = Math.random() * 0.8 + i * 2.1; return { x: G.player.x + Math.cos(a) * (110 + i * 60), y: G.player.y + Math.sin(a) * (110 + i * 60) }; }) }),
+    update(s, G, dt) {
+      const p = G.player, warm = s.fires.some(f => Math.hypot(p.x - f.x, p.y - f.y) < 92);
+      s.cold = Math.max(0, Math.min(1, s.cold + (warm ? -0.9 : 0.17) * dt));
+      if (warm) p.rushTimer = Math.max(p.rushTimer, 0.2);
+      if (s.cold > 0.55) { p.x -= (p.vx || 0) * 0.4 * dt; p.y -= (p.vy || 0) * 0.4 * dt; }
+      if (s.cold >= 1 && p.invuln <= 0) { s.cold = 0.6; if (G.onPlayerDamaged(Math.round(p.maxHp * 0.07), false)) return true; }
+      for (const e of G.enemies) if (!e.isBoss && Math.random() < dt * 0.5) e.chillTimer = Math.max(e.chillTimer, 0.8);
+      return false;
+    },
+    points: s => s.fires.map(f => [f.x, f.y, '#FF9A2E']),
+    under(ctx, s) { for (const f of s.fires) { ctx.save(); ctx.translate(f.x, f.y + 8); ctx.scale(1, 0.62); dot(ctx, 0, 0, 92, 92, 'rgba(255, 154, 46, .26)'); ring(ctx, 0, 0, 92, 4, '#FF9A2E'); ctx.restore(); } },
+    over(ctx, s, G, t) { for (const f of s.fires) { ctx.save(); ctx.translate(f.x, f.y); putStamp(ctx, 'fire-logs', 22, c => { cel(c, 'M-18 8L16-2L18 4L-16 14Z', '#C9844A', '#87501F', { lw: 2.4 }); cel(c, 'M18 8L-16-2L-18 4L16 14Z', '#C9844A', '#87501F', { lw: 2.4 }); }); const k = 1 + Math.sin(t * 13 + f.x) * 0.12; ctx.scale(k, 2 - k); putStamp(ctx, 'fire-flame', 26, c => { cel(c, 'M0-25C5-13 14-9 12 1C10 9-10 9-12 1C-14-7-5-11 0-25Z', '#FF8A1F', '#D8430C', { lw: 2.6 }); flat(c, 'M0-11C3-4 7-2 5 2C3 6-3 6-5 2C-7-2-2-4 0-11Z', '#FFE066'); }); ctx.restore(); } const p = G.player; if (s.cold > 0.05) { ctx.fillStyle = THEME.ink; ctx.fillRect(p.x - 27, p.y + 39, 54, 9); ctx.fillStyle = s.cold > 0.7 && Math.sin(t * 16) > 0 ? '#fff' : '#6FCBF5'; ctx.fillRect(p.x - 25, p.y + 41, 50 * s.cold, 5); } },
+    screen(ctx, s, G, t, w, h) { ctx.save(); ctx.globalAlpha = 0.12 + s.cold * 0.24; ctx.fillStyle = '#BDEBFF'; ctx.fillRect(0, 0, w, h); ctx.globalAlpha = 0.75; ctx.fillStyle = '#fff'; for (let i = 0; i < 46; i++) { const x = ((i * 97 - t * (190 + (i % 5) * 40)) % (w + 40) + w + 40) % (w + 40) - 20, y = ((i * 61 + t * (130 + (i % 4) * 40)) % (h + 40)) - 20; ctx.fillRect(x, y, 3 + (i % 3) * 2, 3 + (i % 3)); } ctx.restore(); }
+  },
+  volcano: {
+    name: '용암탄이 떨어져요!', hint: '그림자를 피하고 적을 맞히세요', dur: 16,
+    start: () => ({ next: 0.3, bombs: [] }),
+    update(s, G, dt) {
+      const p = G.player;
+      if ((s.next -= dt) <= 0) { s.next = 0.5; const a = Math.random() * 6.28, r = Math.random() < 0.3 ? 30 : 60 + Math.random() * 190; s.bombs.push({ x: p.x + Math.cos(a) * r, y: p.y + Math.sin(a) * r, t: 1.15 }); }
+      for (let i = s.bombs.length - 1; i >= 0; i--) {
+        const b = s.bombs[i];
+        if ((b.t -= dt) > 0) continue;
+        s.bombs.splice(i, 1);
+        G.triggerExplosion(b.x, b.y, 62, (95 + G.lv * 17) * p.atkMult, '#FF7A1F', 'gimmick'); SoundEngine.playExplosion();
+        if (G.embers.length < 26) G.embers.push({ x: b.x, y: b.y, r: 34, life: 3.4, maxLife: 3.4, dmg: Math.round(p.maxHp * 0.06) + p.armor });
+        if (Math.random() < 0.5) G.xpGems.push({ x: b.x, y: b.y, tier: 2, val: 6, age: 12, magnet: false });
+        if (p.invuln <= 0 && Math.hypot(p.x - b.x, p.y - b.y) < 58 + p.r * 0.5 && G.onPlayerDamaged(Math.round(p.maxHp * 0.12), false)) return true;
+      }
+      return false;
+    },
+    under(ctx, s) { for (const b of s.bombs) { const k = 1 - b.t / 1.15; ctx.save(); ctx.translate(b.x, b.y); ctx.scale(1, 0.62); dot(ctx, 0, 0, 62 * k, 62 * k, 'rgba(27, 26, 23, .42)'); ring(ctx, 0, 0, 62, 4, '#FF7A1F'); ctx.restore(); } },
+    over(ctx, s) { for (const b of s.bombs) { const k = b.t / 1.15; if (k > 0.6) continue; ctx.save(); ctx.translate(b.x + k * 60, b.y - k * 620); putStamp(ctx, 'lava-bomb', 24, c => { cel(c, 'M0-19C12-18 19-9 18 2C17 13 9 19-1 18C-12 17-19 9-18-2C-17-12-10-19 0-19Z', '#7A5E66', '#3B2730', { lw: 2.8 }); inkLine(c, 'M-10-6L-2-1L-6 8M4-12L7-3L14 0', 3.2, '#FF9A2E'); }); ctx.restore(); } }
+  },
+  night: {
+    name: '정전!', hint: '발전기를 켜면 온 화면에 전기가 흘러요', dur: 20,
+    start: G => ({ k: 0, on: 0, gens: [0, 1, 2].map(i => { const a = i * 2.1 + Math.random(); return { x: G.player.x + Math.cos(a) * 215, y: G.player.y + Math.sin(a) * 215, p: 0 }; }) }),
+    update(s, G, dt) {
+      const p = G.player; s.k = Math.min(1, s.k + dt * 2);
+      for (const g of s.gens) {
+        if (g.p >= 1) continue;
+        if (Math.hypot(p.x - g.x, p.y - g.y) < 58) g.p = Math.min(1, g.p + dt / 0.9);
+        if (g.p < 1) continue;
+        s.on += 1; SoundEngine.playWeaponShot('zap'); G.spawnShockwave(g.x, g.y, 260, '#FFE98A', 0.4, 6);
+        let n = 0; for (const e of [...G.enemies]) if (!e.dead && n < 14 && G.isOnScreen(e.x, e.y)) { n++; G.lightnings.push({ x1: g.x, y1: g.y - 16, x2: e.x, y2: e.y, color: '#ffe047', life: 0.3, maxLife: 0.3 }); if (!e.isBoss) e.freeze = 1.2; G.damageEnemy(e, (110 + G.lv * 20) * p.atkMult, false, false, 'gimmick'); }
+      }
+      if (s.on < 3) return false;
+      G.feverTimer = Math.max(G.feverTimer, 7); G.addDmgText(p.x, p.y - 40, '불이 켜졌다!', '#FFE98A', 24, true); return true;
+    },
+    points: s => s.gens.filter(g => g.p < 1).map(g => [g.x, g.y, '#7FE9FF']),
+    under(ctx, s, G, t) { for (const g of s.gens) if (g.p < 1) { ctx.save(); ctx.translate(g.x, g.y + 8); ctx.scale(1, 0.62); ring(ctx, 0, 0, 58, 4, '#7FE9FF'); if (g.p > 0) { ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 58, -1.57, -1.57 + g.p * 6.283); ctx.fillStyle = 'rgba(127, 233, 255, .4)'; ctx.fill(); } ctx.restore(); } },
+    over(ctx, s) { for (const g of s.gens) { ctx.save(); ctx.translate(g.x, g.y); putStamp(ctx, 'it-gen', 24, GIMMICK_ART.emp_gen); if (g.p >= 1) burst(ctx, 14, 0.5, 6, '#FFE98A', 2.4); ctx.restore(); } },
+    screen(ctx, s, G, t, w, h, px, py, at) {
+      // 어둠: 주인공과 발전기 둘레만 밝다. 적의 붉은 눈은 어둠 속에서도 보인다
+      ctx.save(); ctx.fillStyle = `rgba(12, 10, 34, ${0.8 * s.k})`; ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.arc(px, py, 138, 0, 6.29, true); ctx.closePath();
+      for (const g of s.gens) { const [gx, gy] = at(g.x, g.y); if (Math.hypot(gx - px, gy - py) > 200) { ctx.moveTo(gx + 62, gy); ctx.arc(gx, gy, 62, 0, 6.29, true); } }
+      ctx.fill(); ctx.fillStyle = '#FF5B45';
+      for (const e of G.enemies) { const [ex, ey] = at(e.x, e.y); if (Math.hypot(ex - px, ey - py) > 134 && ex > -10 && ex < w + 10) { ctx.fillRect(ex - 6, ey - 5, 4, 4); ctx.fillRect(ex + 3, ey - 5, 4, 4); } }
+      for (const q of G.projs) if (q.fromEnemy) { const [ex, ey] = at(q.x, q.y); dot(ctx, ex, ey, 6, 6, '#FF5B45'); dot(ctx, ex, ey, 2.6, 2.6, '#fff'); }
+      ctx.restore();
+    }
+  },
+  void: {
+    name: '차원 문', hint: '문으로 들어가면 반대쪽에서 터지며 나와요', dur: 18,
+    start: G => { const a = Math.random() * 6.28; return { cd: 0, gates: [0, 1].map(i => ({ x: G.player.x + Math.cos(a + i * Math.PI) * 150, y: G.player.y + Math.sin(a + i * Math.PI) * 150 })) }; },
+    update(s, G, dt) {
+      const p = G.player; s.cd = Math.max(0, s.cd - dt);
+      if (s.cd <= 0) for (let i = 0; i < 2; i++) {
+        if (Math.hypot(p.x - s.gates[i].x, p.y - s.gates[i].y) > 34) continue;
+        const o = s.gates[1 - i]; p.x = o.x; p.y = o.y + 6; s.cd = 1.6; p.invuln = Math.max(p.invuln, 0.7);
+        SoundEngine.playVoidQuack(); G.spawnShockwave(o.x, o.y, 190, '#F1B8FF', 0.36, 6);
+        for (const e of [...G.enemies]) { const dx = e.x - o.x, dy = e.y - o.y; if (!e.dead && Math.hypot(dx, dy) < 185) { G.damageEnemy(e, (120 + G.lv * 22) * p.atkMult, false, true, 'gimmick'); G.applyKnockback(e, dx, dy, 330); } }
+        for (const q of G.projs) if (q.fromEnemy && Math.hypot(q.x - o.x, q.y - o.y) < 185) q.life = 0;
+        break;
+      }
+      return false;
+    },
+    points: s => s.gates.map(g => [g.x, g.y, '#F1B8FF']),
+    over(ctx, s, G, t) { s.gates.forEach((g, i) => { ctx.save(); ctx.translate(g.x, g.y); ctx.globalAlpha = s.cd > 0 ? 0.4 : 1; ctx.rotate(t * (i ? -2 : 2)); const k = 1.35 + Math.sin(t * 5) * 0.06; ctx.scale(k, k); putStamp(ctx, 'gate', 30, GIMMICK_ART.void_portal, 1); ctx.restore(); }); }
+  }
+};
+
 /** 오리마다 다른 꽥!. 공통 효과(밀어내기·탄환 지우기·잠깐 무적) 뒤에 GameEngine.duckQuack이 고유 효과를 얹는다 */
 const DUCK_QUACK = {
   yellow: ['메아리 꽥!', '반 박자 뒤에 한 번 더 울려요'],
@@ -5583,6 +5764,9 @@ const GameEngine = {
   zones: [],    // 바닥에 남거나 떠다니며 계속 피해를 주는 것(회오리, 불길, 증기)
   strikes: [],  // 잠시 뒤 떨어지는 폭격
   volley: 0,
+  event: null,  // 진행 중인 챕터 이벤트 { def, st, t }
+  eventStep: 0,
+  rescued: 0,   // 구한 아기 오리 수
   echoT: 0,
   embers: [],   // 마그마 임프가 흘린 불씨
   trickers: 0,  // 지금 재주를 부리는 적의 수
@@ -5913,6 +6097,7 @@ const GameEngine = {
 
     // Waddle Squad Ducklings (always at least 1 tiny buddy + extra for pink/whistle)
     this.ducklings = [];
+    this.rescued = 0;
     this.syncDucklings();
 
     this.enemies = [];
@@ -5947,6 +6132,8 @@ const GameEngine = {
     this.volley = 0;
     this.tug = null;
     this.echoT = 0;
+    this.event = null;
+    this.eventStep = 0;
     this.embers = [];
     this.trickers = 0;
     this.salvo = null;
@@ -6053,10 +6240,10 @@ const GameEngine = {
   },
 
   syncDucklings() {
-    const base = this.duck.id === 'pink' ? 3 : 1;
+    const base = (this.duck.id === 'pink' ? 3 : 1) + this.rescued;
     const whistleLv = this.weapons.duckling_whistle || 0;
     const armada = this.weapons.waddle_armada ? 3 : 0;
-    const targetCount = Math.min(6, base + whistleLv + armada);
+    const targetCount = Math.min(8, base + whistleLv + armada);
     while (this.ducklings.length < targetCount) {
       const idx = this.ducklings.length;
       const dColor = DUCKS[(idx + 2) % (DUCKS.length - 1)];
@@ -6355,6 +6542,31 @@ const GameEngine = {
       case 'gray': for (let i = 0; i < 8; i++) { const c = this.findCluster(420, i) || { x: p.x + Math.cos(i) * 130, y: p.y + Math.sin(i) * 130 }, t = 0.35 + i * 0.08; this.strikes.push({ x: c.x + (Math.random() - 0.5) * 70, y: c.y + (Math.random() - 0.5) * 70, t, maxT: t, r: 74 * p.areaMult, dmg: dmg * 0.75, src: 'quack' }); } return;
       case 'gold': this.activateMagnet(900, 2); this.items.forEach(it => { if (it.kind !== 'crate') it.pulled = true; }); p.giantGauge = Math.min(100, p.giantGauge + 20); return;
       case 'rainbow': for (let i = 0; i < 7; i++) this.shoot('prism_beam', p.x, p.y, i * 0.8976, { dmg: dmg * 0.7, kind: 'prism', hueIdx: i, r: 13, spd: 580, life: 0.85, pierce: 4, split: 2 }); return;
+    }
+  },
+
+  /** 챕터 이벤트를 제때 시작하고 진행한다. 보스가 나오면 끝난다 */
+  updateChapterEvent(dt) {
+    const def = CHAPTER_EVENTS[this.chapter.id];
+    if (!def || this.mode === 'boss_rush') return;
+    if (this.arenaLocked) { this.event = null; return; }
+    if (!this.event) {
+      const at = this.mode === 'endless' ? 25 + this.eventStep * 90 : [29, 86][this.eventStep];
+      if (at === undefined || this.time < at) return;
+      this.eventStep += 1;
+      if (this.time > at + 25) return; // 보스전이 길어져 때를 놓쳤으면 건너뛴다
+      this.event = { def, st: def.start(this), t: def.dur };
+      SoundEngine.playBossWarn();
+      return;
+    }
+    const ev = this.event;
+    ev.t -= dt;
+    const early = ev.def.update(ev.st, this, dt);
+    if (this.gameOver || (!early && ev.t > 0)) return;
+    this.event = null;
+    if (!early && this.chapter.id !== 'park') {
+      for (let i = 0; i < 6; i++) this.xpGems.push({ x: this.player.x + Math.cos(i * 1.047) * 70, y: this.player.y + Math.sin(i * 1.047) * 70, tier: 2, val: 7, age: 0, magnet: false });
+      this.addDmgText(this.player.x, this.player.y - 40, '버텨 냈다!', '#7CE86F', 22, true);
     }
   },
 
@@ -7227,8 +7439,6 @@ const GameEngine = {
           prog: 0, needProg: 3.5,
           ttl: 26, r: 74
         };
-        this.waveBannerText = '보급 투하! 노란 원으로!';
-        this.waveBannerTimer = 3.2;
         SoundEngine.playShrine();
         return;
       }
@@ -8821,6 +9031,8 @@ const GameEngine = {
       const e = this.enemies[i];
       if (!e.dead) this.hash.insert(e);
     }
+    this.updateChapterEvent(dt);
+    if (this.gameOver) return;
 
     // Update Enemies & Bosses
     const voidSlowMult = p.voidTime > 0 ? (this.resMap.mint ? 0.25 : 0.40) : 1.0;
@@ -9587,6 +9799,7 @@ const GameEngine = {
       ctx.restore();
     }
 
+    if (this.event && this.event.def.under) this.event.def.under(ctx, this.event.st, this, t);
     for (const m of this.embers) if (near(m, 30)) {
       const k = Math.min(1, m.life * 2.5) * Math.min(1, (m.maxLife - m.life) * 5);
       ctx.save(); ctx.translate(m.x, m.y); ctx.globalAlpha = k; ctx.save(); ctx.scale(1, 0.6); dot(ctx, 0, 0, m.r, m.r, THEME.ink); dot(ctx, 0, 0, m.r - 2.6, m.r - 2.6, '#D5361E'); dot(ctx, 0, 0, m.r * 0.56, m.r * 0.56, '#FF9A2E'); ctx.restore(); ctx.restore();
@@ -9744,6 +9957,7 @@ const GameEngine = {
       } else this.renderHero(ctx, p, t);
     }
 
+    if (this.event && this.event.def.over) this.event.def.over(ctx, this.event.st, this, t);
     /* 7. 투사체와 타격 효과 */
     const bagId = this.weapons.golden_bakery ? 'golden_bakery' : this.weapons.baguette_orbit ? 'baguette_orbit' : null;
     if (bagId) {
@@ -9963,6 +10177,10 @@ const GameEngine = {
       cel(ctx, 'M15 0L-9-12L-4 0L-9 12Z', col, null, { lw: 3 });
       ctx.restore();
     };
+    if (this.event && this.event.def.screen) {
+      const z = this.camZoom || 1, at = (x, y) => [w * 0.5 + (x - focusX) * z, h * 0.5 + (y - focusY) * z];
+      this.event.def.screen(ctx, this.event.st, this, t, w, h, ...at(p.x, p.y), at);
+    }
     const marks = [];
     const guide = (tx, ty, col) => {
       const rx = tx - focusX, ry = ty - focusY;
@@ -9981,6 +10199,7 @@ const GameEngine = {
     for (const it of this.items) if (it.kind === 'crate') guide(it.x, it.y, '#FF9A2E');
     // 화살표가 많으면 어지러우므로 가까운 세 곳만 가리킨다
     marks.sort((m, n) => m[0] - n[0]).slice(0, 3).forEach(drawGuide);
+    if (this.event && this.event.def.points) { marks.length = 0; for (const [x, y, col] of this.event.def.points(this.event.st)) guide(x, y, col); marks.forEach(drawGuide); }
     if (this.supplyDrop) { marks.length = 0; guide(this.supplyDrop.x, this.supplyDrop.y, '#fff'); marks.forEach(drawGuide); }
     if (!this.arenaLocked && (this.outsideZone || Math.hypot(p.x, p.y) > this.zoneRadius - 130)) {
       const a = Math.atan2(-p.y, -p.x);
@@ -13339,9 +13558,12 @@ const AppController = {
     const warnSoon = !cutinActive && !ge.currentBoss && !!(nextBoss && nextBoss - ge.time <= 4 && nextBoss > ge.time);
     const waveBanner = this.$('waveEventBanner');
     if (waveBanner) {
-      const showWave = !cutinActive && !warnSoon && ge.waveBannerTimer > 0;
+      const showWave = !cutinActive && !warnSoon && !ge.event && ge.waveBannerTimer > 0;
       waveBanner.classList.toggle('active', showWave);
       if (showWave) this.$('waveEventText').textContent = ge.waveBannerText;
+      const ev = !cutinActive && !warnSoon && ge.event;
+      this.$('eventBanner').classList.toggle('active', !!ev);
+      if (ev) this.$('eventBannerText').innerHTML = `<b>${ev.def.name} <span class="num">${Math.ceil(ev.t)}</span></b>${ev.def.dur - ev.t < 6 ? `<small>${ev.def.hint}</small>` : ''}`;
     }
 
     // Void & Giant Gauges
