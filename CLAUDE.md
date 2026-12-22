@@ -31,6 +31,8 @@
 | `tools/balance-sim.js` | 전투 밸런스 시뮬레이터 (Node 전용, 배포와 무관). `index.html`의 `GameEngine`을 봇으로 플레이해 승률·보스 시간·선택창 횟수를 표로 출력. `--lab`(무기별 초당 피해), `--career`(성장 속도), `--hurt`(무엇에 맞았는지) |
 | `tools/save-check.js` / `tools/rules-check.js` | 세이브 안전 시험(43개) / `firestore.rules` 논리 시험(36개). 저장 항목이나 규칙을 바꾸면 반드시 실행 |
 | `ROUNDS.md` | 개선 라운드 기록과 남은 위험. 이어서 작업할 때 먼저 읽을 것 |
+| `icons/` / `manifest.webmanifest` | 앱 아이콘(192·512·원형 안전 여백판·애플용·파비콘)과 홈 화면 설치 정보. `manifest`는 `file://`에서 막히므로 `installPwaManifest`가 웹 주소에서만 연결한다 |
+| `promo/` | 홍보 이미지(게임 실행과 무관). `appstore/` 1290×2796 6컷, `googleplay/` 1080×1920 6컷과 그래픽 이미지, `ads/` 광고 4장. 게임 화면이 크게 바뀌면 다시 찍을 것 |
 
 ---
 
