@@ -15,7 +15,7 @@
  * --rules few,glass,...  도전 규칙을 켠다
  * --diff  normal|elite|nightmare  (--cp rec이면 권장 전투력도 난이도에 맞춤)
  * --pacing "{ mobHp: t => 20 + t }"  PACING 값을 임시로 바꿔 시험
- * --duck  오리 id    --n 판 수    --max 최대 초    --view 390x844    --timeline  --dmg(무기별 피해 비중)    --hurt(무엇에 맞았는지)
+ * --duck  오리 id    --n 판 수    --max 최대 초    --view 390x844    --timeline  --dmg(무기별 피해 비중)    --hurt(무엇에 맞았는지)    --raw(판마다의 결과를 JSON 한 줄로)
  */
 const fs = require('fs');
 const path = require('path');
@@ -243,6 +243,7 @@ function simulate(chap) {
     rs[0].tl = Object.entries(sum).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v]) => k + ' ' + Math.round(v / all * 100) + '%');
     args.timeline = true;
   }
+  if (args.raw) console.log('@@RAW' + JSON.stringify(rs.map(r => ({ win: r.win, t: r.t, lv: r.lv, kills: r.kills, on: r.on, pauses: r.pauses, evos: r.evos, bosses: r.bosses }))));
   return { row, tl: args.timeline ? rs[0].tl : [] };
 }
 
@@ -336,6 +337,8 @@ if (args.career) {
       console.log('기본 무기 ' + (args.lv || 5) + '레벨'); console.table(sort(false)); console.log('초월·색채 조합'); console.table(sort(true));
     });
   }
+} else if (args.raw) {
+  chaps.forEach(simulate);
 } else if (args.worker) {
   process.stdout.write('@@' + JSON.stringify(simulate(chaps[0])));
 } else {
