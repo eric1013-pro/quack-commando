@@ -278,20 +278,20 @@
   #tabPlay { color: var(--stage-ink, var(--ink)); }
   .play-stage { position: absolute; inset: 0; touch-action: pan-y; }
   .chapter-head { position: absolute; left: 16px; right: 12px; top: calc(74px + var(--sat)); display: flex; align-items: flex-start; gap: 12px; }
-  .chapter-num { font: 900 112px/.85 var(--title); margin-left: -4px; }
+  .chapter-num { font: 900 96px/.85 var(--title); margin-left: -4px; }
   .chapter-meta { min-width: 0; flex: 1; padding-top: 2px; }
-  .chapter-meta h1 { font: 900 36px/1.05 var(--title); word-break: keep-all; max-width: 6.4em; }
+  .chapter-meta h1 { font: 900 32px/1.08 var(--title); word-break: keep-all; max-width: 6.4em; }
   .chapter-line { display: flex; align-items: center; gap: 6px; margin-top: 7px; font: 900 14px/1.3 var(--body); white-space: nowrap; }
   .chapter-line.is-sub { margin-top: 2px; font-weight: 700; font-size: 13px; }
   .risk-tag { border-radius: 6px; padding: 0 7px; font: 900 12px/1.6 var(--body); color: #fff; background: var(--ink); }
   .risk-hard { background: var(--blue); } .risk-extreme { background: var(--tomato); }
-  .chapter-nav { display: flex; flex-direction: column; gap: 6px; }
-  .chapter-nav .plate-btn { width: 46px; }
+  .chapter-nav { display: flex; flex-direction: row-reverse; gap: 6px; }
+  .chapter-nav .plate-btn { width: 44px; height: 44px; }
   .chapter-dots { display: none; }
   .chapter-head.is-swap .chapter-num { animation: slam .36s var(--slam) backwards; }
   .chapter-head.is-swap .chapter-meta { animation: rise .26s var(--out) .06s backwards; }
 
-  .side-stickers { position: absolute; right: 14px; top: calc(206px + var(--sat)); bottom: calc(var(--nav) + var(--sab) + 312px); display: flex; flex-direction: column; justify-content: space-between; min-height: 142px; }
+  .side-stickers { position: absolute; right: 14px; top: calc(206px + var(--sat)); display: flex; flex-direction: column; gap: 12px; }
   .round-sticker {
     position: relative; width: 64px; height: 64px; border-radius: 18px; background: #fff; box-shadow: var(--edge); color: var(--ink);
     display: grid; justify-items: center; align-content: center; font: 900 12px/1.25 var(--body);
@@ -336,21 +336,19 @@
 
   @media (max-height: 740px) {
     .chapter-head { top: calc(66px + var(--sat)); }
-    .chapter-num { font-size: 88px; }
-    .chapter-meta h1 { font-size: 29px; }
-    .chapter-nav .plate-btn { height: 40px; }
+    .chapter-num { font-size: 82px; }
+    .chapter-meta h1 { font-size: 28px; }
     .play-dock { height: 176px; }
     .launch-row { bottom: 12px; height: 72px; }
     .launch-btn { font-size: 42px; }
     .name-slab { bottom: 92px; }
-    .side-stickers { top: calc(172px + var(--sat)); bottom: calc(var(--nav) + var(--sab) + 214px); min-height: 134px; }
+    .side-stickers { top: calc(172px + var(--sat)); gap: 10px; }
     .round-sticker { width: 62px; height: 62px; }
     .round-sticker > .ico { transform: scale(.85); margin: -2px 0; }
   }
   @media (min-width: 760px) {
     .chapter-head { left: max(32px, calc(50vw - 520px)); right: max(32px, calc(50vw - 520px)); }
     .chapter-meta h1 { max-width: none; font-size: 48px; }
-    .chapter-nav { flex-direction: row-reverse; }
     .chapter-nav .plate-btn { width: 52px; height: 52px; }
     .side-stickers { right: max(32px, calc(50vw - 520px)); }
     .round-sticker { width: 84px; height: 84px; font-size: 14px; }
@@ -428,7 +426,7 @@
 
   .album { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .card { position: relative; background: #fff; color: var(--ink); text-align: center; padding-bottom: 9px; }
-  .card-art { border-radius: var(--rad) var(--rad) 0 0; display: grid; place-items: center; height: 104px; background: #CFD2D6; margin-bottom: 7px; overflow: hidden; }
+  .card-art { border-radius: var(--rad) var(--rad) 0 0; display: grid; justify-items: center; align-items: end; height: 118px; padding-bottom: 5px; background: #CFD2D6; margin-bottom: 7px; overflow: hidden; }
   .card-art canvas { width: 98px; height: 98px; }
   .card.rar-c-RARE .card-art { background: #8DB8F2; } .card.rar-c-EPIC .card-art { background: #C79BF0; }
   .card.rar-c-LEGENDARY .card-art { background: #FFBE5C; } .card.rar-c-MYTHIC .card-art { background: #F088BE; }
@@ -437,7 +435,10 @@
   .card-sub { display: flex; align-items: center; justify-content: center; gap: 3px; margin-top: 2px; font-size: 12px; font-weight: 900; }
   .card-sub .off { color: var(--paper-2); }
   .card-tag { position: absolute; left: 6px; top: 6px; padding: 0 7px; border-radius: 6px; background: var(--ink); color: var(--yellow); font: 900 13px/1.6 var(--display); }
-  .card-tag.is-up { left: auto; right: 6px; background: var(--tomato); color: #fff; animation: wiggle .5s ease-in-out infinite; }
+  .card-sub { min-height: 20px; }
+  .card-sub .up { padding: 0 9px; border-radius: 99px; background: var(--tomato); color: #fff; line-height: 20px; }
+  .card.is-locked:not(.can-buy) .card-sub { color: #7B766A; }
+  .card.can-buy .card-sub { font-size: 14px; }
   .card.is-leader { outline: 5px solid var(--yellow); }
   .card.can-pick { animation: pulse .8s ease-in-out infinite; }
   .album-empty { grid-column: 1 / -1; padding: 28px 16px; text-align: center; background: var(--blue-2); }
@@ -571,6 +572,8 @@
   }
 
   /* ---------- 전투 HUD ---------- */
+  /* 카드를 고르는 동안에는 뒤의 전투 정보를 숨겨 제목과 겹쳐 보이지 않게 한다 */
+  body:has(#levelUpModal.open, #relicModal.open, #rouletteModal.open) #gameHud > :not(.hud-xp) { visibility: hidden; }
   #gameHud { position: fixed; inset: 0; z-index: 20; display: none; pointer-events: none; color: #fff; }
   #gameHud.active { display: block; }
   #gameHud button { pointer-events: auto; }
@@ -600,8 +603,8 @@
   .hud-pause { position: absolute; right: 12px; top: calc(20px + var(--sat)); width: 52px; height: 52px; }
   .pause-bars { width: 20px; height: 20px; border: solid #fff; border-width: 0 7px; }
   .hud-stats {
-    position: absolute; left: 14px; top: calc(79px + var(--sat)); display: flex; gap: 11px;
-    font: 900 15px/20px var(--body); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill;
+    position: absolute; left: 12px; top: calc(76px + var(--sat)); display: flex; gap: 10px; padding: 0 10px;
+    font: 900 14px/26px var(--body); background: var(--ink); border-radius: 8px;
   }
   .hud-stats > span { display: inline-flex; align-items: center; gap: 3px; }
 
@@ -621,11 +624,11 @@
   .hud-tag.is-event { background: var(--teal); color: var(--ink); text-align: center; line-height: 1.25; } .hud-tag.is-event b { display: block; } .hud-tag.is-event small { display: block; font: 700 13px/1.35 var(--body); }
   #bossWarningBanner.active { font-size: 22px; }
 
-  .boss-bar { display: none; width: min(86vw, 460px); margin-top: 6px; }
+  .boss-bar { display: none; width: min(calc(100vw - 24px), 470px); padding: 5px 12px 9px; background: var(--ink); border-radius: var(--rad); }
   .boss-bar.active { display: block; animation: slam-soft .26s var(--out) backwards; }
-  .boss-bar-head { display: flex; justify-content: space-between; align-items: flex-end; font: 900 18px/1.3 var(--display); -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; }
-  .boss-bar-track { position: relative; height: 18px; margin-top: 2px; background: var(--ink); border-radius: 9px; overflow: hidden; }
-  .boss-bar-track > div { border-radius: 6px; position: absolute; left: 4px; top: 4px; bottom: 4px; max-width: calc(100% - 8px); }
+  .boss-bar-head { display: flex; justify-content: space-between; align-items: flex-end; font: 900 17px/1.35 var(--display); }
+  .boss-bar-track { position: relative; height: 13px; margin-top: 3px; background: #45423A; border-radius: 7px; overflow: hidden; }
+  .boss-bar-track > div { border-radius: 7px; position: absolute; left: 0; top: 0; bottom: 0; max-width: 100%; }
   #bossHpTrail { background: #fff; transition: width .5s .12s; } #bossHpFill { background: var(--tomato); transition: width .08s; }
 
   .boss-cutin, .evo-cutin { position: absolute; left: 0; right: 0; top: 24%; display: none; }
@@ -651,12 +654,12 @@
   #evoCutinSub { font-size: 13px; line-height: 1.35; max-width: 220px; }
 
   .hud-loadout { position: absolute; left: 14px; bottom: calc(20px + var(--sab)); display: grid; gap: 7px; }
-  .hud-weapons { display: flex; flex-wrap: wrap; gap: 6px; max-width: 160px; }
+  .hud-weapons { display: flex; flex-wrap: wrap; gap: 6px; max-width: min(234px, calc(100vw - 146px)); }
   .hud-slot { width: 42px; height: 50px; background: var(--ink); color: var(--yellow); border-radius: 10px; display: grid; justify-items: center; align-content: center; font: 900 15px/1.1 var(--display); }
   .hud-slot.is-evo { background: var(--yellow); color: var(--ink); } .hud-slot.is-mix { background: var(--mythic); color: #fff; }
   .hud-slot.is-new { animation: slot-new .4s var(--slam) backwards; }
   @keyframes slot-new { from { transform: scale(1.7); opacity: 0; } }
-  .hud-passives, .hud-relics { display: flex; flex-wrap: wrap; gap: 5px; max-width: 170px; font: 900 12px/1 var(--body); }
+  .hud-passives, .hud-relics { display: flex; flex-wrap: wrap; gap: 5px; max-width: min(234px, calc(100vw - 146px)); font: 900 12px/1 var(--body); }
   .hud-passives > span { display: inline-flex; align-items: center; gap: 1px; -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; }
   .hud-relics > span { width: 28px; height: 28px; border-radius: 8px; background: rgba(27, 26, 23, .72); display: grid; place-items: center; }
   .hud-relics > span.is-mythic { background: var(--mythic); }
@@ -763,6 +766,7 @@
   .diff-wrap h3 small { font: 700 13px/1 var(--body); color: var(--tomato-2); }
   .rule-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .rule-btn { display: grid; grid-template-columns: 30px 1fr; align-items: center; gap: 8px; min-height: 56px; padding: 7px 10px; border-radius: var(--rad); background: var(--paper); box-shadow: var(--edge); font-size: 12px; line-height: 1.3; }
+  .rule-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .rule-btn b { display: block; font: 900 16px/1.25 var(--display); }
   .rule-btn.active { background: var(--ink); color: #fff; } .rule-btn.active b { color: var(--yellow); }
 
@@ -864,6 +868,8 @@
   .toggle.is-danger { color: var(--tomato); } .toggle.is-armed { background: var(--tomato); color: #fff; }
   .vol-wrap { display: flex; align-items: center; gap: 10px; }
   .vol-wrap span { width: 40px; text-align: right; }
+  .set-vol { gap: 10px; } .set-vol .set-label { flex: 0 0 66px; } .set-vol .vol-wrap { flex: 1; min-width: 0; gap: 6px; } .set-vol input { flex: 1; min-width: 0; width: 100%; }
+  .set-vol.is-off .vol-wrap { opacity: .45; }
   input[type="range"] { -webkit-appearance: none; appearance: none; width: 140px; height: 44px; background: linear-gradient(var(--paper-2), var(--paper-2)) center / 100% 10px no-repeat; }
   input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 30px; background: var(--ink); border-radius: 8px; }
   input[type="range"]::-moz-range-thumb { width: 26px; height: 30px; border: 0; border-radius: 0; background: var(--ink); }
@@ -872,7 +878,7 @@
   .cloud-pill { padding: 1px 9px; background: var(--paper); font-size: 12px; font-weight: 900; white-space: nowrap; }
   .cloud-pill.is-online, .cloud-pill.is-google { background: var(--green); color: #fff; } .cloud-pill.is-offline { background: var(--dim); color: #fff; }
   .cloud-note { font-size: 13px; line-height: 1.45; color: var(--mute); }
-  .set-row .sec-title, #settingsModal .sec-title { margin-top: 20px; }
+  .set-row .sec-title, #settingsModal .sec-title { margin-top: 20px; } #settingsModal .sec-title:first-child { margin-top: 0; }
   #settingsModal .input-row { margin-top: 8px; } #settingsModal .cloud-box .input-row { margin: 0; }
   #settingsModal .two-btn .btn { min-height: 46px; font-size: 16px; }
   .guide { display: grid; gap: 14px; } .guide h3 { font: 900 20px/1.3 var(--display); } .guide p { font-weight: 500; font-size: 15px; line-height: 1.55; }
@@ -981,7 +987,7 @@
   .is-result .sheet-title { font-size: clamp(56px, 18vw, 80px); margin-top: 8px; }
   .is-result.is-lost .sheet-title { color: #fff; }
   #resultSubtitle { position: absolute; left: 84px; top: 108px; max-width: 150px; color: #fff; font-size: 14px; line-height: 1.4; }
-  #resultDuckCanvas { position: absolute; right: 6px; top: 6px; width: 172px; height: 172px; }
+  #resultDuckCanvas { position: absolute; right: 8px; top: 34px; width: 146px; height: 146px; }
   .open #resultDuckCanvas { animation: slam .4s var(--slam) .14s backwards; }
   .is-result:not(.is-lost).open #resultDuckCanvas { animation: slam .4s var(--slam) .14s backwards, hop .42s cubic-bezier(.4, 0, .4, 1) .6s infinite alternate; }
   .rank-stamp { position: absolute; left: 18px; top: 102px; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 14px; background: var(--ink); }
@@ -1080,7 +1086,7 @@
     /* 팝업: 넓게 쓰고 카드를 여러 줄로 */
     .modal-backdrop { padding: 8px 14px; } .modal-title { padding-top: 8px; padding-bottom: 8px; font-size: 22px; } .modal-x { height: 44px; margin-bottom: -44px; } .modal-x::before, .modal-x::after { top: 20px; }
     #modeSelectModal .modal-box, #checkInModal .modal-box, #settingsModal .modal-box { width: min(100%, 780px); }
-    .mode-list { grid-template-columns: 1fr 1fr; } .rule-list { grid-template-columns: repeat(3, 1fr); }
+    .mode-list { grid-template-columns: 1fr 1fr; } .rule-list { grid-template-columns: repeat(3, 1fr); } .rule-btn:last-child:nth-child(odd) { grid-column: auto; }
     .checkin-grid { grid-template-columns: repeat(4, 1fr); } .checkin { padding: 6px; } .checkin.is-last { grid-column: span 2; } .checkin svg { width: 34px; height: 34px; } .checkin .btn { min-height: 40px; }
     .detail-head canvas { width: 116px; height: 116px; } .detail-head { grid-template-columns: 116px 1fr; padding-top: 8px; }
 
@@ -1108,6 +1114,7 @@
     .lu-loadout { display: none; } .sheet-foot { padding-top: 6px; } .sheet-foot .btn { min-height: 44px; font-size: 16px; }
     .is-result .sheet-band { height: 116px; } .is-result .sheet-head { min-height: 108px; } .is-result .sheet-title { font-size: 48px; margin-top: 0; }
     .rank-stamp { left: 178px; top: 2px; } #resultSubtitle { left: 18px; top: 66px; max-width: 300px; } #resultDuckCanvas { width: 104px; height: 104px; top: -6px; }
+    .tut-banner { bottom: calc(22px + var(--sab)); } .tut-banner span { max-width: 520px; }
   }
 </style>
 </head>
@@ -1475,6 +1482,27 @@
   </div>
 </div>
 
+<div id="seasonHubModal" class="modal-backdrop">
+  <div class="modal-box" style="--w:400px" role="dialog" aria-modal="true">
+    <button id="closeX_seasonHubModal" class="modal-x" type="button" aria-label="닫기"></button>
+    <h2 class="modal-title">시즌 1</h2>
+    <div class="hub-list">
+      <button id="openBattlePassBtn" type="button" class="hub-row">
+        <span id="bpRailBadge" class="dot"></span>
+        <span class="hub-ico"><span class="ico" data-ico="crown" data-size="38"></span></span>
+        <span class="hub-meta"><b>꽥꽥 패스</b><span id="bpHubSub"></span></span>
+        <span class="chev is-right"></span>
+      </button>
+      <button id="openStampBookBtn" type="button" class="hub-row">
+        <span id="stampRailBadge" class="dot"></span>
+        <span class="hub-ico"><span class="ico" data-ico="star" data-size="38"></span></span>
+        <span class="hub-meta"><b>도장판</b><span id="stampHubSub"></span></span>
+        <span class="chev is-right"></span>
+      </button>
+    </div>
+  </div>
+</div>
+
 <div id="checkInModal" class="modal-backdrop">
   <div class="modal-box" style="--w:460px" role="dialog" aria-modal="true">
     <button id="closeX_checkInModal" class="modal-x" type="button" aria-label="닫기"></button>
@@ -1575,6 +1603,15 @@
   </div>
 </div>
 
+<div id="stampBookModal" class="modal-backdrop">
+  <div class="modal-box" style="--w:520px" role="dialog" aria-modal="true">
+    <button id="closeX_stampBookModal" class="modal-x" type="button" aria-label="닫기"></button>
+    <h2 class="modal-title">도장판</h2>
+    <div id="stampBookSummary" class="stat-line num"></div>
+    <div id="stampBookGrid" class="stamp-grid"></div>
+  </div>
+</div>
+
 <div id="resonanceModal" class="modal-backdrop">
   <div class="modal-box" style="--w:560px" role="dialog" aria-modal="true">
     <button id="closeX_resonanceModal" class="modal-x" type="button" aria-label="닫기"></button>
@@ -1588,13 +1625,13 @@
   <div class="modal-box" style="--w:480px" role="dialog" aria-modal="true">
     <button id="closeX_settingsModal" class="modal-x" type="button" aria-label="닫기"></button>
     <h2 class="modal-title">설정</h2>
-
-    <div class="set-row"><div class="set-label"><b>효과음</b></div><button id="muteToggleBtn" type="button" class="toggle is-on">켬</button></div>
-    <div class="set-row"><div class="set-label"><b>배경음악</b></div><button id="bgmToggleBtn" type="button" class="toggle is-on">켬</button></div>
-    <div class="set-row"><div class="set-label"><b>소리 크기</b></div><div class="vol-wrap"><input id="volumeSlider" type="range" min="0" max="100" value="75" aria-label="소리 크기"><span id="volumePctText" class="num">75%</span></div></div>
+<h3 class="sec-title">소리</h3>
+    <div class="set-row set-vol"><div class="set-label"><b>효과음</b></div><div class="vol-wrap"><input id="volumeSlider" type="range" min="0" max="100" step="5" value="75" aria-label="효과음 크기"><span id="volumePctText" class="num">75%</span></div><button id="muteToggleBtn" type="button" class="toggle is-on">켬</button></div>
+    <div class="set-row set-vol"><div class="set-label"><b>배경음악</b></div><div class="vol-wrap"><input id="musicSlider" type="range" min="0" max="100" step="5" value="60" aria-label="배경음악 크기"><span id="musicPctText" class="num">60%</span></div><button id="bgmToggleBtn" type="button" class="toggle is-on">켬</button></div>
+    <div class="set-row"><div class="set-label"><b>진동</b><span>안드로이드에서만 울려요</span></div><button id="hapticToggleBtn" type="button" class="toggle is-on">켬</button></div>
+    <h3 class="sec-title">화면과 조작</h3>
     <div class="set-row"><div class="set-label"><b>피해 숫자</b></div><button id="dmgNumToggleBtn" type="button" class="toggle is-on">켬</button></div>
     <div class="set-row"><div class="set-label"><b>화면 흔들림</b></div><button id="shakeToggleBtn" type="button" class="toggle is-on">켬</button></div>
-    <div class="set-row"><div class="set-label"><b>진동</b><span>안드로이드에서만 울려요</span></div><button id="hapticToggleBtn" type="button" class="toggle is-on">켬</button></div>
     <div class="set-row"><div class="set-label"><b>전투 효과</b><span>느린 기기에서는 보통으로 두세요</span></div><button id="graphicsQualityBtn" type="button" class="toggle is-on">많이</button></div>
     <div class="set-row"><div class="set-label"><b>왼손잡이</b><span>꽥! 버튼을 왼쪽에 둬요</span></div><button id="leftHandedToggleBtn" type="button" class="toggle is-on">켬</button></div>
     <div class="set-row"><div class="set-label"><b>게임 방법</b></div><button id="openGuideBtn" type="button" class="toggle">보기</button></div>
@@ -3003,7 +3040,7 @@ const SAVE_RULES = (() => {
     lastFreeSupplyTime: time(), lastCheckInTime: time(), lastPatrolTime: time(), lastEnergyTime: time(), updatedAt: time(),
     seenTutorial: on, checkInDay: int(0, 6),
     stats: map(int(0, 1e8), () => ['totalKills', 'runsPlayed', 'bossesKilled', 'totalJustDodges', 'totalRelics', 'totalEvos']),
-    soundMuted: on, soundVolume: num(0, 1), bgmEnabled: on, hapticEnabled: on, leftHanded: on, showDmgNums: on, screenShakeEnabled: on,
+    soundMuted: on, soundVolume: num(0, 1), musicVolume: num(0, 1), bgmEnabled: on, hapticEnabled: on, leftHanded: on, showDmgNums: on, screenShakeEnabled: on,
     graphicsQuality: pick(() => ['high', 'medium']), playerName: text(20), schemaVersion: int(1, 2)
   };
 })();
@@ -3024,6 +3061,11 @@ const SaveManager = {
       if (!ok) { bad.push(key); if (fallback && _own(fallback, key)) data[key] = fallback[key]; }
     }
     if (!_own(raw, 'squadWingmen') || bad.includes('squadWingmen')) data.squadWingmen = null;
+    if (!_own(raw, 'musicVolume') && _own(raw, 'soundVolume')) {
+      // 예전에는 크기가 하나였고, 효과음을 끄면 음악도 함께 꺼졌다. 쓰던 그대로 이어 준다
+      data.musicVolume = Math.round(Math.min(0.6, data.soundVolume * 0.8) * 100) / 100;
+      if (data.soundMuted) data.bgmEnabled = false;
+    }
     return { data: this.settle(data), bad };
   },
 
@@ -3105,6 +3147,7 @@ const SaveManager = {
       stats: { totalKills: 0, runsPlayed: 0, bossesKilled: 0, totalJustDodges: 0, totalRelics: 0, totalEvos: 0 },
       soundMuted: false,
       soundVolume: 0.75,
+      musicVolume: 0.6,
       bgmEnabled: true,
       hapticEnabled: true,
       leftHanded: false,
@@ -3304,17 +3347,106 @@ const SaveManager = {
   }
 };
 
+/* ----------------------------------------------------------------------------
+   배경음악 악보. 음은 조성 안의 몇 번째 음인지(0 = 으뜸음, 7 = 한 옥타브 위)로 적는다.
+   한 마디는 8칸(8분음표)이고 '-'는 앞 음을 끌기, '.'은 쉼, 'a/b'는 16분음표 둘.
+   chords는 마디마다 으뜸 화음의 자리이며 [3, 4]처럼 적으면 반 마디씩 바뀐다.
+   각 곡은 A A B A 순서로 흘러 1분 안팎 뒤에 처음으로 돌아온다.
+   ---------------------------------------------------------------------------- */
+const SCALES = {
+  major: [0, 2, 4, 5, 7, 9, 11], lydian: [0, 2, 4, 6, 7, 9, 11], minor: [0, 2, 3, 5, 7, 8, 10], dorian: [0, 2, 3, 5, 7, 9, 10],
+  harmonic: [0, 2, 3, 5, 7, 8, 11], hijaz: [0, 1, 4, 5, 7, 8, 10], phrygian: [0, 1, 3, 5, 7, 8, 10]
+};
+const TUNES = {
+  town: {
+    A: ['2 . 4 . 7 . 4 5', '5 - 4 . 2 . . .', '3 . 5 . 8 7 5 .', '4 - . . 1 2 3 .', '4 . 2 . 7 . 4 5', '7 - 5 . 4 . . .', '3 5 . 7 6 . 4 .', '7 . . . 7 . . .'],
+    B: ['5 . 7 . 10 . 9 .', '8 . 6 . 4 . . .', '6 . 4 . 2 . 4 .', '5 - . . 7 . 5 .', '3 . 5 . 8 . 7 .', '6 . 8 . 6 5 4 .', '4 - - . . . 2 .', '3 . 2 . 1 . . .'],
+    cA: [0, 5, 3, 4, 0, 5, [3, 4], 0], cB: [3, 4, 2, 5, 1, 4, 0, 4]
+  },
+  march: {
+    A: ['4 - 2 4 7 - 4 2', '5 - 4 2 1 - . 1', '3 - 5 7 8 - 7 5', '4 - 5/4 3 1 - . .', '4 - 2 4 7 - 9 8', '7 - 5 4 5 - . 5', '3 5 7 5 8 7 6 4', '7 - . 7/7 7 - . .'],
+    B: ['5 . 5 7 10 - 9 7', '9 - 7 4 2 - . .', '8 . 8 7 5 - 3 5', '6 - 8 6 4 - . .', '5 . 5 7 10 - 9 7', '9 - 11 9 7 - . 7', '8 7 5 3 4 6 8 6', '7 - - . 4 5 6 .'],
+    cA: [0, 5, 3, 4, 0, 5, [3, 4], 0], cB: [3, 0, 1, 4, 3, 0, [1, 4], 0]
+  },
+  drive: {
+    A: ['0 . 0 2 . 4 - 3', '2 . 2 0 . -1 - .', '5 . 5 4 . 2 - 4', '6 - 4 . 6 - 8 .', '7 . 7 6 . 4 - 2', '4 . 3 2 . 0 - .', '3 . 5 7 . 5 - 3', '4 - - . 6 - 4 .'],
+    B: ['9 - 7 5 7 - . .', '8 - 6 4 6 - . .', '7 - 9 7 4 - 2 4', '7 - - - . . 4 6', '9 - 7 5 9 - 10 .', '8 - 10 8 6 - . .', '8 - 6 4 8 - 9 8', '6 - 4 . 1 2 3 4'],
+    cA: [0, 0, 5, 6, 0, 0, 3, 4], cB: [5, 6, 0, 0, 5, 6, 4, 4]
+  },
+  bazaar: {
+    A: ['0 . 1 2 . 1 0 .', '1 . 2 3 . 2 1 .', '4 - 3 2 1/2 1 0 .', '-1 . 0 1 0 - . .', '4 . 5 4 . 3 2 .', '3 . 4 3 . 2 1 .', '2/3 2 1 0 1 . -1 .', '0 - - . 0/1 2 3 .'],
+    B: ['7 - 5 4 5 - 4 3', '4 - 3 2 3 - 2 1', '7 - 8 7 5/7 5 4 .', '5 - 4 2 1 - . .', '7 - 5 4 5 - 4 3', '4 - 3 2 3 - 2 1', '2 . 1 . 0 . 1 .', '0 - - . . . . .'],
+    cA: [0, 1, 0, 0, 0, 1, 1, 0], cB: [3, 0, 3, 1, 3, 0, 1, 0]
+  },
+  duel: {
+    A: ['0 0/0 . 0 3 - 2 1', '0 0/0 . 0 4 - 3 2', '5 - 4 . 2 - 4 5', '4 - - - 6 - 4 .', '7 7/7 . 7 9 - 8 7', '6 - 7 . 4 - 2 .', '3 - 5 . 7 - 5 3', '4 . 4/4 4 6 . 6/6 6'],
+    B: ['9 - - 7 5 - 7 9', '10 - - 8 7 - 5 .', '9 - 7 . 4 - 2 4', '6 - 8 . 6 - 4 .', '9 - - 7 5 - 7 9', '10 - 12 10 8 - 7 5', '6 - 6/6 6 8 - 8/8 8', '11 - - - . . . .'],
+    cA: [0, 0, 5, 4, 0, 0, 3, 4], cB: [5, 3, 0, 4, 5, 3, 4, 4]
+  }
+};
+/** 북: 16분음표 16칸. k 큰북, s 작은북, r 테두리, t 톰, h 하이햇, m 셰이커, c 손뼉 */
+const BEATS = {
+  town: { k: 'x.......x.......', r: '....x.......x...', m: 'x.xxx.xxx.xxx.xx' },
+  march: { k: 'x.......x.....x.', s: '....x.......x..x', h: 'x.x.x.x.x.x.x.x.' },
+  funk: { k: 'x..x..x...x.....', s: '....x..x.x..x...', h: 'x.xxx.x.x.xxx.x.' },
+  calypso: { k: 'x.....x.x.....x.', r: '...x..x....x..x.', m: 'xxxxxxxxxxxxxxxx' },
+  darbuka: { t: 'x..x..x.x.x.x...', r: '..x..x....x...xx', k: 'x.......x.......' },
+  sleigh: { k: 'x.......x.......', r: '....x.......x...', m: 'x.x.x.x.x.x.x.x.' },
+  rock: { k: 'x.....x.x..x....', s: '....x.......x...', h: 'x.x.x.x.x.x.x.x.' },
+  house: { k: 'x...x...x...x...', c: '....x.......x...', h: '..x...x...x...x.' },
+  half: { k: 'x.........x.....', s: '........x.......', h: 'x...x...x...x...' },
+  boss: { k: 'x..xx...x..xx...', s: '....x.......x.xx', h: 'x.x.x.x.x.x.x.x.' }
+};
+/** 곡: 조(으뜸음 midi)·음계·빠르기·악기. 챕터마다 다르고 보스전은 따로 있다 */
+const SONGS = {
+  lobby: { tune: 'town', root: 60, scale: 'major', bpm: 102, lead: 'marimba', chord: 'strum', bass: 'walk', beat: 'town', swing: 0.16 },
+  park: { tune: 'march', root: 62, scale: 'major', bpm: 128, lead: 'whistle', chord: 'offbeat', bass: 'march', beat: 'march' },
+  city: { tune: 'drive', root: 64, scale: 'minor', bpm: 118, lead: 'square', chord: 'offbeat', bass: 'funk', beat: 'funk' },
+  beach: { tune: 'march', root: 60, scale: 'major', bpm: 116, lead: 'steel', chord: 'strum', bass: 'calypso', beat: 'calypso' },
+  desert: { tune: 'bazaar', root: 62, scale: 'hijaz', bpm: 114, lead: 'reed', chord: 'drone', bass: 'calypso', beat: 'darbuka' },
+  glacier: { tune: 'march', root: 65, scale: 'lydian', bpm: 106, lead: 'bell', chord: 'arp', bass: 'walk', beat: 'sleigh' },
+  volcano: { tune: 'drive', root: 60, scale: 'minor', bpm: 138, lead: 'brass', chord: 'offbeat', bass: 'drive', beat: 'rock' },
+  night: { tune: 'drive', root: 62, scale: 'dorian', bpm: 124, lead: 'square', chord: 'arp', bass: 'drive', beat: 'house' },
+  void: { tune: 'bazaar', root: 59, scale: 'phrygian', bpm: 108, lead: 'bell', chord: 'pad', bass: 'drive', beat: 'half' },
+  boss: { tune: 'duel', root: 64, scale: 'harmonic', bpm: 150, lead: 'brass', chord: 'stab', bass: 'drive', beat: 'boss' }
+};
+/**
+ * 오리마다 다른 목소리. p = 높이, br = 밝기, beats = [시작(초), 길이, 높이 배율, 크기], fx = 함께 나는 소리
+ */
+const DUCK_CALLS = {
+  yellow: { p: 1, br: 1, beats: [[0, 0.09, 1, 0.8], [0.1, 0.17, 0.94, 1]] },
+  white: { p: 1.12, br: 1.06, beats: [[0, 0.2, 1.05, 0.95]], fx: 'wind' },
+  skyblue: { p: 1.18, br: 1.05, beats: [[0, 0.07, 1.1, 0.8], [0.08, 0.15, 1.2, 1]], fx: 'wind' },
+  green: { p: 1.3, br: 1.12, beats: [[0, 0.08, 1, 0.8], [0.1, 0.1, 1.18, 0.9]], fx: 'leaf' },
+  red: { p: 0.98, br: 1.1, beats: [[0, 0.24, 1.02, 1]], fx: 'flame' },
+  blue: { p: 0.8, br: 0.9, beats: [[0, 0.12, 1, 0.9], [0.14, 0.24, 0.9, 1]], fx: 'horn' },
+  brown: { p: 0.72, br: 0.86, beats: [[0, 0.3, 0.96, 1]] },
+  black: { p: 0.92, br: 1.02, beats: [[0, 0.06, 1, 0.75], [0.075, 0.09, 1.02, 1]], fx: 'blade' },
+  orange: { p: 1.12, br: 1.1, beats: [[0, 0.055, 1, 0.8], [0.07, 0.055, 1.08, 0.85], [0.14, 0.11, 1.18, 1]], fx: 'spark' },
+  mint: { p: 1.22, br: 1.08, beats: [[0, 0.19, 1, 0.8]], fx: 'ice' },
+  pink: { p: 1.42, br: 1.16, beats: [[0, 0.08, 0.94, 0.8], [0.1, 0.18, 1.12, 0.95]], fx: 'sparkle' },
+  gray: { p: 0.68, br: 0.84, beats: [[0, 0.26, 0.98, 1]], fx: 'metal' },
+  gold: { p: 0.78, br: 0.94, beats: [[0, 0.13, 1, 0.9], [0.15, 0.26, 1.08, 1]], fx: 'royal' },
+  rainbow: { p: 1.16, br: 1.06, beats: [[0, 0.08, 0.95, 0.8], [0.09, 0.08, 1.07, 0.85], [0.18, 0.16, 1.2, 1]], fx: 'sparkle' },
+  purple: { p: 0.84, br: 0.96, beats: [[0, 0.34, 0.9, 1]], fx: 'void' }
+};
+
 const SoundEngine = {
   ctx: null,
-  bus: null,
+  bus: null,      // 효과음이 모이는 곳
+  music: null,    // 배경음악이 모이는 곳
+  verb: null,     // 울림
   noiseBuf: null,
   muted: false,
   volume: 0.75,
+  musicVolume: 0.6,
   bgmEnabled: true,
   hapticEnabled: true,
   bgmMode: 'lobby',
-  bgmTimer: 0,
   bgmStep: 0,
+  nextAt: 0,
+  heat: 1,        // 전투가 달아오른 정도(0~3). 높을수록 악기가 늘어난다
+  live: 0,
   lastHitAt: 0,
   lastShotAt: 0,
   pickupStreak: 0,
@@ -3341,7 +3473,7 @@ const SoundEngine = {
         a.addEventListener('canplaythrough', () => {
           a._ready = true;
           this.useCustomBgm = true;
-          if (this.bgmMode === mode) this.syncCustomAudio();
+          if (this.trackMode() === mode) this.syncCustomAudio();
         }, { once: true });
         a.addEventListener('error', () => {
           a._ready = false;
@@ -3351,14 +3483,17 @@ const SoundEngine = {
     });
   },
 
+  /** 음악 파일은 로비·전투·보스 세 가지뿐이라 챕터 곡은 모두 'battle'로 본다 */
+  trackMode() { return this.bgmMode === 'lobby' || this.bgmMode === 'boss' ? this.bgmMode : 'battle'; },
+  musicOn() { return this.bgmEnabled && this.musicVolume > 0.01; },
+
   syncCustomAudio() {
     if (!this.useCustomBgm) return;
-    const shouldPlay = !this.muted && this.bgmEnabled && this.volume > 0.01;
-    const vol = Math.max(0, Math.min(1, this.volume * 0.48));
+    const vol = Math.max(0, Math.min(1, this.musicVolume * 0.6));
     Object.entries(this._audioEls).forEach(([mode, a]) => {
       if (!a) return;
       a.volume = vol;
-      if (shouldPlay && mode === this.bgmMode && a._ready) {
+      if (this.musicOn() && mode === this.trackMode() && a._ready) {
         if (this._activeAudio !== a) {
           this._activeAudio = a;
           try { a.currentTime = 0; } catch (e) {}
@@ -3378,43 +3513,58 @@ const SoundEngine = {
       return;
     }
     const AC = window.AudioContext || window.webkitAudioContext;
-    if (AC) {
-      try {
-        this.ctx = new AC();
-        this.bus = null;
-        if (typeof this.ctx.createGain === 'function') {
-          const master = this.ctx.createGain();
-          master.gain.setValueAtTime(0.92, 0);
-          let tail = master;
-          if (typeof this.ctx.createBiquadFilter === 'function') {
-            const warm = this.ctx.createBiquadFilter();
-            warm.type = 'lowpass';
-            warm.frequency.setValueAtTime(4400, 0);
-            if (warm.Q && warm.Q.setValueAtTime) warm.Q.setValueAtTime(0.7, 0);
-            tail.connect(warm);
-            tail = warm;
-          }
-          if (typeof this.ctx.createDynamicsCompressor === 'function') {
-            const comp = this.ctx.createDynamicsCompressor();
-            tail.connect(comp);
-            comp.connect(this.ctx.destination);
-          } else {
-            tail.connect(this.ctx.destination);
-          }
-          this.bus = master;
-        }
-      } catch (e) {
-        this.ctx = null;
-        this.bus = null;
-      }
+    if (!AC) return;
+    try {
+      this.ctx = new AC();
+      this.wire();
+    } catch (e) {
+      this.ctx = null;
+      this.bus = this.music = this.verb = null;
     }
+  },
+
+  /** 효과음·배경음악·울림을 따로 모았다가 마지막에 한 번 눌러 준다. 소리가 겹쳐도 찢어지지 않는다 */
+  wire() {
+    const x = this.ctx;
+    const gain = v => { const g = x.createGain(); g.gain.value = v; return g; };
+    const limit = x.createDynamicsCompressor();
+    limit.threshold.value = -14; limit.knee.value = 10; limit.ratio.value = 9; limit.attack.value = 0.003; limit.release.value = 0.16;
+    const soft = x.createBiquadFilter();
+    soft.type = 'highshelf'; soft.frequency.value = 6500; soft.gain.value = -4;
+    soft.connect(limit); limit.connect(x.destination);
+    this.bus = gain(1); this.bus.connect(soft);
+    this.music = gain(0.0001);
+    this.veil = x.createBiquadFilter(); // 창이 열리면 음악이 문 너머에서 들리듯 멀어진다
+    this.veil.type = 'lowpass'; this.veil.frequency.value = 16000; this.veil.Q.value = 0.4;
+    this.music.connect(this.veil); this.veil.connect(soft);
+    const len = Math.floor(x.sampleRate * 1.15), ir = x.createBuffer(2, len, x.sampleRate);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = ir.getChannelData(ch); let lp = 0;
+      for (let i = 0; i < len; i++) { const k = i / len; lp += ((Math.random() * 2 - 1) - lp) * (0.62 - k * 0.45); d[i] = lp * Math.pow(1 - k, 3.2); }
+    }
+    this.verb = gain(1);
+    const conv = x.createConvolver(); conv.buffer = ir;
+    const out = gain(0.55);
+    this.verb.connect(conv); conv.connect(out); out.connect(soft);
+    this.level();
+  },
+
+  /** 설정의 크기를 실제 소리에 반영한다 */
+  level() {
+    if (!this.music || !this.ctx) return;
+    const t = this.ctx.currentTime || 0, v = this.musicOn() ? this.musicVolume * this.musicVolume * 1.15 * (this.veiled ? 0.62 : 1) : 0.0001;
+    this.music.gain.setTargetAtTime(v, t, 0.12);
+    this.veil.frequency.setTargetAtTime(this.veiled ? 620 : 16000, t, this.veiled ? 0.07 : 0.16);
   },
 
   sync(saveData) {
     this.muted = !!saveData.soundMuted;
     this.volume = typeof saveData.soundVolume === 'number' ? saveData.soundVolume : 0.75;
+    this.musicVolume = typeof saveData.musicVolume === 'number' ? saveData.musicVolume : 0.6;
     this.bgmEnabled = saveData.bgmEnabled !== false;
     this.hapticEnabled = saveData.hapticEnabled !== false;
+    this.lite = saveData.graphicsQuality === 'medium';
+    this.level();
     this.syncCustomAudio();
   },
 
@@ -3424,438 +3574,528 @@ const SoundEngine = {
   },
 
   setBgmMode(mode) {
-    if (this.bgmMode !== mode) {
-      this.bgmMode = mode;
-      this.bgmStep = 0;
-      this.bgmTimer = 0.04;
-      this.syncCustomAudio();
-    }
+    if (this.bgmMode === mode) return;
+    const wasBoss = this.bgmMode === 'boss';
+    this.bgmMode = mode;
+    this.bgmStep = wasBoss ? 128 : 0; // 보스를 잡고 돌아오면 가장 신나는 B 부분부터
+    if (this.ctx) this.nextAt = Math.max(this.holdUntil || 0, this.ctx.currentTime + 0.06);
+    this.syncCustomAudio();
+  },
+
+  /** 전투 상황을 음악에 알린다: heat = 악기 수, veiled = 창이 열려 있음 */
+  setScene(heat, veiled) {
+    this.heat = this.lite ? Math.min(1, heat) : heat;
+    if (this.veiled !== veiled) { this.veiled = veiled; this.level(); }
   },
 
   getNoiseBuffer() {
     if (this.noiseBuf) return this.noiseBuf;
-    if (!this.ctx || typeof this.ctx.createBuffer !== 'function') return null;
-    try {
-      const sr = this.ctx.sampleRate || 44100;
-      const len = Math.floor(sr * 0.24);
-      const buf = this.ctx.createBuffer(1, len, sr);
-      const data = buf.getChannelData(0);
-      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
-      this.noiseBuf = buf;
-      return buf;
-    } catch (e) {
-      return null;
-    }
+    if (!this.ctx) return null;
+    const len = Math.floor(this.ctx.sampleRate * 1.2), buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return (this.noiseBuf = buf);
   },
 
-  synthTone(freq, endFreq, dur, opts = {}) {
-    if (this.muted || !this.ctx || this.volume <= 0.01) return;
-    const delay = opts.delay || 0;
-    const now = (this.ctx.currentTime || 0) + delay;
-    const atk = opts.atk ?? 0.006;
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
-    osc.type = opts.type || 'triangle';
-    osc.frequency.setValueAtTime(Math.max(36, freq), now);
-    if (endFreq && endFreq !== freq) {
-      osc.frequency.exponentialRampToValueAtTime(Math.max(36, endFreq), now + dur);
-    }
-    const v = Math.max(0.002, (opts.vol ?? 0.2) * this.volume);
-    gain.gain.setValueAtTime(0.001, now);
-    if (typeof gain.gain.linearRampToValueAtTime === 'function') {
-      gain.gain.linearRampToValueAtTime(v, now + Math.min(atk, dur * 0.35));
-    } else {
-      gain.gain.setValueAtTime(v, now);
-    }
-    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+  /* ---------- 소리 재료 ---------- */
+  /** 소리 하나의 크기 곡선과 도착지를 만든다. hold(0~1)만큼 버티다가 사라진다 */
+  _out(at, dur, vol, o) {
+    const x = this.ctx, g = x.createGain(), v = Math.max(0.0008, vol), a = Math.min(o.atk ?? 0.005, dur * 0.4);
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.linearRampToValueAtTime(v, at + a);
+    if (o.hold) g.gain.setValueAtTime(v, at + a + (dur - a) * o.hold);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0004, v * 0.03), at + dur * 0.92);
+    g.gain.linearRampToValueAtTime(0, at + dur);
+    let end = g;
+    if (o.pan && x.createStereoPanner) { const p = x.createStereoPanner(); p.pan.value = Math.max(-0.8, Math.min(0.8, o.pan)); g.connect(p); end = p; }
+    end.connect(o.out || this.bus || x.destination);
+    if (o.wet && this.verb) { const w = x.createGain(); w.gain.value = o.wet; end.connect(w); w.connect(this.verb); }
+    return g;
+  },
 
-    if ((opts.cutoff || opts.bandpass) && typeof this.ctx.createBiquadFilter === 'function') {
-      const flt = this.ctx.createBiquadFilter();
-      flt.type = opts.bandpass ? 'bandpass' : 'lowpass';
-      const fStart = opts.bandpass || opts.cutoff;
-      flt.frequency.setValueAtTime(fStart, now);
-      if (opts.cutoffEnd && flt.frequency.exponentialRampToValueAtTime) {
-        flt.frequency.exponentialRampToValueAtTime(Math.max(80, opts.cutoffEnd), now + dur);
+  _count(node) { this.live++; node.onended = () => { this.live--; }; },
+
+  synthTone(freq, endFreq, dur, o = {}) {
+    const isMusic = o.out && o.out === this.music;
+    if (!this.ctx || (!isMusic && (this.muted || this.volume <= 0.01)) || (o.low && this.live > 34) || this.live > 90) return;
+    const x = this.ctx, at = o.at ?? (x.currentTime || 0) + (o.delay || 0);
+    const g = this._out(at, dur, (o.vol ?? 0.2) * (isMusic ? 1 : this.volume), o);
+    let into = g;
+    if (o.cutoff || o.bandpass) {
+      const f = x.createBiquadFilter();
+      f.type = o.bandpass ? 'bandpass' : 'lowpass';
+      f.frequency.setValueAtTime(o.cutoff || o.bandpass, at);
+      if (o.cutoffEnd) f.frequency.exponentialRampToValueAtTime(Math.max(80, o.cutoffEnd), at + dur * (o.sweep || 1));
+      if (o.q) f.Q.setValueAtTime(o.q, at);
+      f.connect(g); into = f;
+    }
+    const f0 = Math.max(24, freq), f1 = Math.max(24, endFreq || freq);
+    (o.uni ? [-o.uni, o.uni] : [0]).forEach((cents, i) => {
+      const osc = x.createOscillator();
+      osc.type = o.type || 'triangle';
+      if (cents) osc.detune.setValueAtTime(cents, at);
+      osc.frequency.setValueAtTime(f0, at);
+      if (f1 !== f0) osc.frequency.exponentialRampToValueAtTime(f1, at + dur * (o.glide || 1));
+      if (o.vib) { const l = x.createOscillator(), lg = x.createGain(); l.frequency.value = 5.6; lg.gain.setValueAtTime(0, at); lg.gain.linearRampToValueAtTime(f0 * o.vib, at + Math.min(0.25, dur)); l.connect(lg); lg.connect(osc.frequency); l.start(at); l.stop(at + dur + 0.02); }
+      if (o.fm) { // [비율, 깊이, 사라지는 시간] 종·쇠 소리
+        const m = x.createOscillator(), mg = x.createGain();
+        m.frequency.setValueAtTime(f0 * o.fm[0], at);
+        mg.gain.setValueAtTime(f0 * o.fm[1], at); mg.gain.exponentialRampToValueAtTime(0.01, at + (o.fm[2] || dur));
+        m.connect(mg); mg.connect(osc.frequency); m.start(at); m.stop(at + dur + 0.02);
       }
-      if (opts.q && flt.Q && flt.Q.setValueAtTime) flt.Q.setValueAtTime(opts.q, now);
-      osc.connect(flt);
-      flt.connect(gain);
-    } else {
-      osc.connect(gain);
-    }
-    gain.connect(this.bus || this.ctx.destination);
-    osc.start(now);
-    osc.stop(now + dur + 0.03);
+      osc.connect(into); osc.start(at); osc.stop(at + dur + 0.03);
+      if (!i) this._count(osc);
+    });
   },
 
-  playNoise(dur, vol = 0.14, filterType = 'bandpass', freq = 1200, delay = 0) {
-    if (this.muted || !this.ctx || this.volume <= 0.01) return;
-    if (typeof this.ctx.createBufferSource !== 'function') return;
+  playNoise(dur, vol = 0.14, filterType = 'bandpass', freq = 1200, delay = 0, o = {}) {
+    const isMusic = o.out && o.out === this.music;
+    if (!this.ctx || (!isMusic && (this.muted || this.volume <= 0.01)) || (o.low && this.live > 34) || this.live > 90) return;
     const buf = this.getNoiseBuffer();
     if (!buf) return;
-    try {
-      const now = (this.ctx.currentTime || 0) + delay;
-      const src = this.ctx.createBufferSource();
-      src.buffer = buf;
-      const gain = this.ctx.createGain();
-      const v = Math.max(0.002, vol * this.volume);
-      gain.gain.setValueAtTime(0.001, now);
-      if (typeof gain.gain.linearRampToValueAtTime === 'function') {
-        gain.gain.linearRampToValueAtTime(v, now + 0.004);
-      } else {
-        gain.gain.setValueAtTime(v, now);
-      }
-      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-      if (typeof this.ctx.createBiquadFilter === 'function') {
-        const flt = this.ctx.createBiquadFilter();
-        flt.type = filterType;
-        flt.frequency.setValueAtTime(freq, now);
-        src.connect(flt);
-        flt.connect(gain);
-      } else {
-        src.connect(gain);
-      }
-      gain.connect(this.bus || this.ctx.destination);
-      src.start(now);
-      src.stop(now + Math.min(0.24, dur + 0.01));
-    } catch (e) {}
+    const x = this.ctx, at = o.at ?? (x.currentTime || 0) + delay;
+    const g = this._out(at, dur, vol * (isMusic ? 1 : this.volume), Object.assign({ atk: 0.003 }, o));
+    const src = x.createBufferSource(), f = x.createBiquadFilter();
+    src.buffer = buf; src.loop = true;
+    f.type = filterType; f.frequency.setValueAtTime(freq, at); f.Q.value = o.q ?? 0.8;
+    if (o.end) f.frequency.exponentialRampToValueAtTime(Math.max(60, o.end), at + dur);
+    src.connect(f); f.connect(g);
+    src.start(at, Math.random() * 0.9); src.stop(at + dur + 0.02);
+    this._count(src);
   },
 
-  playDrum(kind) {
-    if (kind === 'kick') {
-      this.synthTone(142, 46, 0.10, { type: 'sine', vol: 0.10, atk: 0.003 });
-    } else if (kind === 'snare') {
-      this.synthTone(205, 115, 0.055, { type: 'triangle', vol: 0.048, atk: 0.003 });
-      this.playNoise(0.068, 0.042, 'bandpass', 2100);
-    } else if (kind === 'hat') {
-      this.playNoise(0.025, 0.022, 'highpass', 6200);
-    } else if (kind === 'rim') {
-      this.synthTone(780, 620, 0.028, { type: 'sine', vol: 0.036, atk: 0.002 });
+  /** 음 이름 대신 지금 흐르는 곡의 조에 맞춘 음. 효과음이 음악과 부딪히지 않는다 */
+  tuned(i, octave = 0) {
+    const s = SONGS[this.bgmMode] || SONGS.park, sc = SCALES[s.scale], major = sc[2] === 4;
+    const five = major ? [0, 2, 4, 7, 9] : [0, 3, 5, 7, 10];
+    const k = ((i % 5) + 5) % 5;
+    return 440 * Math.pow(2, (s.root + 12 * (octave + Math.floor(i / 5)) + five[k] - 69) / 12);
+  },
+
+  /** 여러 음을 차례로. 보상·성장처럼 기분 좋은 소리에 쓴다 */
+  _run(notes, gap, dur, o = {}) {
+    notes.forEach((n, i) => {
+      const last = i === notes.length - 1;
+      this.synthTone(this.tuned(n, o.oct || 0), 0, last ? dur * 2.4 : dur, Object.assign({ type: 'sine', vol: 0.15, wet: last ? 0.4 : 0.15, fm: [3, 0.9, 0.07] }, o, { delay: (o.delay || 0) + i * gap }));
+    });
+  },
+
+  /** 화면 가로 위치(px)를 왼쪽·오른쪽 소리로 바꾼다 */
+  side(x) {
+    const G = typeof GameEngine === 'undefined' ? null : GameEngine;
+    return G && Number.isFinite(x) && G.viewW ? Math.max(-0.7, Math.min(0.7, (x - G.camFocusX) / (G.viewW * 0.6))) : 0;
+  },
+
+  /* ---------- 배경음악 ---------- */
+  _drum(kind, at, v = 1) {
+    const out = this.music, T = (a, b, d, o) => this.synthTone(a, b, d, Object.assign({ at, out }, o)), N = (d, vol, type, f, o) => this.playNoise(d, vol * v, type, f, 0, Object.assign({ at, out }, o));
+    if (kind === 'k') { T(150, 48, 0.15, { type: 'sine', vol: 0.3 * v, atk: 0.002, glide: 0.45 }); N(0.012, 0.12, 'highpass', 2400); }
+    else if (kind === 's') { T(215, 150, 0.09, { type: 'triangle', vol: 0.16 * v, atk: 0.001 }); N(0.13, 0.3, 'bandpass', 2300, { q: 0.6, wet: 0.12 }); }
+    else if (kind === 'c') { [0, 0.011, 0.023].forEach(d => this.playNoise(0.03, 0.14 * v, 'bandpass', 1700, 0, { at: at + d, out, q: 1.1 })); N(0.12, 0.13, 'bandpass', 1500, { wet: 0.25 }); }
+    else if (kind === 'h') N(0.034, 0.11, 'highpass', 7000);
+    else if (kind === 'm') N(0.045, 0.11, 'bandpass', 5600, { atk: 0.012 });
+    else if (kind === 'r') T(1050, 820, 0.035, { type: 'triangle', vol: 0.13 * v, atk: 0.001, wet: 0.15 });
+    else if (kind === 't') T(190, 96, 0.17, { type: 'sine', vol: 0.26 * v, atk: 0.002, glide: 0.6 });
+    else if (kind === 'crash') N(0.9, 0.16, 'highpass', 4200, { wet: 0.4 });
+  },
+
+  _lead(kind, f, at, dur, v) {
+    v *= 1.45;
+    const o = { at, out: this.music }, T = (a, d, e) => this.synthTone(a, 0, d, Object.assign({}, o, e));
+    if (kind === 'marimba') { T(f, Math.min(0.42, dur + 0.16), { type: 'sine', vol: 0.24 * v, atk: 0.003, wet: 0.22 }); T(f * 4, 0.07, { type: 'sine', vol: 0.07 * v, atk: 0.001 }); }
+    else if (kind === 'whistle') { T(f, dur * 0.96, { type: 'triangle', vol: 0.17 * v, hold: 0.55, atk: 0.018, vib: 0.006, cutoff: 3800, wet: 0.2 }); T(f * 2, dur * 0.6, { type: 'sine', vol: 0.035 * v, atk: 0.02 }); }
+    else if (kind === 'steel') T(f, Math.min(0.6, dur + 0.22), { type: 'sine', vol: 0.21 * v, atk: 0.002, fm: [2.01, 1.6, 0.16], wet: 0.25 });
+    else if (kind === 'bell') T(f, Math.min(0.95, dur + 0.5), { type: 'sine', vol: 0.17 * v, atk: 0.002, fm: [3.5, 1.3, 0.3], wet: 0.5 });
+    else if (kind === 'reed') T(f, dur * 0.94, { type: 'sawtooth', vol: 0.15 * v, hold: 0.6, atk: 0.02, vib: 0.01, bandpass: f * 2.6, q: 0.9, wet: 0.2 });
+    else if (kind === 'brass') T(f, dur * 0.92, { type: 'sawtooth', vol: 0.11 * v, uni: 7, hold: 0.5, atk: 0.014, cutoff: 900, cutoffEnd: 2600, sweep: 0.3, wet: 0.18 });
+    else T(f, dur * 0.88, { type: 'square', vol: 0.08 * v, uni: v > 1 ? 5 : 0, hold: 0.5, atk: 0.006, cutoff: 2600, wet: 0.16 });
+  },
+
+  /** 16분음표 한 칸을 at 시각에 예약한다 */
+  _playStep(s, step, at, sec) {
+    const tune = TUNES[s.tune], bar = Math.floor(step / 16), part = Math.floor(bar / 8) % 4, isB = part === 2, b8 = bar % 8, q = step % 16;
+    const heat = this.bgmMode === 'lobby' ? 1 : this.bgmMode === 'boss' ? Math.max(this.lite ? 1 : 2, this.heat) : this.heat;
+    const scale = SCALES[s.scale], hz = (deg, oct = 0) => 440 * Math.pow(2, (s.root + scale[((deg % 7) + 7) % 7] + 12 * (Math.floor(deg / 7) + oct) - 69) / 12);
+    const o = { at, out: this.music }, T = (f, d, e) => this.synthTone(f, 0, d, Object.assign({}, o, e));
+    const cd = (isB ? tune.cB : tune.cA)[b8], ch = Array.isArray(cd) ? cd[q >= 8 ? 1 : 0] : cd;
+
+    // 가락
+    const cells = (isB ? tune.B : tune.A)[b8].split(' ');
+    if (q % 2 === 0 || cells[q >> 1].includes('/')) {
+      const cell = cells[q >> 1], two = cell.split('/'), n = q % 2 ? two[1] : two[0];
+      if (n !== '.' && n !== '-') {
+        let len = two.length > 1 ? 1 : 2;
+        if (len === 2) for (let i = (q >> 1) + 1; i < 8 && cells[i] === '-'; i++) len += 2;
+        const v = (q % 8 === 0 ? 1 : 0.86) * (heat < 1 ? 0.7 : 1);
+        this._lead(s.lead, hz(+n), at, len * sec, v);
+        if (part === 3 && heat >= 1 && s.lead !== 'bell') this._lead('marimba', hz(+n, 1), at, len * sec, 0.34);
+        if (heat >= 3) this._lead('square', hz(+n, 1), at, len * sec, 0.55);
+      }
+    }
+    // 저음
+    const bass = (deg, d, v = 1) => { const f = hz(deg, -2); T(f, d * sec, { type: 'triangle', vol: 0.17 * v, atk: 0.006, hold: 0.4 }); T(f * 2, d * sec * 0.7, { type: 'sawtooth', vol: 0.05 * v, atk: 0.004, cutoff: 1500, cutoffEnd: 420 }); };
+    if (s.bass === 'march') { if (q === 0 || q === 8) bass(ch, 3); else if (q === 4 || q === 12) bass(ch + 4 > 6 ? ch - 3 : ch + 4, 2, 0.8); else if (q === 14) bass(ch, 1.6, 0.6); }
+    else if (s.bass === 'walk') { if (q === 0) bass(ch, 3.6); else if (q === 8) bass(ch + 4 > 6 ? ch - 3 : ch + 4, 3, 0.85); else if (q === 14) bass(ch + 1, 1.6, 0.5); }
+    else if (s.bass === 'funk') { const m = { 0: 0, 3: 0, 6: 7, 8: 0, 10: 4, 11: 7, 14: 6 }[q]; if (m !== undefined) bass(ch + m, q === 0 ? 2.4 : 1.2, m ? 0.75 : 1); }
+    else if (s.bass === 'calypso') { if (q === 0) bass(ch, 4); else if (q === 6) bass(ch + 4, 3, 0.8); else if (q === 12) bass(ch + 7, 2.4, 0.7); }
+    else if (q % 2 === 0) bass(ch + (q % 8 === 6 ? 7 : 0), 1.5, q % 8 === 0 ? 1 : 0.72);
+
+    // 화음
+    const tri = [ch, ch + 2, ch + 4];
+    if (s.chord === 'offbeat') { if (q % 4 === 2) tri.forEach(d => T(hz(d, 0), 0.1, { type: 'triangle', vol: 0.085, atk: 0.003, cutoff: 2400 })); }
+    else if (s.chord === 'strum') { if (q % 4 === 2 || q === 8 || q === 15) tri.forEach((d, i) => T(hz(d, 0), 0.2, { at: at + i * 0.012, type: 'triangle', vol: q % 4 === 2 ? 0.09 : 0.06, atk: 0.002, cutoff: 3000, cutoffEnd: 900 })); }
+    else if (s.chord === 'stab') { if (q === 0 || q === 6 || q === 12) tri.forEach(d => T(hz(d, -1), 0.13, { type: 'sawtooth', vol: 0.06, atk: 0.004, cutoff: 1900, cutoffEnd: 600, wet: 0.12 })); }
+    else if (s.chord === 'arp') { if (q % 2 === 0) T(hz([ch, ch + 2, ch + 4, ch + 7][(q >> 1) % 4], 0), 0.15, { type: 'square', vol: 0.042, atk: 0.003, cutoff: 2200, cutoffEnd: 700, wet: 0.25 }); }
+    else if (s.chord === 'drone') { if (q === 0) [0, 4].forEach(d => T(hz(d, -1), 15 * sec, { type: 'sawtooth', vol: 0.035, atk: 0.25, hold: 0.7, cutoff: 800 })); }
+    if ((s.chord === 'pad' || heat >= 2) && q === 0) tri.forEach(d => T(hz(d, 0), 15.6 * sec, { type: 'sawtooth', vol: s.chord === 'pad' ? 0.045 : 0.026, uni: s.chord === 'pad' ? 6 : 0, atk: 0.35, hold: 0.6, cutoff: 900, wet: 0.3 }));
+    if (heat >= 2 && s.chord !== 'arp' && q % 2 === 1) T(hz([ch + 7, ch + 4, ch + 2, ch + 4][(q >> 1) % 4], 0), 0.1, { type: 'square', vol: 0.03, atk: 0.003, cutoff: 2400 });
+
+    // 북. 여덟째 마디 끝에는 다음 부분을 알리는 필인을 넣는다
+    const beat = BEATS[s.beat], fill = b8 === 7 && q >= 12 && this.bgmMode !== 'lobby';
+    if (heat >= 1 || this.bgmMode === 'lobby') {
+      Object.entries(beat).forEach(([d, pat]) => { if (pat[q] === 'x' && !(fill && (d === 's' || d === 'h'))) this._drum(d, at, q % 4 === 0 ? 1 : 0.72); });
+      if (fill) this._drum(q < 14 ? 's' : 't', at, 0.7 + (q - 12) * 0.12);
+      if (q === 0 && b8 === 0 && step > 0 && this.bgmMode !== 'lobby') this._drum('crash', at);
+      if (heat >= 3 && q % 2) this._drum('h', at, 0.8);
+    } else if (beat.h && beat.h[q] === 'x') this._drum('h', at, 0.7);
+    // 우리 곡이라는 표시: 한 부분이 끝날 때 작게 꽥꽥
+    if (b8 === 7 && (q === 8 || q === 10) && (s.tune === 'town' || s.tune === 'march')) this._quack(at, 300 * (q === 8 ? 1 : 1.12), 0.1, 0.16, 1.05, this.music);
+  },
+
+  tickBgm() {
+    if (!this.ctx || !this.music || this.ctx.state !== 'running') return;
+    if (!this.musicOn() || (this.useCustomBgm && this._audioEls[this.trackMode()] && this._audioEls[this.trackMode()]._ready)) { this.nextAt = 0; return; }
+    const s = SONGS[this.bgmMode] || SONGS.park, now = this.ctx.currentTime, sec = 15 / s.bpm;
+    // 화면이 멈췄다 돌아오면 밀린 음을 몰아서 내지 않고 이어서 간다
+    if (this.nextAt < now - 0.05) this.nextAt = now + 0.05;
+    let guard = 0;
+    while (this.nextAt < now + 0.2 && guard++ < 8) {
+      const step = this.bgmStep % 512;
+      this._playStep(s, step, this.nextAt + (step % 2 ? sec * (s.swing || 0) : 0), sec);
+      this.nextAt += sec;
+      this.bgmStep = (step + 1) % 512;
     }
   },
 
-  tone(freq, endFreq, dur, type = 'triangle', vol = 0.22) {
-    this.synthTone(freq, endFreq, dur, { type, vol });
+  /** 승리·패배 짧은 곡이 흐르는 동안 배경음악을 쉬게 한다 */
+  rest(seconds) {
+    if (!this.ctx) return;
+    this.holdUntil = this.ctx.currentTime + seconds;
+    this.nextAt = this.holdUntil;
   },
 
-  tickBgm(dt) {
-    if (this.muted || !this.bgmEnabled || this.volume <= 0.01) return;
-    if (this.useCustomBgm && this._audioEls[this.bgmMode] && this._audioEls[this.bgmMode]._ready) return;
-    if (!this.ctx || this.ctx.state !== 'running') return;
-    const stepDur = this.bgmMode === 'boss' ? 0.175 : this.bgmMode === 'battle' ? 0.195 : 0.235;
-    this.bgmTimer -= Math.min(0.1, dt || 0.016);
-    if (this.bgmTimer > 0) return;
-    this.bgmTimer = stepDur;
-    const s = this.bgmStep % 32;
-
-    if (this.bgmMode === 'lobby') {
-      // Sunny Duck Plaza: warm marimba dual-harmonic melody + round walking bass + brushed percussion
-      const mel = [
-        523.25, 0, 659.25, 783.99, 1046.5, 0, 880.00, 783.99,
-        659.25, 0, 587.33, 659.25, 783.99, 659.25, 523.25, 0,
-        698.46, 0, 880.00, 1046.5, 880.00, 0, 783.99, 698.46,
-        659.25, 783.99, 659.25, 587.33, 523.25, 0, 392.00, 0
-      ];
-      const bass = [130.81, 0, 196.00, 0, 164.81, 0, 196.00, 0, 174.61, 0, 220.00, 0, 196.00, 0, 146.83, 0];
-      const n = mel[s];
-      if (n > 0) {
-        this.synthTone(n, n * 0.996, stepDur * 0.72, { type: 'triangle', vol: 0.044, cutoff: 2600 });
-        this.synthTone(n * 2, n * 1.99, stepDur * 0.28, { type: 'sine', vol: 0.015 });
-      }
-      const b = bass[s % bass.length];
-      if (b > 0) this.synthTone(b, b, stepDur * 0.92, { type: 'sine', vol: 0.052 });
-      if (s % 4 === 2) this.playDrum('hat');
-      if (s % 8 === 6) this.playDrum('rim');
-    } else if (this.bgmMode === 'battle') {
-      // 꽥꽥 특공대 March: cheerful adventure lead + rhythmic chord pluck + punchy kick/snare
-      const mel = [
-        523.25, 659.25, 783.99, 0, 880.00, 783.99, 659.25, 783.99,
-        698.46, 880.00, 783.99, 0, 659.25, 587.33, 523.25, 0,
-        523.25, 659.25, 783.99, 1046.5, 987.77, 880.00, 783.99, 659.25,
-        587.33, 698.46, 783.99, 880.00, 783.99, 659.25, 523.25, 0
-      ];
-      const bass = [130.81, 261.63, 130.81, 261.63, 146.83, 293.66, 146.83, 293.66, 174.61, 349.23, 174.61, 349.23, 196.00, 293.66, 196.00, 246.94];
-      const n = mel[s];
-      if (n > 0) {
-        this.synthTone(n, n, stepDur * 0.72, { type: 'triangle', vol: 0.048, cutoff: 2800 });
-        this.synthTone(n * 0.5, n * 0.5, stepDur * 0.65, { type: 'square', vol: 0.018, cutoff: 1400 });
-      }
-      if (s % 4 === 2) {
-        const ch = (s < 16) ? 392.00 : 440.00;
-        this.synthTone(ch, ch, stepDur * 0.45, { type: 'triangle', vol: 0.022, cutoff: 1800 });
-      }
-      const b = bass[s % bass.length];
-      this.synthTone(b, b, stepDur * 0.75, { type: 'triangle', vol: 0.048, cutoff: 950 });
-      if (s % 4 === 0) this.playDrum('kick');
-      else if (s % 4 === 2) this.playDrum('snare');
-      else this.playDrum('hat');
-    } else {
-      // Final Feather Showdown: tight dramatic brass riff + urgent octave bass + driving fills
-      const mel = [
-        440.00, 0, 523.25, 493.88, 440.00, 587.33, 523.25, 440.00,
-        659.25, 622.25, 587.33, 523.25, 493.88, 440.00, 392.00, 0,
-        440.00, 523.25, 659.25, 587.33, 523.25, 493.88, 440.00, 392.00,
-        349.23, 392.00, 440.00, 523.25, 493.88, 440.00, 392.00, 329.63
-      ];
-      const bass = [110.00, 220.00, 110.00, 220.00, 130.81, 261.63, 130.81, 261.63, 116.54, 233.08, 116.54, 233.08, 98.00, 123.47, 130.81, 164.81];
-      const n = mel[s];
-      if (n > 0) {
-        this.synthTone(n, n * 0.994, stepDur * 0.72, { type: 'sawtooth', vol: 0.032, cutoff: 1950, cutoffEnd: 820 });
-        this.synthTone(n * 2, n * 1.99, stepDur * 0.35, { type: 'triangle', vol: 0.016 });
-      }
-      const b = bass[s % bass.length];
-      this.synthTone(b, b, stepDur * 0.76, { type: 'sawtooth', vol: 0.04, cutoff: 680 });
-      if (s % 2 === 0) this.playDrum(s % 4 === 0 ? 'kick' : 'snare');
-      else this.playDrum('hat');
-    }
-    this.bgmStep = (this.bgmStep + 1) % 32;
+  /* ---------- 오리 목소리 ---------- */
+  /** 꽥 한 번. 톱니파를 세 개의 입 모양(포먼트)에 통과시키고 거칠게 떨어 오리 목소리를 만든다 */
+  _quack(at, f, dur, vol, br = 1, out = this.bus) {
+    const x = this.ctx, g = this._out(at, dur, vol * 2.6, { atk: 0.008, hold: 0.5, wet: 0.1, out });
+    const rasp = x.createGain(); rasp.gain.setValueAtTime(0.72, at); rasp.connect(g);
+    const lfo = x.createOscillator(), lg = x.createGain(); lfo.type = 'triangle'; lfo.frequency.value = f * 0.24; lg.gain.value = 0.3; lfo.connect(lg); lg.connect(rasp.gain); lfo.start(at); lfo.stop(at + dur + 0.03);
+    [[820, 1280, 760, 4.5, 1], [1750, 2250, 1650, 7, 0.55], [2900, 3150, 2700, 8, 0.24]].forEach(([a, b, c, q, k]) => {
+      const bp = x.createBiquadFilter(), bg = x.createGain(); bp.type = 'bandpass'; bp.Q.value = q; bg.gain.value = k;
+      bp.frequency.setValueAtTime(a * br, at); bp.frequency.linearRampToValueAtTime(b * br, at + dur * 0.32); bp.frequency.linearRampToValueAtTime(c * br, at + dur);
+      bp.connect(bg); bg.connect(rasp); (this._forms = this._forms || []).push(bp);
+    });
+    const forms = this._forms.splice(0);
+    [['sawtooth', 1, 0.8], ['square', 1.004, 0.25]].forEach(([type, r, k], i) => {
+      const os = x.createOscillator(), og = x.createGain(); os.type = type; og.gain.value = k;
+      os.frequency.setValueAtTime(f * r * 0.86, at); os.frequency.linearRampToValueAtTime(f * r * 1.12, at + dur * 0.2); os.frequency.exponentialRampToValueAtTime(f * r * 0.7, at + dur);
+      os.connect(og); forms.forEach(b => og.connect(b)); os.start(at); os.stop(at + dur + 0.03); if (!i) this._count(os);
+    });
   },
 
-  /** 꽥! 소리. voice가 1보다 크면 높고 작으면 낮은 목소리 */
-  playQuack(voice = 1) {
+  /** 꽥! who는 오리 이름, k는 높이 배율(딱 맞춘 꽥!은 조금 높다), power면 바람을 밀어내는 울림을 더한다 */
+  playQuack(who = 'yellow', k = 1, power = false) {
     this.init();
-    const v = voice;
-    this.synthTone(345 * v, 225 * v, 0.082, { type: 'sawtooth', vol: 0.22, bandpass: 960 * v, cutoffEnd: 1450 * v, q: 2.6 });
-    this.synthTone(305 * v, 200 * v, 0.12, { type: 'sawtooth', vol: 0.24, bandpass: 920 * v, cutoffEnd: 1480 * v, q: 2.8, delay: 0.092 });
-    this.synthTone(610 * v, 340 * v, 0.085, { type: 'sine', vol: 0.11, delay: 0.092 });
+    if (this.muted || !this.ctx || !this.bus || this.volume <= 0.01) return;
+    const c = DUCK_CALLS[who] || DUCK_CALLS.yellow, t = this.ctx.currentTime + 0.002, end = c.beats[c.beats.length - 1][0];
+    c.beats.forEach(([d, len, p, v]) => this._quack(t + d, 285 * c.p * p * k, len, 0.3 * v * this.volume, c.br));
+    if (power) { this.synthTone(130, 42, 0.32, { type: 'sine', vol: 0.34, atk: 0.003, glide: 0.6, delay: end + 0.02 }); this.playNoise(0.3, 0.13, 'bandpass', 500, end, { end: 2600, q: 0.7, wet: 0.2 }); }
+    const S = (f, g, d, o) => this.synthTone(f, g, d, Object.assign({ delay: end + 0.02 }, o));
+    if (c.fx === 'wind') this.playNoise(0.34, 0.1, 'bandpass', 900, end, { end: 3200, q: 1.6, wet: 0.3 });
+    else if (c.fx === 'leaf') [0, 2, 4].forEach((n, i) => S(this.tuned(n, 1), 0, 0.12, { type: 'sine', vol: 0.09, delay: end + 0.04 + i * 0.045, wet: 0.3 }));
+    else if (c.fx === 'flame') this.playNoise(0.36, 0.2, 'lowpass', 2400, end, { end: 300, wet: 0.15 });
+    else if (c.fx === 'horn') S(this.tuned(0, -1), 0, 0.34, { type: 'sawtooth', uni: 6, vol: 0.09, hold: 0.5, atk: 0.02, cutoff: 900, wet: 0.3 });
+    else if (c.fx === 'blade') { this.playNoise(0.11, 0.13, 'highpass', 3800, end); S(2400, 3400, 0.14, { type: 'sine', vol: 0.05, fm: [1.41, 0.6, 0.1], wet: 0.3 }); }
+    else if (c.fx === 'spark') [0, 0.05, 0.1].forEach(d => this.playNoise(0.035, 0.13, 'highpass', 4200, end + d, { q: 2 }));
+    else if (c.fx === 'ice') [5, 7, 9].forEach((n, i) => S(this.tuned(n, 1), 0, 0.4, { type: 'sine', vol: 0.07, fm: [3.5, 1.2, 0.2], delay: end + i * 0.05, wet: 0.6 }));
+    else if (c.fx === 'sparkle') [5, 6, 7, 9].forEach((n, i) => S(this.tuned(n, 1), 0, 0.16, { type: 'triangle', vol: 0.06, delay: end + 0.03 + i * 0.04, wet: 0.4 }));
+    else if (c.fx === 'metal') S(310, 300, 0.5, { type: 'sine', vol: 0.16, fm: [2.76, 1.8, 0.35], wet: 0.35 });
+    else if (c.fx === 'royal') [0, 2, 4].forEach(n => S(this.tuned(n, 0), 0, 0.32, { type: 'sawtooth', uni: 6, vol: 0.05, hold: 0.4, atk: 0.012, cutoff: 1800, wet: 0.35 }));
+    else if (c.fx === 'void') this.playVoidQuack();
   },
 
+  playVoidQuack() {
+    this.init();
+    this.synthTone(150, 36, 0.6, { type: 'sawtooth', uni: 9, vol: 0.18, cutoff: 1100, cutoffEnd: 160, wet: 0.3 });
+    this.synthTone(880, 150, 0.5, { type: 'sine', vol: 0.12, fm: [0.5, 1.4, 0.4], wet: 0.5 });
+    this.playNoise(0.45, 0.1, 'bandpass', 2400, 0, { end: 240, q: 1.8, wet: 0.4 });
+  },
+
+  /* ---------- 전투 ---------- */
   /** 처치: 짧은 '뽁'. 이어서 잡을수록 음이 올라간다. 몰아서 잡아도 시끄럽지 않게 1초에 14번까지만 */
-  playKill() {
+  playKill(x) {
     const t = performance.now();
     if (t - (this.lastKillAt || 0) < 70) return;
-    this.killStreak = t - (this.lastKillAt || 0) < 420 ? Math.min(11, (this.killStreak || 0) + 1) : 0;
+    this.killStreak = t - (this.lastKillAt || 0) < 420 ? Math.min(12, (this.killStreak || 0) + 1) : 0;
     this.lastKillAt = t;
-    const f = 294 * Math.pow(2, [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26][this.killStreak] / 12);
-    this.synthTone(f, f * 1.7, 0.05, { type: 'triangle', vol: 0.075, atk: 0.002 });
+    const f = this.tuned(this.killStreak, 0), pan = this.side(x);
+    this.synthTone(f * 0.62, f * 1.5, 0.062, { type: 'sine', vol: 0.15, atk: 0.002, glide: 0.7, pan, low: true });
+    this.playNoise(0.026, 0.09, 'bandpass', 2600, 0, { pan, low: true });
   },
 
-  /** 주인공이 맞음: 둔탁한 소리와 짧은 비명 */
-  playHurt() {
+  playHit(isCrit = false, x) {
+    const t = performance.now();
+    if (t - this.lastHitAt < 48) return;
+    this.lastHitAt = t;
+    const j = 0.9 + Math.random() * 0.2, pan = this.side(x);
+    this.synthTone(210 * j, 92 * j, 0.06, { type: 'triangle', vol: 0.17, atk: 0.001, pan, low: true });
+    this.playNoise(0.03, 0.12, 'bandpass', 1500 * j, 0, { q: 1.2, pan, low: true });
+    if (isCrit) { this.synthTone(this.tuned(7, 1), this.tuned(8, 1), 0.12, { type: 'triangle', vol: 0.1, atk: 0.002, glide: 0.3, pan }); this.playNoise(0.05, 0.07, 'highpass', 4800, 0, { pan }); }
+  },
+
+  /** 주인공이 맞음: 둔탁한 충격과 짧은 비명. 음악이 잠깐 물러나 놓치지 않게 한다 */
+  playHurt(who) {
     this.init();
-    this.synthTone(150, 58, 0.15, { type: 'sine', vol: 0.30, atk: 0.002 });
-    this.playNoise(0.07, 0.13, 'lowpass', 900);
-    this.synthTone(520, 250, 0.15, { type: 'sawtooth', vol: 0.13, bandpass: 1100, cutoffEnd: 700, q: 2.4, delay: 0.02 });
+    this.synthTone(165, 46, 0.2, { type: 'sine', vol: 0.42, atk: 0.002, glide: 0.5 });
+    this.playNoise(0.09, 0.2, 'lowpass', 1300, 0, { end: 300 });
+    if (this.ctx && this.bus && !this.muted && this.volume > 0.01) this._quack(this.ctx.currentTime + 0.02, 400 * ((DUCK_CALLS[who] || DUCK_CALLS.yellow).p), 0.13, 0.17 * this.volume, 1.2);
+    if (this.music && this.ctx && this.musicOn()) { const t = this.ctx.currentTime, g = this.music.gain, v = this.musicVolume * this.musicVolume * 1.15; g.setTargetAtTime(v * 0.45, t, 0.015); g.setTargetAtTime(v, t + 0.16, 0.14); }
   },
 
   playHeart() {
-    this.synthTone(72, 48, 0.12, { type: 'sine', vol: 0.26, atk: 0.004 });
-    this.synthTone(64, 42, 0.14, { type: 'sine', vol: 0.20, atk: 0.004, delay: 0.17 });
+    this.synthTone(78, 46, 0.14, { type: 'sine', vol: 0.36, atk: 0.004 });
+    this.synthTone(68, 40, 0.16, { type: 'sine', vol: 0.28, atk: 0.004, delay: 0.18 });
   },
 
   playFever() {
     this.init();
-    [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98].forEach((f, i) => this.synthTone(f, f * 1.01, 0.09, { type: 'square', vol: 0.055, cutoff: 3200, delay: i * 0.038 }));
+    this._run([0, 2, 4, 5, 7, 9, 10], 0.042, 0.1, { oct: 0, type: 'square', vol: 0.05, cutoff: 4200, fm: null });
+    this.playNoise(0.5, 0.1, 'bandpass', 700, 0, { end: 5200, q: 1.4, wet: 0.3 });
+    this.synthTone(this.tuned(0, -1), 0, 0.5, { type: 'sawtooth', uni: 8, vol: 0.09, cutoff: 700, cutoffEnd: 3200, delay: 0.28, wet: 0.3 });
   },
 
   /** 챕터 이벤트·상인 알림. 보스 경고음과 헷갈리지 않게 밝은 두 음 */
   playNotice() {
     this.init();
-    this.synthTone(587.33, 587.33, 0.13, { type: 'triangle', vol: 0.17 });
-    this.synthTone(880, 880, 0.24, { type: 'triangle', vol: 0.17, delay: 0.13 });
+    [[2, 0], [5, 0.13]].forEach(([n, d]) => this.synthTone(this.tuned(n, 0), 0, 0.42, { type: 'sine', vol: 0.18, fm: [2, 1.1, 0.14], delay: d, wet: 0.45 }));
+  },
+
+  playBossWarn() {
+    this.init();
+    [0, 0.3].forEach(d => {
+      this.synthTone(98, 92, 0.27, { type: 'sawtooth', uni: 10, vol: 0.17, hold: 0.5, atk: 0.02, cutoff: 500, cutoffEnd: 1500, delay: d, wet: 0.25 });
+      this.synthTone(147, 138, 0.27, { type: 'sawtooth', uni: 8, vol: 0.1, hold: 0.5, atk: 0.02, cutoff: 600, cutoffEnd: 1700, delay: d });
+      this.synthTone(120, 34, 0.3, { type: 'sine', vol: 0.4, atk: 0.003, glide: 0.5, delay: d });
+    });
   },
 
   playBossDown() {
     this.init();
-    this.synthTone(170, 32, 0.6, { type: 'sine', vol: 0.34, atk: 0.003 });
-    this.playNoise(0.24, 0.2, 'lowpass', 700);
-    [392, 523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.synthTone(f, f, i === 4 ? 0.5 : 0.13, { type: 'triangle', vol: 0.19, delay: 0.42 + i * 0.09 }));
+    this.synthTone(180, 26, 0.9, { type: 'sine', vol: 0.5, atk: 0.003, glide: 0.7 });
+    this.playNoise(0.8, 0.26, 'lowpass', 2600, 0, { end: 120, wet: 0.4 });
+    this.playNoise(0.05, 0.2, 'highpass', 3000);
+    [0, 2, 4, 5].forEach((n, i) => this.synthTone(this.tuned(n, 0), 0, i === 3 ? 0.8 : 0.16, { type: 'sawtooth', uni: 6, vol: 0.09, hold: 0.4, atk: 0.01, cutoff: 1000, cutoffEnd: 2800, sweep: 0.3, delay: 0.46 + i * 0.1, wet: 0.35 }));
     this.vibrate([60, 40, 90]);
+  },
+
+  /** 마지막 승리: 짧은 팡파르에 꽥꽥 */
+  playWin() {
+    this.init();
+    this.rest(3.4);
+    const f = m => 440 * Math.pow(2, (m - 69) / 12), B = (m, d, len, v = 1) => { this.synthTone(f(m), 0, len, { type: 'sawtooth', uni: 7, vol: 0.085 * v, hold: 0.55, atk: 0.012, cutoff: 1100, cutoffEnd: 3000, sweep: 0.25, delay: d, wet: 0.35 }); };
+    [[67, 0, 0.12], [67, 0.14, 0.12], [67, 0.28, 0.12], [72, 0.42, 0.34], [69, 0.8, 0.16], [72, 0.98, 0.16], [76, 1.16, 1.2]].forEach(([m, d, l]) => { B(m, d, l); B(m - 5, d, l, 0.6); });
+    [48, 53, 48].forEach((m, i) => this.synthTone(f(m), 0, i === 2 ? 1.1 : 0.34, { type: 'triangle', vol: 0.3, hold: 0.4, delay: [0.42, 0.8, 1.16][i] }));
+    [0, 0.42, 1.16].forEach(d => { this.synthTone(140, 44, 0.2, { type: 'sine', vol: 0.4, delay: d, glide: 0.5 }); this.playNoise(0.12, 0.14, 'bandpass', 2200, d); });
+    this.playNoise(1.1, 0.12, 'highpass', 4200, 1.16, { wet: 0.5 });
+    if (this.ctx && this.bus && !this.muted && this.volume > 0.01) [[1.5, 1], [1.68, 1.12]].forEach(([d, k]) => this._quack(this.ctx.currentTime + d, 300 * k, 0.13, 0.24 * this.volume, 1.05));
   },
 
   playLose() {
     this.init();
-    [392, 369.99, 329.63, 246.94].forEach((f, i) => this.synthTone(f, f * (i === 3 ? 0.86 : 0.98), i === 3 ? 0.55 : 0.17, { type: 'triangle', vol: 0.19, delay: 0.12 + i * 0.17 }));
+    this.rest(2.6);
+    [[7, 0.1], [5, 0.32], [4, 0.54], [2, 0.8]].forEach(([n, d], i) => this.synthTone(this.tuned(n, 0), i === 3 ? this.tuned(n, 0) * 0.92 : 0, i === 3 ? 0.9 : 0.24, { type: 'triangle', vol: 0.2, hold: 0.4, vib: 0.008, delay: d, wet: 0.35 }));
+    this.synthTone(this.tuned(0, -1), 0, 1, { type: 'triangle', vol: 0.2, delay: 0.8, hold: 0.3 });
   },
 
-  playVoidQuack() {
+  playExplosion(x) {
     this.init();
-    this.synthTone(145, 44, 0.42, { type: 'sawtooth', vol: 0.26, cutoff: 950, cutoffEnd: 240 });
-    this.synthTone(780, 190, 0.38, { type: 'sine', vol: 0.20 });
-    this.playNoise(0.20, 0.12, 'bandpass', 720, 0.02);
-  },
-
-  playHit(isCrit = false) {
     const t = performance.now();
-    if (t - this.lastHitAt < 48) return;
-    this.lastHitAt = t;
-    const jit = 0.92 + Math.random() * 0.16;
-    // Warm percussive pop + wood tap
-    this.synthTone(240 * jit, 82 * jit, 0.056, { type: 'triangle', vol: 0.13, cutoff: 1650, atk: 0.003 });
-    this.synthTone(680 * jit, 380 * jit, 0.026, { type: 'sine', vol: 0.065, atk: 0.002 });
-    if (isCrit) {
-      this.synthTone(1046.5, 1396.9, 0.085, { type: 'triangle', vol: 0.14, atk: 0.003 });
-      this.synthTone(1567.98, 1760, 0.075, { type: 'sine', vol: 0.09, delay: 0.02 });
-    }
+    if (t - (this.lastBoomAt || 0) < 60) return;
+    this.lastBoomAt = t;
+    const pan = this.side(x), j = 0.9 + Math.random() * 0.2;
+    this.synthTone(150 * j, 34, 0.32, { type: 'sine', vol: 0.36, atk: 0.002, glide: 0.55, pan });
+    this.playNoise(0.34, 0.24, 'lowpass', 2800 * j, 0, { end: 180, pan, wet: 0.16 });
+    this.playNoise(0.03, 0.13, 'highpass', 2600, 0, { pan });
   },
 
+  playShrine() {
+    this.init();
+    this._run([0, 2, 4, 7], 0.06, 0.22, { oct: 0, vol: 0.13, wet: 0.45 });
+  },
+
+  playWeaponShot(kind = 'dart') {
+    if (this.muted || !this.ctx || this.volume <= 0.01) return;
+    const t = performance.now(), last = this._shots || (this._shots = {});
+    if (t - this.lastShotAt < 45 || t - (last[kind] || 0) < 110) return;
+    this.lastShotAt = last[kind] = t;
+    const j = 0.93 + Math.random() * 0.14, pan = (Math.random() - 0.5) * 0.3;
+    const T = (a, b, d, o) => this.synthTone(a * j, b * j, d, Object.assign({ pan, low: true }, o)), N = (d, v, type, f, o) => this.playNoise(d, v * 1.7, type, f * j, 0, Object.assign({ pan, low: true }, o));
+    if (kind === 'zap') { T(1500, 220, 0.11, { type: 'sawtooth', vol: 0.06, cutoff: 4200, cutoffEnd: 900, fm: [0.37, 0.8, 0.08] }); N(0.07, 0.07, 'highpass', 3600); }
+    else if (kind === 'bubble') { T(320, 820, 0.075, { type: 'sine', vol: 0.09 }); T(520, 1180, 0.05, { type: 'sine', vol: 0.05, delay: 0.045 }); }
+    else if (kind === 'hydro' || kind === 'tsunami') { N(kind === 'tsunami' ? 0.4 : 0.2, 0.1, 'bandpass', 700, { end: 2300, q: 0.9 }); T(240, 420, 0.1, { type: 'sine', vol: 0.07 }); }
+    else if (kind === 'steam') N(0.26, 0.09, 'highpass', 5200, { end: 2200, atk: 0.02 });
+    else if (kind === 'fire') { N(0.2, 0.12, 'lowpass', 700, { end: 2200, atk: 0.02 }); T(130, 70, 0.12, { type: 'triangle', vol: 0.07 }); }
+    else if (kind === 'missile') { N(0.28, 0.1, 'bandpass', 500, { end: 2600, q: 1.1 }); T(210, 90, 0.09, { type: 'triangle', vol: 0.09 }); }
+    else if (kind === 'ice') { T(1650, 2100, 0.16, { type: 'sine', vol: 0.055, fm: [2.7, 1, 0.08], wet: 0.25 }); N(0.03, 0.04, 'highpass', 6000); }
+    else if (kind === 'void' || kind === 'void_orb') T(320, 70, 0.24, { type: 'sine', vol: 0.11, fm: [0.5, 1.2, 0.2], wet: 0.2 });
+    else if (kind === 'prism') T(880, 1320, 0.13, { type: 'triangle', vol: 0.06, fm: [3, 0.6, 0.09], wet: 0.25 });
+    else if (kind === 'whistle') { T(1500, 1900, 0.06, { type: 'triangle', vol: 0.06, vib: 0.03 }); T(1500, 2100, 0.1, { type: 'triangle', vol: 0.06, vib: 0.03, delay: 0.075 }); }
+    else if (kind === 'wind') N(0.19, 0.09, 'bandpass', 600, { end: 2400, q: 1.7, atk: 0.03 });
+    else if (kind === 'shuriken') { N(0.07, 0.06, 'highpass', 5200); T(2600, 1800, 0.05, { type: 'sine', vol: 0.03 }); }
+    else if (kind === 'leaf') { N(0.13, 0.07, 'bandpass', 2400, { end: 1100, q: 1.4 }); T(480, 620, 0.06, { type: 'triangle', vol: 0.04 }); }
+    else if (kind === 'plane') { T(150, 210, 0.2, { type: 'sawtooth', vol: 0.05, cutoff: 900, vib: 0.05 }); N(0.18, 0.05, 'bandpass', 1300); }
+    else { N(0.055, 0.075, 'bandpass', 3000, { end: 1400, q: 1.3 }); T(620, 360, 0.045, { type: 'triangle', vol: 0.06 }); }
+  },
+
+  playGoblin() {
+    this.init();
+    [0, 4, 2, 5, 4, 7].forEach((n, i) => this.synthTone(this.tuned(n, 1), 0, 0.09, { type: 'square', vol: 0.05, cutoff: 3600, delay: i * 0.055, wet: 0.2 }));
+  },
+
+  playDash() {
+    this.init();
+    this.playNoise(0.2, 0.26, 'bandpass', 700, 0, { end: 3000, q: 1.1 });
+    this.synthTone(260, 620, 0.1, { type: 'triangle', vol: 0.1 });
+  },
+
+  /** 딱 맞춘 꽥!: 공기가 갈라지고 맑은 종이 울린다 */
+  playJustDodge() {
+    this.init();
+    this.playNoise(0.06, 0.12, 'highpass', 4200);
+    [[5, 0], [9, 0.05]].forEach(([n, d]) => this.synthTone(this.tuned(n, 1), 0, 0.55, { type: 'sine', vol: 0.15, fm: [3.5, 1.3, 0.2], delay: d, wet: 0.55 }));
+    this.vibrate([18, 22, 28]);
+  },
+
+  playStart() { // 출격
+    this.init();
+    this.playNoise(0.4, 0.14, 'bandpass', 400, 0, { end: 3600, q: 1, wet: 0.2 });
+    [0, 0.1, 0.2].forEach((d, i) => { this.synthTone(i === 2 ? 170 : 130, 50, 0.16, { type: 'sine', vol: 0.36, delay: d, glide: 0.5 }); this.playNoise(0.07, 0.12, 'bandpass', 2300, d); });
+    [0, 2, 4].forEach(n => this.synthTone(this.tuned(n, 0), 0, 0.42, { type: 'sawtooth', uni: 6, vol: 0.06, hold: 0.3, cutoff: 900, cutoffEnd: 2800, delay: 0.2, wet: 0.3 }));
+  },
+
+  /* ---------- 줍기·성장·보상 ---------- */
   playPickup(isGem) {
+    const t = performance.now();
     if (isGem) {
-      // Bright melodic kalimba chime + octave shimmer
-      const nowMs = performance.now();
-      this.pickupStreak = (nowMs - this.lastPickupAt < 650) ? Math.min(7, this.pickupStreak + 1) : 0;
-      this.lastPickupAt = nowMs;
-      const scale = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.5, 1174.66, 1318.51];
-      const f = scale[this.pickupStreak];
-      this.synthTone(f, f * 1.04, 0.095, { type: 'sine', vol: 0.14, atk: 0.003 });
-      this.synthTone(f * 2, f * 2.02, 0.055, { type: 'triangle', vol: 0.05, atk: 0.002 });
+      if (t - this.lastPickupAt < 34) return;
+      this.pickupStreak = t - this.lastPickupAt < 650 ? Math.min(12, this.pickupStreak + 1) : 0;
+      this.lastPickupAt = t;
+      this.synthTone(this.tuned(this.pickupStreak, 1), 0, 0.13, { type: 'sine', vol: 0.075, atk: 0.002, fm: [2, 0.7, 0.05], wet: 0.12, low: true });
     } else {
-      // Gleaming dual-coin bell
-      this.synthTone(987.77, 987.77, 0.055, { type: 'sine', vol: 0.15, atk: 0.003 });
-      this.synthTone(1318.51, 1350.0, 0.14, { type: 'sine', vol: 0.16, delay: 0.048, atk: 0.003 });
-      this.synthTone(2637.02, 2637.02, 0.075, { type: 'sine', vol: 0.045, delay: 0.048 });
+      if (t - (this.lastCoinAt || 0) < 50) return;
+      this.lastCoinAt = t;
+      this.synthTone(1244, 0, 0.05, { type: 'square', vol: 0.028, cutoff: 5200, low: true });
+      this.synthTone(1661, 0, 0.2, { type: 'square', vol: 0.032, cutoff: 5200, delay: 0.045, wet: 0.15, low: true });
     }
   },
 
   playLevelUp() {
     this.init();
-    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-      this.synthTone(f, f * 1.02, 0.16, { type: 'triangle', vol: 0.19, delay: i * 0.06 });
-    });
-    this.synthTone(1318.5, 1318.5, 0.25, { type: 'sine', vol: 0.14, delay: 0.24 });
-  },
-
-  playBossWarn() {
-    this.init();
-    [0, 0.24].forEach(d => {
-      this.synthTone(146.83, 138.59, 0.20, { type: 'sawtooth', vol: 0.20, cutoff: 1100, delay: d });
-      this.synthTone(98, 44, 0.18, { type: 'sine', vol: 0.22, delay: d });
-    });
-  },
-
-  playClick() {
-    this.init();
-    this.synthTone(520, 720, 0.032, { type: 'sine', vol: 0.11, atk: 0.002 });
-  },
-
-  playDenied() {
-    this.init();
-    this.synthTone(220, 165, 0.10, { type: 'triangle', vol: 0.16 });
-    this.synthTone(165, 125, 0.12, { type: 'triangle', vol: 0.15, delay: 0.065 });
-  },
-
-  playClaim() {
-    this.init();
-    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-      this.synthTone(f, f * 1.01, 0.11 + i * 0.02, { type: 'sine', vol: 0.16, delay: i * 0.048 });
-    });
-  },
-
-  playChestShake() {
-    this.init();
-    [0, 0.11].forEach(d => {
-      this.synthTone(170, 115, 0.075, { type: 'triangle', vol: 0.15, delay: d });
-      this.playNoise(0.04, 0.05, 'bandpass', 1500, d);
-    });
-  },
-
-  playChestTap(step = 1) {
-    this.init();
-    const base = step === 1 ? 523.25 : 659.25;
-    this.synthTone(base, base * 1.15, 0.11, { type: 'triangle', vol: 0.17, atk: 0.003 });
-    this.synthTone(190, 110, 0.055, { type: 'sine', vol: 0.14 });
-  },
-
-  playChestOpen() {
-    this.init();
-    [523.25, 659.25, 783.99, 987.77, 1174.66].forEach((f, i) => {
-      this.synthTone(f, f * 1.02, 0.22, { type: 'triangle', vol: 0.16, delay: i * 0.042 });
-    });
-    this.playNoise(0.08, 0.09, 'highpass', 3200, 0.02);
-  },
-
-  playRewardBurst() {
-    this.init();
-    [783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => {
-      this.synthTone(f, f * 1.03, 0.12, { type: 'sine', vol: 0.15, delay: i * 0.042 });
-    });
-  },
-
-  playExplosion() {
-    this.init();
-    this.synthTone(115, 36, 0.22, { type: 'sine', vol: 0.24, atk: 0.003 });
-    this.playNoise(0.18, 0.15, 'lowpass', 560);
-  },
-
-  playShrine() {
-    this.init();
-    [587.33, 739.99, 880.0, 1174.66].forEach((f, i) => {
-      this.synthTone(f, f * 1.03, 0.14, { type: 'sine', vol: 0.17, delay: i * 0.052 });
-    });
-  },
-
-  playWeaponShot(kind = 'dart') {
-    if (this.muted || !this.ctx || this.volume <= 0.01) return;
-    const t = performance.now();
-    if (t - this.lastShotAt < 75) return;
-    this.lastShotAt = t;
-    const j = 0.94 + Math.random() * 0.12;
-    if (kind === 'zap') {
-      this.synthTone(980 * j, 320, 0.055, { type: 'sawtooth', vol: 0.065, cutoff: 2600, atk: 0.002 });
-    } else if (kind === 'bubble' || kind === 'hydro' || kind === 'steam') {
-      this.synthTone(360 * j, 620 * j, 0.055, { type: 'sine', vol: 0.068, atk: 0.003 });
-      if (kind === 'steam') this.playNoise(0.06, 0.045, 'highpass', 2800);
-    } else if (kind === 'fire' || kind === 'missile') {
-      this.synthTone(190 * j, 95, 0.07, { type: 'triangle', vol: 0.07, cutoff: 900, atk: 0.003 });
-      this.playNoise(0.055, 0.04, 'bandpass', 720);
-    } else if (kind === 'ice') {
-      this.synthTone(1240 * j, 1680 * j, 0.05, { type: 'sine', vol: 0.055, atk: 0.002 });
-    } else if (kind === 'void' || kind === 'void_orb' || kind === 'tsunami') {
-      this.synthTone(260 * j, 120 * j, 0.09, { type: 'sine', vol: 0.075, atk: 0.004 });
-    } else if (kind === 'prism') {
-      this.synthTone(740 * j, 1180 * j, 0.06, { type: 'triangle', vol: 0.058, atk: 0.002 });
-    } else if (kind === 'whistle') {
-      this.synthTone(1120 * j, 1480 * j, 0.075, { type: 'sine', vol: 0.075, atk: 0.003 });
-    } else if (kind === 'wind') {
-      this.playNoise(0.065, 0.055, 'bandpass', 1500);
-    } else {
-      this.synthTone(520 * j, 340 * j, 0.036, { type: 'triangle', vol: 0.052, cutoff: 1800, atk: 0.002 });
-    }
-  },
-
-  playGoblin() {
-    this.init();
-    [783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => {
-      this.synthTone(f, f * 1.04, 0.08, { type: 'triangle', vol: 0.16, delay: i * 0.052 });
-    });
-  },
-
-  playDash() {
-    this.init();
-    this.playNoise(0.11, 0.08, 'bandpass', 1850);
-    this.synthTone(340, 760, 0.09, { type: 'triangle', vol: 0.12, atk: 0.004 });
-  },
-
-  playJustDodge() {
-    this.init();
-    this.synthTone(1318.5, 1340, 0.12, { type: 'sine', vol: 0.20, delay: 0 });
-    this.synthTone(1975.5, 2093, 0.20, { type: 'triangle', vol: 0.22, delay: 0.06 });
-    this.playNoise(0.08, 0.06, 'highpass', 3200);
-    this.vibrate([18, 22, 28]);
+    this._run([0, 2, 4, 5, 7], 0.055, 0.17, { oct: 0, type: 'triangle', vol: 0.17 });
+    this.playNoise(0.45, 0.06, 'highpass', 3000, 0.1, { end: 8000, wet: 0.4 });
+    this.synthTone(this.tuned(0, -1), 0, 0.5, { type: 'triangle', vol: 0.2, hold: 0.3 });
   },
 
   playEvoFanfare() {
     this.init();
-    [523.25, 659.25, 783.99, 987.77, 1046.5].forEach((f, i) => {
-      this.synthTone(f, f * 1.02, i === 4 ? 0.34 : 0.11, { type: 'triangle', vol: 0.20, delay: i * 0.065 });
-      if (i === 4) this.synthTone(f * 0.5, f * 0.5, 0.34, { type: 'sine', vol: 0.14, delay: i * 0.065 });
-    });
+    this.playNoise(0.42, 0.12, 'bandpass', 300, 0, { end: 6000, q: 1.2 });
+    this._run([0, 2, 4, 5, 7, 9], 0.065, 0.16, { oct: 0, type: 'triangle', vol: 0.15 });
+    [0, 2, 4].forEach(n => this.synthTone(this.tuned(n, 0), 0, 1, { type: 'sawtooth', uni: 8, vol: 0.075, hold: 0.45, atk: 0.02, cutoff: 900, cutoffEnd: 3600, sweep: 0.4, delay: 0.4, wet: 0.45 }));
+    this.synthTone(150, 40, 0.4, { type: 'sine', vol: 0.42, delay: 0.4, glide: 0.5 });
+    this.playNoise(0.9, 0.12, 'highpass', 4400, 0.4, { wet: 0.5 });
     this.vibrate([25, 20, 40]);
   },
 
   playRelic() {
     this.init();
-    [659.25, 880, 1174.66, 1318.5].forEach((f, i) => {
-      this.synthTone(f, f * 1.03, 0.14, { type: 'sine', vol: 0.16, delay: i * 0.048 });
-    });
+    [0, 4, 7, 9].forEach((n, i) => this.synthTone(this.tuned(n, 0), 0, 0.7, { type: 'sine', vol: 0.12, fm: [3.5, 1.1, 0.25], delay: i * 0.075, wet: 0.6 }));
+  },
+
+  playClaim() {
+    this.init();
+    this._run([2, 4, 7], 0.055, 0.16, { oct: 0, vol: 0.16 });
+  },
+
+  playUpgrade() { // 장비·재능 강화: 망치질 한 번과 올라가는 음
+    this.init();
+    this.synthTone(540, 520, 0.22, { type: 'sine', vol: 0.16, fm: [2.76, 1.6, 0.12], wet: 0.2 });
+    this.playNoise(0.04, 0.16, 'bandpass', 2600);
+    this._run([4, 5, 7], 0.05, 0.13, { oct: 0, type: 'triangle', vol: 0.13, delay: 0.08 });
+  },
+
+  playRewardBurst() {
+    this.init();
+    this._run([4, 5, 7, 9], 0.045, 0.14, { oct: 0, vol: 0.13 });
+    this.playNoise(0.3, 0.05, 'highpass', 5200, 0.04, { wet: 0.4 });
+  },
+
+  playChestShake() {
+    this.init();
+    [0, 0.1, 0.19].forEach((d, i) => { this.synthTone(190 - i * 14, 110, 0.07, { type: 'triangle', vol: 0.17, delay: d }); this.playNoise(0.045, 0.09, 'bandpass', 1300, d, { q: 1.4 }); });
+  },
+
+  playChestTap(step = 1) {
+    this.init();
+    this.synthTone(160, 78, 0.11, { type: 'sine', vol: 0.3, atk: 0.001 });
+    this.playNoise(0.05, 0.14, 'bandpass', 1700, 0, { q: 1.2 });
+    this.synthTone(this.tuned(step * 2, 0), 0, 0.26, { type: 'triangle', vol: 0.13, delay: 0.03, wet: 0.3 });
+  },
+
+  playChestOpen() {
+    this.init();
+    this.playNoise(0.1, 0.16, 'bandpass', 900, 0, { q: 1.2 });
+    this.playNoise(0.7, 0.09, 'highpass', 2600, 0.05, { end: 9000, wet: 0.5 });
+    this._run([0, 2, 4, 5, 7, 9], 0.05, 0.2, { oct: 0, vol: 0.15 });
+    [0, 2, 4].forEach(n => this.synthTone(this.tuned(n, 0), 0, 0.8, { type: 'triangle', uni: 5, vol: 0.06, hold: 0.3, delay: 0.3, wet: 0.45 }));
   },
 
   playStamp() {
     this.init();
-    this.synthTone(155, 52, 0.12, { type: 'sine', vol: 0.28, atk: 0.002 });
-    this.playNoise(0.065, 0.12, 'bandpass', 920);
-    this.synthTone(1046.5, 1318.5, 0.14, { type: 'triangle', vol: 0.15, delay: 0.07 });
+    this.synthTone(170, 48, 0.15, { type: 'sine', vol: 0.4, atk: 0.001 });
+    this.playNoise(0.07, 0.2, 'lowpass', 1500);
+    this.synthTone(this.tuned(5, 0), 0, 0.3, { type: 'triangle', vol: 0.14, delay: 0.09, wet: 0.3 });
     this.vibrate([32]);
+  },
+
+  /* ---------- 화면 조작 ---------- */
+  playClick() {
+    this.init();
+    this.synthTone(330, 520, 0.05, { type: 'sine', vol: 0.17, atk: 0.001, glide: 0.6 });
+    this.playNoise(0.012, 0.05, 'bandpass', 2400);
+  },
+  /** 탭 이동. 왼쪽 탭부터 음이 하나씩 올라간다 */
+  playTab(i = 0) {
+    this.init();
+    this.synthTone(this.tuned(i, 0), 0, 0.12, { type: 'triangle', vol: 0.11, atk: 0.002, wet: 0.12 });
+    this.playNoise(0.014, 0.05, 'bandpass', 2000);
+  },
+  playOpen() {
+    this.init();
+    this.synthTone(280, 560, 0.09, { type: 'triangle', vol: 0.1, atk: 0.004 });
+    this.playNoise(0.12, 0.11, 'bandpass', 900, 0, { end: 2600 });
+  },
+  playClose() {
+    this.init();
+    this.synthTone(480, 250, 0.08, { type: 'triangle', vol: 0.085, atk: 0.003 });
+    this.playNoise(0.1, 0.09, 'bandpass', 2200, 0, { end: 800 });
+  },
+  playToggle(on) {
+    this.init();
+    this.synthTone(on ? 440 : 392, 0, 0.05, { type: 'triangle', vol: 0.12, atk: 0.001 });
+    this.synthTone(on ? 660 : 294, 0, 0.09, { type: 'triangle', vol: 0.12, atk: 0.001, delay: 0.055 });
+  },
+  playDenied() {
+    this.init();
+    [0, 0.09].forEach(d => this.synthTone(196, 165, 0.08, { type: 'square', vol: 0.06, cutoff: 1100, delay: d }));
   }
 };
 
@@ -3900,8 +4140,10 @@ function drawStickerDuck(ctx, x, y, opts = {}, border = 0) {
     ctx.restore();
   }
   const bare = Object.assign({}, opts, { bare: true, ghostAlpha: 1 });
-  if (!border && !opts.silhouette && !(opts.hitFlash > 0) && (opts.ghostAlpha ?? 1) >= 1) {
-    // 테두리도 효과도 없으면 임시 판을 거치지 않고 바로 그린다 (훨씬 빠르다)
+  if (!opts.silhouette && !(opts.hitFlash > 0) && (opts.ghostAlpha ?? 1) >= 1) {
+    if (opts.crowd) { drawDuckSprite(ctx, x, y, bare); return; }
+    // 임시 판을 거치지 않고 바로 그린다. 흰 테두리도 굵은 윤곽 한 겹으로 두른다 (훨씬 빠르다)
+    bare.outline = border;
     ctx.save();
     ctx.translate(x, y);
     drawDuck(ctx, 0, 0, bare);
@@ -3911,13 +4153,27 @@ function drawStickerDuck(ctx, x, y, opts = {}, border = 0) {
   drawSticker(ctx, x, y, 38 * mult, border, c => drawDuck(c, 0, 0, bare), { alpha: opts.ghostAlpha, silhouette: opts.silhouette });
 }
 
+/** 윙맨과 아기 오리처럼 작게 따라다니는 오리는 걷는 모습 16장·서 있는 모습 8장을 미리 그려 돌려 쓴다 */
+function drawDuckSprite(ctx, x, y, o) {
+  const moving = (o.speed ?? 0) > 10, n = moving ? 16 : 8, turn = Math.PI * 2;
+  const u = moving ? (o.walkPhase ?? 0) / turn : (o.time ?? 0) * 3.1 / turn, f = Math.floor((((u % 1) + 1) % 1) * n);
+  const s = o.scale ?? 1;
+  ctx.save();
+  ctx.translate(x, y);
+  if ((o.facing ?? 1) < 0) ctx.scale(-1, 1);
+  putStamp(ctx, `duck-${o.duck.id}-${s}-${moving ? 'w' : 's'}${f}-${o.isQuacking ? 1 : 0}`, 40 * s, c => drawDuck(c, 0, 0, { duck: o.duck, scale: s, bare: true, facing: 1, speed: moving ? 100 : 0, walkPhase: f / n * turn, time: f / n * turn / 3.1 + 0.001, isQuacking: o.isQuacking }));
+  ctx.restore();
+}
+
 /** 메뉴용 작은 캔버스에 선명하게(기기 배율 반영) 오리 스티커를 그린다 */
 function paintDuck(cv, size, duck, opts = {}) {
   const ctx = fitCanvas(cv, size, size);
   if (!ctx) return;
   const border = opts.border ?? 0;
-  const scale = (size - 4 - border * 2) / 47;
-  drawStickerDuck(ctx, size * 0.5 + scale * 0.4, size * 0.5 + scale * 4.6, Object.assign({
+  // 모자나 뿔까지 다 보이도록 오리마다 크기를 맞춘다
+  const top = (DUCK_LOOK[duck.id] || DUCK_LOOK.yellow).top - 1.5, room = size - 2 - border * 2;
+  const scale = room / Math.max(43, 17 - top);
+  drawStickerDuck(ctx, size * 0.5 + scale * 0.6, (size - (17 - top) * scale) / 2 - top * scale, Object.assign({
     duck, scale, facing: 1, time: 1, shadow: null, silhouette: opts.locked ? '#8F897B' : undefined
   }, opts.duck), border);
 }
@@ -3943,8 +4199,15 @@ function artPath(d) {
   return p;
 }
 /** 한 덩어리를 그늘색으로 칠하고, 빛 쪽으로 조금 옮긴 같은 모양을 밝은 색으로 덮은 뒤 잉크선을 두른다 */
+/** 오리를 그릴 때만 쓰는 선 굵기 상태. rim이 있으면 윤곽만 긋고, k는 안쪽 선 배율 */
+const artPass = { rim: 0, k: 1, ink: '' };
 function cel(c, d, base, shade, o = {}) {
   const p = typeof d === 'string' ? artPath(d) : d;
+  if (artPass.rim) {
+    c.lineWidth = artPass.rim; c.lineJoin = 'round'; c.lineCap = 'round'; c.strokeStyle = artPass.ink || o.ink || THEME.ink;
+    c.stroke(p);
+    return;
+  }
   c.fillStyle = shade || base;
   c.fill(p);
   if (shade && shade !== base) {
@@ -3956,19 +4219,21 @@ function cel(c, d, base, shade, o = {}) {
     c.restore();
   }
   if (o.lw !== 0) {
-    c.lineWidth = o.lw ?? 1.9;
+    c.lineWidth = (o.lw ?? 1.9) * artPass.k;
     c.lineJoin = 'round';
     c.lineCap = 'round';
     c.strokeStyle = o.ink || THEME.ink;
     c.stroke(p);
   }
 }
-function flat(c, d, col) { c.fillStyle = col; c.fill(artPath(d)); }
+function flat(c, d, col) { if (artPass.rim) return; c.fillStyle = col; c.fill(artPath(d)); }
 function inkLine(c, d, w = 1.7, col = THEME.ink) {
+  if (artPass.rim) { if (w < 3) return; w += artPass.ink ? 4 : 1.4; col = artPass.ink || col; }
   c.lineWidth = w; c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = col;
   c.stroke(artPath(d));
 }
 function dot(c, x, y, rx, ry, col, rot = 0) {
+  if (artPass.rim) return;
   c.beginPath(); c.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2); c.fillStyle = col; c.fill();
 }
 
@@ -3977,23 +4242,22 @@ const DUCK_ART = {
   yellow: ['#FFDD33', '#F7AE0A', '#FFC51A', '#E89200', '#FF8A1F', '#D9600A'],
   white: ['#FFFFFF', '#C6D4E6', '#EDF3FA', '#AFC1D8', '#FFA62B', '#DB7509'],
   skyblue: ['#5CC8FF', '#1F94E0', '#35B0F5', '#1277C2', '#FFB42E', '#DB7F0B'],
-  green: ['#5FDB70', '#25A348', '#3FC457', '#1B8A3B', '#FFB42E', '#DB7F0B'],
+  green: ['#6BE07A', '#2AAB4D', '#48CC5E', '#1E9341', '#FFB42E', '#DB7F0B'],
   red: ['#FF6354', '#CF2A2A', '#EE4239', '#AE1C24', '#FFB42E', '#DB7F0B'],
   blue: ['#4583F5', '#1F50C4', '#2F67E0', '#173FA3', '#FFB42E', '#DB7F0B'],
   brown: ['#CF8B4A', '#96592B', '#B06E36', '#7A4420', '#FFB42E', '#DB7F0B'],
-  black: ['#4A5266', '#262C3B', '#363E50', '#1A1E2A', '#FFB42E', '#DB7F0B'],
+  black: ['#4F5870', '#2A3042', '#3A4258', '#1D2130', '#FFB42E', '#DB7F0B'],
   orange: ['#FFA24A', '#E36C12', '#FB8424', '#C4560B', '#FFD94A', '#E0A00F'],
-  mint: ['#62E6CE', '#1FB09C', '#3BD0B8', '#168E7E', '#FFB42E', '#DB7F0B'],
+  mint: ['#6FEAD4', '#23B5A1', '#45D6BF', '#189484', '#FFB42E', '#DB7F0B'],
   pink: ['#FFA6CE', '#EA64A1', '#FF86BA', '#D04889', '#FFB42E', '#DB7F0B'],
   gray: ['#CBD3DE', '#8D99AA', '#AEB9C8', '#717D8F', '#FFB42E', '#DB7F0B'],
   gold: ['#FFE066', '#DB9C00', '#F8C424', '#BA8000', '#FF8A1F', '#D9600A'],
-  rainbow: ['#FFF7E0', '#F3C2DA', '#FF6354', '#CF2A2A', '#FFA62B', '#DB7509'],
+  rainbow: ['#FFF9EA', '#EFC6DC', '#FF6354', '#CF2A2A', '#FFA62B', '#DB7509'],
   purple: ['#A25BF5', '#6726BC', '#7E38DB', '#4C1896', '#F6C4FF', '#C86BE8']
 };
 
 const DUCK_PARTS = {
-  // 꼬리가 위로 들린 몸통
-  body: 'M-8.6-3.4C-11.2-2.4-13.4-2.8-15.2-4.4C-15.8-3.4-15.9-2.4-15.7-1.6C-17-2-18.2-2.2-19.4-2.1C-18.9 1.2-17.4 3.4-15 4.6C-14.2 10.6-8.8 14.4-0.8 14.4C7.8 14.4 13.2 10.2 13.2 3.6C13.2 0.4 12-2.2 10-4Z',
+  body: 'M-8.6-3.6C-13-1.8-15.8 1.8-15.4 6C-14.8 11.4-8.8 14.4-0.8 14.4C7.8 14.4 13.2 10.2 13.2 3.6C13.2 0.4 12-2.2 10-4Z',
   // 큰 머리 (정수리가 살짝 납작하고 볼이 통통하다)
   head: 'M1.6-22.2C9.4-22.2 14.9-17.4 15-10.2C15.1-3.2 9.6 1.4 1.8 1.4C-6 1.4-11.2-3-11.2-9.8C-11.2-17.2-6-22.2 1.6-22.2Z',
   belly: 'M12.9 1C9 0.2 3.6 1.6 2 6.2C0.8 9.8 2.6 13 5.4 14C10.2 12.8 13.4 8.4 12.9 1Z',
@@ -4004,6 +4268,187 @@ const DUCK_PARTS = {
   mouth: 'M5-3.6C5.6 1.6 8.2 3.4 11.4 3.4C14.8 3.4 17.2 1 17.6-3.4Z',
   tongue: 'M7.4 0.8C9 -0.8 13.4-0.8 15.2 0.6C14.2 2.6 12.8 3.3 11.4 3.3C9.6 3.3 8.2 2.6 7.4 0.8Z'
 };
+/** 꼬리 모양. 몸 뒤에 먼저 그린다 */
+const DUCK_TAILS = {
+  curl: 'M-9 7C-14 6.4-17.8 3.4-19.8-1.8C-18-1.5-16.7-1.7-15.7-2.6C-16.1-4.2-15.8-5.6-15-6.8C-13.2-4.2-11.2-3.2-7.6-3Z',
+  wave: 'M-8 8C-15.4 8-20.4 3.8-21.8-3.8C-19.4-2.4-17.6-2.4-16.4-3.2C-17.4-5.6-17.2-7.8-16-9.6C-13.8-5.6-11.4-3.8-7-3.4Z',
+  stub: 'M-9 6.6C-14 6.6-17.4 4.4-18.8 0.8C-16.8 0.7-15.6 0-14.8-1.2C-13.2-2.4-11-2.8-8-2.6Z',
+  drake: 'M-8 6.4C-14.4 6.6-19.6 3.2-19.8-2.4C-19.9-6.4-16-8-14-5.8C-12.4-4-13.9-1.9-15.6-2.6C-14.8-0.6-11.8-0.6-7.6-2Z',
+  leaf: 'M-8 6.4C-15.2 7.6-20.8 3-21-4.6C-14.6-5.6-9.4-3-7-0.4Z',
+  flame: 'M-8 8C-15 8.8-21 5-21.6-2C-20-0.7-18.5-0.5-17.2-0.9C-19-4.6-17.9-8.4-14.8-10.8C-14.6-7.2-12.4-4.6-7.4-3.2Z',
+  bolt: 'M-7 7.6L-16.8 5L-14.4 1.8L-21.6-2.8L-12.8-3.6L-13.8-7.2L-6.6-2.6Z',
+  shard: 'M-7.6 7L-17.4 6L-14.8 2.2L-21.6-0.8L-14.6-3.2L-17-9L-7.4-2.8Z'
+};
+/**
+ * 오리마다 다른 몸매와 얼굴. bs = 몸 가로·세로 배율, hs = 머리 배율, iris = 눈동자 색,
+ * lid = 눈꺼풀(0~1), brow = 눈썹 모양, lash = 속눈썹, top = 장비까지 포함한 맨 위(메뉴 그림의 크기를 맞출 때 쓴다)
+ */
+const DUCK_LOOK = {
+  yellow: { bs: [1, 1], hs: 1, tail: 'curl', iris: '#A3520B', brow: 0, top: -24 },
+  white: { bs: [0.94, 0.98], hs: 0.98, tail: 'wave', iris: '#2B8FE0', brow: 'soft', top: -27.5 },
+  skyblue: { bs: [1, 1], hs: 1, tail: 'curl', iris: '#1553A8', brow: 0, top: -24.5 },
+  green: { bs: [0.92, 0.9], hs: 1.07, tail: 'leaf', iris: '#0E6B36', brow: 'soft', eye: 1.08, top: -37 },
+  red: { bs: [1.03, 1], hs: 0.98, tail: 'flame', tailCol: ['#FF9A1F', '#E0430F'], iris: '#8E1010', brow: 'bold', top: -36 },
+  blue: { bs: [1.1, 1.04], hs: 0.95, tail: 'stub', iris: '#12306E', lid: 0.2, brow: 0, top: -30 },
+  brown: { bs: [1.1, 0.97], hs: 0.98, tail: 'stub', iris: '#5A2D0C', lid: 0.2, brow: 'bushy', top: -30 },
+  black: { bs: [0.92, 1], hs: 0.97, tail: 'stub', iris: '#FF4B3A', glow: true, brow: 0, top: -24 },
+  orange: { bs: [0.96, 0.96], hs: 0.98, tail: 'bolt', tailCol: ['#FFE04A', '#F0A000'], iris: '#7A2E05', brow: 0, top: -32 },
+  mint: { bs: [0.95, 1], hs: 0.98, tail: 'shard', tailCol: ['#D9FBFF', '#6CCBEB'], iris: '#0B6E8A', lid: 0.3, lash: true, brow: 0, top: -33 },
+  pink: { bs: [0.88, 0.92], hs: 1.05, tail: 'curl', iris: '#B3155A', lash: true, eye: 1.08, brow: 'soft', top: -33 },
+  gray: { bs: [1.1, 1.04], hs: 0.97, tail: 'stub', iris: '#33415A', brow: 0, top: -33.5 },
+  gold: { bs: [1.12, 1.02], hs: 0.96, tail: 'drake', iris: '#8A4A00', lid: 0.3, brow: 'bold', top: -35 },
+  rainbow: { bs: [0.96, 0.98], hs: 1, tail: 'fan', iris: '#7E38DB', lash: true, brow: 'soft', top: -34 },
+  purple: { bs: [1, 1], hs: 1, tail: 'curl', iris: '#FF6BF0', glow: true, brow: 'bold', top: -37 }
+};
+
+/** 몸 뒤에 걸치는 것: 망토·칼·꼬리 깃 */
+const DUCK_BACK = {
+  green(c, w) { // 잎사귀 망토
+    c.save(); c.translate(-6, -2); c.rotate(w * 0.05);
+    cel(c, 'M4-1.4C-2-3.2-9.4-0.8-13.6 6.4C-11.2 6.2-9.8 6.8-9 8.4C-6.8 7.4-5.2 7.8-4 9.8C-1.6 7.6 2 4 4-1.4Z', '#A6F265', '#4DB834');
+    c.restore();
+  },
+  black(c) { // 등에 멘 칼
+    c.save(); c.translate(-7, 1); c.rotate(0.62);
+    cel(c, 'M-17.6-1.7L-6-1.7L-6 1.7L-17.6 1.7C-18.8 0.9-18.8-0.9-17.6-1.7Z', '#EE4B33', '#8E1B0C', { dy: -0.8, dx: 0 });
+    inkLine(c, 'M-15-1.6L-13.4 1.6M-12-1.6L-10.4 1.6', 1);
+    cel(c, 'M-7.4-3.6L-5-3.6L-5 3.6L-7.4 3.6Z', '#FFC91F', '#DB9200', { dy: -0.8, dx: 0 });
+    c.restore();
+  },
+  gold(c, w) { // 왕의 망토
+    c.save(); c.translate(-4, -3); c.rotate(w * 0.03);
+    cel(c, 'M6-1C-3-3.4-11.6 0.6-15.2 8.6C-16.6 11.8-17 14.4-16.8 16.6C-11 18.6-3 18.4 3 16Z', '#E5402A', '#8E1B0C', { dx: 1.8 });
+    cel(c, 'M-17 13.6C-11.4 16-3.4 15.8 3.2 13.2L3.6 16.6C-3 19.4-11.6 19.4-17.4 17.2Z', '#FFFFFF', '#C6D4E6', { dy: -0.9 });
+    [-12.4, -6.6, -0.8].forEach(x => dot(c, x, 16.6, 0.7, 1, THEME.ink));
+    c.restore();
+  },
+  rainbow(c, w) { // 부채처럼 펼친 꼬리 깃
+    [['#B45CF2', '#7E38DB', -2.02], ['#3F8CF5', '#1B5FC4', -1.68], ['#3FC457', '#1B8A3B', -1.34], ['#FFC91F', '#DB8E00', -1.0], ['#EE4B33', '#A8220F', -0.66]].forEach(([b, s2, r], i) => {
+      c.save(); c.translate(-8.4, 4.4); c.rotate(r + w * 0.02 * (i - 2));
+      cel(c, 'M-2.2 1C-4.2-4.4-4-9.6 0-13.8C4-9.6 4.2-4.4 2.2 1Z', b, s2, { dx: 1, dy: -1 });
+      c.restore();
+    });
+  },
+  purple(c, w) { // 자락이 갈라진 망토
+    c.save(); c.translate(-4, -3); c.rotate(w * 0.04);
+    cel(c, 'M6-1C-4-3.4-12.4 0.4-16.6 8.6C-14.4 8.6-13 9.4-12.6 11.2C-14 13-14.8 14.8-14.8 16.6C-12 15.4-9.6 15.8-7.8 17.6C-4 16.4 0 14 3 10Z', '#4A1B8A', '#270B52', { dx: 1.8 });
+    c.restore();
+  }
+};
+
+/** 몸에 걸치는 것: 배낭끈·단추·갑옷. 몸통 배율이 함께 걸린다 */
+const DUCK_WEAR = {
+  yellow(c) { // 다트 주머니가 달린 어깨끈
+    cel(c, 'M-10.8-2.6L-7.4-3.8C-3 2.6 3.2 8 10.6 10.8L8.4 13.2C1 10.6-6.4 5-10.8-2.6Z', '#A9692F', '#744016', { dy: -1 });
+    cel(c, 'M2.6 5.6L6.6 8.2L4.8 11.6L0.8 9Z', '#C98545', '#83491C', { dy: -1, dx: 0.4 });
+  },
+  white(c, w) { // 바람에 날리는 목도리 자락
+    c.save(); c.translate(-8.4, -0.8); c.rotate(w * 0.14);
+    cel(c, 'M2-1.4C-2.6-1.6-7.4-0.6-12.4 2.6C-10.4 3-9.2 4-8.8 5.8C-5.4 3.6-1.4 3 3 3.4Z', '#3FA9F0', '#1C77C4');
+    c.restore();
+  },
+  skyblue(c) { // 털깃 달린 비행 재킷
+    cel(c, 'M-13.6 0.4C-15.6 3-15.6 7.4-13.8 9.8C-7 12.8 5.6 13 12.2 9C13.4 6 13.4 2.4 12-0.6Z', '#A05A2C', '#6B3513', { dy: -2.2 });
+    inkLine(c, 'M7 1.6C7.6 5 7.4 8.6 6.6 11.4', 1.1);
+    cel(c, 'M-11.4-3.4C-13-1.6-12.6 1.4-10.4 2.4C-3.6 5 7.4 4.8 12.4 1.6C14.2 0-14-2.6 13-4Z', '#FFF3D6', '#D9BE8C', { dy: -1.2 });
+  },
+  green(c) { // 배에 난 새잎 무늬
+    flat(c, 'M8.4 4.6C10.6 5.8 11 8.6 9.6 11C7.2 10 6.4 7 8.4 4.6Z', '#A6F265');
+  },
+  red(c) { // 불꽃 가슴털
+    cel(c, 'M13-1.4C7.6-0.6 1.4 0.4-0.6 2.6C1.4 3 2.4 3.8 2.6 5.2C4 4.8 5 5.2 5.6 6.8C7 6 8.2 6.4 9 8.2C11.8 6 13.6 2.6 13-1.4Z', '#FFB52E', '#F0730F', { dy: -1.2 });
+  },
+  blue(c) { // 제독 외투: 금단추와 견장
+    cel(c, 'M-13.6 0.4C-15.4 4-15.2 8.4-13 11C-6 13.6 5 13.8 11.4 9.8C13.2 6.6 13.6 2.4 12-1.4Z', '#22345E', '#141F3D', { dy: -2.2 });
+    inkLine(c, 'M5.6 1.6C6.6 5 6.4 8.6 5.2 12', 1.1);
+    cel(c, 'M4.4-3L12.6-3.6L12 1.4L9.2 0.4L8.6 4.4L5.4 1.2Z', '#FFFFFF', '#C6D4E6', { dy: -0.9 });
+    [[3, 5.2], [2.6, 9.4], [8.8, 6], [8, 9.8]].forEach(([x, y]) => { dot(c, x, y, 1.5, 1.5, THEME.ink); dot(c, x, y, 0.95, 0.95, '#FFC91F'); });
+  },
+  brown(c) { // 어깨끈과 가방
+    cel(c, 'M9.4-3.6L12.4-1.4C6.6 5.2-1.4 9.8-10 11.4L-11.6 8.6C-3.6 6.8 3.6 2.8 9.4-3.6Z', '#7A4420', '#50290F', { dy: -1 });
+  },
+  black(c) { // 엇갈려 맨 띠
+    cel(c, 'M12.4-2L13.4 1C7.4 4.4 1.4 8-3 12.4L-6.4 11.4C-1.4 5.6 5.2 1.2 12.4-2Z', '#D5361E', '#A8220F', { dy: -1 });
+    flat(c, 'M-15 7.4C-7 10.6 5.4 10.8 12.6 7.2L11.8 9.8C4.8 13-7 13-14.2 10Z', '#1B1E2A');
+  },
+  orange(c) { // 경주복 번호판
+    c.save(); c.translate(7.2, 6.4); c.rotate(0.06);
+    c.beginPath(); c.ellipse(0, 0, 4.5, 4.7, 0, 0, Math.PI * 2); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 1.3; c.strokeStyle = THEME.ink; c.stroke();
+    inkLine(c, 'M-1.4-1.4L0.5-2.6L0.5 2.6', 1.7); c.restore();
+  },
+  mint(c) { // 얼음 조각 목깃
+    cel(c, 'M-11.6-3.4L-13.8 3.4L-8.2 1.6L-6.4 6.4L-1.8 2.8L1.6 7.6L5 2.8L9.4 5.6L10.6 0.6L15 0.2L12.8-4Z', '#D9FBFF', '#6CCBEB', { dy: -1.3 });
+  },
+  pink(c) { // 주름 치마
+    cel(c, 'M-13.8 3.6C-17 5.6-18.4 8.4-17.8 11.4C-16 10.8-14.6 11.4-13.6 13C-11.6 11.8-9.8 12.2-8.2 14C-6 12.6-4 12.6-2 14.4C0 12.8 2.2 12.6 4.4 14C6.2 12.4 8.2 12 10.2 12.8C11.2 11.2 12.8 10.6 14.8 11C15.6 8 14.8 5.6 12.8 3.4C4.6 6.6-6.2 6.6-13.8 3.6Z', '#FFE3F0', '#F79BC4', { dy: -1.8 });
+    inkLine(c, 'M-9.4 6.4C-10.2 8.4-10.4 10-10.2 11.4M-2 7C-2.2 9-2.2 10.6-2 12M5.8 6.4C6.4 8.2 6.6 9.8 6.4 11.4', 0.9, '#D04889');
+  },
+  gray(c) { // 가슴 갑옷
+    cel(c, 'M-12.6-1C-14.8 3-14.6 7.6-12.4 10.6C-6 13.2 5.4 13.4 11.2 9.8C13.4 6.4 13.8 1.8 12.2-2.4Z', '#EEF2F7', '#A3B0C2', { dy: -2.4, dx: 1.4 });
+    inkLine(c, 'M5.4-1C6.8 3.4 6.6 7.8 4.8 11.8M-13.4 6C-6 8.6 5.6 8.6 12.8 5.4', 1.1);
+    dot(c, 9.6, 2.2, 0.9, 0.9, THEME.ink); dot(c, 8.8, 8, 0.9, 0.9, THEME.ink);
+  },
+  gold(c) { // 목걸이와 보석
+    cel(c, 'M-10.4-3C-10.8-1-10.2 0.8-8.6 2C-2.4 4.8 7.2 4.6 12.4 1.2C13.4-0.6 13.2-2.6 12.2-4Z', '#FFFFFF', '#C6D4E6', { dy: -1.2 });
+    [[-5, 1.4], [1, 2.4], [7, 1.6]].forEach(([x, y]) => dot(c, x, y, 0.65, 0.9, THEME.ink));
+    cel(c, 'M6.6 3.4L9.4 6.8L6.6 10.2L3.8 6.8Z', '#2FDCC7', '#0E9384', { dy: -1, dx: 0.6 });
+  },
+  purple(c) { // 높은 깃과 별 장식
+    cel(c, 'M-11.4-4.4C-9.4-1.4-5 0.8 1.8 1C7.8 1 12-0.8 13.8-3.4C15.4-1.6 15.6 1 14.6 3.4C10 5.2 6 5.8 3 8.6C-0.6 5.8-6 5.4-11.6 3C-13.2 0.6-13-2.4-11.4-4.4Z', '#4A1B8A', '#270B52', { dy: -1.4, dx: 0.4 });
+    cel(c, 'M2.8 2.6L4 5.2L6.6 6.4L4 7.6L2.8 10.2L1.6 7.6L-1 6.4L1.6 5.2Z', '#FFD93B', '#F0A000', { dy: -0.7, dx: 0.4 });
+  }
+};
+
+/** 날개 위: 무늬와 방패·가방 */
+const DUCK_ARM = {
+  yellow(c) { wingBar(c, '#FFF0A0'); },
+  white(c) { wingBar(c, '#8FD0FA'); },
+  skyblue(c) { // 재킷 소매
+    c.save(); c.clip(artPath(DUCK_PARTS.wing));
+    flat(c, 'M-14-4H6V3.4C-1 1.4-8 1.8-14 4.4Z', '#A05A2C'); flat(c, 'M-14 4.4C-8 1.8-1 1.4 6 3.4V5C-1 3-8 3.4-14 6Z', '#FFF3D6');
+    c.restore();
+  },
+  green(c) { wingBar(c, '#B9F58A'); },
+  red(c) { wingBar(c, '#FFB52E'); },
+  blue(c) { // 견장
+    wingBar(c, '#FFC91F');
+    cel(c, 'M-7.4-2.8C-4-5 0-5 3-3L2.4 0C-1.2-1.6-4.4-1.4-7.4 0.2Z', '#FFC91F', '#DB9200', { dy: -0.8 });
+  },
+  brown(c) { // 옆에 멘 가방
+    cel(c, 'M-14.4 5.4C-11.4 4-7.8 3.6-4.6 4.2L-3.8 11C-7 12.4-11 12.6-14 11.6Z', '#C27E3E', '#83491C', { dy: -1.4 });
+    cel(c, 'M-14.6 5.4C-11.4 3.8-7.6 3.4-4.4 4.2L-5.4 7.8C-8 8.8-11 9-13.6 8.6Z', '#8A4B22', '#5F2F12', { dy: -1 });
+    dot(c, -9.4, 8.6, 1, 1, '#FFC91F');
+  },
+  black(c) { wingBar(c, '#D5361E'); },
+  orange(c) { // 속도 줄무늬
+    c.save(); c.clip(artPath(DUCK_PARTS.wing));
+    flat(c, 'M-14 1.4L6-1V1L-14 3.6ZM-14 5.4L6 3V5L-14 7.6Z', '#fff');
+    c.restore();
+  },
+  mint(c) { wingBar(c, '#D9FBFF'); },
+  pink(c) { // 하트
+    flat(c, 'M-3.8 5.6C-6.6 3.8-7.4 1.8-6 0.8C-4.9 0.1-4 0.8-3.8 1.6C-3.6 0.8-2.7 0.1-1.6 0.8C-0.2 1.8-1 3.8-3.8 5.6Z', '#FFE3F0');
+  },
+  gray(c) { // 방패
+    c.save(); c.translate(-4.4, 4.2);
+    cel(c, 'M0-7.4C2.6-5.8 5-5.4 7-5.6C7.6 0.6 5.4 5.4 0 8C-5.4 5.4-7.6 0.6-7-5.6C-5-5.4-2.6-5.8 0-7.4Z', '#3F8CF5', '#1B5FC4', { dy: -1.4 });
+    cel(c, 'M0-4.6L1.4-1.6L4.6-1.2L2.2 1L2.9 4.2L0 2.5L-2.9 4.2L-2.2 1L-4.6-1.2L-1.4-1.6Z', '#FFD93B', '#F0A000', { lw: 1.5, dy: -0.7, dx: 0.4 });
+    c.restore();
+  },
+  gold(c) { wingBar(c, '#FFF3B0'); },
+  rainbow(c) {
+    c.save(); c.clip(artPath(DUCK_PARTS.wing));
+    flat(c, 'M-14 1.2C-8-0.6-2-0.4 6 1.4V4C-2 2.2-8 2.2-14 4Z', '#FFC91F'); flat(c, 'M-14 4C-8 2.2-2 2.2 6 4V6.6C-2 5-8 5-14 6.6Z', '#3FC457'); flat(c, 'M-14 6.6C-8 5-2 5 6 6.6V12H-14Z', '#3F8CF5');
+    c.restore();
+  },
+  purple(c) { wingBar(c, '#D9A6FF'); }
+};
+/** 날개 끝의 색 띠. 실제 오리의 날개 무늬처럼 한 줄만 넣는다 */
+function wingBar(c, col) {
+  c.save(); c.clip(artPath(DUCK_PARTS.wing));
+  flat(c, 'M-14 5.2C-9 3.4-2 3.6 6 5.6V8C-2 6-9 6-14 7.8Z', col);
+  c.restore();
+}
 
 /** 오리별 머리 장비. 머리 정수리는 (2, -22), 이마 폭은 -10 ~ 14 */
 const DUCK_GEAR = {
@@ -4018,9 +4463,6 @@ const DUCK_GEAR = {
   },
   white(c, w) { // 바람 깃과 하늘색 목도리
     cel(c, 'M-1-21.6C-3.4-25-7.2-26.6-10.6-26C-9.4-24.8-8.8-23.6-8.8-22.4C-10-22.4-11-22.2-12-21.6C-9.4-20.4-6.6-19.6-3.4-20.2Z', '#FFFFFF', '#C6D4E6');
-    c.save(); c.translate(-8.4, 0.6); c.rotate(w * 0.12);
-    cel(c, 'M1.6-1.2C-2.4-0.6-6.6 1.2-9.8 5C-7.6 4.8-6.2 5.4-5.2 7C-3.2 4.6 0 3.2 3 3Z', '#3FA9F0', '#1C77C4');
-    c.restore();
     cel(c, 'M-9.6-3.2C-3.6 1 6.6 1.2 12.6-2.4C13.6-0.8 13.6 1.2 12.6 2.8C5.6 6 -3.8 5.4-9.8 1.8C-10.6 0.2-10.4-1.8-9.6-3.2Z', '#56BBFA', '#1F84D4', { dy: -1.6, dx: 0.4 });
   },
   skyblue(c) { // 비행 고글
@@ -4100,8 +4542,6 @@ const DUCK_GEAR = {
   purple(c, w, t) { // 뿔, 망토 깃, 떠 있는 별
     cel(c, 'M-8.2-17.4C-13.4-20.6-15.2-26-13.4-31.6C-10.2-27.6-6.4-25-2-23.2Z', '#F1B8FF', '#A84FD6', { dx: 1.6, dy: -0.6 });
     cel(c, 'M6.4-23C10.2-25.4 13.6-28.4 16-32.4C18.6-27.4 17.4-21.6 12.6-17Z', '#F1B8FF', '#A84FD6', { dx: 1.6, dy: -0.6 });
-    cel(c, 'M-11.4-4.4C-9.4-1.4-5 0.8 1.8 1C7.8 1 12-0.8 13.8-3.4C15.4-1.6 15.6 1 14.6 3.4C10 5.2 6 5.8 3 8.6C-0.6 5.8-6 5.4-11.6 3C-13.2 0.6-13-2.4-11.4-4.4Z', '#3B1470', '#24094A', { dy: -1.4, dx: 0.4 });
-    cel(c, 'M2.8 2.6L4 5.2L6.6 6.4L4 7.6L2.8 10.2L1.6 7.6L-1 6.4L1.6 5.2Z', '#FFD93B', '#F0A000', { lw: 1.4, dy: -0.7, dx: 0.4 });
     c.save(); c.translate(1.6, -29.6 + Math.sin(t * 2.4) * 1.1); c.rotate(w * 0.08);
     cel(c, 'M0-6L1.7-1.7L6 0L1.7 1.7L0 6L-1.7 1.7L-6 0L-1.7-1.7Z', '#FFF3B0', '#FFC91F', { lw: 1.6, dy: -1, dx: 0.6 });
     c.restore();
@@ -4118,16 +4558,18 @@ function drawDuck(ctx, x, y, opts = {}) {
   const isGhost = !!opts.isGhost;
   const time = opts.time ?? 0;
   const mult = scale * (opts.isGiant ? 1.55 : 1);
-  const isVoid = duck.id === 'purple';
   const mood = flash ? 'hurt' : (opts.mood || 'normal');
+  const look = DUCK_LOOK[duck.id] || DUCK_LOOK.yellow;
+  const plain = isGhost || flash;
   let seed = 0;
   for (let i = 0; i < duck.id.length; i++) seed += duck.id.charCodeAt(i);
   const pal = DUCK_ART[duck.id] || DUCK_ART.yellow;
   const [body, bodyS, wing, wingS, bill, billS] = flash ? ['#fff', '#FFD9D0', '#fff', '#FFD9D0', '#fff', '#FFD9D0']
     : isGhost ? ['#8B3FE0', '#6424B5', '#A35BF0', '#6424B5', '#E7A6FF', '#B25BDB'] : pal;
   const ink = isGhost ? '#D9A6FF' : THEME.ink;
-  // 작게 그릴 때는 선을 조금 굵혀 뭉개지지 않게 한다
-  const lw = mult < 0.82 ? 2.3 : mult < 1.6 ? 2.1 : 1.8;
+  // 바깥 윤곽은 굵게, 안쪽 선은 가늘게. 작게 그릴 때는 둘 다 조금 굵혀 뭉개지지 않게 한다
+  const lw = mult < 0.82 ? 1.75 : mult < 1.6 ? 1.5 : mult < 4 ? 1.25 : 1.05;
+  const rim = mult < 0.82 ? 4 : mult < 1.6 ? 3.6 : mult < 4 ? 2.9 : 2.4;
 
   ctx.save();
   ctx.translate(x, y);
@@ -4150,100 +4592,140 @@ function drawDuck(ctx, x, y, opts = {}) {
   ctx.rotate(step * 0.07 + (Number.isFinite(opts.velTilt) ? opts.velTilt * (facing >= 0 ? 1 : -1) : 0));
   ctx.translate(0, -14 - bob);
 
-  const o = (e = {}) => Object.assign({ lw, ink }, e);
+  const o = (e = {}) => Object.assign({ ink }, e);
   const P = DUCK_PARTS;
-  const foot = (fx, lift, rot, dark) => {
-    ctx.save(); ctx.translate(fx, 13.6 + bob - lift); ctx.rotate(rot);
-    cel(ctx, P.foot, dark ? billS : bill, dark ? billS : billS, o({ dy: -1, dx: 0.4 }));
+  const [bx, by] = look.bs, hs = look.hs, lift = (by - 1) * 17;
+  const w = Math.sin(time * 5 + seed) * (moving ? 1.6 : 0.8);
+  const flap = opts.isQuacking ? -0.75 + Math.sin(time * 30) * 0.18 : moving ? Math.sin(walkPhase * 3) * 0.3 : Math.sin(time * 3.1 + seed) * 0.06;
+  const blinking = time > 0 && ((time + seed * 0.73) % 3.9) > 3.76;
+  const foot = (fx, up, rot, dark) => {
+    ctx.save(); ctx.translate(fx * bx, 13.6 + bob - up); ctx.rotate(rot);
+    cel(ctx, P.foot, dark ? billS : bill, billS, o({ dy: -1, dx: 0.4 }));
     ctx.restore();
   };
-  foot(5.8 - step * 3, Math.max(0, -step) * 3.2, -step * 0.3, true);
-  cel(ctx, P.body, body, bodyS, o({ dx: 2.2, dy: -2.6 }));
-  if (!isGhost && !flash) {
-    ctx.save(); ctx.clip(artPath(P.body));
-    ctx.globalAlpha *= isVoid ? 0.22 : 0.5;
-    flat(ctx, P.belly, '#fff');
+  const inBody = fn => { ctx.save(); ctx.translate(-1, 14.4); ctx.scale(bx, by); ctx.translate(1, -14.4); fn(); ctx.restore(); };
+
+  // 같은 그림을 두 번 지난다. 첫 번째는 모든 조각의 굵은 윤곽만, 두 번째는 색과 가는 안쪽 선
+  const paint = () => {
+    inBody(() => {
+      if (!plain && DUCK_BACK[duck.id]) DUCK_BACK[duck.id](ctx, w);
+      if (DUCK_TAILS[look.tail]) {
+        ctx.save(); ctx.translate(-9, 3); ctx.rotate(w * 0.05); ctx.translate(9, -3);
+        const tc = plain ? null : look.tailCol;
+        cel(ctx, DUCK_TAILS[look.tail], tc ? tc[0] : body, tc ? tc[1] : bodyS, o({ dx: 1.4, dy: -1.6 }));
+        ctx.restore();
+      }
+    });
+    foot(5.8 - step * 3, Math.max(0, -step) * 3.2, -step * 0.3, true);
+    inBody(() => {
+      cel(ctx, P.body, body, bodyS, o({ dx: 2.2, dy: -2.6 }));
+      if (!plain) {
+        if (!artPass.rim) {
+          ctx.save(); ctx.clip(artPath(P.body));
+          ctx.globalAlpha *= duck.id === 'purple' ? 0.22 : duck.id === 'black' ? 0.3 : 0.55;
+          flat(ctx, P.belly, '#fff');
+          ctx.restore();
+        }
+        if (DUCK_WEAR[duck.id]) DUCK_WEAR[duck.id](ctx, w);
+        inkLine(ctx, P.body, artPass.k * 1.9);
+      }
+    });
+    foot(-3.4 + step * 3, Math.max(0, step) * 3.2, step * 0.3, false);
+
+    // 날개: 걸을 때 파닥이고, 외칠 때 번쩍 든다
+    inBody(() => {
+      ctx.translate(0.6, 1.6); ctx.rotate(-flap); ctx.translate(-0.6, 0.4);
+      cel(ctx, P.wing, wing, wingS, o({ dx: 1, dy: -1.8 }));
+      if (!plain && DUCK_ARM[duck.id]) { DUCK_ARM[duck.id](ctx); if (duck.id !== 'gray' && duck.id !== 'brown' && duck.id !== 'blue') inkLine(ctx, P.wing, artPass.k * 1.9); }
+      if (duck.id !== 'gray') inkLine(ctx, 'M-7.4 1.8C-6.4 3-5.2 3.4-3.8 3M-2.4 2C-1.6 2.8-0.6 3 0.6 2.6', lw * 0.62, ink);
+    });
+
+    // 머리는 몸보다 조금 늦게 따라온다
+    ctx.save();
+    ctx.translate(1.6, -1 - lift); ctx.scale(hs, hs);
+    ctx.rotate(-step * 0.05 + (moving ? 0 : Math.sin(time * 1.5 + seed) * 0.025) - (opts.isQuacking ? 0.12 : 0)); ctx.translate(-1.6, 1);
+    cel(ctx, P.head, body, bodyS, o({ dx: 2.4, dy: -2.8 }));
+    if (!plain) {
+      inkLine(ctx, 'M-6.4-15.6C-5-17.8-3.2-19-1-19.6', 2, 'rgba(255,255,255,.85)');
+      // 볼: 옅은 홍조와 깃털 두 가닥
+      dot(ctx, -4.6, -4.8, 3.1, 1.9, duck.id === 'purple' ? 'rgba(255,140,240,.6)' : 'rgba(240,72,60,.42)');
+      const gear = DUCK_GEAR[duck.id];
+      if (gear) {
+        ctx.save();
+        if (DUCK_LOWGEAR.has(duck.id)) ctx.translate(0, -1.6);
+        gear(ctx, w, time);
+        ctx.restore();
+      }
+    }
+    if (!artPass.rim) duckFace(ctx, { duck, look, mood, blinking, isGhost, plain, ink, lw, body: isGhost ? '#8B3FE0' : body, shade: bodyS });
+    if (opts.glasses && !artPass.rim) {
+      ctx.lineWidth = 1.6; ctx.strokeStyle = THEME.ink;
+      [[3.2, 5.2], [12.2, 4.2]].forEach(([gx, gr]) => { ctx.beginPath(); ctx.ellipse(gx, -9.8, gr, 5.4, 0, 0, Math.PI * 2); ctx.stroke(); });
+    }
+
+    // 부리
+    ctx.translate(0, 1.7);
+    if (opts.isQuacking) {
+      cel(ctx, P.mouth, '#8E1B12', '#8E1B12', o());
+      flat(ctx, P.tongue, '#FF7D6B');
+      ctx.translate(0, -1.2);
+    } else {
+      cel(ctx, P.billLow, billS, billS, o());
+    }
+    cel(ctx, P.bill, bill, billS, o({ dx: 0.4, dy: -1.7 }));
+    if (!isGhost) {
+      if (!flash) inkLine(ctx, 'M6.2-6.9C7.2-7.6 8.2-7.9 9.2-7.9', 1.1, 'rgba(255,255,255,.7)');
+      dot(ctx, 10.4, -6.5, 0.7, 0.45, THEME.ink, -0.3); dot(ctx, 13.6, -6.6, 0.7, 0.45, THEME.ink, 0.3);
+      if (!opts.isQuacking) inkLine(ctx, 'M3.8-4.6C3-4.8 2.4-5.4 2.2-6.2', lw * 0.8, ink);
+    }
     ctx.restore();
-    inkLine(ctx, P.body, lw);
-  }
-  foot(-3.4 + step * 3, Math.max(0, step) * 3.2, step * 0.3, false);
-
-  // 날개: 걸을 때 파닥이고, 외칠 때 번쩍 든다
-  const flap = opts.isQuacking ? -0.75 + Math.sin(time * 30) * 0.18 : moving ? Math.sin(walkPhase * 3) * 0.3 : Math.sin(time * 3.1 + seed) * 0.06;
-  ctx.save();
-  ctx.translate(0.6, 1.6); ctx.rotate(-flap); ctx.translate(-0.6, 0.4);
-  cel(ctx, P.wing, wing, wingS, o({ dx: 1, dy: -1.8 }));
-  if (duck.id === 'rainbow' && !flash && !isGhost) {
-    ctx.save(); ctx.clip(artPath(P.wing));
-    flat(ctx, 'M-14 1.2C-8-0.6-2-0.4 6 1.4V4C-2 2.2-8 2.2-14 4Z', '#FFC91F'); flat(ctx, 'M-14 4C-8 2.2-2 2.2 6 4V6.6C-2 5-8 5-14 6.6Z', '#3FC457'); flat(ctx, 'M-14 6.6C-8 5-2 5 6 6.6V12H-14Z', '#3F8CF5');
-    ctx.restore(); inkLine(ctx, P.wing, lw);
-  }
-  inkLine(ctx, 'M-6.6 2.6C-5.6 3.8-4.2 4.2-2.6 3.8', lw * 0.6, ink);
+  };
+  artPass.k = lw / 1.9;
+  if (opts.outline) { artPass.rim = rim + opts.outline * 2 / mult; artPass.ink = '#ffffff'; paint(); artPass.ink = ''; }
+  artPass.rim = rim;
+  paint();
+  artPass.rim = 0;
+  paint();
+  artPass.k = 1;
   ctx.restore();
+}
 
-  // 머리는 몸보다 조금 늦게 따라온다
-  ctx.save();
-  ctx.translate(1.6, -1); ctx.rotate(-step * 0.05 + (moving ? 0 : Math.sin(time * 1.5 + seed) * 0.025) - (opts.isQuacking ? 0.12 : 0)); ctx.translate(-1.6, 1);
-  const w = Math.sin(time * 5 + seed) * (moving ? 1.6 : 0.8);
-  cel(ctx, P.head, body, bodyS, o({ dx: 2.4, dy: -2.8 }));
-  if (!isGhost && !flash) {
-    inkLine(ctx, 'M-6.4-15.6C-5-17.8-3.2-19-1-19.6', 2, 'rgba(255,255,255,.85)');
-    dot(ctx, -4.4, -5, 3, 1.8, isVoid ? 'rgba(255,140,240,.6)' : 'rgba(240,72,60,.42)');
-    const gear = DUCK_GEAR[duck.id];
-    if (gear) {
-      ctx.save();
-      if (DUCK_LOWGEAR.has(duck.id)) ctx.translate(0, -1.6);
-      gear(ctx, w, time);
+/** 눈과 눈썹. 눈동자 아래쪽에 오리마다 다른 색을 넣고 눈꺼풀·속눈썹으로 성격을 낸다 */
+function duckFace(ctx, f) {
+  const { duck, look, mood, ink, lw } = f;
+  if (f.isGhost) { dot(ctx, 3.4, -9.6, 2.2, 3, '#F7D9FF'); dot(ctx, 11.6, -9.8, 1.7, 2.8, '#F7D9FF'); return; }
+  const line = lw * 1.35;
+  if (mood === 'hurt') { inkLine(ctx, 'M1.2-12L5.2-9.8L1.2-7.6M13.8-12L10-9.8L13.8-7.8', line); return; }
+  if (mood === 'happy') { inkLine(ctx, 'M-0.2-8.2C0.9-12.6 5.3-12.6 6.4-8.2M9.6-8.4C10.4-12.4 13.2-12.4 14-8.4', line * 1.1); return; }
+  if (f.blinking) { inkLine(ctx, 'M0.4-9C2-7.6 4.8-7.6 6.2-9M9.8-9.2C10.9-8 12.7-8 13.8-9.2', line); return; }
+  const e = look.eye || 1, fierce = mood === 'fierce';
+  [[3.1, 3.3, 4.5], [11.9, 2.4, 4.2]].forEach(([ex, a, b], i) => {
+    const rx = a * e, ry = b * e;
+    dot(ctx, ex, -9.6, rx, ry, THEME.ink);
+    if (look.glow) { dot(ctx, ex, -9.2, rx - 0.8, ry - 0.9, look.iris); dot(ctx, ex + 0.2, -9.5, rx * 0.4, ry * 0.52, THEME.ink); }
+    else dot(ctx, ex + 0.1, -9.6 + ry * 0.36, rx * 0.66, ry * 0.46, look.iris);
+    if (look.lid && !fierce) {
+      // 반쯤 내린 눈꺼풀
+      ctx.save(); ctx.beginPath(); ctx.ellipse(ex, -9.6, rx + 0.5, ry + 0.5, 0, 0, Math.PI * 2); ctx.clip();
+      const ly = -9.6 - ry + ry * 2 * look.lid;
+      ctx.fillStyle = f.shade; ctx.fillRect(ex - 5, -16, 10, ly + 16); ctx.fillStyle = THEME.ink; ctx.fillRect(ex - 5, ly - 0.5, 10, 1.5);
       ctx.restore();
     }
-    if (opts.glasses) {
-      ctx.lineWidth = 1.6; ctx.strokeStyle = THEME.ink;
-      [[3.2, 4.8], [12.2, 4]].forEach(([gx, gr]) => { ctx.beginPath(); ctx.ellipse(gx, -9.8, gr, 4.8, 0, 0, Math.PI * 2); ctx.stroke(); });
-    }
-  }
-
-  // 눈
-  const eyeCol = isVoid ? '#FF6BF0' : duck.id === 'black' ? '#FF4B3A' : null;
-  const blinking = time > 0 && ((time + seed * 0.73) % 3.9) > 3.76;
-  if (isGhost) {
-    dot(ctx, 3.4, -9.6, 2.2, 3, '#F7D9FF'); dot(ctx, 11.6, -9.8, 1.7, 2.8, '#F7D9FF');
-  } else if (mood === 'hurt') {
-    inkLine(ctx, 'M1.2-12L5.2-9.8L1.2-7.6M13.8-12L10-9.8L13.8-7.8', lw * 1.05);
-  } else if (mood === 'happy') {
-    inkLine(ctx, 'M0.4-8.2C1.4-12 5-12 6-8.2M9.8-8.4C10.6-12 13-12 13.8-8.4', lw * 1.15);
-  } else if (blinking) {
-    inkLine(ctx, 'M1-9C2.4-7.8 4.6-7.8 6-9M10-9.2C11-8.2 12.6-8.2 13.6-9.2', lw);
+    dot(ctx, ex + rx * 0.32, -9.6 - ry * (look.lid && !fierce ? 0.08 : 0.36), rx * 0.42, rx * 0.46, '#fff');
+    dot(ctx, ex - rx * 0.36, -9.6 + ry * 0.48, rx * 0.2, rx * 0.2, '#fff');
+    if (look.lash && !i) inkLine(ctx, 'M0.4-12.4L-1.8-13.8M-0.2-10.4L-2.6-10.8', line * 0.85);
+  });
+  const g = fierce ? 1.5 : 0, brow = look.brow || (fierce ? 'plain' : 0);
+  if (!brow || (DUCK_LOWGEAR.has(duck.id) && !fierce)) return;
+  ctx.beginPath(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = duck.id === 'black' ? '#E8EDF5' : THEME.ink;
+  if (brow === 'soft' && !fierce) {
+    ctx.moveTo(0.8, -15.6); ctx.quadraticCurveTo(2.6, -16.9, 4.8, -16.2); ctx.moveTo(10.6, -16.2); ctx.quadraticCurveTo(12.2, -16.9, 13.6, -15.8); ctx.lineWidth = lw * 1.15;
   } else {
-    [[3.2, 3, 4.1], [11.9, 2.2, 3.8]].forEach(([ex, rx, ry]) => {
-      dot(ctx, ex, -9.6, rx, ry, THEME.ink);
-      if (eyeCol) { dot(ctx, ex, -9.2, rx - 0.8, ry - 0.9, eyeCol); dot(ctx, ex + 0.2, -9.4, rx * 0.4, ry * 0.5, THEME.ink); }
-      dot(ctx, ex + rx * 0.3, -11.2, rx * 0.44, rx * 0.48, '#fff');
-      dot(ctx, ex - rx * 0.32, -7.6, rx * 0.22, rx * 0.22, '#fff');
-    });
-    const b = mood === 'fierce' ? 1.4 : 0;
-    ctx.beginPath();
-    ctx.moveTo(0.4, -15.2 - b * 0.3); ctx.lineTo(5.6, -14 + b);
-    ctx.moveTo(10.4, -14.2 + b); ctx.lineTo(13.8, -15 - b * 0.3);
-    ctx.lineWidth = lw * 1.05; ctx.lineCap = 'round'; ctx.strokeStyle = duck.id === 'black' ? '#E8EDF5' : THEME.ink;
-    if (!DUCK_LOWGEAR.has(duck.id) || mood === 'fierce') ctx.stroke();
+    ctx.moveTo(-0.2, -15.6 - g * 0.3); ctx.lineTo(5.8, -14.4 + g); ctx.moveTo(10.2, -14.5 + g); ctx.lineTo(14, -15.5 - g * 0.3);
+    ctx.lineWidth = lw * (brow === 'bushy' ? 2.1 : brow === 'bold' ? 1.75 : 1.45);
   }
-
-  // 부리
-  ctx.translate(0, 1.7);
-  if (opts.isQuacking) {
-    cel(ctx, P.mouth, '#8E1B12', '#8E1B12', o());
-    flat(ctx, P.tongue, '#FF7D6B');
-    ctx.translate(0, -1.2);
-  } else {
-    cel(ctx, P.billLow, billS, billS, o());
-  }
-  cel(ctx, P.bill, bill, billS, o({ dx: 0.4, dy: -1.7 }));
-  if (!isGhost) {
-    dot(ctx, 9.4, -6.8, 0.7, 0.45, THEME.ink, -0.3); dot(ctx, 13, -6.9, 0.7, 0.45, THEME.ink, 0.3);
-    if (!opts.isQuacking) inkLine(ctx, 'M3.8-4.6C3-4.8 2.4-5.4 2.2-6.2', lw * 0.7, ink);
-  }
-  ctx.restore();
-  ctx.restore();
+  ctx.stroke();
 }
 /** 이마를 덮는 장비를 쓴 오리는 눈썹을 생략한다 */
 const DUCK_LOWGEAR = new Set(['yellow', 'black', 'orange', 'skyblue', 'gray', 'blue']);
@@ -5769,7 +6251,6 @@ const CHAPTER_EVENTS = {
 };
 
 /** 오리마다 다른 목소리 높이 */
-const DUCK_VOICE = { yellow: 1, white: 1.12, skyblue: 1.2, green: 0.94, red: 1.06, blue: 0.9, brown: 0.78, black: 0.86, orange: 1.15, mint: 1.26, pink: 1.36, gray: 0.7, gold: 0.82, rainbow: 1.18, purple: 0.75 };
 
 /** 떠돌이 상인의 거래. 보스를 잡으면 나타나고, 발판에 1초 서 있으면 맺는다. [이름, 잃는 것, 얻는 것, 적용] */
 const TRADES = [
@@ -6724,7 +7205,7 @@ const GameEngine = {
     for (const k of ['shield', 'guardT', 'stealthT']) if (p[k] > 0) p[k] = Math.max(0, p[k] - dt);
     if (this.echoT > 0 && (this.echoT -= dt) <= 0) {
       const r = 210 * p.areaMult, dmg = (50 + this.lv * 9 + p.atkFlat) * p.atkMult * p.quackDmgMult;
-      SoundEngine.playQuack(DUCK_VOICE[this.duck.id] * 1.12);
+      SoundEngine.playQuack(this.duck.id, 1.12, true);
       this.spawnShockwave(p.x, p.y, r, '#FFE98A', 0.34, 5);
       for (const e of [...this.enemies]) { const dx = e.x - p.x, dy = e.y - p.y; if (!e.dead && Math.hypot(dx, dy) <= r + e.r) { this.damageEnemy(e, dmg, true, false, 'quack'); this.applyKnockback(e, dx, dy, 260 * p.knockbackMult); } }
       for (const pr of this.projs) if (pr.fromEnemy && Math.hypot(pr.x - p.x, pr.y - p.y) <= r) pr.life = 0;
@@ -6843,7 +7324,7 @@ const GameEngine = {
       this.addDmgText(p.x, p.y - 34, '블랙홀 꽥!', '#F1B8FF', 30, true);
       p.voidGauge = Math.min(100, p.voidGauge + 35);
     } else {
-      SoundEngine.playQuack(DUCK_VOICE[this.duck.id]);
+      SoundEngine.playQuack(this.duck.id, 1, true);
       const rad = (this.hasRelic('quack_echo') ? 298 : 230) * p.areaMult;
       const baseDmg = (68 + this.lv * 12 + p.atkFlat) * p.atkMult * p.quackDmgMult;
       for (let i = this.enemies.length - 1; i >= 0; i--) {
@@ -6911,7 +7392,7 @@ const GameEngine = {
       e.burnSrc = srcId;
     }
     if (srcId) this.weaponDamage[srcId] = (this.weaponDamage[srcId] || 0) + finalDmg;
-    SoundEngine.playHit(crit);
+    SoundEngine.playHit(crit, e.x);
 
     if (crit) {
       this.spawnParticles(e.x, e.y - 4, '#FFC91F', 2, 195, 'spark');
@@ -7048,7 +7529,7 @@ const GameEngine = {
       this.spawnParticles(e.x, e.y, '#FFC91F', e.isBoss ? 18 : 8, e.isBoss ? 250 : 180, 'star');
       this.spawnParticles(e.x, e.y, '#ffffff', e.isBoss ? 10 : 4, e.isBoss ? 150 : 90, 'smoke');
     }
-    SoundEngine.playKill();
+    SoundEngine.playKill(e.x);
     if (e.isBoss) {
       this.spawnDecal(e.x, e.y, 68, 'scorch');
       this.spawnParticles(e.x, e.y, '#FF9A2E', 14, 270, 'spark');
@@ -7114,7 +7595,7 @@ const GameEngine = {
       }
     } else if (e.kind === 'bomber_bug' && !e.selfExploded) {
       this.triggerExplosion(e.x, e.y, 82 * p.areaMult, (24 + this.lv * 4 + p.atkFlat) * p.atkMult, '#fb923c');
-      SoundEngine.playExplosion();
+      SoundEngine.playExplosion(e.x);
     } else if (e.kind === 'shield_turtle') {
       this.xpGems.push({ x: e.x + 10, y: e.y - 6, tier: 2, val: 7, age: 0, magnet: false });
       if (Math.random() < 0.08) this.items.push({ x: e.x - 8, y: e.y + 6, kind: 'coin', val: Math.round(5 * p.coinMult) });
@@ -7259,7 +7740,7 @@ const GameEngine = {
     this.flashColor = '#ff4757';
     this.flashAlpha = Math.max(this.flashAlpha, 0.16);
     if (this.saveData && this.saveData.screenShakeEnabled !== false) this.screenShake = Math.max(this.screenShake, 7);
-    SoundEngine.playHurt();
+    SoundEngine.playHurt(this.duck.id);
     SoundEngine.vibrate([22]);
     this.spawnParticles(p.x, p.y, this.duck.color || '#FFC91F', 6, 160, 'feather');
     this.addDmgText(p.x, p.y - 24, '-' + finalTaken, '#FF7A63', 21);
@@ -8300,7 +8781,7 @@ const GameEngine = {
       if (s.t > 0) continue;
       this.strikes.splice(i, 1);
       this.triggerExplosion(s.x, s.y, s.r, s.dmg, '#FFB02E', s.src);
-      SoundEngine.playExplosion();
+      SoundEngine.playExplosion(s.x);
     }
   },
 
@@ -9104,7 +9585,7 @@ const GameEngine = {
         this.explosions.push({ x: hz.x, y: hz.y, r: hz.r, color: hz.color || '#FF9F2E', life: 0.3, maxLife: 0.3 });
         this.spawnDecal(hz.x, hz.y, hz.r * 0.72, hz.kind === 'frost_titan' ? 'frost' : 'scorch');
         this.spawnParticles(hz.x, hz.y, hz.color || '#FF9A2E', 10, 200, 'spark');
-        SoundEngine.playExplosion();
+        SoundEngine.playExplosion(hz.x);
         if (Math.hypot(p.x - hz.x, p.y - hz.y) <= hz.r + p.r * 0.6) {
           if (p.invuln <= 0 && p.giantTimer <= 0) {
             const taken = Math.max(1, hz.dmg - p.armor);
@@ -9386,7 +9867,7 @@ const GameEngine = {
           this.explosions.push({ x: e.x, y: e.y, r: 78, color: '#fb923c', life: 0.28, maxLife: 0.28 });
           this.spawnShockwave(e.x, e.y, 82, '#FF7A63', 0.26, 4);
           this.spawnDecal(e.x, e.y, 44, 'scorch');
-          SoundEngine.playExplosion();
+          SoundEngine.playExplosion(e.x);
           // Collateral blast damages nearby monsters too!
           const nearB = this.hash.query(e.x, e.y, 88, this.queryBuf);
           for (let bi = 0; bi < nearB.length; bi++) {
@@ -10177,14 +10658,14 @@ const GameEngine = {
       const d = item.data;
       if (item.kind === 'enemy') drawEnemy(ctx, d, t);
       else if (item.kind === 'landmark') Terrain.drawLandmark(ctx, d, this.chapter.biome, t, p.x, p.y);
-      else if (item.kind === 'duckling') drawStickerDuck(ctx, d.x, d.y, { duck: d.duck, scale: 0.62, facing: p.facing, walkPhase: p.walkPhase + item.idx, speed: p.lastSpeed, time: t });
+      else if (item.kind === 'duckling') drawStickerDuck(ctx, d.x, d.y, { crowd: true, duck: d.duck, scale: 0.62, facing: p.facing, walkPhase: p.walkPhase + item.idx, speed: p.lastSpeed, time: t });
       else if (item.kind === 'wingman') {
         if (d.pulseT > 0) {
           ctx.globalAlpha = Math.min(1, d.pulseT * 1.6);
           ring(ctx, d.x, d.y, 16 + (0.7 - d.pulseT) * 26, 5 * d.pulseT + 1, '#fff');
           ctx.globalAlpha = 1;
         }
-        drawStickerDuck(ctx, d.x, d.y, { duck: d.duck, scale: 0.7, facing: d.facing, walkPhase: d.walkPhase, speed: p.lastSpeed, time: t });
+        drawStickerDuck(ctx, d.x, d.y, { crowd: true, duck: d.duck, scale: 0.7, facing: d.facing, walkPhase: d.walkPhase, speed: p.lastSpeed, time: t });
       } else this.renderHero(ctx, p, t);
     }
 
@@ -10785,7 +11266,7 @@ const AppController = {
     // 5-Tab Navigation
     document.querySelectorAll('.nav-tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        SoundEngine.playClick();
+        SoundEngine.playTab(['Shop', 'Ducks', 'Play', 'Challenge', 'Talent'].indexOf(btn.dataset.tab));
         this.switchTab(btn.dataset.tab);
       });
     });
@@ -10918,8 +11399,8 @@ const AppController = {
     };
     if (this.$('graphicsQualityBtn')) {
       this.$('graphicsQualityBtn').onclick = () => {
-        SoundEngine.playClick();
         this.save.graphicsQuality = this.save.graphicsQuality === 'medium' ? 'high' : 'medium';
+        SoundEngine.sync(this.save);
         SaveManager.save(this.save);
         this.refreshSettingsUI();
       };
@@ -10933,7 +11414,6 @@ const AppController = {
     };
     if (this.$('leftHandedToggleBtn')) {
       this.$('leftHandedToggleBtn').onclick = () => {
-        SoundEngine.playClick();
         this.save.leftHanded = !this.save.leftHanded;
         SaveManager.save(this.save);
         this.refreshSettingsUI();
@@ -10973,13 +11453,19 @@ const AppController = {
         if (this.$('saveCodeStatus')) this.$('saveCodeStatus').textContent = SaveManager.importError;
       }
     };
-    this.$('volumeSlider').oninput = e => {
-      const pct = Number(e.target.value);
-      this.save.soundVolume = pct / 100;
-      if (this.$('volumePctText')) this.$('volumePctText').textContent = `${pct}%`;
-      SoundEngine.sync(this.save);
-      SaveManager.save(this.save);
-    };
+    // 크기를 움직이면 꺼 둔 소리도 다시 켜진다. 효과음은 손을 떼면 그 크기로 한 번 들려준다
+    [['volumeSlider', 'soundVolume', 'soundMuted', false], ['musicSlider', 'musicVolume', 'bgmEnabled', true]].forEach(([id, key, flag, on]) => {
+      this.$(id).oninput = e => {
+        this.save[key] = Number(e.target.value) / 100;
+        this.save[flag] = on;
+        SoundEngine.init();
+        SoundEngine.sync(this.save);
+        this.refreshSettingsUI();
+      };
+      this.$(id).onchange = () => { SaveManager.save(this.save); if (key === 'soundVolume') SoundEngine.playQuack(this.save.selectedDuck); };
+    });
+    // 켜고 끄는 소리. 바뀐 상태를 읽어야 하므로 각 버튼의 동작 뒤에 붙인다
+    document.querySelectorAll('#settingsModal .toggle[aria-pressed], #pauseMuteBtn, #pauseBgmBtn').forEach(b => b.addEventListener('click', () => SoundEngine.playToggle(b.classList.contains('is-on'))));
     this.$('sandboxToggleBtn').onclick = () => {
       SaveManager.toggleSandbox(this.save);
       this.refreshSettingsUI();
@@ -11020,6 +11506,11 @@ const AppController = {
     dismissibleModalIds.forEach(mId => {
       const mEl = this.$(mId);
       if (mEl) {
+        // 어디서 여닫든 같은 소리가 나게 창의 상태를 지켜본다
+        if (typeof MutationObserver === 'function') {
+          let was = false;
+          new MutationObserver(() => { const on = mEl.classList.contains('open'); if (on !== was) { was = on; if (on) SoundEngine.playOpen(); else SoundEngine.playClose(); } }).observe(mEl, { attributes: true, attributeFilter: ['class'] });
+        }
         mEl.addEventListener('click', ev => {
           if (ev.target === mEl) {
             mEl.classList.remove('open');
@@ -11031,7 +11522,6 @@ const AppController = {
       const xBtn = this.$('closeX_' + mId);
       if (xBtn && mEl) {
         xBtn.onclick = () => {
-          SoundEngine.playClick();
           mEl.classList.remove('open');
           if (mId === 'settingsModal') this.disarmResetConfirm();
           if (mId === 'shopConfirmModal') this._pendingShopConfirm = null;
@@ -11236,12 +11726,12 @@ const AppController = {
   /** 로비 오리의 발 위치와 크기. 그리기와 누르기 판정이 같은 값을 쓴다 */
   lobbyDuckLayout() {
     const W = this.viewW, H = this.viewH;
-    if (H < 480 && W > H) return { x: W * 0.46, feet: H - 88, h: Math.max(140, H - 186), scale: Math.max(140, H - 186) / 45 }; // 가로로 돌린 휴대폰
+    if (H < 480 && W > H) return { x: W * 0.4, feet: H - 88, h: Math.max(140, H - 186), scale: Math.max(140, H - 186) / 45 }; // 가로로 돌린 휴대폰
     const wide = W >= 760, short = H < 740;
     const feet = H - (wide ? 250 : short ? 262 : 300);
     const top = short ? 176 : wide ? 190 : 206;
-    const h = Math.max(150, Math.min(wide ? 420 : 330, feet - top));
-    return { x: W * (wide ? 0.5 : 0.47), feet, h, scale: h / 45 };
+    const h = Math.max(150, Math.min(wide ? 420 : 330, feet - top, wide ? 420 : W * 0.76));
+    return { x: W * (wide ? 0.5 : 0.43), feet: wide || short ? feet : feet - 14, h, scale: h / 45, front: !wide };
   },
 
   pokeLobbyDuck(px, py) {
@@ -11258,7 +11748,7 @@ const AppController = {
       x: L.x + i * L.h * 0.34, y: L.feet - L.h * (i ? 0.72 : 0.98), kind: i ? 'star' : 'heart',
       color: i ? '#ffffff' : THEME.tomato, life: 0.8, maxLife: 0.8, vy: -70, rot: i * 0.4
     }));
-    SoundEngine.playQuack(DUCK_VOICE[duck.id]);
+    SoundEngine.playQuack(duck.id);
     SoundEngine.vibrate([18]);
   },
 
@@ -12202,7 +12692,7 @@ const AppController = {
     const star = this.duckStar(d.id);
     s.duckShards[d.id] -= star * 5;
     s.duckStars[d.id] = star + 1;
-    SoundEngine.playClaim();
+    SoundEngine.playEvoFanfare();
     SaveManager.save(s);
     this.refreshLobby();
     this.playRewardFx(`${d.name} ★${star + 1}`, [{ icon: 'swords', text: '+12%' }, { icon: 'heart', text: '+10%' }]);
@@ -12283,17 +12773,17 @@ const AppController = {
       const lead = s.selectedDuck === d.id;
       const wm = sq.ids.indexOf(d.id);
       const canPick = pick !== null && unl && !lead;
+      const canBuy = !unl && this.canUnlockDuck(d);
       const card = document.createElement('button');
       card.type = 'button';
-      card.className = `card rar-c-${d.rarity}${unl ? '' : ' is-locked'}${lead ? ' is-leader' : ''}${canPick ? ' can-pick' : ''}`;
-      const sub = unl
+      card.className = `card rar-c-${d.rarity}${unl ? '' : ' is-locked'}${canBuy ? ' can-buy' : ''}${lead ? ' is-leader' : ''}${canPick ? ' can-pick' : ''}`;
+      const sub = unl && this.canUpgradeDuck(d) ? `<span class="up">★${star + 1} 승급!</span>` : unl
         ? (star >= 5 ? '★★★★★' : `<span>${'★'.repeat(star)}<span class="off">${'★'.repeat(5 - star)}</span></span>`)
         : d.unlockType === 'COIN' ? `${svgIcon('corn', 15)}${d.unlockCost.toLocaleString()}` : `${svgIcon('lock', 13)}특별 조건`;
       card.innerHTML = `<span class="card-art"><canvas></canvas></span>
         <span class="card-name">${d.name.replace(' 오리', '')}</span><span class="card-sub num">${sub}</span>
-        ${lead ? '<span class="card-tag">리더</span>' : wm >= 0 ? '<span class="card-tag">윙맨</span>' : ''}
-        ${this.canUpgradeDuck(d) ? '<span class="card-tag is-up">승급!</span>' : this.canUnlockDuck(d) ? '<span class="card-tag is-up">살 수 있어요</span>' : ''}`;
-      card.setAttribute('aria-label', `${d.name} ${unl ? '자세히 보기' : '(아직 없음)'}`);
+        ${lead ? '<span class="card-tag">리더</span>' : wm >= 0 ? '<span class="card-tag">윙맨</span>' : ''}`;
+      card.setAttribute('aria-label', `${d.name} ${unl ? '자세히 보기' : canBuy ? '(지금 데려올 수 있음)' : '(아직 없음)'}`);
       paintDuck(card.querySelector('canvas'), 98, d, { locked: !unl });
       card.onclick = () => {
         if (canPick) {
@@ -12368,7 +12858,7 @@ const AppController = {
         </div>
         <ul>${perks}</ul>
       </div>`;
-    paintDuck(this.$('equipHeroCanvas'), 190, leader);
+    paintDuck(this.$('equipHeroCanvas'), 172, leader);
     root.querySelectorAll('[data-eq-slot]').forEach(btn => {
       btn.onclick = () => { SoundEngine.playClick(); this._equipPicked = true; this.selectedEquipSlot = btn.dataset.eqSlot; this.refreshEquipBay(); };
     });
@@ -12430,7 +12920,7 @@ const AppController = {
       }
       this.save.coins -= info.totalCost;
       this.save.equipLevels[eq.id] = info.targetLv;
-      SoundEngine.playClaim();
+      SoundEngine.playUpgrade();
       SoundEngine.vibrate([18, 22]);
       SaveManager.save(this.save);
       this.refreshLobby();
@@ -12445,7 +12935,7 @@ const AppController = {
     }
     this.save.coins -= cost;
     this.save.equipLevels[eq.id] = lv + 1;
-    SoundEngine.playClaim();
+    SoundEngine.playUpgrade();
     SaveManager.save(this.save);
     this.refreshLobby();
     this.showToast(`${eq.name} LV ${lv + 1}!`, 'good');
@@ -12481,7 +12971,7 @@ const AppController = {
       return;
     }
     const minEqLv = Math.min(...EQUIPMENT_SLOTS.map(eq => (s.equipLevels && s.equipLevels[eq.id]) || 1));
-    SoundEngine.playClaim();
+    SoundEngine.playUpgrade();
     SoundEngine.vibrate([20, 20]);
     SaveManager.save(s);
     this.refreshLobby();
@@ -12978,7 +13468,7 @@ const AppController = {
       if (isDna) s.dna -= node.cost; else s.coins -= node.cost;
       s.talents[node.id] = true;
       this._talentPicked = false;
-      SoundEngine.playClaim();
+      SoundEngine.playUpgrade();
       SaveManager.save(s);
       this.refreshLobby();
       this.playRewardFx(node.name, [{ icon: node.icon, text: node.desc }]);
@@ -13302,9 +13792,12 @@ const AppController = {
     set('pauseMuteBtn', !s.soundMuted, '효과음');
     set('pauseBgmBtn', s.bgmEnabled !== false, '배경음');
     this.$('gameHud').classList.toggle('is-left-handed', !!s.leftHanded);
-    const volPct = Math.round((s.soundVolume || 0.75) * 100);
-    this.$('volumeSlider').value = volPct;
-    this.$('volumePctText').textContent = `${volPct}%`;
+    [['volumeSlider', 'volumePctText', s.soundVolume, !s.soundMuted], ['musicSlider', 'musicPctText', s.musicVolume, s.bgmEnabled !== false]].forEach(([id, pctId, v, on]) => {
+      const pct = Math.round(v * 100);
+      this.$(id).value = pct;
+      this.$(pctId).textContent = `${pct}%`;
+      this.$(id).closest('.set-row').classList.toggle('is-off', !on);
+    });
     this.refreshCloudUI();
   },
 
@@ -13589,7 +14082,7 @@ const AppController = {
     SaveManager.save(this.save);
     SoundEngine.init();
     this.playIrisTransition(() => {
-      SoundEngine.playQuack();
+      SoundEngine.playStart();
       this.closeAllBattleModals();
 
       GameEngine.simSpeed = 1;
@@ -13639,7 +14132,7 @@ const AppController = {
           rq.classList.remove('active');
           void rq.offsetWidth;
           rq.classList.add('active');
-          if (SoundEngine.playQuack) SoundEngine.playQuack();
+          SoundEngine.playQuack(GameEngine.duck.id, 1, true);
         }, 380));
         this._readyTimers.push(setTimeout(() => {
           rq.classList.remove('active');
@@ -14094,6 +14587,7 @@ const AppController = {
   },
 
   showResultsModal(sum) {
+    if (sum.victory) SoundEngine.playWin();
     const s = this.save;
     const chapId = this.save.selectedChapter;
     let firstClearBonus = false;
@@ -14189,7 +14683,7 @@ const AppController = {
     this.$('resultsModal').classList.toggle('is-lost', !held);
     this.$('resultTitle').textContent = sum.victory ? '승리!' : held ? '버텼다!' : '아쉽다!';
     this.$('resultSubtitle').textContent = sum.victory ? '보스를 모두 이겼어요.' : held ? `보스 ${sum.bossesDown}마리를 이기고 돌아왔어요.` : '주운 건 모두 챙겨 왔어요.';
-    paintDuck(this.$('resultDuckCanvas'), 172, runDuck, { duck: { mood: held ? 'happy' : 'hurt' } });
+    paintDuck(this.$('resultDuckCanvas'), 146, runDuck, { duck: { mood: held ? 'happy' : 'hurt' } });
     [['resTime', Math.floor(sum.time || 0), v => this.fmtTime(v)], ['resKills', sum.kills || 0, v => Math.round(v).toLocaleString()], ['resCombo', sum.maxCombo || 0, v => Math.round(v).toLocaleString()]].forEach(([id, v, f]) => {
       const el = this.$(id);
       el._dispVal = 0;
@@ -14337,22 +14831,24 @@ const AppController = {
     const idle = calm ? 0 : 1;
     const hopY = (phase, amp) => { const u = Math.abs(((tSec / 0.9 + phase) % 2) - 1); return -amp * idle * (u * u * (3 - 2 * u)); };
     const poke = v => v > 0 ? Math.sin((1 - v) * Math.PI) : 0;
-    sq.wingmen.slice(0, 2).forEach((d, i) => {
+    const drawWings = () => sq.wingmen.slice(0, 2).forEach((d, i) => {
       const e = enter(0.16 + i * 0.07, 0.36);
       if (e <= 0) return;
       const dir = i === 0 ? -1 : 1;
-      const sc = L.scale * 0.46 * easeOutBack(e);
-      drawStickerDuck(ctx, L.x + dir * L.h * 0.52, L.feet - 34 - 14 * sc + hopY(0.4 + i * 0.5, 6) - poke(this.wingmanHop) * 34, {
-        duck: d, scale: Math.max(0.1, sc), facing: -dir, time: tSec + i, shadow: pal.shadow, isQuacking: this.wingmanHop > 0
+      const sc = L.scale * (L.front ? 0.43 : 0.46) * easeOutBack(e);
+      const wx = L.front ? (i ? Math.min(w - 62, L.x + L.h * 0.5) : Math.max(60, L.x - L.h * 0.42)) : L.x + dir * L.h * 0.52;
+      drawStickerDuck(ctx, wx, L.feet + (L.front ? 24 : -34) - 14 * sc + hopY(0.4 + i * 0.5, 6) - poke(this.wingmanHop) * 34, {
+        duck: d, scale: Math.max(0.1, sc), facing: L.front ? dir : -dir, time: tSec + i, shadow: pal.shadow, isQuacking: this.wingmanHop > 0
       });
     });
+    if (!L.front) drawWings();
 
     // 주인공 오리
     const e = enter(0.05, 0.38);
     if (e > 0) {
       const jump = poke(this.lobbyHop);
       const land = this.lobbyHop > 0 && this.lobbyHop < 0.16 ? 0.1 : 0;
-      const tall = sq.leader && sq.leader.id === 'purple' ? 0.86 : 1; // 귀와 별 장식이 챕터 글자를 가리지 않게
+      const tall = Math.min(1, 43 / (17 - (DUCK_LOOK[sq.leader && sq.leader.id] || DUCK_LOOK.yellow).top)); // 모자나 뿔이 챕터 글자를 가리지 않게
       const sc = L.scale * tall * (1 + (1 - easeOutBack(e)) * 0.7);
       ctx.save();
       ctx.translate(L.x, L.feet);
@@ -14368,6 +14864,7 @@ const AppController = {
       });
       ctx.restore();
     }
+    if (L.front) drawWings();
 
     // 말풍선과 튀어나오는 하트·별
     for (const em of this.lobbyEmotes) {
@@ -14462,8 +14959,10 @@ const AppController = {
     }
     this.tickWeaponDemo(dt);
 
-    SoundEngine.setBgmMode(GameEngine.active ? (GameEngine.currentBoss ? 'boss' : 'battle') : 'lobby');
-    SoundEngine.tickBgm(dt);
+    const ge = GameEngine, live = ge.active;
+    SoundEngine.setBgmMode(!live ? 'lobby' : ge.currentBoss ? 'boss' : ge.chapter.biome);
+    SoundEngine.setScene(!live ? 1 : ge.feverTimer > 0 ? 3 : ge.time < 9 ? 0 : ge.time > 95 || ge.combo > 120 ? 2 : 1, live && (ge.paused || ge.loseT > 0));
+    SoundEngine.tickBgm();
 
     if (GameEngine.active) {
       const stepDt = dt * (GameEngine.simSpeed || 1);
