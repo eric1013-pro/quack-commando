@@ -23,32 +23,32 @@
 ## 2. 저장소 구성
 | 파일 | 역할 |
 |---|---|
-| `index.html` | 게임 전체 단일 파일 (약 `14,000`줄 — HTML + CSS + Canvas/Web Audio 엔진 + Firebase Modular SDK v13.5.1) |
+| `index.html` | 게임 전체 단일 파일 (약 `15,000`줄 — HTML + CSS + Canvas/Web Audio 엔진 + Firebase Modular SDK v13.5.1) |
 | `firebase.json` / `.firebaserc` | Firebase 프로젝트(`quack-commando-thre3ric`) Auth & Firestore 배포 설정 |
 | `firestore.rules` | Cloud Firestore 보안 규칙 (`saves/{userId}`, `leaderboard/{userId}` 엄격한 스키마·범위 검증) |
 | `firestore.indexes.json` | Firestore 인덱스 설정 (`saves.saveJson` 인덱싱 제외) |
 | `README.md` | 게임 소개 및 조작법 |
 | `tools/balance-sim.js` | 전투 밸런스 시뮬레이터 (Node 전용, 배포와 무관). `index.html`의 `GameEngine`을 봇으로 플레이해 승률·보스 시간·선택창 횟수를 표로 출력. `--lab`(무기별 초당 피해), `--career`(성장 속도), `--hurt`(무엇에 맞았는지) |
 | `tools/save-check.js` / `tools/rules-check.js` | 세이브 안전 시험(43개) / `firestore.rules` 논리 시험(36개). 저장 항목이나 규칙을 바꾸면 반드시 실행 |
-| `ROUNDS.md` | 개선 라운드 기록과 **남은 일**. 이어서 작업할 때 먼저 읽을 것 |
+| `ROUNDS.md` | 개선 라운드 기록과 남은 위험. 이어서 작업할 때 먼저 읽을 것 |
 
 ---
 
-## 3. `index.html` 내부 섹션 지도 (약 14,000줄)
+## 3. `index.html` 내부 섹션 지도 (약 15,000줄)
 > 파일이 매우 크므로 수정 전 전체를 읽지 말고 아래 구간 또는 `grep`으로 정확히 찾아 편집하세요.
 
 | 대략적 라인 | 영역 | 주요 내용 |
 |---|---|---|
-| `1 ~ 1077` | `<head>` & `<style>` | 디자인 시스템. 색·모서리 토큰(`:root`) → 버튼 → 움직임 → 로비 틀 → 탭별 → 전투 HUD → 팝업 → 고르는 카드(레벨 업·유물·룰렛·결과) → 알림 → 가로 화면 순서 |
-| `1079 ~ 1697` | `<body>` HTML | 5탭 로비(`Shop`/`Ducks`/`Play`/`Challenge`/`Talent`), 인게임 HUD, 팝업, `#rewardFxLayer`, `#gameToast` |
-| `1698 ~ 2924` | 1·2부: 토큰·데이터 | `THEME`, `drawSticker`, `ICONS`(SVG), 15종 `DUCKS`, 38종 `WEAPONS`, `PASSIVES`, 유물, 8개 챕터, 시너지, 상점·패스·퀘스트 표, 전투력 계산 |
-| `2925 ~ 3247` | `SaveManager` | `SAVE_KEY = 'quack_squad_save_v1'`, `schemaVersion: 2`, `QS1_` 코드 내보내기/복원, `mergeCloudSave()`, 2.5초 디바운스 `registerCloudSync()` |
-| `3248 ~ 3754` | `SoundEngine` | Web Audio 합성음 + `customTracks`(`assets/bgm_*.mp3`) 훅(**`assets/` 폴더는 아직 없음** → 합성음으로 폴백) |
-| `3755 ~ 4923` | 3부: 그림 | `cel`/`flat`/`inkLine`/`dot`(기본 도구), `DUCK_ART`, `drawDuck`, `drawStickerDuck`, `paintDuck`, `drawEnemy`, `putStamp`(미리 그려 두는 캐시), `drawItem`, `drawProjectile`, `drawZone`, `drawStrike` |
-| `4924 ~ 5314` | 4부: 지형 | `SpatialHash`, `ObjectPool`, `Terrain`(8개 바이옴, 연못 겹침 금지 로직) |
-| `5315 ~ 9770` | 5부: `GameEngine` | 상자 열기 무대, 안전 구역 경계, `PACING`, `BOSS_MOVES`, 60/120fps 루프, 스쿼드, `꽥!`, 챕터 기믹, 보급 투하, 보스 패턴, `render`/`renderHero`/`renderOverlay` |
-| `9771 ~ 13870` | 6부: `AppController` | 로비·HUD 동기화, 상점, 도감·장비, 도전·랭킹, 진화, 팝업, 레벨 업·결과 화면, `frameLoop` |
-| `13871 ~ 14323` | `<script type="module">` | `FirebaseBridge` — Firebase v13.5.1 Auth(익명 자동 로그인 + Google `linkWithPopup`), Firestore `saves`/`leaderboard` 동기화, `file://`·오프라인 로컬 폴백 |
+| `1 ~ 1108` | `<head>` & `<style>` | 디자인 시스템. 색·모서리 토큰(`:root`) → 버튼 → 움직임 → 로비 틀 → 탭별 → 전투 HUD → 팝업 → 고르는 카드(레벨 업·유물·룰렛·결과) → 알림 → 가로 화면 순서 |
+| `1110 ~ 1700` | `<body>` HTML | 5탭 로비(`Shop`/`Ducks`/`Play`/`Challenge`/`Talent`), 인게임 HUD, 팝업, `#rewardFxLayer`, `#gameToast` |
+| `1701 ~ 2940` | 1·2부: 토큰·데이터 | `THEME`, `drawSticker`, `ICONS`(SVG), 15종 `DUCKS`, 38종 `WEAPONS`, `PASSIVES`, 유물, 8개 챕터, 시너지, 상점·패스·퀘스트 표, 전투력 계산 |
+| `2941 ~ 3302` | `SaveManager` | `cleanName`(이름 정리), `SAVE_RULES`(모든 저장 항목의 형식·범위 표), `inspect`/`settle`, `SAVE_KEY = 'quack_squad_save_v1'`, `schemaVersion: 2`, `QS1_` 코드 내보내기/복원, `mergeCloudSave()`, 2.5초 디바운스 `registerCloudSync()` |
+| `3303 ~ 3858` | `SoundEngine` | Web Audio 합성음 + `customTracks`(`assets/bgm_*.mp3`) 훅(**`assets/` 폴더는 아직 없음** → 합성음으로 폴백) |
+| `3859 ~ 5057` | 3부: 그림 | `cel`/`flat`/`inkLine`/`dot`(기본 도구), `DUCK_ART`, `drawDuck`, `drawStickerDuck`, `paintDuck`, `drawEnemy`, `putStamp`(미리 그려 두는 캐시), `drawItem`, `drawProjectile`, `drawZone`, `drawStrike` |
+| `5058 ~ 5448` | 4부: 지형 | `SpatialHash`, `ObjectPool`, `Terrain`(8개 바이옴, 연못 겹침 금지 로직) |
+| `5449 ~ 10502` | 5부: `GameEngine` | 상자 열기 무대, 안전 구역 경계, `PACING`, `BOSS_MOVES`, `CHAPTER_EVENTS`, `TRADES`, `RUN_RULES`, `DUCK_QUACK`, 60/120fps 루프, 스쿼드, `꽥!`, 챕터 기믹, 보급 투하, 보스 패턴, `render`/`renderHero`/`renderOverlay` |
+| `10503 ~ 14557` | 6부: `AppController` | 로비·HUD 동기화, 상점, 도감·장비, 도전·랭킹, 진화, 팝업, 레벨 업·결과 화면, `frameLoop` |
+| `14558 ~ 15010` | `<script type="module">` | `FirebaseBridge` — Firebase v13.5.1 Auth(익명 자동 로그인 + Google `linkWithPopup`), Firestore `saves`/`leaderboard` 동기화, `file://`·오프라인 로컬 폴백 |
 
 ---
 
@@ -59,11 +59,18 @@
 | `update` (약 1,340줄) | 입력 → 구역 → 무기 → 웨이브/보스 스폰 → 적 AI → 투사체 → XP → 이펙트 → 모달 순서의 단일 함수 |
 | `PACING` (상수) | 전투 템포 조절값: 적 수·스폰 속도·적 체력/피해 곡선, 보스 체력, 경험치 곡선, 유물 상한, 피버. **밸런스는 여기부터 조정** |
 | `mobsWanted` / `spawnSwarm` / `spawnWaveEnemy` | 화면 주변에 유지할 적 수, 무리 스폰, 개별 스폰(화면 가장자리 바로 밖에서 등장) |
-| `spawnBoss` / `clearFieldForBoss` | 보스 등장과 잡몹 정리. `BOSS_GUARD`(초당 피해 완충), `BOSS_TIRE_AT`(30초 뒤 지침) 적용 |
+| `spawnBoss` / `clearFieldForBoss` | 보스 등장과 잡몹 정리. `BOSS_GUARD`(초당 피해 완충), `BOSS_OVER`(초과 피해 비율), `BOSS_TIRE_AT`(26초 뒤 지침) 적용 |
 | `findNearestEnemy` / `isOnScreen` | 자동 조준은 화면 안의 적만 대상으로 함 |
 | `fireWeapon` | 무기별 발사. 38종 모두 자기 방식이 있다. 투사체는 `shoot`, 물줄기는 `jet`, 바닥에 남는 것은 `addZone`, 폭격은 `strikes`를 쓴다 |
 | `triggerQuack` / `incomingHit` / `perfectQuack` | 유일한 조작 기술 `꽥!`. 적을 밀고 탄환을 지우고 0.45초 무적. 공격이 0.34초 안에 닿을 때 쓰면 "딱 맞춘 꽥!" |
 | `bossAttack` | 보스 6종 × 공격 3가지. 잠시 뒤 할 동작은 `e.acts`에 넣는다 |
+| `duckQuack` / `DUCK_QUACK` | 오리 15종마다 다른 `꽥!` 효과. 공통 효과 뒤에 얹는다 |
+| `mobTrick` | 적마다 다른 버릇(내리꽂기·가시·불씨·순간 이동·도약). 한 번에 네 마리까지만 |
+| `CHAPTER_EVENTS` / `updateChapterEvent` | 챕터 고유 이벤트 8종. 29초와 86초(무한 생존은 90초마다). `start`→`update`→`under`/`over`/`screen` |
+| `callTrader` / `TRADES` | 보스를 잡은 뒤 나오는 떠돌이 상인. 거래 효과는 `this.deal`에 모이고 `syncPassivesToPlayer`가 적용 |
+| `RUN_RULES` | 도전 규칙 5종. 하나마다 보상 +25%. **저장하지 않는다**(`AppController.runRules`) |
+| `bossFall` / `winT` / `loseT` / `holdT` | 보스가 쓰러지는 1초, 마지막 승리 1.5초, 쓰러지는 1.25초, 보스 직후 창을 미루는 시간 |
+| `updateFx` | 전투 결과에 영향이 없는 화면 효과의 시간 흐름 |
 | `buildLevelUpChoices` / `applyLevelChoice` | 레벨업 3택, 초월·색채 조합 진화 조건 |
 | `dispatchNextModal` | 룰렛 → 유물 → 레벨업 순으로 전투를 멈추고 모달 표시 |
 
@@ -79,7 +86,9 @@
    - 허용 필드(10개): `uid` (불변, `== userId == request.auth.uid`), `nickname`, `selectedDuck`, `accountLv`, `trophies`, `bestEndlessSec`, `bossRushClears`, `totalKills`, `isGoogle` (토큰 `sign_in_provider == 'google.com'` 일치 필수), `updatedAt` (`== request.time`).
    - 정렬 메트릭: `trophies`, `bestEndlessSec`, `totalKills`.
 3. **로컬 테스트가 실서비스 DB에 기록될 수 있음:** `FirebaseBridge.init`은 `file://`에서만 로그인을 건너뜁니다. `http://localhost`로 열면 코드상 익명 로그인 후 실제 `saves`·`leaderboard`에 문서를 씁니다. 전투·밸런스 테스트는 `index.html`을 `file://`로 열어서 하고, `localhost`는 클라우드 기능을 확인할 때만 사용하세요.
-4. **규칙/인덱스 변경 시 배포 명령:**
+4. **외부에서 온 값은 믿지 않는다:** 기기 저장·백업 코드·클라우드 기록은 모두 `SaveManager.inspect`를 거친다. 새 저장 항목은 `createDefault`와 `SAVE_RULES`에 함께 추가하지 않으면 버려진다. 이름은 `cleanName` + `escapeHtml`로만 화면에 넣는다. CSP가 `onclick=""` 같은 인라인 이벤트를 막으므로 이벤트는 JS로 붙인다.
+5. **배포 대기 중인 규칙:** 닉네임에 태그·제어 문자를 금지하는 규칙이 저장소에는 있지만 **아직 배포하지 않았다**. 배포 전 `node tools/rules-check.js`와 공식 에뮬레이터(Java 필요)나 콘솔 플레이그라운드로 확인할 것.
+6. **규칙/인덱스 변경 시 배포 명령:**
    ```bash
    npx -y firebase-tools@latest deploy --only firestore:rules,firestore:indexes
    ```
@@ -94,18 +103,21 @@
   - **기울기:** 로비 바탕 띠와 보스 등장 장면에만, 4도 안쪽. 읽거나 누르는 것은 기울이지 않는다
   - **흰 테두리:** 전투 중 주인공(1.5px)과 바닥 아이템에만. 메뉴의 오리·아이콘·보스에는 두르지 않는다
   - **글꼴:** 34px 이상 제목만 `--title`(Black Han Sans). 나머지는 `--display`/`--body`(Noto Sans KR 굵은 체). 최소 11px
-  - **버튼:** 누를 수 있는 것은 아래쪽 턱(`--edge`)이 있다. `.btn-yellow` = 그 화면에서 가장 중요한 행동 하나, `.btn-ink` = 노란 바탕 위, `.btn-red` = 승급, `.is-poor` = 재화 부족. 높이 40px 이상
+  - **버튼:** 누를 수 있는 것은 아래쪽 턱(`--edge`)이 있다. **노랑은 지금 고른 것과 가장 중요한 버튼 하나에만** 쓴다(`.btn-yellow`). 종류를 나타낼 때는 옅은 색(`--tint-evo` 등)을 쓴다. `.btn-ink` = 노란 바탕 위, `.btn-red` = 승급, `.is-poor` = 재화 부족. 높이 40px 이상
   - **고르는 카드(`.band`):** 왼쪽 그림 칸 색으로 종류를 구분한다(무기=종이색, 능력=파랑, 초월=노랑 카드, 유물=등급색). 카드 사이는 반드시 떨어뜨린다
-  - **빨간 점(`.dot.show`)**은 지금 받을 수 있는 것이 있을 때만
+  - **빨간 점(`.dot.show`)**은 지금 받을 수 있는 것이 있을 때만. 장비는 가장 싸게 올릴 수 있는 칸 하나에만
+  - **가로 휴대폰:** `<style>` 끝의 `max-height: 480px` 구간에서 머리말과 탭을 한 줄로 합친다. 새 화면을 만들면 844×390도 확인
   - **움직임:** 짧게 올라오거나(rise) 눌리는 정도. `prefers-reduced-motion`을 지킨다
   - **문구:** 짧은 해요체. `QUACK!`·`LV.` 같은 영어와 '천장·리롤·쿨감·치피' 같은 줄임말 대신 '꽥!·레벨'처럼 쓴다
-- **전투 화면:** 폭발은 옅은 원과 고리로 가볍게 그린다. 적 탄환(흰 테+잉크+빨강)이 언제나 가장 눈에 띄어야 한다. 크기가 변하는 투사체는 `lw / 배율`로 선 굵기를 유지한다
+- **전투 화면:** 폭발은 옅은 원과 고리로 가볍게 그린다. 적 탄환(흰 테+잉크+빨강)이 언제나 가장 눈에 띄어야 하므로 내 공격 위에 그린다. 보스는 0.3초에 한 번만 옅게 번쩍이고, 피해 숫자는 0.24초씩 모아 띄운다. 크기가 변하는 투사체는 `lw / 배율`로 선 굵기를 유지한다
 - **캔버스에 그릴 때:** 반복해서 나오는 그림은 `putStamp(ctx, key, half, paint)`로 캐시한다. `Path2D`·`document`는 함수 안에서만 쓴다(맨 위에서 쓰면 `balance-sim.js`가 멈춘다)
+- **HUD:** `tickHud`가 매 프레임 불리지만 `꽥!` 버튼만 매번 갱신하고 나머지는 1초에 14번 쓴다. HUD를 바로 맞춰야 하면 `syncGameHud()`를 직접 부른다
+- **소리:** 자주 나는 소리(처치 0.05, 타격 0.08)는 작게, 맞는 소리(0.21)는 분명하게. 새 소리는 `playX` 이름을 지켜야 시뮬레이터가 건너뛴다
 - **성능 안전장치:** `GameEngine` 내 투사체·파티클은 `ObjectPool` 재사용(풀에서 꺼낼 때 이전 좌표 `tx1/ty1/tx2/ty2` 등 반드시 초기화. `projPool`은 꺼낼 때 기본값이 자동으로 채워지므로 새 속성은 그 기본값 목록에도 추가), 지형 소품은 `Terrain.isNearPond` 연못 겹침 방지 유지.
 - **수정 후 검증:**
   - `<script>` 문법 검사 (Node `vm.Script` 또는 브라우저 콘솔 에러 0건)
   - `index.html`을 `file://`로 열어 모바일(390×844), 작은 휴대폰(360×640), 가로(844×390), 데스크톱 화면 확인 (`localhost` 서버는 §4-3 주의)
-  - 전투 수치를 바꿨다면 `node tools/balance-sim.js`(1챕터)와 `node tools/balance-sim.js --chap all --cp rec --n 8`(전 챕터, 약 40초)을 돌려 §6 기준 수치와 비교. `--pacing "{...}"`로 파일을 고치지 않고 `PACING` 값만 바꿔 시험 가능
+  - 전투 수치를 바꿨다면 `node tools/balance-sim.js`(1챕터)와 `node tools/balance-sim.js --chap all --cp rec --n 20`(전 챕터, 약 2분)을 돌려 §6 기준 수치와 비교. `--pacing "{...}"`로 파일을 고치지 않고 `PACING` 값만 바꿔 시험 가능
   - 배포:
     ```bash
     git status
@@ -116,26 +128,31 @@
 
 ---
 
-## 6. 밸런스 기준 (2026-12-22 두 번째 재조정, 수치를 바꾸면 이 절도 갱신)
+## 6. 밸런스 기준 (2026-12-22 라운드 11, 수치를 바꾸면 이 절도 갱신)
 
 **목표**
-- 화면 안의 적 평균 12~20마리, 보스전 15~30초, 한 판 선택창 13~18회
-- 권장 전투력에서 casual 봇 승률: 앞 챕터 85% 이상, 뒤 챕터 60~75%. 공격에 맞춰 `꽥!`을 쓰는 skilled 봇은 더 높아야 한다
+- 화면 안의 적 평균 12~20마리(화산은 8), 보스전 중앙값 20~30초, 한 판 선택창 15~19회
+- 권장 전투력에서 casual 봇 승률은 전 챕터 50~90%. 공격에 맞춰 `꽥!`을 쓰는 skilled 봇은 거의 모두 이겨야 한다
 - 새 계정이 8챕터를 처음 깨기까지 20판 이상
 
-**기준 수치** (`tools/balance-sim.js`, 390×844, 정규 3분, 봇 기준 — 사람 플레이와는 다를 수 있고 8~10판이라 승률 오차가 큼)
+**기준 수치** (`tools/balance-sim.js`, 390×844, 정규 3분, 권장 전투력 casual 봇. 사람 플레이와는 다를 수 있음)
 
-| 조건 | 승률 | 화면 안 적 | 보스 시간(중앙값) | 선택창 |
-|---|---|---|---|---|
-| 1챕터 새 계정 casual / novice(카드 무작위) | 10/10 · 9/10 | 14.2 · 18.3 | 15/19/20초 · 19/21/23초 | 17 · 16.3 |
-| 2~4챕터 권장 전투력 casual | 7/8 · 8/8 · 7/8 | 12~14 | 16~30초 | 15.5~17.4 |
-| 5~8챕터 권장 전투력 casual | 5/8 · 6/8 · 5/8 · 6/8 | 7.5~14.6 | 15~26초 | 15.3~18.5 |
-| 5 · 8챕터 권장 전투력 skilled | 8/8 · 8/8 | 15~16.5 | 16~32초 | 18 |
-| 보스 러시 | 8/8 | - | 17~19초 | 13.6 |
+| 챕터 | 판 | 승률 | 보스 중앙값 | 1·2·3번째 보스 | 화면 안 적 | 선택창 |
+|---|---|---|---|---|---|---|
+| 1 공원 | 40 | 85% | 23초 | 22/24/24 | 16.3 | 15.7 |
+| 2 도시 | 30 | 77% | 23초 | 21/23/25 | 12.7 | 16.0 |
+| 3 해변 | 30 | 80% | 24초 | 22/24/26 | 14.2 | 16.6 |
+| 4 사막 | 20 | 70% | 23초 | 22/23/29 | 12.9 | 15.4 |
+| 5 설원 | 20 | 75% | 22초 | 20/22/24 | 15.6 | 18.8 |
+| 6 화산 | 20 | 75% | 23초 | 20/24/23 | 8.3 | 17.2 |
+| 7 야시장 | 30 | 80% | 24초 | 20/29/25 | 11.6 | 15.8 |
+| 8 심연 | 20 | 60% | 23초 | 20/24/29 | 15.0 | 17.6 |
+
+1챕터 novice(카드 무작위) 65%, skilled는 1·6·8챕터 10/10. 보스 러시 casual 7/10.
 
 **무기 세기** (`--lab`): 점수 = 잡몹초당/1500 + 보스초당/260 (기본 5레벨), 잡몹초당/3000 + 보스초당/700 (초월). 목표 2.05, 색채 조합 2.4, 허용 오차 약 15%. 무리를 쓰는 무기는 `bossK`로 보스 피해를 보정한다.
 
-**성장 속도** (`--career`): 하루 7판 기준 8챕터 첫 승리가 21~23판째. 조정 전에는 12판째였다(방패 거북이 죽을 때마다 옥수수를 떨어뜨려 한 판에 약 5,000개가 나왔음). 조절값: `equipCost`(지수 1.9), 재능 `cost`, 챕터 `coinMult`, `onEnemyKilled`의 옥수수 확률, `patrolRate`.
+**성장 속도** (`--career`): 하루 7판 기준 8챕터 첫 승리가 21~22판째. 조정 전에는 12판째였다(방패 거북이 죽을 때마다 옥수수를 떨어뜨려 한 판에 약 5,000개가 나왔음). 조절값: `equipCost`(지수 1.9), 재능 `cost`, 챕터 `coinMult`, `onEnemyKilled`의 옥수수 확률, `patrolRate`.
 
 **알아 둘 규칙**
 - **회피 버튼은 없다.** 봇 실험에서 회피가 있을 때 25/28승, 없을 때 26/28승으로 쓸모가 없어 `꽥!`에 합쳤다. 저장 항목 `stats.totalJustDodges`는 이름만 그대로이고 "딱 맞춘 꽥!" 횟수를 담는다
@@ -146,7 +163,9 @@
 - `this.hash.query`에 `this.queryBuf`를 넘기는 순회 안에서 다른 피해 함수를 부르면 목록이 덮어써진다. 중첩될 수 있는 곳은 새 배열 `[]`을 넘긴다
 
 **남은 과제**
-- 실제 휴대폰에서의 프레임 수와 터치감은 아직 확인하지 못함 (개발 PC에서 휴대폰 크기로 재면 이전 버전보다 느리지 않음)
+- 실제 휴대폰에서의 프레임 수와 터치감은 아직 확인하지 못함 (개발 PC에서 휴대폰 크기로 재면 시작 시점보다 느리지 않음)
+- CSP를 넣은 뒤 라이브 주소의 Google 로그인은 아직 확인하지 못함. 배포하면 가장 먼저 확인할 것
+- 점수 조작은 서버 없이 막을 수 없음 (규칙은 본인·범위만 검사)
 - 실제 배경음악 파일(`assets/bgm_*.mp3`)이 없어 합성음을 쓴다
 
 ---
@@ -162,5 +181,6 @@
 - `v12.0`: 시각 명료화 & UI 다이어트 (2-허브 로비, 고대비 보스 컷인, 모바일 HUD 무기 슬롯 집중, 11px+ 가독성 하한, 4요소 카드)
 - `스티커 특공대 개편` (2026-12-22): 화면·버튼·아이콘·오리·적·보스·지형·움직임·문구 전면 교체, 가로 화면 배치 추가
 - `플레이 개편` (2026-12-22): 회피 버튼을 없애고 `꽥!` 하나로 통합, 무기 38종 고유 공격, 보스 6종 고유 공격, 기울기·스티커 효과 절제, 무기·오리·챕터·성장 속도 재조정. 세이브 구조는 그대로
+- `개선 라운드 1~11` (2026-12-22): 세이브·이름 검사와 CSP, 오리별 `꽥!`, 적의 버릇, 챕터 이벤트, 상인과 도전 규칙, 보상 창구 정리, 노랑 규칙, 보스 가독성과 새 소리, 가로 화면, 밸런스 재조정. 자세한 내용은 `ROUNDS.md`
 
 > **모듈화 시 주의:** ES Module(`import`)과 Vite 기본 산출물은 `file://`에서 CORS로 막혀 더블클릭 실행이 깨집니다. 우선은 빌드 없이 일반 `<script src="js/...">` 파일로 순서대로 나누는 방식을 권장합니다. (최상위 `const`는 일반 스크립트끼리 공유됩니다)
