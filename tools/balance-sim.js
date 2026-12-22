@@ -6,13 +6,15 @@
  *   node tools/balance-sim.js --chap all --cp rec  전 챕터를 권장 전투력으로
  *   node tools/balance-sim.js --mode boss_rush --bot skilled --n 20
  *
+ * --career [--days 5 --perday 8 --patrol 2.5]  새 계정이 며칠째 어느 챕터를 깨는지 보는 성장 실험
+ * --lab [무기id,...] [--lv 5]  무기 하나만 들고 초당 피해를 재는 실험 모드
  * --chap  park|city|beach|desert|glacier|volcano|night|void|all
  * --mode  normal|boss_rush|endless|daily_ops
- * --bot   casual(반응 0.25초, 대시 안 씀) | novice(casual처럼 움직이고 카드는 아무거나 선택) | skilled(반응 0.08초, 대시·탄 회피)
+ * --bot   casual(반응 0.25초, 꽥!은 둘러싸였을 때만) | novice(casual처럼 움직이고 카드는 아무거나 선택) | skilled(반응 0.08초, 탄을 피하고 꽥!을 딱 맞춰 씀)
  * --cp    new(새 계정) | rec(챕터 권장 전투력까지 성장)
  * --diff  normal|elite|nightmare  (--cp rec이면 권장 전투력도 난이도에 맞춤)
  * --pacing "{ mobHp: t => 20 + t }"  PACING 값을 임시로 바꿔 시험
- * --duck  오리 id    --n 판 수    --max 최대 초    --view 390x844    --timeline  --dmg(무기별 피해 비중)
+ * --duck  오리 id    --n 판 수    --max 최대 초    --view 390x844    --timeline  --dmg(무기별 피해 비중)    --hurt(무엇에 맞았는지)
  */
 const fs = require('fs');
 const path = require('path');
@@ -52,7 +54,7 @@ sandbox.window = sandbox;
 sandbox.addEventListener = noop;
 vm.createContext(sandbox);
 vm.runInContext(code + `
-;globalThis.__q = { GameEngine, SaveManager, SoundEngine, DUCKS, CHAPTERS, WEAPONS, EQUIPMENT_SLOTS, TALENT_LEFT, MAX_EQUIP_LV, computeSquadPower, DIFFS: CHAPTER_DIFFICULTIES, PACING: typeof PACING === 'undefined' ? {} : PACING };
+;globalThis.__q = { GameEngine, SaveManager, SoundEngine, DUCKS, CHAPTERS, WEAPONS, EQUIPMENT_SLOTS, TALENT_LEFT, MAX_EQUIP_LV, computeSquadPower, equipCost: typeof equipCost === 'undefined' ? null : equipCost, DIFFS: CHAPTER_DIFFICULTIES, PACING: typeof PACING === 'undefined' ? {} : PACING };
 `, sandbox);
 // --pacing "{ mobHp: t => 20 + t }" 처럼 index.html을 고치지 않고 조절값만 바꿔 시험
 if (args.pacing) vm.runInContext(`Object.assign(__q.PACING, ${args.pacing})`, sandbox);
@@ -109,6 +111,10 @@ function steer(skilled) {
         if (d < 110) score -= (e.isBoss ? 6 : e.isElite ? 3 : 1.4) * Math.exp(-Math.max(0, d) / 22);
       }
       for (const h of G.hazards) if (Math.hypot(h.x - nx, h.y - ny) < h.r + p.r + 8) score -= 8;
+      for (const b of G.bossBeams) {
+        const ba = b.ang + (b.state === 'fire' ? (b.rotSpeed || 0) * look * step : 0), al = (nx - b.x) * Math.cos(ba) + (ny - b.y) * Math.sin(ba), off = Math.abs((nx - b.x) * Math.sin(ba) - (ny - b.y) * Math.cos(ba));
+        if (al > -10 && al < b.len + 10 && off < (b.width || 22) / 2 + p.r + 12) score -= 7;
+      }
       if (skilled) for (const pr of G.projs) {
         if (pr.fromEnemy && Math.hypot(pr.x + pr.vx * look * step - nx, pr.y + pr.vy * look * step - ny) < pr.r + p.r + 12) score -= 6;
       }
@@ -125,8 +131,8 @@ function steer(skilled) {
 
 function run(chap, opts) {
   const skilled = opts.bot === 'skilled';
-  const save = makeSave(chap, opts);
-  const m = { lvUp: 0, relic: 0, roulette: 0, evoAt: [], bosses: [], pauses: [] };
+  const save = opts.save || makeSave(chap, opts);
+  const m = { lvUp: 0, relic: 0, roulette: 0, evoAt: [], bosses: [], byKind: {}, pauses: [] };
   let end = null;
   G.viewW = VW; G.viewH = VH;
   const pick = ch => {
@@ -145,24 +151,32 @@ function run(chap, opts) {
     onRouletteReady: () => { m.roulette++; m.pauses.push(G.time); pick(G.buildLevelUpChoices()); },
     onRunEnd: r => { end = r; }
   });
+  // 무엇에 맞았는지: 레이저·폭발·탄환·부딪힘을 구분해 적는다
+  const hits = [], hurt = G.onPlayerDamaged;
+  G.onPlayerDamaged = function (n, boss) {
+    const p = G.player;
+    const why = G.hazards.some(h => h.timer <= 0) ? '폭발' : G.projs.some(q => q.fromEnemy && Math.hypot(q.x - p.x, q.y - p.y) < q.r + p.r + 1) ? '탄환' : G.enemies.some(e => Math.hypot(e.x - p.x, e.y - p.y) < e.r + p.r - 2) ? (boss ? '보스충돌' : '잡몹충돌') : boss ? '레이저' : '기타';
+    hits.push([why, n / p.maxHp * 100]);
+    return hurt.call(this, n, boss);
+  };
   const samples = [], tl = [];
   let bossStart = null, lost = 0, lastHp = G.player.hp, minHp = 1, steps = 0;
   while (G.active && G.time < opts.max && steps < opts.max * 120) {
     const p = G.player;
     if (steps % (skilled ? 5 : 15) === 0) steer(skilled);
+    // 숙련 봇은 공격이 닿기 직전(흰 고리)에 꽥!을 쓴다
+    if (skilled && G.hitCue >= 0 && G.hitCue < 0.2) G.triggerQuack();
     if (steps % 15 === 0) {
       const close = G.enemies.filter(e => Math.hypot(e.x - p.x, e.y - p.y) < 90).length;
       if (close >= 4 && p.quackCd <= 0) G.triggerQuack();
-      const danger = G.enemies.some(e => Math.hypot(e.x - p.x, e.y - p.y) < e.r + p.r + 14);
-      if (skilled && danger && p.dashCd <= 0 && p.invuln <= 0) G.triggerDash();
     }
     G.update(1 / 60);
     steps++;
     if (p.hp < lastHp) lost += lastHp - p.hp;
     lastHp = p.hp;
     minHp = Math.min(minHp, p.hp / p.maxHp);
-    if (G.currentBoss && !bossStart) bossStart = { t: G.time, kind: G.currentBoss.kind };
-    if (!G.currentBoss && bossStart) { m.bosses.push(G.time - bossStart.t); bossStart = null; }
+    if (G.currentBoss && !bossStart) { bossStart = { t: G.time, kind: G.currentBoss.kind, lost }; }
+    if (!G.currentBoss && bossStart) { m.bosses.push(G.time - bossStart.t); (m.byKind[bossStart.kind] = m.byKind[bossStart.kind] || []).push((lost - bossStart.lost) / p.maxHp * 100); bossStart = null; }
     if (steps % 30 === 0) {
       const z = G.camZoom || 1.08;
       const on = G.enemies.filter(e => Math.abs(e.x - p.x) < VW / 2 / z && Math.abs(e.y - p.y) < VH / 2 / z).length;
@@ -172,6 +186,7 @@ function run(chap, opts) {
   }
   G.keys = {};
   G.active = false;
+  G.onPlayerDamaged = hurt;
   const field = samples.filter(s => !s.boss);
   const avg = (arr, k) => arr.length ? arr.reduce((a, x) => a + x[k], 0) / arr.length : 0;
   return {
@@ -179,6 +194,7 @@ function run(chap, opts) {
     on: avg(field, 'on'), onLate: avg(field.filter(s => s.t > 90), 'on'), empty: field.filter(s => s.on === 0).length / Math.max(1, field.length) * 100,
     peak: Math.max(0, ...samples.map(s => s.all)),
     pauses: m.lvUp + m.relic + m.roulette, lvUp: m.lvUp, relic: m.relic, evos: m.evoAt.length, firstEvo: m.evoAt[0], bosses: m.bosses, tl,
+    byKind: m.byKind, hits, end,
     weapons: Object.keys(G.weaponDamage).map(k => [k, G.weaponDamage[k]])
   };
 }
@@ -201,6 +217,14 @@ function simulate(chap) {
     선택창: mean('pauses'), 레벨업: mean('lvUp'), 유물: mean('relic'), 진화: mean('evos'), 첫진화: Math.round(med(rs.map(r => r.firstEvo).filter(Boolean))),
     보스초: Array.from({ length: bossN }, (_, i) => Math.round(med(rs.map(r => r.bosses[i]).filter(x => x !== undefined)))).join('/')
   };
+  // 보스별로 잃은 체력(최대 체력 대비 %, 중앙값)
+  const bk = {}; rs.forEach(r => Object.entries(r.byKind).forEach(([k, v]) => (bk[k] = bk[k] || []).push(...v)));
+  row['보스별피해%'] = Object.entries(bk).map(([k, v]) => k + ' ' + Math.round(med(v))).join(' ');
+  if (args.hurt) {
+    const h = {}; rs.forEach(r => r.hits.forEach(([k, v]) => { const o = h[k] = h[k] || [0, 0]; o[0]++; o[1] += v; }));
+    rs[0].tl = Object.entries(h).sort((a, b) => b[1][1] - a[1][1]).map(([k, [c, v]]) => `${k}: 판당 ${(c / N).toFixed(1)}번, 한 번에 체력 ${(v / c).toFixed(1)}%, 합계 ${(v / N).toFixed(0)}%`);
+    args.timeline = true;
+  }
   if (args.dmg) {
     // 무기별 피해 비중
     const sum = {}; rs.forEach(x => x.weapons.forEach(([k, v]) => { sum[k] = (sum[k] || 0) + v; }));
@@ -211,7 +235,97 @@ function simulate(chap) {
   return { row, tl: args.timeline ? rs[0].tl : [] };
 }
 
-if (args.worker) {
+/** 무기 실험: 무기 하나만 들고 중반 잡몹(70~108초)과 보스(15초)를 상대로 초당 피해를 잰다 */
+function lab(id) {
+  const w = WEAPONS[id], lv = w.isEvo ? 1 : Number(args.lv || 5), out = { mob: 0, kill: 0, boss: 0 }, reps = Number(args.n || 3);
+  G.viewW = VW; G.viewH = VH;
+  for (let r = 0; r < reps; r++) {
+    seed = 9000 + r;
+    const save = makeSave(CHAPTERS[0], { mode: 'normal', duck: 'yellow', cp: 'new' });
+    G.startRun(DUCKS[0], CHAPTERS[0], save, {});
+    G.weapons = { [id]: lv }; G.weaponTimers = { [id]: 0 }; G.passives = { chili: 2 }; G.syncPassivesToPlayer();
+    G.time = 70; G.bossStep = 1; G.waveEventStep = 9;
+    const step = () => {
+      if (steps % 15 === 0) steer(false);
+      G.player.hp = G.player.maxHp; G.player.invuln = 1; G.xp = 0; G.pendingLevelUps = 0; G.pendingRelics = 0; G.paused = false; G.feverTimer = 0; G.combo = 0;
+      G.update(1 / 60); steps++;
+    };
+    let steps = 0;
+    while (G.time < 78) step();
+    let d0 = G.weaponDamage[id] || 0, k0 = G.kills, t0 = G.time;
+    while (G.time < 108) step();
+    out.mob += ((G.weaponDamage[id] || 0) - d0) / (G.time - t0); out.kill += (G.kills - k0) / (G.time - t0);
+    G.time = 114.5; while (!G.currentBoss && G.time < 125) step();
+    const b = G.currentBoss; let dealt = 0, bt = 0;
+    while (b && bt < 15) { const hp = b.hp = b.maxHp = 1e7; b.guardRoom = 1e9; b.fightT = 0; step(); dealt += hp - b.hp; bt += 1 / 60; }
+    out.boss += dealt / 15;
+  }
+  G.active = false;
+  return { 무기: id, 이름: w.name, 잡몹초당: Math.round(out.mob / reps), 처치초당: +(out.kill / reps).toFixed(1), 보스초당: Math.round(out.boss / reps) };
+}
+
+/** 성장 실험: 새 계정 하나로 연달아 출격하며 보상으로 장비·재능을 올린다. 며칠째 어느 챕터를 깨는지 본다 */
+function career(no) {
+  const s = SaveManager.createDefault(), log = [], first = {}, perDay = Number(args.perday || 8), days = Number(args.days || 5);
+  s.seenTutorial = true; s.gameMode = 'normal';
+  const cost = eq => sandbox.__q.equipCost(eq, s.equipLevels[eq.id] || 1);
+  const spend = () => {
+    for (let g = 0; g < 200; g++) {
+      const tal = TALENT_LEFT.find(t => !s.talents[t.id]);
+      const eq = EQUIPMENT_SLOTS.filter(q => (s.equipLevels[q.id] || 1) < MAX_EQUIP_LV).sort((a, b) => cost(a) - cost(b))[0];
+      const useTal = tal && (!eq || tal.cost / 14 <= cost(eq) / 11);
+      if (useTal && s.coins >= tal.cost) { s.coins -= tal.cost; s.talents[tal.id] = true; }
+      else if (!useTal && eq && s.coins >= cost(eq)) { s.coins -= cost(eq); s.equipLevels[eq.id] = (s.equipLevels[eq.id] || 1) + 1; }
+      else break;
+    }
+    while (s.gems >= 180) { s.gems -= 180; s.coins += 380; } // 정예 상자(옥수수 몫만 계산)
+  };
+  let income = 0;
+  for (let d = 1; d <= days; d++) {
+    // 하루 수입: 일일 퀘스트·활약 상자 + 8시간 순찰(1분에 --patrol × 챕터 배율)
+    s.coins += 1150 + (d > 1 ? 480 * Number(args.patrol || 2.5) * CHAPTERS.filter(c => s.trophies >= c.unlockTrophies).pop().coinMult : 0); s.gems += 260; spend();
+    for (let k = 0; k < perDay; k++) {
+      const cp = computeSquadPower(s);
+      const open = CHAPTERS.filter(c => s.trophies >= c.unlockTrophies);
+      const chap = open.filter(c => cp >= c.recCp * 0.85).pop() || open[0];
+      s.selectedChapter = chap.id;
+      const base = no * 7919 + d * 101 + k; seed = base;
+      const r = run(chap, { ...opts, save: s });
+      const got = r.end || { coins: 0, gems: 0, trophies: 0 };
+      s.coins += got.coins + (k % 2 ? 150 : 0); s.gems += got.gems + (k % 2 ? 20 : 0); s.trophies += got.trophies; income += got.coins;
+      s.stats.totalKills += r.kills;
+      if (r.win && !first[chap.id]) { first[chap.id] = `${(d - 1) * perDay + k + 1}판째`; s.trophies += 15; s.gems += 50; }
+      spend();
+    }
+    log.push(`${d}일째 끝: 전투력 ${computeSquadPower(s)} · 트로피 ${s.trophies} · 장비 평균 ${(EQUIPMENT_SLOTS.reduce((a, q) => a + (s.equipLevels[q.id] || 1), 0) / 6).toFixed(1)}레벨 · 재능 ${Object.keys(s.talents).filter(t => s.talents[t]).length}개 · 갈 수 있는 챕터 ${CHAPTERS.filter(c => s.trophies >= c.unlockTrophies).length}`);
+  }
+  return { first, log, avgCoins: Math.round(income / (days * perDay)) };
+}
+
+if (args.career) {
+  if (args.worker) process.stdout.write('@@' + JSON.stringify(career(Number(args.career))));
+  else {
+    const n = Math.min(Number(args.n || 4), Math.floor(os.cpus().length / 2));
+    Promise.all(Array.from({ length: n }, (_, i) => new Promise(res => {
+      const rest = process.argv.slice(2).filter((a, k, all) => a !== '--career' && a !== '--n' && all[k - 1] !== '--n');
+      const p = spawn(process.execPath, [__filename, ...rest, '--career', String(i + 1), '--worker'], { stdio: ['ignore', 'pipe', 'inherit'] });
+      let buf = ''; p.stdout.on('data', d => { buf += d; }); p.on('close', () => res(JSON.parse(buf.slice(buf.indexOf('@@') + 2))));
+    }))).then(rs => rs.forEach((r, i) => { console.log(`\n계정 ${i + 1} · 판당 옥수수 평균 ${r.avgCoins}`); r.log.forEach(l => console.log('  ' + l)); console.log('  첫 승리: ' + CHAPTERS.map(c => c.num + '챕터 ' + (r.first[c.id] || '-')).join(' · ')); }));
+  }
+} else if (args.lab) {
+  const ids = Object.keys(WEAPONS).filter(id => args.lab === true || String(args.lab).split(',').includes(id));
+  if (args.worker) process.stdout.write('@@' + JSON.stringify(ids.map(lab)));
+  else {
+    const n = Math.max(1, Math.floor(os.cpus().length / 2)), groups = Array.from({ length: n }, (_, i) => ids.filter((_, k) => k % n === i)).filter(g => g.length);
+    Promise.all(groups.map(g => new Promise(res => {
+      const p = spawn(process.execPath, [__filename, '--lab', g.join(','), '--worker', ...(args.file ? ['--file', args.file] : []), '--n', String(args.n || 3), '--lv', String(args.lv || 5)], { stdio: ['ignore', 'pipe', 'inherit'] });
+      let buf = ''; p.stdout.on('data', d => { buf += d; }); p.on('close', () => res(JSON.parse(buf.slice(buf.indexOf('@@') + 2))));
+    }))).then(rs => {
+      const all = rs.flat(), sort = evo => all.filter(x => !!WEAPONS[x['무기']].isEvo === evo).sort((a, b) => b['잡몹초당'] - a['잡몹초당']);
+      console.log('기본 무기 ' + (args.lv || 5) + '레벨'); console.table(sort(false)); console.log('초월·색채 조합'); console.table(sort(true));
+    });
+  }
+} else if (args.worker) {
   process.stdout.write('@@' + JSON.stringify(simulate(chaps[0])));
 } else {
   // 챕터마다 별도 프로세스로 동시에 실행 (코어 절반까지만 사용)
