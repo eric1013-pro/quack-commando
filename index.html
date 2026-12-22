@@ -3577,12 +3577,61 @@ const SoundEngine = {
     this.bgmStep = (this.bgmStep + 1) % 32;
   },
 
-  playQuack() {
+  /** 꽥! 소리. voice가 1보다 크면 높고 작으면 낮은 목소리 */
+  playQuack(voice = 1) {
     this.init();
-    // Charming nasal cartoon duck "Kwa-Kwak!"
-    this.synthTone(345, 225, 0.082, { type: 'sawtooth', vol: 0.22, bandpass: 960, cutoffEnd: 1450, q: 2.6 });
-    this.synthTone(305, 200, 0.12, { type: 'sawtooth', vol: 0.24, bandpass: 920, cutoffEnd: 1480, q: 2.8, delay: 0.092 });
-    this.synthTone(610, 340, 0.085, { type: 'sine', vol: 0.11, delay: 0.092 });
+    const v = voice;
+    this.synthTone(345 * v, 225 * v, 0.082, { type: 'sawtooth', vol: 0.22, bandpass: 960 * v, cutoffEnd: 1450 * v, q: 2.6 });
+    this.synthTone(305 * v, 200 * v, 0.12, { type: 'sawtooth', vol: 0.24, bandpass: 920 * v, cutoffEnd: 1480 * v, q: 2.8, delay: 0.092 });
+    this.synthTone(610 * v, 340 * v, 0.085, { type: 'sine', vol: 0.11, delay: 0.092 });
+  },
+
+  /** 처치: 짧은 '뽁'. 이어서 잡을수록 음이 올라간다. 몰아서 잡아도 시끄럽지 않게 1초에 14번까지만 */
+  playKill() {
+    const t = performance.now();
+    if (t - (this.lastKillAt || 0) < 70) return;
+    this.killStreak = t - (this.lastKillAt || 0) < 420 ? Math.min(11, (this.killStreak || 0) + 1) : 0;
+    this.lastKillAt = t;
+    const f = 294 * Math.pow(2, [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26][this.killStreak] / 12);
+    this.synthTone(f, f * 1.7, 0.05, { type: 'triangle', vol: 0.075, atk: 0.002 });
+  },
+
+  /** 주인공이 맞음: 둔탁한 소리와 짧은 비명 */
+  playHurt() {
+    this.init();
+    this.synthTone(150, 58, 0.15, { type: 'sine', vol: 0.30, atk: 0.002 });
+    this.playNoise(0.07, 0.13, 'lowpass', 900);
+    this.synthTone(520, 250, 0.15, { type: 'sawtooth', vol: 0.13, bandpass: 1100, cutoffEnd: 700, q: 2.4, delay: 0.02 });
+  },
+
+  playHeart() {
+    this.synthTone(72, 48, 0.12, { type: 'sine', vol: 0.26, atk: 0.004 });
+    this.synthTone(64, 42, 0.14, { type: 'sine', vol: 0.20, atk: 0.004, delay: 0.17 });
+  },
+
+  playFever() {
+    this.init();
+    [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98].forEach((f, i) => this.synthTone(f, f * 1.01, 0.09, { type: 'square', vol: 0.055, cutoff: 3200, delay: i * 0.038 }));
+  },
+
+  /** 챕터 이벤트·상인 알림. 보스 경고음과 헷갈리지 않게 밝은 두 음 */
+  playNotice() {
+    this.init();
+    this.synthTone(587.33, 587.33, 0.13, { type: 'triangle', vol: 0.17 });
+    this.synthTone(880, 880, 0.24, { type: 'triangle', vol: 0.17, delay: 0.13 });
+  },
+
+  playBossDown() {
+    this.init();
+    this.synthTone(170, 32, 0.6, { type: 'sine', vol: 0.34, atk: 0.003 });
+    this.playNoise(0.24, 0.2, 'lowpass', 700);
+    [392, 523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.synthTone(f, f, i === 4 ? 0.5 : 0.13, { type: 'triangle', vol: 0.19, delay: 0.42 + i * 0.09 }));
+    this.vibrate([60, 40, 90]);
+  },
+
+  playLose() {
+    this.init();
+    [392, 369.99, 329.63, 246.94].forEach((f, i) => this.synthTone(f, f * (i === 3 ? 0.86 : 0.98), i === 3 ? 0.55 : 0.17, { type: 'triangle', vol: 0.19, delay: 0.12 + i * 0.17 }));
   },
 
   playVoidQuack() {
@@ -4614,7 +4663,7 @@ function drawEnemy(ctx, e, t) {
       if (flash || chill) {
         c.setTransform(1, 0, 0, 1, 0, 0);
         c.globalCompositeOperation = 'source-atop';
-        c.fillStyle = flash ? 'rgba(255,255,255,.72)' : 'rgba(92,206,255,.4)';
+        c.fillStyle = flash ? 'rgba(255,255,255,.4)' : 'rgba(92,206,255,.4)';
         c.fillRect(0, 0, c.canvas.width, c.canvas.height);
         c.globalCompositeOperation = 'source-over';
       }
@@ -4860,7 +4909,7 @@ function drawProjectile(ctx, p, t) {
     putStamp(ctx, 'prism' + col, 22, c => { cel(c, 'M18 0L8-7L-14-5L-18 0L-14 5L8 7Z', col, darker(col), { lw: 2.3 }); inkLine(c, 'M-9-1L8-2', 2.4, '#fff'); });
   } else if (p.kind === 'wind' || p.kind === 'fire') {
     const k = (p.r || 12) / (p.kind === 'wind' ? 13 : 10), fade = Math.min(1, p.life / p.maxLife * 2.6);
-    ctx.globalAlpha *= fade;
+    ctx.globalAlpha *= fade * (p.kind === 'fire' ? 0.8 : 0.9); // 뒤의 적이 비쳐 보이게
     ctx.scale(k, k);
     if (p.kind === 'wind') { cel(ctx, 'M-9-15C6-14 14-8 14 0C14 8 6 14-9 15C-1 9 3 5 3 0C3-5-1-9-9-15Z', '#D9F6FF', '#8FD8F5', { lw: 2.4 / k }); inkLine(ctx, 'M-3-11C6-8 9-4 9.5 0', 2.2 / k, '#fff'); }
     else { cel(ctx, 'M14 0C13-7 3-10.6-5-8C-9-6.4-14-8-22-11C-18-5-20-3-25 0C-20 3-18 5-22 11C-14 8-9 6.4-5 8C3 10.6 13 7 14 0Z', '#FF8A1F', '#E8590F', { lw: 2.2 / k }); flat(ctx, 'M10.6 0C9.6-4.4 2-6-3-4.4C-7-3-10-3.4-14-1.4C-10 1-7 3-3 4.4C2 6 9.6 4.4 10.6 0Z', '#FFE066'); }
@@ -5675,6 +5724,9 @@ const CHAPTER_EVENTS = {
   }
 };
 
+/** 오리마다 다른 목소리 높이 */
+const DUCK_VOICE = { yellow: 1, white: 1.12, skyblue: 1.2, green: 0.94, red: 1.06, blue: 0.9, brown: 0.78, black: 0.86, orange: 1.15, mint: 1.26, pink: 1.36, gray: 0.7, gold: 0.82, rainbow: 1.18, purple: 0.75 };
+
 /** 떠돌이 상인의 거래. 보스를 잡으면 나타나고, 발판에 1초 서 있으면 맺는다. [이름, 잃는 것, 얻는 것, 적용] */
 const TRADES = [
   ['피의 계약', '최대 체력 -20%', '유물 하나', G => { G.deal.hp *= 0.8; G.pendingRelics += 1; }],
@@ -5770,6 +5822,12 @@ const GameEngine = {
   embers: [],   // 마그마 임프가 흘린 불씨
   trickers: 0,  // 지금 재주를 부리는 적의 수
   salvo: null,
+  bossFall: null, // 쓰러지는 보스 { kind, x, y, r, t }
+  winT: 0,      // 마지막 보스를 잡고 결과 창이 뜨기까지
+  loseT: 0,     // 쓰러진 뒤 결과 창이 뜨기까지
+  afterBoss: null,
+  holdT: 0,     // 보스를 잡은 직후 창을 띄우지 않는 시간
+  heartT: 0,
   tug: null,    // 보스가 주인공을 끌어당기는 중 { e, t, v }
   lightnings: [],
   explosions: [],
@@ -6134,6 +6192,10 @@ const GameEngine = {
     this.strikes = [];
     this.volley = 0;
     this.tug = null;
+    this._dmgNumResetAt = 0;
+    this.bossFall = null;
+    this.afterBoss = null;
+    this.winT = this.loseT = this.holdT = this.heartT = 0;
     this.echoT = 0;
     this.event = null;
     this.eventStep = 0;
@@ -6377,11 +6439,11 @@ const GameEngine = {
 
   addDmgText(x, y, text, color = '#ffffff', size = 15, crit = false) {
     if (this.dmgTexts.length > 75) this.dmgTexts.shift();
-    let ny = y;
+    let ny = y, up = 0;
     const recentStart = Math.max(0, this.dmgTexts.length - 6);
     for (let i = recentStart; i < this.dmgTexts.length; i++) {
       const o = this.dmgTexts[i];
-      if (Math.abs(o.x - x) < 30 && Math.abs(o.y - ny) < 19) ny -= 19;
+      if (up < 3 && Math.abs(o.x - x) < 30 && Math.abs(o.y - ny) < 19) { ny -= 19; up += 1; } // 탑처럼 쌓이지 않게 세 칸까지만
     }
     this.dmgTexts.push({
       x, y: ny,
@@ -6558,6 +6620,7 @@ const GameEngine = {
 
   callTrader(x, y) {
     if (this.mode === 'boss_rush') return;
+    SoundEngine.playNotice();
     const pool = TRADES.slice(), picks = [];
     while (picks.length < 3) picks.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
     const r = Math.hypot(x, y), k = r > this.zoneRadius - 170 ? Math.max(0, this.zoneRadius - 170) / (r || 1) : 1; // 구역 안쪽에 자리 잡는다
@@ -6597,7 +6660,7 @@ const GameEngine = {
       this.eventStep += 1;
       if (this.time > at + 25) return; // 보스전이 길어져 때를 놓쳤으면 건너뛴다
       this.event = { def, st: def.start(this), t: def.dur };
-      SoundEngine.playBossWarn();
+      SoundEngine.playNotice();
       return;
     }
     const ev = this.event;
@@ -6617,7 +6680,7 @@ const GameEngine = {
     for (const k of ['shield', 'guardT', 'stealthT']) if (p[k] > 0) p[k] = Math.max(0, p[k] - dt);
     if (this.echoT > 0 && (this.echoT -= dt) <= 0) {
       const r = 210 * p.areaMult, dmg = (50 + this.lv * 9 + p.atkFlat) * p.atkMult * p.quackDmgMult;
-      SoundEngine.playQuack();
+      SoundEngine.playQuack(DUCK_VOICE[this.duck.id] * 1.12);
       this.spawnShockwave(p.x, p.y, r, '#FFE98A', 0.34, 5);
       for (const e of [...this.enemies]) { const dx = e.x - p.x, dy = e.y - p.y; if (!e.dead && Math.hypot(dx, dy) <= r + e.r) { this.damageEnemy(e, dmg, true, false, 'quack'); this.applyKnockback(e, dx, dy, 260 * p.knockbackMult); } }
       for (const pr of this.projs) if (pr.fromEnemy && Math.hypot(pr.x - p.x, pr.y - p.y) <= r) pr.life = 0;
@@ -6736,7 +6799,7 @@ const GameEngine = {
       this.addDmgText(p.x, p.y - 34, '블랙홀 꽥!', '#F1B8FF', 30, true);
       p.voidGauge = Math.min(100, p.voidGauge + 35);
     } else {
-      SoundEngine.playQuack();
+      SoundEngine.playQuack(DUCK_VOICE[this.duck.id]);
       const rad = (this.hasRelic('quack_echo') ? 298 : 230) * p.areaMult;
       const baseDmg = (68 + this.lv * 12 + p.atkFlat) * p.atkMult * p.quackDmgMult;
       for (let i = this.enemies.length - 1; i >= 0; i--) {
@@ -6795,7 +6858,8 @@ const GameEngine = {
 
     const finalDmg = Math.max(1, Math.round(dmg));
     e.hp -= finalDmg;
-    e.hitFlash = 0.085;
+    if (!e.isBoss) e.hitFlash = 0.085;
+    else if (this.time >= (e.flashAt || 0)) { e.hitFlash = 0.05; e.flashAt = this.time + 0.3; } // 쉬지 않고 맞아도 그림이 보이게
     e.hitSquash = 1.0;
     if (this.elSynMap && this.elSynMap.FIRE && !(opts && opts.isBurn) && e.hp > 0) {
       e.burnTimer = Math.max(e.burnTimer || 0, 2.2);
@@ -6806,26 +6870,32 @@ const GameEngine = {
     SoundEngine.playHit(crit);
 
     if (crit) {
-      this.spawnParticles(e.x, e.y - 4, '#FFC91F', 4, 195, 'spark');
-      this.spawnParticles(e.x, e.y - 6, '#FFF6BF', 1, 130, 'star');
-      if (e.isBoss) this.hitstopTimer = Math.max(this.hitstopTimer, 0.022);
-    } else if (Math.random() < 0.45) {
-      this.spawnParticles(e.x, e.y - 2, isVoidSkill ? '#f0abfc' : '#ffffff', 2, 115, 'spark');
+      this.spawnParticles(e.x, e.y - 4, '#FFC91F', 2, 195, 'spark');
+      if (e.isBoss && this.time >= (e.stopAt || 0)) { e.stopAt = this.time + 0.5; this.hitstopTimer = Math.max(this.hitstopTimer, 0.022); }
+    } else if (Math.random() < 0.16) {
+      this.spawnParticles(e.x, e.y - 2, isVoidSkill ? '#f0abfc' : '#ffffff', 1, 115, 'spark');
     }
 
     if (!this.saveData || this.saveData.showDmgNums !== false) {
-      const nowMs = performance.now();
-      if (nowMs - this._dmgNumResetAt > 250) {
-        this._dmgNumResetAt = nowMs;
-        this._dmgNumCount = 0;
-      }
       const isBurn = !!(opts && opts.isBurn);
-      const mustShow = (crit && this._dmgNumCount < 9) || (e.isBoss && !isBurn);
-      if (mustShow || this._dmgNumCount < 5) {
-        this._dmgNumCount += 1;
-        const txtCol = blocked ? '#B9B4A6' : isBurn ? '#FF9A2E' : crit ? '#FFC91F' : isVoidSkill ? '#F1B8FF' : (this.duck.id === 'mint' && e.chillTimer > 0) ? '#8FE3FF' : '#ffffff';
-        const txtSize = crit ? (e.isBoss ? 26 : 22) : isBurn ? 13 : finalDmg >= 110 ? 18 : 15;
-        this.addDmgText(e.x + (Math.random() - 0.5) * 18, e.y - e.r - 18, crit ? finalDmg + '!' : finalDmg, txtCol, txtSize, crit);
+      const txtCol = blocked ? '#B9B4A6' : isBurn ? '#FF9A2E' : crit ? '#FFC91F' : isVoidSkill ? '#F1B8FF' : (this.duck.id === 'mint' && e.chillTimer > 0) ? '#8FE3FF' : '#ffffff';
+      if (e.isBoss) {
+        // 보스는 0.24초 동안 준 피해를 한 숫자로 모아 좌우로 번갈아 띄운다
+        e.numSum = (e.numSum || 0) + finalDmg;
+        e.numCrit = e.numCrit || crit;
+        if (this.time >= (e.numAt || 0)) {
+          e.numAt = this.time + 0.24;
+          e.numSide = -(e.numSide || 1);
+          this.addDmgText(e.x + e.numSide * (e.r * 0.9 + 10), e.y - e.r * 0.5, e.numCrit ? e.numSum + '!' : e.numSum, e.numCrit ? '#FFC91F' : txtCol, e.numCrit ? 24 : 19, e.numCrit);
+          e.numSum = 0;
+          e.numCrit = false;
+        }
+      } else {
+        if (this.time >= this._dmgNumResetAt) { this._dmgNumResetAt = this.time + 0.25; this._dmgNumCount = 0; }
+        if (this._dmgNumCount < (crit ? 7 : 4)) {
+          this._dmgNumCount += 1;
+          this.addDmgText(e.x + (Math.random() - 0.5) * 18, e.y - e.r - 18, crit ? finalDmg + '!' : finalDmg, txtCol, crit ? 21 : isBurn ? 13 : finalDmg >= 110 ? 17 : 15, crit);
+        }
       }
     }
     // Relic: Crit Chain Lightning
@@ -6906,7 +6976,7 @@ const GameEngine = {
       this.feverTimer = PACING.FEVER_SEC;
       this.spawnShockwave(p.x, p.y, 145, '#FFC91F', 0.34, 5);
       this.spawnParticles(p.x, p.y, '#FFC91F', 8, 185, 'star');
-      SoundEngine.playClaim();
+      SoundEngine.playFever();
     }
     // Relic: Vamp Berry heal every 80 kills
     if (this.hasRelic('vamp_berry') && this.kills > 0 && this.kills % 80 === 0) {
@@ -6929,8 +6999,12 @@ const GameEngine = {
       }
       this.addDmgText(p.x, p.y - 36, '콤보 포대 발사!', '#FFC91F', 20, true);
     }
-    this.spawnParticles(e.x, e.y, e.isBoss ? '#FFC91F' : '#fca5a5', e.isBoss ? 18 : 5, e.isBoss ? 250 : 140, e.isBoss ? 'star' : 'spark');
-    this.spawnParticles(e.x, e.y, '#ffffff', e.isBoss ? 10 : 2, e.isBoss ? 150 : 65, 'smoke');
+    // 잡몹은 튕겨 나가는 모습과 흰 먼지만 남긴다. 조각을 뿌리면 적과 탄환이 가려진다
+    if (e.isBoss || e.isElite) {
+      this.spawnParticles(e.x, e.y, '#FFC91F', e.isBoss ? 18 : 8, e.isBoss ? 250 : 180, 'star');
+      this.spawnParticles(e.x, e.y, '#ffffff', e.isBoss ? 10 : 4, e.isBoss ? 150 : 90, 'smoke');
+    }
+    SoundEngine.playKill();
     if (e.isBoss) {
       this.spawnDecal(e.x, e.y, 68, 'scorch');
       this.spawnParticles(e.x, e.y, '#FF9A2E', 14, 270, 'spark');
@@ -7021,7 +7095,7 @@ const GameEngine = {
     if (e.isBoss) {
       this.bossesDown += 1;
       if (this.deal.bounty > 0) { this.pendingRelics += this.deal.bounty; this.deal.bounty = 0; this.deal.bossHp = 1; }
-      if (this.mode === 'endless' || this.bossStep < this.bossSchedule.length) this.callTrader(e.x, e.y);
+      if (this.mode === 'endless' || this.bossStep < this.bossSchedule.length) this.afterBoss = { x: e.x, y: e.y };
       this.arenaLocked = false;
       this.currentBoss = null;
       this.bossBeams = [];
@@ -7039,13 +7113,21 @@ const GameEngine = {
       this.spawnParticles(e.x, e.y, '#FFC91F', 20, 260, 'star');
       this.spawnParticles(e.x, e.y, '#E05252', 14, 240, 'spark');
       this.spawnComicBurst(e.x, e.y - 12, '#FFC91F', 1.65, '!');
-      this.addDmgText(e.x, e.y - 40, '보스 격파!', '#FFC91F', 40, true);
-      SoundEngine.vibrate([35, 30, 50]);
+      this.bossFall = { kind: e.kind, x: e.x, y: e.y, r: e.r, t: 1.0, phase2: e.phase2, side: e.x >= p.x ? 1 : -1, next: 0 };
+      this.holdT = 1.15;
+      SoundEngine.playBossDown();
       if (this.saveData && this.saveData.screenShakeEnabled !== false) this.screenShake = Math.max(this.screenShake, 12);
       const bonusCoins = Math.round(40 * p.coinMult * (this.resMap.gold ? 2 : 1));
       this.coinsEarned += bonusCoins;
+      this.addDmgText(e.x, e.y - e.r - 34, '보스 격파!', '#FFC91F', 32, true);
+      this.addDmgText(e.x, e.y - e.r - 8, `옥수수 +${bonusCoins}`, '#ffffff', 17, true);
       if (this.mode !== 'endless' && this.bossStep >= this.bossSchedule.length) {
-        this.finishRun(true);
+        // 마지막 보스: 남은 적이 모두 튕겨 나가고, 잠깐 뒤 결과 창이 뜬다
+        this.winT = 1.5;
+        p.invuln = 9;
+        for (const o of this.enemies) if (o !== e && !o.dead) { o.dead = true; if (this.deathPops.length < 26) this.deathPops.push({ x: o.x, y: o.y, vx: (o.x - e.x) * 0.9, vy: -210 - Math.random() * 90, rot: 0, vRot: (Math.random() - 0.5) * 22, r: o.r, kind: o.kind, life: 0.6, maxLife: 0.6 }); }
+        for (const q of this.projs) if (q.fromEnemy) q.life = 0;
+        this.hazards = [];
       } else {
         if (this.mode === 'boss_rush') {
           const healAmt = Math.round(p.maxHp * 0.35);
@@ -7060,8 +7142,6 @@ const GameEngine = {
         this.items.push({ x: e.x, y: e.y, kind: 'crate' });
         // 보스 처치 보상: 다음 레벨업 카드가 전부 더블
         this.bossDoubleReady = true;
-        this.waveBannerText = '다음 레벨 업은 카드가 전부 2배!';
-        this.waveBannerTimer = 3.0;
         if (this.onRouletteReady && this.mode !== 'boss_rush') {
           this.pendingRoulette += 1;
         }
@@ -7095,6 +7175,7 @@ const GameEngine = {
 
   onPlayerDamaged(taken, fromBoss = false) {
     const p = this.player;
+    if (this.winT > 0 || this.loseT > 0) return false;
     // White Duck pond evasion (25% dodge while in pond!)
     if (this.duck.id === 'white' && p.isInPond && Math.random() < 0.25) {
       p.invuln = 0.30;
@@ -7134,6 +7215,7 @@ const GameEngine = {
     this.flashColor = '#ff4757';
     this.flashAlpha = Math.max(this.flashAlpha, 0.16);
     if (this.saveData && this.saveData.screenShakeEnabled !== false) this.screenShake = Math.max(this.screenShake, 7);
+    SoundEngine.playHurt();
     SoundEngine.vibrate([22]);
     this.spawnParticles(p.x, p.y, this.duck.color || '#FFC91F', 6, 160, 'feather');
     this.addDmgText(p.x, p.y - 24, '-' + finalTaken, '#FF7A63', 21);
@@ -7151,8 +7233,12 @@ const GameEngine = {
       }
     }
     if (p.hp <= 0) {
+      // 바로 결과 창을 띄우지 않고, 모든 것이 멈춘 채 오리가 쓰러지는 모습을 보여 준다
       p.hp = 0;
-      this.finishRun(false);
+      this.loseT = 1.25;
+      this.screenShake = 0;
+      this.spawnParticles(p.x, p.y, this.duck.color || '#FFC91F', 14, 230, 'feather');
+      SoundEngine.playLose();
       return true;
     }
     return false;
@@ -7228,6 +7314,7 @@ const GameEngine = {
   },
 
   spawnWaveEnemy(isElite = false, forcedAng = null, spdBoost = 1.0, isSwarm = false) {
+    if (this.winT > 0) return;
     if (isElite === true && this.rules.includes('elite')) { this.spawnWaveEnemy('twin', forcedAng, spdBoost, isSwarm); }
     isElite = !!isElite;
     if (this.enemies.length > PACING.MOB_CAP) return;
@@ -8037,6 +8124,98 @@ const GameEngine = {
     }
   },
 
+  /** 전투 결과에 영향을 주지 않는 화면 효과의 시간 흐름 */
+  updateFx(dt) {
+    for (let i = this.footprints.length - 1; i >= 0; i--) {
+      this.footprints[i].life -= dt;
+      if (this.footprints[i].life <= 0) this.footprints.splice(i, 1);
+    }
+    for (let i = this.puffs.length - 1; i >= 0; i--) {
+      this.puffs[i].life -= dt;
+      if (this.puffs[i].life <= 0) this.puffs.splice(i, 1);
+    }
+    for (let i = this.xSlashes.length - 1; i >= 0; i--) {
+      this.xSlashes[i].life -= dt;
+      if (this.xSlashes[i].life <= 0) this.xSlashes.splice(i, 1);
+    }
+    for (let i = this.slashArcs.length - 1; i >= 0; i--) {
+      this.slashArcs[i].life -= dt;
+      if (this.slashArcs[i].life <= 0) this.slashArcs.splice(i, 1);
+    }
+    for (let i = this.lightnings.length - 1; i >= 0; i--) {
+      this.lightnings[i].life -= dt;
+      if (this.lightnings[i].life <= 0) this.lightnings.splice(i, 1);
+    }
+    for (let i = this.explosions.length - 1; i >= 0; i--) {
+      this.explosions[i].life -= dt;
+      if (this.explosions[i].life <= 0) this.explosions.splice(i, 1);
+    }
+    for (let i = this.shockwaves.length - 1; i >= 0; i--) {
+      this.shockwaves[i].life -= dt;
+      if (this.shockwaves[i].life <= 0) this.shockwaves.splice(i, 1);
+    }
+    for (let i = this.decals.length - 1; i >= 0; i--) {
+      this.decals[i].life -= dt;
+      if (this.decals[i].life <= 0) this.decals.splice(i, 1);
+    }
+    for (let i = this.particles.length - 1; i >= 0; i--) {
+      const pt = this.particles[i];
+      pt.life -= dt;
+      const dragK = Math.max(0.4, 1 - (pt.drag || 1.2) * dt);
+      pt.vx *= dragK;
+      pt.vy *= dragK;
+      if (pt.shape === 'feather') pt.vy += 32 * dt;
+      pt.x += pt.vx * dt;
+      pt.y += pt.vy * dt;
+      pt.rot = (pt.rot || 0) + (pt.vRot || 0) * dt;
+      if (pt.life <= 0) {
+        this.particles.splice(i, 1);
+        this.partPool.release(pt);
+      }
+    }
+    for (let i = this.dmgTexts.length - 1; i >= 0; i--) {
+      const tx = this.dmgTexts[i];
+      tx.life -= dt;
+      tx.x += (tx.vx || 0) * dt;
+      tx.y += tx.vy * dt;
+      tx.vy *= (1 - Math.min(0.4, dt * 2.2));
+      if (tx.life <= 0) this.dmgTexts.splice(i, 1);
+    }
+
+    for (let i = this.comicBursts.length - 1; i >= 0; i--) {
+      this.comicBursts[i].life -= dt;
+      if (this.comicBursts[i].life <= 0) this.comicBursts.splice(i, 1);
+    }
+    for (let i = (this.deathPops ? this.deathPops.length : 0) - 1; i >= 0; i--) {
+      const dp = this.deathPops[i];
+      dp.vy += 420 * dt;
+      dp.x += dp.vx * dt;
+      dp.y += dp.vy * dt;
+      dp.rot += dp.vRot * dt;
+      dp.life -= dt;
+      if (dp.life <= 0) this.deathPops.splice(i, 1);
+    }
+    for (let i = this.dashAfterimages.length - 1; i >= 0; i--) {
+      this.dashAfterimages[i].life -= dt;
+      if (this.dashAfterimages[i].life <= 0) this.dashAfterimages.splice(i, 1);
+    }
+    const bf = this.bossFall;
+    if (bf) {
+      bf.t -= dt;
+      if ((bf.next -= dt) <= 0) {
+        bf.next = 0.13;
+        const ang = Math.random() * 6.283, q = bf.r * (0.3 + Math.random() * 0.8);
+        this.explosions.push({ x: bf.x + Math.cos(ang) * q, y: bf.y + Math.sin(ang) * q, r: 26 + Math.random() * 20, color: '#FFB02E', life: 0.26, maxLife: 0.26 });
+      }
+      if (bf.t <= 0) {
+        this.bossFall = null;
+        this.spawnShockwave(bf.x, bf.y, 210, '#ffffff', 0.4, 6);
+        this.spawnParticles(bf.x, bf.y, '#FFC91F', 16, 280, 'star');
+        SoundEngine.playExplosion();
+      }
+    }
+  },
+
   /** 회오리·불길·증기·폭격 갱신 */
   updateZones(dt) {
     for (let i = this.zones.length - 1; i >= 0; i--) {
@@ -8324,6 +8503,22 @@ const GameEngine = {
       if (this.onHudUpdate) this.onHudUpdate();
       return;
     }
+    if (this.loseT > 0) {
+      this.updateFx(rawStep * 0.6);
+      p.hitFlash = Math.max(0, p.hitFlash - rawStep);
+      if ((this.loseT -= rawStep) <= 0) this.finishRun(false);
+      if (this.onHudUpdate) this.onHudUpdate();
+      return;
+    }
+    if (this.holdT > 0 && (this.holdT -= rawStep) <= 0 && this.afterBoss) {
+      // 보스가 사라진 자리에 상인이 온다
+      this.callTrader(this.afterBoss.x, this.afterBoss.y);
+      this.afterBoss = null;
+      this.waveBannerText = '다음 레벨 업은 카드가 전부 2배!';
+      this.waveBannerTimer = 3.0;
+    }
+    if (this.winT > 0 && (this.winT -= rawStep) <= 0) { this.finishRun(true); return; }
+    if (p.hp < p.maxHp * 0.3 && (this.heartT -= rawStep) <= 0) { this.heartT = 0.95; SoundEngine.playHeart(); }
     const dt = this.slowMoTimer > 0 ? rawStep * 0.35 : rawStep;
     this.time += dt;
 
@@ -9560,80 +9755,7 @@ const GameEngine = {
       }
     }
 
-    // Footprints, Particles, X-Slashes, Weapon Effects, Damage Texts, Floating Motes
-    for (let i = this.footprints.length - 1; i >= 0; i--) {
-      this.footprints[i].life -= dt;
-      if (this.footprints[i].life <= 0) this.footprints.splice(i, 1);
-    }
-    for (let i = this.puffs.length - 1; i >= 0; i--) {
-      this.puffs[i].life -= dt;
-      if (this.puffs[i].life <= 0) this.puffs.splice(i, 1);
-    }
-    for (let i = this.xSlashes.length - 1; i >= 0; i--) {
-      this.xSlashes[i].life -= dt;
-      if (this.xSlashes[i].life <= 0) this.xSlashes.splice(i, 1);
-    }
-    for (let i = this.slashArcs.length - 1; i >= 0; i--) {
-      this.slashArcs[i].life -= dt;
-      if (this.slashArcs[i].life <= 0) this.slashArcs.splice(i, 1);
-    }
-    for (let i = this.lightnings.length - 1; i >= 0; i--) {
-      this.lightnings[i].life -= dt;
-      if (this.lightnings[i].life <= 0) this.lightnings.splice(i, 1);
-    }
-    for (let i = this.explosions.length - 1; i >= 0; i--) {
-      this.explosions[i].life -= dt;
-      if (this.explosions[i].life <= 0) this.explosions.splice(i, 1);
-    }
-    for (let i = this.shockwaves.length - 1; i >= 0; i--) {
-      this.shockwaves[i].life -= dt;
-      if (this.shockwaves[i].life <= 0) this.shockwaves.splice(i, 1);
-    }
-    for (let i = this.decals.length - 1; i >= 0; i--) {
-      this.decals[i].life -= dt;
-      if (this.decals[i].life <= 0) this.decals.splice(i, 1);
-    }
-    for (let i = this.particles.length - 1; i >= 0; i--) {
-      const pt = this.particles[i];
-      pt.life -= dt;
-      const dragK = Math.max(0.4, 1 - (pt.drag || 1.2) * dt);
-      pt.vx *= dragK;
-      pt.vy *= dragK;
-      if (pt.shape === 'feather') pt.vy += 32 * dt;
-      pt.x += pt.vx * dt;
-      pt.y += pt.vy * dt;
-      pt.rot = (pt.rot || 0) + (pt.vRot || 0) * dt;
-      if (pt.life <= 0) {
-        this.particles.splice(i, 1);
-        this.partPool.release(pt);
-      }
-    }
-    for (let i = this.dmgTexts.length - 1; i >= 0; i--) {
-      const tx = this.dmgTexts[i];
-      tx.life -= dt;
-      tx.x += (tx.vx || 0) * dt;
-      tx.y += tx.vy * dt;
-      tx.vy *= (1 - Math.min(0.4, dt * 2.2));
-      if (tx.life <= 0) this.dmgTexts.splice(i, 1);
-    }
-
-    for (let i = this.comicBursts.length - 1; i >= 0; i--) {
-      this.comicBursts[i].life -= dt;
-      if (this.comicBursts[i].life <= 0) this.comicBursts.splice(i, 1);
-    }
-    for (let i = (this.deathPops ? this.deathPops.length : 0) - 1; i >= 0; i--) {
-      const dp = this.deathPops[i];
-      dp.vy += 420 * dt;
-      dp.x += dp.vx * dt;
-      dp.y += dp.vy * dt;
-      dp.rot += dp.vRot * dt;
-      dp.life -= dt;
-      if (dp.life <= 0) this.deathPops.splice(i, 1);
-    }
-    for (let i = this.dashAfterimages.length - 1; i >= 0; i--) {
-      this.dashAfterimages[i].life -= dt;
-      if (this.dashAfterimages[i].life <= 0) this.dashAfterimages.splice(i, 1);
-    }
+    this.updateFx(dt);
     const lookX = Math.max(-44, Math.min(44, (p.vx || 0) * 0.22));
     const lookY = Math.max(-34, Math.min(34, (p.vy || 0) * 0.22));
     const camLerp = 1 - Math.exp(-7.8 * dt);
@@ -9646,7 +9768,7 @@ const GameEngine = {
     this.camX = this.camFocusX - this.viewW / 2;
     this.camY = this.camFocusY - this.viewH / 2;
     if (this.onHudUpdate) this.onHudUpdate();
-    if (!this.paused) this.dispatchNextModal();
+    if (!this.paused && this.holdT <= 0 && this.winT <= 0) this.dispatchNextModal();
   },
 
   dispatchNextModal() {
@@ -9984,6 +10106,16 @@ const GameEngine = {
       else burst(ctx, dp.r * 1.2, 0.5, 8, '#fff', 2.6);
       ctx.restore();
     }
+    if (this.bossFall) {
+      const bf = this.bossFall, k = 1 - Math.max(0, bf.t);
+      ctx.save();
+      ctx.translate(bf.x + Math.sin(t * 70) * 4 * (1 - k), bf.y + bf.r * 0.8);
+      ctx.rotate(bf.side * k * k * 1.2);
+      const sq = 1 - k * k * 0.35;
+      ctx.scale(sq, sq);
+      drawEnemy(ctx, { x: 0, y: -bf.r * 0.8, vx: -bf.side * 9, r: bf.r, hp: 1, maxHp: 1, kind: bf.kind, isBoss: true, phase2: bf.phase2, hitFlash: Math.sin(t * 40) > 0.3 ? 1 : 0 }, t);
+      ctx.restore();
+    }
     const q = this._renderQueue;
     q.length = 0;
     for (const e of this.enemies) if (near(e, 80)) q.push({ sortY: e.y + (e.r || 15) * 0.6, kind: 'enemy', data: e });
@@ -10034,8 +10166,8 @@ const GameEngine = {
         drawProjectile(ctx, { x: p.x + Math.cos(a) * rad, y: p.y + Math.sin(a) * rad, vx: Math.cos(a + 1.57), vy: Math.sin(a + 1.57), kind: 'baguette' }, t);
       }
     }
-    for (const pr of this.projs) {
-      if (!pr.kind.endsWith('_beam') && !near(pr, 60)) continue;
+    const drawShot = pr => {
+      if (!pr.kind.endsWith('_beam') && !near(pr, 60)) return;
       if (high && !pr.kind.endsWith('_beam') && pr.tx2 !== undefined && Math.hypot(pr.x - pr.tx2, pr.y - pr.ty2) > 5) {
         // 꼬리: 뒤로 갈수록 가늘어지는 단색 조각
         const a = Math.atan2(pr.y - pr.ty2, pr.x - pr.tx2), r = (pr.r || 8) * 0.5;
@@ -10049,7 +10181,8 @@ const GameEngine = {
       if (pr.isWingman) ctx.globalAlpha = 0.72;
       drawProjectile(ctx, pr, t);
       ctx.globalAlpha = 1;
-    }
+    };
+    for (const pr of this.projs) if (!pr.fromEnemy) drawShot(pr);
     for (const z of this.zones) if (z.kind === 'tornado' && near(z, z.r)) drawZone(ctx, z, t);
     for (const s of this.strikes) drawStrike(ctx, s);
     const droneId = this.weapons.destroyer_drone ? 'destroyer_drone' : this.weapons.bread_drone ? 'bread_drone' : null;
@@ -10158,6 +10291,8 @@ const GameEngine = {
       }
       ctx.restore();
     }
+    // 적 탄환은 내 공격과 폭발 위에 그려 언제나 보이게 한다
+    for (const pr of this.projs) if (pr.fromEnemy) drawShot(pr);
     Terrain.drawAtmosphere(ctx, camX, camY, w, h, t);
 
     /* 8. 피해 숫자 */
@@ -10205,16 +10340,26 @@ const GameEngine = {
       ring(ctx, p.x, p.y, cr, 8, THEME.ink);
       ring(ctx, p.x, p.y, cr, 4.4, '#fff');
     }
-    drawStickerDuck(ctx, p.x, p.y, {
+    // 쓰러질 때: 깜짝 튀어 올랐다가 뒤로 벌렁 눕는다
+    const down = this.loseT > 0 ? Math.min(1, (1.25 - this.loseT) / 0.7) : 0;
+    if (down) {
+      ctx.save();
+      ctx.translate(p.x, p.y + 12 - Math.sin(down * Math.PI) * 46);
+      ctx.rotate(-p.facing * 1.5 * down * down);
+      ctx.translate(-p.x, -p.y - 12);
+    }
+    const cheer = this.winT > 0 ? Math.abs(Math.sin(t * 8)) * 18 : 0;
+    drawStickerDuck(ctx, p.x, p.y - cheer, {
       duck: this.duck, facing: p.facing, walkPhase: p.walkPhase, speed: p.lastSpeed,
       squashX: p.squashX, squashY: p.squashY, hitFlash: p.hitFlash,
       isGiant: p.giantTimer > 0, isInPond: p.isInPond,
       isQuacking: p.quackMaxCd > 0 && p.quackCd > p.quackMaxCd - 0.38,
       velTilt: Math.max(-0.13, Math.min(0.13, (p.vx || 0) / 1900)),
-      mood: p.hitFlash > 0 ? 'hurt' : fever || fury ? 'fierce' : 'normal',
+      mood: down || p.hitFlash > 0 ? 'hurt' : this.winT > 0 ? 'happy' : fever || fury ? 'fierce' : 'normal',
       ghostAlpha: p.stealthT > 0 ? 0.45 : 1,
       time: t
     }, 1.5);
+    if (down) { ctx.restore(); return; }
 
     if (p.shield > 0) { ctx.globalAlpha = p.shield < 1.5 ? 0.5 + Math.sin(t * 16) * 0.4 : 0.9; dot(ctx, p.x, p.y - 2, 33, 33, 'rgba(143, 227, 255, .28)'); ring(ctx, p.x, p.y - 2, 33, 3.4, '#8FE3FF'); inkLine(ctx, `M${p.x - 21} ${p.y - 12}Q${p.x - 17} ${p.y - 25} ${p.x - 5} ${p.y - 28}`, 3.4, '#fff'); ctx.globalAlpha = 1; }
     if (p.guardT > 0) { ring(ctx, p.x, p.y, 34, 8, THEME.ink); ring(ctx, p.x, p.y, 34, 4.6, '#E0975A'); }
@@ -10284,8 +10429,14 @@ const GameEngine = {
       }
     }
     if (p.voidTime > 0) { ctx.fillStyle = 'rgba(90, 31, 168, 0.22)'; ctx.fillRect(0, 0, w, h); }
+    if (this.loseT > 0) {
+      // 쓰러지는 순간: 주인공 둘레만 남기고 어두워진다
+      const z = this.camZoom || 1, k = Math.min(1, (1.25 - this.loseT) / 0.5), hx = w * 0.5 + (p.x - focusX) * z, hy = h * 0.5 + (p.y - focusY) * z;
+      ctx.fillStyle = `rgba(27, 26, 23, ${0.78 * k})`;
+      ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.arc(hx, hy, 92 + (1 - k) * 420, 0, 6.29, true); ctx.fill();
+    }
     // 맞은 순간과 구역 밖에서는 화면 테두리가 붉어진다 (체력이 적을 때의 테두리는 HUD가 그린다)
-    if (p.hitFlash > 0 || this.outsideZone) {
+    if (this.loseT <= 0 && (p.hitFlash > 0 || this.outsideZone)) {
       ctx.lineWidth = (p.hitFlash > 0 ? 9 : 5 + Math.abs(Math.sin(t * 5)) * 5) * 2;
       ctx.strokeStyle = 'rgba(213, 54, 30, 0.75)'; ctx.strokeRect(0, 0, w, h);
     }
@@ -11092,7 +11243,7 @@ const AppController = {
       x: L.x + i * L.h * 0.34, y: L.feet - L.h * (i ? 0.72 : 0.98), kind: i ? 'star' : 'heart',
       color: i ? '#ffffff' : THEME.tomato, life: 0.8, maxLife: 0.8, vy: -70, rot: i * 0.4
     }));
-    SoundEngine.playQuack();
+    SoundEngine.playQuack(DUCK_VOICE[duck.id]);
     SoundEngine.vibrate([18]);
   },
 
