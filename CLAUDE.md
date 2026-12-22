@@ -29,7 +29,7 @@
 | `firestore.indexes.json` | Firestore 인덱스 설정 (`saves.saveJson` 인덱싱 제외) |
 | `README.md` | 게임 소개 및 조작법 |
 | `tools/balance-sim.js` | 전투 밸런스 시뮬레이터 (Node 전용, 배포와 무관). `index.html`의 `GameEngine`을 봇으로 플레이해 승률·보스 시간·선택창 횟수를 표로 출력. `--lab`(무기별 초당 피해), `--career`(성장 속도), `--hurt`(무엇에 맞았는지) |
-| `tools/save-check.js` / `tools/rules-check.js` | 세이브 안전 시험(43개) / `firestore.rules` 논리 시험(36개). 저장 항목이나 규칙을 바꾸면 반드시 실행 |
+| `tools/save-check.js` / `tools/rules-check.js` | 세이브 안전 시험(46개) / `firestore.rules` 논리 시험(36개). 저장 항목이나 규칙을 바꾸면 반드시 실행 |
 | `ROUNDS.md` | 개선 라운드 기록과 남은 위험. 이어서 작업할 때 먼저 읽을 것 |
 | `icons/` / `manifest.webmanifest` | 앱 아이콘(192·512·원형 안전 여백판·애플용·파비콘)과 홈 화면 설치 정보. `manifest`는 `file://`에서 막히므로 `installPwaManifest`가 웹 주소에서만 연결한다 |
 | `promo/` | 홍보 이미지(게임 실행과 무관). `appstore/` 1290×2796 6컷, `googleplay/` 1080×1920 6컷과 그래픽 이미지, `ads/` 광고 4장. 게임 화면이 크게 바뀌면 다시 찍을 것 |
@@ -41,16 +41,16 @@
 
 | 대략적 라인 | 영역 | 주요 내용 |
 |---|---|---|
-| `1 ~ 1108` | `<head>` & `<style>` | 디자인 시스템. 색·모서리 토큰(`:root`) → 버튼 → 움직임 → 로비 틀 → 탭별 → 전투 HUD → 팝업 → 고르는 카드(레벨 업·유물·룰렛·결과) → 알림 → 가로 화면 순서 |
-| `1110 ~ 1700` | `<body>` HTML | 5탭 로비(`Shop`/`Ducks`/`Play`/`Challenge`/`Talent`), 인게임 HUD, 팝업, `#rewardFxLayer`, `#gameToast` |
-| `1701 ~ 2940` | 1·2부: 토큰·데이터 | `THEME`, `drawSticker`, `ICONS`(SVG), 15종 `DUCKS`, 38종 `WEAPONS`, `PASSIVES`, 유물, 8개 챕터, 시너지, 상점·패스·퀘스트 표, 전투력 계산 |
-| `2941 ~ 3302` | `SaveManager` | `cleanName`(이름 정리), `SAVE_RULES`(모든 저장 항목의 형식·범위 표), `inspect`/`settle`, `SAVE_KEY = 'quack_squad_save_v1'`, `schemaVersion: 2`, `QS1_` 코드 내보내기/복원, `mergeCloudSave()`, 2.5초 디바운스 `registerCloudSync()` |
-| `3303 ~ 3858` | `SoundEngine` | Web Audio 합성음 + `customTracks`(`assets/bgm_*.mp3`) 훅(**`assets/` 폴더는 아직 없음** → 합성음으로 폴백) |
-| `3859 ~ 5057` | 3부: 그림 | `cel`/`flat`/`inkLine`/`dot`(기본 도구), `DUCK_ART`, `drawDuck`, `drawStickerDuck`, `paintDuck`, `drawEnemy`, `putStamp`(미리 그려 두는 캐시), `drawItem`, `drawProjectile`, `drawZone`, `drawStrike` |
-| `5058 ~ 5448` | 4부: 지형 | `SpatialHash`, `ObjectPool`, `Terrain`(8개 바이옴, 연못 겹침 금지 로직) |
-| `5449 ~ 10502` | 5부: `GameEngine` | 상자 열기 무대, 안전 구역 경계, `PACING`, `BOSS_MOVES`, `CHAPTER_EVENTS`, `TRADES`, `RUN_RULES`, `DUCK_QUACK`, 60/120fps 루프, 스쿼드, `꽥!`, 챕터 기믹, 보급 투하, 보스 패턴, `render`/`renderHero`/`renderOverlay` |
-| `10503 ~ 14557` | 6부: `AppController` | 로비·HUD 동기화, 상점, 도감·장비, 도전·랭킹, 진화, 팝업, 레벨 업·결과 화면, `frameLoop` |
-| `14558 ~ 15010` | `<script type="module">` | `FirebaseBridge` — Firebase v13.5.1 Auth(익명 자동 로그인 + Google `linkWithPopup`), Firestore `saves`/`leaderboard` 동기화, `file://`·오프라인 로컬 폴백 |
+| `1 ~ 1119` | `<head>` & `<style>` | 디자인 시스템. 색·모서리 토큰(`:root`) → 버튼 → 움직임 → 로비 틀 → 탭별 → 전투 HUD → 팝업 → 고르는 카드(레벨 업·유물·룰렛·결과) → 알림 → 가로 화면 순서 |
+| `1121 ~ 1740` | `<body>` HTML | 5탭 로비(`Shop`/`Ducks`/`Play`/`Challenge`/`Talent`), 인게임 HUD, 팝업, `#rewardFxLayer`, `#gameToast` |
+| `1742 ~ 2974` | 1·2부: 토큰·데이터 | `THEME`, `drawSticker`, `ICONS`(SVG), 15종 `DUCKS`, 38종 `WEAPONS`, `PASSIVES`, 유물, 8개 챕터, 시너지, 상점·패스·퀘스트 표, 전투력 계산 |
+| `2975 ~ 3345` | `SaveManager` | `cleanName`(이름 정리), `SAVE_RULES`(모든 저장 항목의 형식·범위 표), `inspect`/`settle`, `SAVE_KEY = 'quack_squad_save_v1'`, `schemaVersion: 2`, `QS1_` 코드 내보내기/복원, `mergeCloudSave()`, 2.5초 디바운스 `registerCloudSync()` |
+| `3346 ~ 4102` | 악보 & `SoundEngine` | `SCALES`·`TUNES`·`BEATS`·`SONGS`(로비·챕터 8곡·보스 악보), `DUCK_CALLS`(오리별 목소리), Web Audio 합성음 + `customTracks`(`assets/bgm_*.mp3`) 훅(**`assets/` 폴더는 아직 없음** → 합성음으로 폴백) |
+| `4103 ~ 5547` | 3부: 그림 | `cel`/`flat`/`inkLine`/`dot`(기본 도구), `DUCK_ART`(색)·`DUCK_LOOK`(몸매·눈)·`DUCK_TAILS`/`BACK`/`WEAR`/`ARM`/`GEAR`(꼬리·등·몸·날개·머리), `drawDuck`, `drawStickerDuck`, `paintDuck`, `drawEnemy`, `putStamp`(미리 그려 두는 캐시), `drawItem`, `drawProjectile`, `drawZone`, `drawStrike` |
+| `5548 ~ 6037` | 4부: 지형 | `SpatialHash`, `ObjectPool`, `Terrain`(8개 바이옴, 연못 겹침 금지 로직) |
+| `6038 ~ 10992` | 5부: `GameEngine` | 상자 열기 무대, 안전 구역 경계, `PACING`, `BOSS_MOVES`, `CHAPTER_EVENTS`, `TRADES`, `RUN_RULES`, `DUCK_QUACK`, 60/120fps 루프, 스쿼드, `꽥!`, 챕터 기믹, 보급 투하, 보스 패턴, `render`/`renderHero`/`renderOverlay` |
+| `10993 ~ 15023` | 6부: `AppController` | 로비·HUD 동기화, 상점, 도감·장비, 도전·랭킹, 진화, 팝업, 레벨 업·결과 화면, `frameLoop` |
+| `15024 ~ 15473` | `<script type="module">` | `FirebaseBridge` — Firebase v13.5.1 Auth(익명 자동 로그인 + Google `linkWithPopup`), Firestore `saves`/`leaderboard` 동기화, `file://`·오프라인 로컬 폴백 |
 
 ---
 
@@ -89,7 +89,7 @@
    - 정렬 메트릭: `trophies`, `bestEndlessSec`, `totalKills`.
 3. **로컬 테스트가 실서비스 DB에 기록될 수 있음:** `FirebaseBridge.init`은 `file://`에서만 로그인을 건너뜁니다. `http://localhost`로 열면 코드상 익명 로그인 후 실제 `saves`·`leaderboard`에 문서를 씁니다. 전투·밸런스 테스트는 `index.html`을 `file://`로 열어서 하고, `localhost`는 클라우드 기능을 확인할 때만 사용하세요.
 4. **외부에서 온 값은 믿지 않는다:** 기기 저장·백업 코드·클라우드 기록은 모두 `SaveManager.inspect`를 거친다. 새 저장 항목은 `createDefault`와 `SAVE_RULES`에 함께 추가하지 않으면 버려진다. 이름은 `cleanName` + `escapeHtml`로만 화면에 넣는다. CSP가 `onclick=""` 같은 인라인 이벤트를 막으므로 이벤트는 JS로 붙인다.
-5. **배포 대기 중인 규칙:** 닉네임에 태그·제어 문자를 금지하는 규칙이 저장소에는 있지만 **아직 배포하지 않았다**. 배포 전 `node tools/rules-check.js`와 공식 에뮬레이터(Java 필요)나 콘솔 플레이그라운드로 확인할 것.
+5. **적용 중인 규칙:** 저장소의 `firestore.rules`와 라이브 규칙이 같다(2026-12-22 배포, 닉네임의 태그·제어 문자 금지 포함). 규칙을 고치면 배포 전에 `node tools/rules-check.js`, `--dry-run` 배포, 그리고 공식 에뮬레이터(Java 필요)나 콘솔 플레이그라운드로 확인할 것. 이름 검사가 잘못되면 모든 저장이 거부된다.
 6. **규칙/인덱스 변경 시 배포 명령:**
    ```bash
    npx -y firebase-tools@latest deploy --only firestore:rules,firestore:indexes
@@ -114,7 +114,9 @@
 - **전투 화면:** 폭발은 옅은 원과 고리로 가볍게 그린다. 적 탄환(흰 테+잉크+빨강)이 언제나 가장 눈에 띄어야 하므로 내 공격 위에 그린다. 보스는 0.3초에 한 번만 옅게 번쩍이고, 피해 숫자는 0.24초씩 모아 띄운다. 크기가 변하는 투사체는 `lw / 배율`로 선 굵기를 유지한다
 - **캔버스에 그릴 때:** 반복해서 나오는 그림은 `putStamp(ctx, key, half, paint)`로 캐시한다. `Path2D`·`document`는 함수 안에서만 쓴다(맨 위에서 쓰면 `balance-sim.js`가 멈춘다)
 - **HUD:** `tickHud`가 매 프레임 불리지만 `꽥!` 버튼만 매번 갱신하고 나머지는 1초에 14번 쓴다. HUD를 바로 맞춰야 하면 `syncGameHud()`를 직접 부른다
-- **소리:** 자주 나는 소리(처치 0.05, 타격 0.08)는 작게, 맞는 소리(0.21)는 분명하게. 새 소리는 `playX` 이름을 지켜야 시뮬레이터가 건너뛴다
+- **오리 그림:** `drawDuck`은 같은 그림을 두 번 지난다(굵은 바깥 윤곽 → 색과 가는 안쪽 선). 오리마다 몸매·꼬리·옷이 다르고, 새 장비를 달면 `DUCK_LOOK`의 `top`(맨 위 높이)을 맞춰야 메뉴에서 잘리지 않는다. 작게 따라다니는 오리는 `crowd: true`로 미리 그린 그림을 쓴다
+- **소리:** 효과음(`bus`)·배경음악(`music`)·울림(`verb`)이 따로 모인다. 자주 나는 소리(처치·타격·발사 0.02~0.09)는 작게, 맞는 소리(0.26)는 분명하게. 음이 있는 효과음은 `tuned(i)`로 흐르는 곡의 조에 맞춘다. 새 소리는 `playX` 이름을 지켜야 시뮬레이터가 건너뛴다
+- **음악:** 0.2초 앞까지만 예약한다(`tickBgm`). `setScene(heat, veiled)`의 heat(0~3)가 오르면 악기가 늘고, 창이 열리면 소리가 멀어진다. '전투 효과'가 보통이면 악기를 줄인다. 저장 항목은 `soundVolume`(효과음)과 `musicVolume`(배경음악)
 - **성능 안전장치:** `GameEngine` 내 투사체·파티클은 `ObjectPool` 재사용(풀에서 꺼낼 때 이전 좌표 `tx1/ty1/tx2/ty2` 등 반드시 초기화. `projPool`은 꺼낼 때 기본값이 자동으로 채워지므로 새 속성은 그 기본값 목록에도 추가), 지형 소품은 `Terrain.isNearPond` 연못 겹침 방지 유지.
 - **수정 후 검증:**
   - `<script>` 문법 검사 (Node `vm.Script` 또는 브라우저 콘솔 에러 0건)
@@ -168,7 +170,7 @@
 - 실제 휴대폰에서의 프레임 수와 터치감은 아직 확인하지 못함 (개발 PC에서 휴대폰 크기로 재면 시작 시점보다 느리지 않음)
 - CSP를 넣은 뒤 라이브 주소의 Google 로그인은 아직 확인하지 못함. 배포하면 가장 먼저 확인할 것
 - 점수 조작은 서버 없이 막을 수 없음 (규칙은 본인·범위만 검사)
-- 실제 배경음악 파일(`assets/bgm_*.mp3`)이 없어 합성음을 쓴다
+- 실제 배경음악 파일(`assets/bgm_*.mp3`)이 없어 합성음을 쓴다. 소리는 파형으로만 쟀고 사람이 귀로 확인하지 않았다
 
 ---
 
@@ -184,5 +186,6 @@
 - `스티커 특공대 개편` (2026-12-22): 화면·버튼·아이콘·오리·적·보스·지형·움직임·문구 전면 교체, 가로 화면 배치 추가
 - `플레이 개편` (2026-12-22): 회피 버튼을 없애고 `꽥!` 하나로 통합, 무기 38종 고유 공격, 보스 6종 고유 공격, 기울기·스티커 효과 절제, 무기·오리·챕터·성장 속도 재조정. 세이브 구조는 그대로
 - `개선 라운드 1~11` (2026-12-22): 세이브·이름 검사와 CSP, 오리별 `꽥!`, 적의 버릇, 챕터 이벤트, 상인과 도전 규칙, 보상 창구 정리, 노랑 규칙, 보스 가독성과 새 소리, 가로 화면, 밸런스 재조정. 자세한 내용은 `ROUNDS.md`
+- `오리·소리·화면 개편` (2026-12-22): 오리 15마리를 몸매·꼬리·옷까지 다르게 새로 그림, 효과음 전부와 음악 10곡 새로 작성, 배경음악 크기 따로 조절, 전투 정보판·로비·도감 카드 정리. 자세한 내용은 `ROUNDS.md` 라운드 13
 
 > **모듈화 시 주의:** ES Module(`import`)과 Vite 기본 산출물은 `file://`에서 CORS로 막혀 더블클릭 실행이 깨집니다. 우선은 빌드 없이 일반 `<script src="js/...">` 파일로 순서대로 나누는 방식을 권장합니다. (최상위 `const`는 일반 스크립트끼리 공유됩니다)
