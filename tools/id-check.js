@@ -85,7 +85,9 @@ function screen() {
 /** 가짜 ID. 저장의 규칙은 THRE3RIC ID의 saves.js를 그대로 줄인 것이다(받아 간 다음에만 저장, 주인이 바뀌면 stale, 둘 다 바뀌었으면 merge) */
 function fakeT3(P) {
   const { dev } = P, { w } = dev, fans = new Set(), subs = new Set(), key = u => 't3id:quack:' + (u || 'guest');
-  const read = u => JSON.parse(dev.store.get(key(u)) || 'null'), write = (u, c) => { if (P.tick()) dev.store.set(key(u), J(c)); return c; };
+  const memo = new Map(), read = u => JSON.parse(memo.get(key(u)) || dev.store.get(key(u)) || 'null');
+  /* 저장 공간이 꽉 차 못 적은 칸은 진짜(disk.js)처럼 메모리에만 둔다. 끄면 사라진다 */
+  const write = (u, c) => { if (dev.full && dev.full(key(u))) memo.set(key(u), J(c)); else if (P.tick()) { memo.delete(key(u)); dev.store.set(key(u), J(c)); } return c; };
   const err = code => Object.assign(Error(code), { code });
   let merge, owner = '', seen = null, me = null, serial = 0;
   const cell = (base, dirty, data) => ({ id: P.dev.pages.indexOf(P) + '-' + (++serial) + '-' + Math.random(), base, n: 1, dirty, data });
@@ -152,7 +154,7 @@ function fakeT3(P) {
       if (g && keep) write('', { ...g, kept: uid });
       if (g && !keep) {
         await sync(uid, () => {}); const r = w.saves.get(uid), all = r ? merge(copy(g.data), JSON.parse(r.json)) : g.data; w.saves.set(uid, { rev: (r ? r.rev : 0) + 1, json: J(all) });
-        const c = read(uid); write(uid, c ? { ...c, n: c.n + 1, base: (r ? r.rev : 0) + 1, dirty: false, data: all } : cell((r ? r.rev : 0) + 1, false, all)); dev.store.delete(key('')); if (dev.guest) { w.rank.delete(dev.guest); dev.guest = null; }
+        const c = read(uid); write(uid, c ? { ...c, n: c.n + 1, base: (r ? r.rev : 0) + 1, dirty: false, data: all } : cell((r ? r.rev : 0) + 1, false, all)); memo.delete(key('')); dev.store.delete(key('')); if (dev.guest) { w.rank.delete(dev.guest); dev.guest = null; }
       }
       await enter(uid); await P.rest();
     },
@@ -378,6 +380,28 @@ test('두 탭이 따로 둔 기록을 서로 지우지 않는다', async () => {
   const w = world(), dev = device(w); seedId(w, 'AAA', AWAY()); const a = await page(dev).start(), b = await page(dev).start(); a.L.keep('', HOME()); b.L.keep('BBB', AWAY()); a.L.note({ uid: 'G', saved: true }); b.L.note({ asked: true }); b.L.leaveAside(); const all = JSON.parse(dev.store.get(Q.SAVE_KEY + '_aside')); same(Object.keys(all).sort(), ['', 'BBB'], '따로 둔 기록'); same([moved(dev).saved, moved(dev).asked], [true, true], '옮긴 자리');
 });
 
+const tickTab = p => { Object.assign(p.game.save, { energy: 10, lastEnergyTime: Date.now() - 130000 }); must(p.SM.tickEnergy(p.game.save), '기운'); p.SM.save(p.game.save, { skipCloud: true, preserveTimestamp: true }); }; // 로비의 frameLoop가 하는 일
+for (const id of [null, 'ID1']) test('두 탭: 다른 탭이 기운만 채워 적어도 이 탭에서 한 것이 남는다 · ' + (id || '게스트'), async () => {
+  const w = world(), dev = device(w, { id }); if (id) seedId(w, id, HOME()); else dev.store.set(Q.SAVE_KEY, J(HOME())); const a = await page(dev).start(), b = await page(dev).start(); await a.play(s => { s.trophies = 900; s.unlockedDucks.push('gold'); s.coins = 50; }); if (id) await a.t3.flush(); tickTab(b); a.close(); b.close();
+  const q = await page(dev).start(); if (id) await q.t3.flush(); for (const s of [q.game.save, id ? inCloud(w, id) : q.t3.cell(), local(dev)]) same([s.trophies, s.unlockedDucks.includes('gold'), s.coins], [900, true, 50], '새 기록');
+});
+test('두 탭: 옛 버전이 열려 있던 탭이 덮어 적어도 새 버전에서 한 것이 남는다', async () => {
+  const w = world(), dev = device(w); dev.store.set(Q.SAVE_KEY, J(HOME())); const a = await page(dev).start(); await a.play(s => { s.trophies = 900; s.unlockedDucks.push('gold'); }); a.close(); dev.store.set(Q.SAVE_KEY, J({ ...HOME(), energy: 12 })); const q = await page(dev).start(); for (const s of [q.game.save, q.t3.cell()]) { kept(s, { ...HOME(), energy: 0 }, '옛 탭'); must(s.trophies === 900 && s.unlockedDucks.includes('gold'), '새 기록'); }
+});
+test('ID 쪽 칸만 꽉 차도 게스트가 한 것이 다음에 켤 때 남는다', async () => {
+  const w = world(), dev = device(w); dev.store.set(Q.SAVE_KEY, J(HOME())); const a = await page(dev).start(); dev.full = k => k === 't3id:quack:guest'; await a.play(s => { s.trophies = 900; s.unlockedDucks.push('gold'); }); same(local(dev).trophies, 900, '기기'); a.close(); dev.full = null; const q = await page(dev).start(); for (const s of [q.game.save, q.t3.cell()]) must(s.trophies === 900 && s.unlockedDucks.includes('gold'), '사라짐');
+});
+test('옮기는 때 저장이 꽉 찼으면 옮겼다고 적지 않고 다음에 다시 한다', async () => {
+  const w = world(), dev = device(w, { old: { uid: 'G' } }); dev.store.set(Q.SAVE_KEY, J(HOME())); oldUser(w, 'G', AWAY()); dev.full = k => k === Q.SAVE_KEY || k === 't3id:quack:guest'; const p = await page(dev).start(); await p.rest(60); must(!moved(dev).saved && w.old.rank.has('G'), '옮겼다고 적음'); p.close(); dev.full = null; const q = await page(dev).start(); await q.rest(60); kept(q.game.save, HOME(), '기기'); kept(q.game.save, AWAY(), '예전 저장소'); must(moved(dev).saved && !w.old.rank.has('G'), '다시 옮김');
+});
+test('따로 둘 자리가 없으면 앞 기록을 버리지 않고 알린다', async () => {
+  const w = world(), dev = device(w, { id: 'ID1' }); seedId(w, 'ID1', AWAY()); dev.store.set(Q.SAVE_KEY, J(HOME())); dev.full = k => k === Q.SAVE_KEY + '_aside'; const p = await page(dev).start(); await p.rest(60); kept(p.game.save, HOME(), '게임'); must(/저장 공간/.test(p.L.getState().error), '알리지 않음'); await p.play(s => { s.dna++; }); await p.t3.flush(); must(!inCloud(w, 'ID1').unlockedDucks.includes('white') && !w.rank.has('ID1'), '남의 ID로 올라감'); kept(local(dev), HOME(), '기기'); p.close();
+  dev.full = null; const q = await page(dev).start(); await q.rest(60); same(q.game.save.unlockedDucks.includes('white'), false, '자리가 나면 ID의 기록'); kept(q.L.asideOf(), HOME(), '따로 둔 것'); same(q.L.getState().error, '', '남은 알림');
+});
+test('두 탭: 한 탭에서 합친 "따로 둔 기록"이 다른 탭에서 되살아나지 않는다', async () => {
+  const w = world(), dev = device(w, { id: 'ID1' }); seedId(w, 'ID1', AWAY()); dev.store.set(Q.SAVE_KEY, J(HOME())); const a = await page(dev).start(), b = await page(dev).start(); must(await a.L.joinAside(), '합치기'); b.L.leaveAside(); same([J(JSON.parse(dev.store.get(Q.SAVE_KEY + '_aside'))), b.L.asideOf()], ['{}', null], '되살아남');
+});
+
 /* ── 4. 파일을 못 받을 때, 여러 기기 ────────────────────────── */
 test('ID 파일을 못 받아도 게임은 그대로 되고, 나중에 받으면 그동안 한 것을 올린다', async () => {
   const w = world(), dev = device(w); seedId(w, 'ID1', HOME()); dev.id = 'ID1'; (await page(dev).start()).close(); dev.noFile = true; const p = await page(dev).start(); same(p.L.getState().status, 'off', '상태'); same(p.game.save.coins, 4321, '기록'); await p.play(s => { s.coins = 4000; s.unlockedDucks.push('blue'); }); same([local(dev).coins, local(dev).idOwner], [4000, 'ID1'], '기기 저장');
@@ -430,6 +454,9 @@ test('랭킹: 게스트는 닉네임, ID는 ID 이름으로 올리고, 이름이
   const w = world(), dev = device(w); w.nick.ID1 = '노을'; const p = await page(dev).start(); await p.play(s => { s.trophies = 5; s.stats.runsPlayed = 1; }); p.L.afterRun(); await p.rest(80); must(/^특공대 #[0-9A-Z]{4}$/.test(w.rank.get(dev.guest).nick), '번호 이름 ' + J([...w.rank.values()])); await p.play(s => { s.playerName = '<b>꽥</b>'; }); p.L.renamed(); await p.rest(80); same(w.rank.get(dev.guest).nick, 'b꽥/b', '닉네임'); same(J(p.game.leaderboardCache), '{}', '보여 주던 목록'); await p.t3.link('ID1'); await p.rest(60); same([...w.rank.values()].map(r => r.nick), ['노을'], 'ID 이름');
 });
 test('랭킹: ID의 이름을 바꾸면 다음에 켤 때 랭킹 이름도 바뀐다', async () => { const w = world(), dev = device(w, { id: 'ID1' }); seedId(w, 'ID1', HOME(), '노을'); const p = await page(dev).start(); await p.play(s => { s.trophies++; }); p.L.afterRun(); await p.rest(80); same(w.rank.get('ID1').nick, '노을', '처음'); p.close(); w.nick.ID1 = '새벽'; if (w.rename) w.rename('ID1'); const q = await page(dev).start(); await q.rest(80); same(w.rank.get('ID1').nick, '새벽', '바꾼 뒤'); });
+test('랭킹: 게스트의 줄을 옮기다 끊긴 뒤 다른 사람이 다녀가도 게스트의 줄이 다시 생긴다', async () => {
+  const w = world(), dev = device(w, { old: { uid: 'G' } }); dev.store.set(Q.SAVE_KEY, J(HOME())); oldUser(w, 'G', AWAY()); seedId(w, 'FFF', { ...SM.createDefault(), coins: 1, trophies: 3, stats: { runsPlayed: 1 } }); const p = page(dev), put = p.t3.rank.put; p.t3.rank.put = async () => { throw Object.assign(Error('offline'), { code: 'offline' }); }; await p.start(); p.t3.rank.put = put; await p.t3.link('FFF', true); await p.rest(200); await p.L.signOut(); await p.rest(100); p.close(); const q = await page(dev).start(); await q.rest(100); same([...w.rank.values()].filter(r => !r.id).map(r => r.trophies), [210], '게스트의 줄');
+});
 test('랭킹: 판이 끝날 때 못 올렸으면 다음에 켤 때 올린다', async () => { const w = world(), dev = device(w); const p = await page(dev).start(); w.net = false; await p.play(s => { s.trophies = 5; s.stats.runsPlayed = 1; }); p.L.afterRun(); await p.rest(80); same(w.rank.size, 0, '끊김'); p.close(); w.net = true; await (await page(dev).start()).rest(80); same(w.rank.size, 1, '다음에'); });
 
 /* ── 6. 화면(진짜 AppController) ────────────────────────────── */
@@ -452,6 +479,11 @@ test('화면: 따로 있던 기록을 묻고 합친다', async () => {
 });
 test('화면: ID 파일을 못 받으면 알려 주고 게임은 그대로', async () => {
   const w = world(), dev = device(w, { noFile: true }), d = screen(), p = await page(dev, { dom: d }).start(); same([text(d, 'idSlotNote'), shown(d, 'idSlotNote'), shown(d, 'nickRow')], ['지금은 ID를 부를 수 없어요', true, true], '못 받음'); must(!p.buttons, '버튼'); dev.noFile = false; await p.fire('online'); await p.rest(); same([shown(d, 'idSlotNote'), p.buttons.length], [false, 2], '받은 뒤');
+});
+
+test('화면: 전투 중에 다른 기기의 기록이 와도 이긴 챕터에 적힌다', async () => {
+  const w = world(), dev = device(w, { id: 'ID1' }), d = screen(); seedId(w, 'ID1', { ...HOME(), selectedChapter: 'park' }); (await page(dev).start()).close(); w.saves.set('ID1', { rev: 2, json: J({ ...HOME(), selectedChapter: 'volcano', coins: 9 }) }); const p = page(dev, { dom: d }), G = p.q.GameEngine, real = p.L.loadT3; let go; p.L.loadT3 = async () => { await new Promise(ok => { go = ok; }); return real(); };
+  const job = p.start(); await wait(20); G.startRun(p.q.DUCKS[0], p.q.CHAPTERS.find(c => c.id === 'park'), p.game.save); go(); await job; await p.rest(60); same([G.active, p.game.save.selectedChapter], [true, 'volcano'], '전투 중에 바뀜'); const was = p.game.save.firstClearedChapters.includes('volcano'); p.game.showResultsModal({ victory: true, coins: 100, gems: 0, trophies: 9, kills: 500, bossesDown: 3, time: 200, mode: 'normal', difficultyId: 'normal', acctXp: 10 }); same([p.game.save.firstClearedChapters.includes('park'), p.game.save.firstClearedChapters.includes('volcano')], [true, was], '첫 승리');
 });
 
 /* ── 7. 파일에 있어야 할 것 ─────────────────────────────────── */

@@ -1672,7 +1672,7 @@
     <button id="closeX_asideModal" class="modal-x" type="button" aria-label="닫기"></button>
     <h2 id="asideTitle" class="modal-title">따로 있던 기록이 있어요</h2>
     <div class="confirm-body">
-      <div class="confirm-desc">ID를 연결하기 전에 이 기기에서 하던 기록이에요. 합치면 두 기록이 모두 남아요.</div>
+      <div class="confirm-desc">내가 한 기록이면 합치고, 다른 사람이 한 기록이면 따로 두세요.</div>
       <div class="confirm-bal"><b>이 기기의 기록</b><br><span id="asideHere"></span></div>
       <div class="confirm-bal"><b>내 ID의 기록</b><br><span id="asideMine"></span></div>
     </div>
@@ -3243,18 +3243,20 @@ const SaveManager = {
   },
 
   owner: '',    // 이 기기 기록의 주인. ID의 번호이고, 비어 있으면 게스트. 기록과 한 덩어리로 적어 둘이 어긋나지 않게 한다
+  synced: null, // 이 기록을 적은 탭이 마지막으로 ID와 맞춘 지문. 기록과 한 덩어리로 적어, 다른 탭의 지문과 섞이지 않게 한다
   fresh: true,  // 읽을 기록이 없어 새로 만들었다
   stored: true, // 마지막 저장이 기기에 적혔다
 
   load() {
     let raw = null;
-    this.owner = ''; this.fresh = true;
+    this.owner = ''; this.fresh = true; this.synced = null;
     try {
       raw = localStorage.getItem(SAVE_KEY);
       if (!raw) return this.createDefault();
       const parsed = JSON.parse(raw), { data } = this.inspect(parsed);
       this.fresh = !_isMap(parsed);
       if (!this.fresh && typeof parsed.idOwner === 'string') this.owner = parsed.idOwner;
+      if (!this.fresh && typeof parsed.idSum === 'string') this.synced = parsed.idSum;
       this.tickEnergy(data);
       return data;
     } catch (e) {
@@ -3358,7 +3360,7 @@ const SaveManager = {
         if (!opts || !opts.preserveTimestamp) data.updatedAt = Date.now();
       }
       this.stored = false;
-      localStorage.setItem(SAVE_KEY, JSON.stringify(this.owner ? Object.assign({}, data, { idOwner: this.owner }) : data));
+      localStorage.setItem(SAVE_KEY, JSON.stringify(Object.assign({}, data, this.owner && { idOwner: this.owner }, this.synced && { idSum: this.synced })));
       this.stored = true;
     } catch (e) { /* storage disabled in private mode */ }
     if (!(opts && opts.skipCloud) && this.cloudSyncHook && data && !data.sandbox) this.cloudSyncHook(data);
@@ -14665,7 +14667,7 @@ const AppController = {
   showResultsModal(sum) {
     if (sum.victory) SoundEngine.playWin();
     const s = this.save;
-    const chapId = this.save.selectedChapter;
+    const chapId = (GameEngine.chapter && GameEngine.chapter.id) || s.selectedChapter; // 전투 중에 다른 기기의 기록이 와서 고른 챕터가 바뀌었을 수 있다
     let firstClearBonus = false;
     if (sum.victory && Array.isArray(s.firstClearedChapters) && !s.firstClearedChapters.includes(chapId)) {
       s.firstClearedChapters.push(chapId);
@@ -15194,8 +15196,14 @@ const IdLink = {
   write(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; } },
   /** 옮긴 자리를 적는다. 다른 탭이 적은 것을 지우지 않게 다시 읽고 고친다 */
   note(o) { Object.assign(this.moved, this.read(MOVED_KEY), o); this.write(MOVED_KEY, this.moved); },
-  /** 따로 둔 기록을 고친다. 마찬가지로 다시 읽고 고친다 */
-  shelve(fn) { Object.assign(this.aside, this.read(ASIDE_KEY)); fn(this.aside); return this.write(ASIDE_KEY, this.aside); },
+  /** 따로 둔 기록을 고친다. 마찬가지로 다시 읽고 고친다(다른 탭이 합쳐서 치운 것도 따른다). 적지 못했으면 고치지 않은 것으로 하고 false */
+  shelve(fn) {
+    const all = this.read(ASIDE_KEY);
+    fn(all);
+    const ok = this.write(ASIDE_KEY, all);
+    this.aside = ok ? all : this.read(ASIDE_KEY);
+    return ok;
+  },
   /** 합친 것은 치운다. 그 사이 다른 탭이 더 넣었으면 남겨 둔다 */
   unshelve(owner, data) { this.shelve(all => { if (all[owner] && SaveManager.sum(all[owner].data) === SaveManager.sum(data)) delete all[owner]; }); },
   /** 기록을 맞추는 일은 한 줄로 세운다. 겹치면 옛 기록이 새 기록을 덮는다 */
@@ -15210,8 +15218,11 @@ const IdLink = {
   start(game) {
     this.game = game;
     const link = this.read(LINK_KEY), mine = link.owner === SaveManager.owner;
-    // 읽을 기록이 없어 새로 만든 것은 "바뀐 기록"이 아니다. 새 저장에 있으면 그것을 되찾는다
-    this.sum = SaveManager.fresh ? SaveManager.sum(game.save) : mine && link.sum || null;
+    const now = SaveManager.sum(game.save);
+    // 읽을 기록이 없어 새로 만든 것은 "바뀐 기록"이 아니다. 새 저장에 있으면 그것을 되찾는다.
+    // 따로 적은 지문은 지금 기록의 것일 때만 믿는다. 다르면 다른 탭이 이 기록을 덮어 적은 뒤이므로, 기록에 함께 적힌 지문을 쓴다. 그것도 없으면(옛 버전이 적은 것) 합친다
+    this.sum = SaveManager.fresh || (mine && link.sum === now) ? now : SaveManager.synced;
+    SaveManager.synced = this.sum;
     this.due = !!(mine && link.due); this.ranked = mine && link.name || '';
     if (SaveManager.fresh) this.mark(this.sum); // 적어 두지 않으면 다음에 켤 때 새 게임이 "바뀐 기록"으로 보여 있던 기록을 덮는다
     this.aside = this.read(ASIDE_KEY); this.moved = this.read(MOVED_KEY);
@@ -15267,6 +15278,7 @@ const IdLink = {
         const owner = this.who(), cell = await this.t3.save.get();
         if (this.who() !== owner) continue; // 받는 사이 사람이 바뀌었다
         const send = this.meet(cell);
+        if (SaveManager.owner !== owner) { this.settled = false; this.show(); return; } // 앞 기록을 따로 둘 자리가 없다
         this.settled = true;
         if (send) await this.put();
         const kept = this.aside[owner];
@@ -15284,17 +15296,22 @@ const IdLink = {
     this.had = !!cell;
     if (to !== from) {
       // 들고 있던 것은 다른 사람의 기록이다. 건네지 못한 것이 있으면 따로 두고 놓는다
-      if (here !== this.sum && SaveManager.played(save)) this.keep(from, save);
-      this.due = !!to; this.ranked = '';
+      if (here !== this.sum && SaveManager.played(save) && !this.keep(from, save)) {
+        this.error = '이 기기의 저장 공간이 모자라 ID의 기록을 열지 못했어요. 하던 기록은 그대로 있어요.';
+        return false;
+      }
+      this.error = ''; this.due = !!cell; this.ranked = '';
       const next = cell || this.blank(save);
       this.apply(next, to, SaveManager.sum(next));
       return false;
     }
     if (!cell) return SaveManager.played(save);
     if (here === there) { this.mark(there); return false; }
-    if (here === this.sum || (this.sum === null && !SaveManager.played(save))) { this.apply(cell, to, there); return false; } // 새 저장만 바뀌었다
-    if (there === this.sum) return true;                                                                                 // 여기만 바뀌었다
-    this.apply(SaveManager.merge(save, cell), to, there);                                                                // 둘 다 바뀌었다
+    // 새 저장만 바뀌었다. 다만 게스트의 칸이 기기 기록보다 옛것이면 그 칸만 못 적은 것(저장 공간이 꽉 참)이므로 합친다
+    const older = !to && (cell.updatedAt || 0) < (save.updatedAt || 0);
+    if ((here === this.sum && !older) || (this.sum === null && !SaveManager.played(save))) { this.apply(cell, to, there); return false; }
+    if (there === this.sum) return true; // 여기만 바뀌었다
+    this.apply(SaveManager.merge(save, cell), to, there); // 둘 다 바뀌었다
     return SaveManager.sum(this.game.save) !== there;
   },
 
@@ -15311,7 +15328,7 @@ const IdLink = {
     SaveManager.tickEnergy(next);
     Object.keys(save).forEach(k => { delete save[k]; });
     Object.assign(save, next);
-    SaveManager.owner = owner;
+    SaveManager.owner = owner; SaveManager.synced = sum;
     this.round++;
     SaveManager.save(save, { skipCloud: true, preserveTimestamp: true });
     this.mark(sum);
@@ -15319,7 +15336,7 @@ const IdLink = {
   },
 
   /** 여기까지 맞췄다. 기기에 적지 못한 기록이면 지문을 남기지 않는다. 남기면 다음에 켤 때 옛 기록이 "바뀐 기록"으로 보여 새 것을 덮는다 */
-  mark(sum) { this.sum = sum; this.write(LINK_KEY, { owner: SaveManager.owner, sum: SaveManager.stored ? sum : null, due: this.due, name: this.ranked }); },
+  mark(sum) { this.sum = SaveManager.synced = sum; this.write(LINK_KEY, { owner: SaveManager.owner, sum: SaveManager.stored ? sum : null, due: this.due, name: this.ranked }); },
 
   keep(owner, data) {
     return this.shelve(all => { all[owner] = { data: all[owner] ? SaveManager.merge(all[owner].data, data) : SaveManager.tidy(data) }; });
@@ -15427,7 +15444,7 @@ const IdLink = {
       if (!user) return this.note({ none: (m.none || 0) + 1 });
       if (!m.saved || m.uid !== user.uid) {
         const raw = await old.read(user.uid); // 없으면 null, 읽지 못했으면 던진다
-        if (!await this.takeOld(raw)) return;
+        if (!await this.takeOld(raw) || !SaveManager.stored) return; // 기기에 적지 못했으면 옮긴 것이 아니다
         this.note({ uid: user.uid, google: user.google, saved: true, ranked: false });
       }
       if (!m.ranked && !this.asideOf()) {
