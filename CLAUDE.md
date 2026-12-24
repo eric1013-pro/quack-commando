@@ -23,34 +23,36 @@
 ## 2. 저장소 구성
 | 파일 | 역할 |
 |---|---|
-| `index.html` | 게임 전체 단일 파일 (약 `15,000`줄 — HTML + CSS + Canvas/Web Audio 엔진 + Firebase Modular SDK v13.5.1) |
-| `firebase.json` / `.firebaserc` | Firebase 프로젝트(`quack-commando-thre3ric`) Auth & Firestore 배포 설정 |
-| `firestore.rules` | Cloud Firestore 보안 규칙 (`saves/{userId}`, `leaderboard/{userId}` 엄격한 스키마·범위 검증) |
+| `index.html` | 게임 전체 단일 파일 (약 `15,600`줄 — HTML + CSS + Canvas/Web Audio 엔진). 로그인·저장·랭킹은 스튜디오 공통 로그인 THRE3RIC ID(`thre3ric-id/v1/t3id.js`)를 부른다 |
+| `firebase.json` / `.firebaserc` | **예전 저장소**(`quack-commando-thre3ric`) Auth & Firestore 배포 설정. 기록을 옮기는 동안 남겨 둔다 |
+| `firestore.rules` | 예전 저장소의 보안 규칙 (`saves/{userId}`, `leaderboard/{userId}` 엄격한 스키마·범위 검증) |
 | `firestore.indexes.json` | Firestore 인덱스 설정 (`saves.saveJson` 인덱싱 제외) |
 | `README.md` | 게임 소개 및 조작법 |
 | `tools/balance-sim.js` | 전투 밸런스 시뮬레이터 (Node 전용, 배포와 무관). `index.html`의 `GameEngine`을 봇으로 플레이해 승률·보스 시간·선택창 횟수를 표로 출력. `--lab`(무기별 초당 피해), `--career`(성장 속도), `--hurt`(무엇에 맞았는지) |
 | `tools/save-check.js` / `tools/rules-check.js` | 세이브 안전 시험(46개) / `firestore.rules` 논리 시험(36개). 저장 항목이나 규칙을 바꾸면 반드시 실행 |
+| `tools/id-check.js` | THRE3RIC ID 연결 시험(62개, 약 40초). 기록 합치기, 예전 저장소에서 옮기기(하는 일 하나하나에서 끊어 봄), 사람이 바뀔 때, ID 파일을 못 받을 때, 랭킹, 설정 화면. 저장 항목이나 `IdLink`를 바꾸면 반드시 실행. `--only 글자`로 골라 돌린다 |
 | `ROUNDS.md` | 개선 라운드 기록과 남은 위험. 이어서 작업할 때 먼저 읽을 것 |
 | `icons/` / `manifest.webmanifest` | 앱 아이콘(192·512·원형 안전 여백판·애플용·파비콘)과 홈 화면 설치 정보. `manifest`는 `file://`에서 막히므로 `installPwaManifest`가 웹 주소에서만 연결한다 |
 | `promo/` | 홍보 이미지(게임 실행과 무관). `appstore/` 1290×2796 6컷, `googleplay/` 1080×1920 6컷과 그래픽 이미지, `ads/` 광고 4장. 게임 화면이 크게 바뀌면 다시 찍을 것 |
 
 ---
 
-## 3. `index.html` 내부 섹션 지도 (약 15,000줄)
+## 3. `index.html` 내부 섹션 지도 (약 15,600줄)
 > 파일이 매우 크므로 수정 전 전체를 읽지 말고 아래 구간 또는 `grep`으로 정확히 찾아 편집하세요.
 
 | 대략적 라인 | 영역 | 주요 내용 |
 |---|---|---|
-| `1 ~ 1119` | `<head>` & `<style>` | 디자인 시스템. 색·모서리 토큰(`:root`) → 버튼 → 움직임 → 로비 틀 → 탭별 → 전투 HUD → 팝업 → 고르는 카드(레벨 업·유물·룰렛·결과) → 알림 → 가로 화면 순서 |
-| `1121 ~ 1740` | `<body>` HTML | 5탭 로비(`Shop`/`Ducks`/`Play`/`Challenge`/`Talent`), 인게임 HUD, 팝업, `#rewardFxLayer`, `#gameToast` |
-| `1742 ~ 2974` | 1·2부: 토큰·데이터 | `THEME`, `drawSticker`, `ICONS`(SVG), 15종 `DUCKS`, 38종 `WEAPONS`, `PASSIVES`, 유물, 8개 챕터, 시너지, 상점·패스·퀘스트 표, 전투력 계산 |
-| `2975 ~ 3345` | `SaveManager` | `cleanName`(이름 정리), `SAVE_RULES`(모든 저장 항목의 형식·범위 표), `inspect`/`settle`, `SAVE_KEY = 'quack_squad_save_v1'`, `schemaVersion: 2`, `QS1_` 코드 내보내기/복원, `mergeCloudSave()`, 2.5초 디바운스 `registerCloudSync()` |
-| `3346 ~ 4102` | 악보 & `SoundEngine` | `SCALES`·`TUNES`·`BEATS`·`SONGS`(로비·챕터 8곡·보스 악보), `DUCK_CALLS`(오리별 목소리), Web Audio 합성음 + `customTracks`(`assets/bgm_*.mp3`) 훅(**`assets/` 폴더는 아직 없음** → 합성음으로 폴백) |
-| `4103 ~ 5547` | 3부: 그림 | `cel`/`flat`/`inkLine`/`dot`(기본 도구), `DUCK_ART`(색)·`DUCK_LOOK`(몸매·눈)·`DUCK_TAILS`/`BACK`/`WEAR`/`ARM`/`GEAR`(꼬리·등·몸·날개·머리), `drawDuck`, `drawStickerDuck`, `paintDuck`, `drawEnemy`, `putStamp`(미리 그려 두는 캐시), `drawItem`, `drawProjectile`, `drawZone`, `drawStrike` |
-| `5548 ~ 6037` | 4부: 지형 | `SpatialHash`, `ObjectPool`, `Terrain`(8개 바이옴, 연못 겹침 금지 로직) |
-| `6038 ~ 10992` | 5부: `GameEngine` | 상자 열기 무대, 안전 구역 경계, `PACING`, `BOSS_MOVES`, `CHAPTER_EVENTS`, `TRADES`, `RUN_RULES`, `DUCK_QUACK`, 60/120fps 루프, 스쿼드, `꽥!`, 챕터 기믹, 보급 투하, 보스 패턴, `render`/`renderHero`/`renderOverlay` |
-| `10993 ~ 15023` | 6부: `AppController` | 로비·HUD 동기화, 상점, 도감·장비, 도전·랭킹, 진화, 팝업, 레벨 업·결과 화면, `frameLoop` |
-| `15024 ~ 15473` | `<script type="module">` | `FirebaseBridge` — Firebase v13.5.1 Auth(익명 자동 로그인 + Google `linkWithPopup`), Firestore `saves`/`leaderboard` 동기화, `file://`·오프라인 로컬 폴백 |
+| `1 ~ 1130` | `<head>` & `<style>` | 디자인 시스템. 색·모서리 토큰(`:root`) → 버튼 → 움직임 → 로비 틀 → 탭별 → 전투 HUD → 팝업 → 고르는 카드(레벨 업·유물·룰렛·결과) → 알림 → 가로 화면 순서 |
+| `1132 ~ 1773` | `<body>` HTML | 5탭 로비(`Shop`/`Ducks`/`Play`/`Challenge`/`Talent`), 인게임 HUD, 팝업, `#rewardFxLayer`, `#gameToast` |
+| `1775 ~ 3006` | 1·2부: 토큰·데이터 | `THEME`, `drawSticker`, `ICONS`(SVG), 15종 `DUCKS`, 38종 `WEAPONS`, `PASSIVES`, 유물, 8개 챕터, 시너지, 상점·패스·퀘스트 표, 전투력 계산 |
+| `3007 ~ 3411` | `SaveManager` | `cleanName`(이름 정리), `SAVE_RULES`(모든 저장 항목의 형식·범위 표), `MERGE_RULES`(두 기록을 합치는 표), `inspect`/`settle`, `merge`/`mergeCloudSave`, `sum`(기록의 지문)/`played`, `SAVE_KEY = 'quack_squad_save_v1'`, `schemaVersion: 2`, `QS1_` 코드 내보내기/복원 |
+| `3412 ~ 4159` | 악보 & `SoundEngine` | `SCALES`·`TUNES`·`BEATS`·`SONGS`(로비·챕터 8곡·보스 악보), `DUCK_CALLS`(오리별 목소리), Web Audio 합성음 + `customTracks`(`assets/bgm_*.mp3`) 훅(**`assets/` 폴더는 아직 없음** → 합성음으로 폴백) |
+| `4160 ~ 5600` | 3부: 그림 | `cel`/`flat`/`inkLine`/`dot`(기본 도구), `DUCK_ART`(색)·`DUCK_LOOK`(몸매·눈)·`DUCK_TAILS`/`BACK`/`WEAR`/`ARM`/`GEAR`(꼬리·등·몸·날개·머리), `drawDuck`, `drawStickerDuck`, `paintDuck`, `drawEnemy`, `putStamp`(미리 그려 두는 캐시), `drawItem`, `drawProjectile`, `drawZone`, `drawStrike` |
+| `5601 ~ 5991` | 4부: 지형 | `SpatialHash`, `ObjectPool`, `Terrain`(8개 바이옴, 연못 겹침 금지 로직) |
+| `5992 ~ 11044` | 5부: `GameEngine` | 상자 열기 무대, 안전 구역 경계, `PACING`, `BOSS_MOVES`, `CHAPTER_EVENTS`, `TRADES`, `RUN_RULES`, `DUCK_QUACK`, 60/120fps 루프, 스쿼드, `꽥!`, 챕터 기믹, 보급 투하, 보스 패턴, `render`/`renderHero`/`renderOverlay` |
+| `11045 ~ 15088` | 6부: `AppController` | 로비·HUD 동기화, 상점, 도감·장비, 도전·랭킹, 진화, 팝업, 레벨 업·결과 화면, `frameLoop` |
+| `15089 ~ 15559` | 7부: `IdLink` | THRE3RIC ID 연결(기록 맞추기 `settle`/`meet`/`put`, 사람이 바뀔 때, 랭킹 `sendRank`/`ranking`), 예전 저장소 `OldStore`에서 옮기기(`move`/`find`). 파일을 못 받거나 `file://`이면 기기 저장만 쓴다 |
+| `15560 ~ 15589` | `<script type="module">` | 스튜디오 인트로 |
 
 ---
 
@@ -78,17 +80,27 @@
 
 ---
 
-## 4. Firebase & 보안 규칙 주의사항 (`firestore.rules`)
-클라우드 세이브·랭킹이 이미 실서비스에 연동되어 있으므로 아래 계약을 반드시 지키세요.
+## 4. 로그인·저장·랭킹 (THRE3RIC ID)과 예전 저장소
+저장과 랭킹은 THRE3RIC ID(작품 폴더 `THRE3RIC STUDIO/ID`, 붙이는 법은 그쪽 `README.md`)에 있고, 서버 규칙도 그쪽 `firestore.rules`에 있습니다. 게임이 지킬 것:
+
+- **기기 기록이 정본이다.** `SAVE_KEY`에 늘 그대로 저장하고 `t3.save`는 그 위에 얹는다. 게임은 ID를 기다리지 않는다.
+- **기록의 주인**(`idOwner`)은 기기 기록 안에 함께 적힌다. 주인이 다르면 섞지 않는다. 건네지 못한 앞 사람의 기록은 `..._aside`에 따로 두고, 게스트 기록은 물어본 다음에만 합친다.
+- **지문**(`..._link`의 `sum`)으로 어느 쪽이 바뀌었는지 가린다. 한쪽만 바뀌었으면 그쪽을 쓰고, 둘 다 바뀌었을 때만 `MERGE_RULES`로 합친다. 늘 합치면 쓴 옥수수가 되살아난다. 날이 바뀌면 저절로 바뀌는 항목을 새로 만들면 `SAVE_DRIFT`에도 넣는다.
+- **새 저장 항목**은 `createDefault`, `SAVE_RULES`, `MERGE_RULES`(와 그 위의 표)에 함께 넣는다. 저장 전체는 32,768자까지다.
+- **옮기기**(`IdLink.move`)는 새 저장에 넣고 다시 읽어 확인한 다음에만 `..._moved`에 적는다. 예전 저장소는 이름 없는 기본 앱으로 연다(이름을 붙이면 예전 로그인을 못 찾는다). 예전 세이브는 지우지 않고, 게스트 로그인을 새로 만들지 않는다.
+- **예전 랭킹**은 `OLD_RANK_END`(2027-02-28)까지 함께 보여 준다. 지난 뒤에는 그 코드를 지워도 된다. 예전 저장소와 `OldStore`는 1년 뒤에 정리한다.
+- **시험용 ID**는 `http://localhost`에서 `?t3=/같은 주소의 파일.js`로 바꾼다. 다른 주소에서는 무시된다.
+
+아래는 **예전 저장소**(`quack-commando-thre3ric`)의 계약입니다. 옮기는 동안 읽고 지우기만 하지만, 옛 화면을 열어 둔 사람이 아직 쓸 수 있으므로 규칙을 바꾸지 마세요.
 
 1. **`saves/{userId}` (본인 전용 읽기/쓰기, `list` 금지):**
    - 허용 필드(8개, **정확히 일치 필수**): `schemaVersion` (`== 2`), `updatedAt` (`int`), `serverUpdatedAt` (`== request.time`), `nickname` (`1..20`자), `selectedDuck` (15종 enum), `trophies` (`0..1000000`), `accountLv` (`1..999`), `saveJson` (`2..32768`자).
-   - **32KB 제한 주의:** `SaveManager`에 대용량 배열/히스토리를 무분별하게 추가하면 `saveJson`이 32KB를 초과해 동기화가 실패합니다.
+   - **32KB 제한 주의:** ID 쪽 저장도 한도가 같습니다. `SaveManager`에 대용량 배열/히스토리를 무분별하게 추가하면 저장이 거절됩니다.
 2. **`leaderboard/{userId}` (공개 읽기, `limit <= 50`, 본인만 쓰기):**
    - 허용 필드(10개): `uid` (불변, `== userId == request.auth.uid`), `nickname`, `selectedDuck`, `accountLv`, `trophies`, `bestEndlessSec`, `bossRushClears`, `totalKills`, `isGoogle` (토큰 `sign_in_provider == 'google.com'` 일치 필수), `updatedAt` (`== request.time`).
    - 정렬 메트릭: `trophies`, `bestEndlessSec`, `totalKills`.
-3. **로컬 테스트가 실서비스 DB에 기록될 수 있음:** `FirebaseBridge.init`은 `file://`에서만 로그인을 건너뜁니다. `http://localhost`로 열면 코드상 익명 로그인 후 실제 `saves`·`leaderboard`에 문서를 씁니다. 전투·밸런스 테스트는 `index.html`을 `file://`로 열어서 하고, `localhost`는 클라우드 기능을 확인할 때만 사용하세요.
-4. **외부에서 온 값은 믿지 않는다:** 기기 저장·백업 코드·클라우드 기록은 모두 `SaveManager.inspect`를 거친다. 새 저장 항목은 `createDefault`와 `SAVE_RULES`에 함께 추가하지 않으면 버려진다. 이름은 `cleanName` + `escapeHtml`로만 화면에 넣는다. CSP가 `onclick=""` 같은 인라인 이벤트를 막으므로 이벤트는 JS로 붙인다.
+3. **로컬 테스트가 실서비스 DB에 기록될 수 있음:** `IdLink.start`는 `file://`에서만 ID를 부르지 않습니다. `http://localhost`로 열면 진짜 ID 저장소의 랭킹에 줄이 올라갈 수 있습니다. ID를 볼 때는 위의 `?t3=`나 ID 폴더의 `test/live/stand.mjs`를 쓰세요. 전투·밸런스 테스트는 `index.html`을 `file://`로 열어서 하고, `localhost`는 클라우드 기능을 확인할 때만 사용하세요.
+4. **외부에서 온 값은 믿지 않는다:** 기기 저장·백업 코드·클라우드 기록은 모두 `SaveManager.inspect`를 거친다. 새 저장 항목은 `createDefault`와 `SAVE_RULES`, `MERGE_RULES`에 함께 추가하지 않으면 버려진다. 이름은 `cleanName` + `escapeHtml`로만 화면에 넣는다. CSP가 `onclick=""` 같은 인라인 이벤트를 막으므로 이벤트는 JS로 붙인다.
 5. **적용 중인 규칙:** 저장소의 `firestore.rules`와 라이브 규칙이 같다(2026-12-22 배포, 닉네임의 태그·제어 문자 금지 포함). 규칙을 고치면 배포 전에 `node tools/rules-check.js`, `--dry-run` 배포, 그리고 공식 에뮬레이터(Java 필요)나 콘솔 플레이그라운드로 확인할 것. 이름 검사가 잘못되면 모든 저장이 거부된다.
 6. **규칙/인덱스 변경 시 배포 명령:**
    ```bash
@@ -168,7 +180,7 @@
 
 **남은 과제**
 - 실제 휴대폰에서의 프레임 수와 터치감은 아직 확인하지 못함 (개발 PC에서 휴대폰 크기로 재면 시작 시점보다 느리지 않음)
-- CSP를 넣은 뒤 라이브 주소의 Google 로그인은 아직 확인하지 못함. 배포하면 가장 먼저 확인할 것
+- THRE3RIC ID로 바꾼 뒤 라이브 주소에서 Google 로그인, 예전 기록 옮기기, "예전 기록 찾기"는 아직 확인하지 못함. 배포하면 가장 먼저 확인할 것
 - 점수 조작은 서버 없이 막을 수 없음 (규칙은 본인·범위만 검사)
 - 실제 배경음악 파일(`assets/bgm_*.mp3`)이 없어 합성음을 쓴다. 소리는 파형으로만 쟀고 사람이 귀로 확인하지 않았다
 
@@ -187,5 +199,6 @@
 - `플레이 개편` (2026-12-22): 회피 버튼을 없애고 `꽥!` 하나로 통합, 무기 38종 고유 공격, 보스 6종 고유 공격, 기울기·스티커 효과 절제, 무기·오리·챕터·성장 속도 재조정. 세이브 구조는 그대로
 - `개선 라운드 1~11` (2026-12-22): 세이브·이름 검사와 CSP, 오리별 `꽥!`, 적의 버릇, 챕터 이벤트, 상인과 도전 규칙, 보상 창구 정리, 노랑 규칙, 보스 가독성과 새 소리, 가로 화면, 밸런스 재조정. 자세한 내용은 `ROUNDS.md`
 - `오리·소리·화면 개편` (2026-12-22): 오리 15마리를 몸매·꼬리·옷까지 다르게 새로 그림, 효과음 전부와 음악 10곡 새로 작성, 배경음악 크기 따로 조절, 전투 정보판·로비·도감 카드 정리. 자세한 내용은 `ROUNDS.md` 라운드 13
+- `THRE3RIC ID` (2026-12-24): 로그인·저장·랭킹을 스튜디오 공통 로그인으로 바꾸고, 예전 저장소의 기록을 자동으로 옮김. 자세한 내용은 `ROUNDS.md` 라운드 15
 
 > **모듈화 시 주의:** ES Module(`import`)과 Vite 기본 산출물은 `file://`에서 CORS로 막혀 더블클릭 실행이 깨집니다. 우선은 빌드 없이 일반 `<script src="js/...">` 파일로 순서대로 나누는 방식을 권장합니다. (최상위 `const`는 일반 스크립트끼리 공유됩니다)

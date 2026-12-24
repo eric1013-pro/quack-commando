@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; script-src-attr 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://eric1013-pro.github.io; script-src-attr 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -207,8 +207,7 @@
   .profile-xp { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: #57534A; }
   .profile-xp > span { display: block; height: 100%; background: var(--yellow); transition: width .5s var(--out); }
   .cloud-status-dot { position: absolute; right: 4px; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: #8A857A; }
-  .cloud-status-dot.is-online, .cloud-status-dot.is-google { background: #5CD68A; }
-  .cloud-status-dot.is-syncing { background: var(--yellow); animation: blink .8s infinite; }
+  .cloud-status-dot.is-online { background: #5CD68A; }
   .money-plate { flex: 1; min-width: 0; max-width: 340px; margin-left: auto; display: flex; align-items: center; justify-content: space-around; gap: 4px; padding: 0 8px; font: 900 14px/1 var(--body); }
   .money { display: inline-flex; align-items: center; gap: 4px; height: 44px; white-space: nowrap; }
   .money.pop { animation: money-pop .42s var(--slam); }
@@ -297,6 +296,8 @@
     display: grid; justify-items: center; align-content: center; font: 900 12px/1.25 var(--body);
   }
   .round-sticker .dot { right: -4px; top: -4px; width: 18px; height: 18px; }
+  /* 오리 발밑과 이름판 사이. 이름이 길어도 오리를 가리지 않는다 */
+  .lobby-id { --host-radius: 14px; --host-cut: 0px; --host-align: end; position: absolute; right: 14px; bottom: calc(var(--nav) + var(--sab) + 199px); height: 54px; display: grid; align-items: end; }
 
   .play-dock { position: absolute; left: 0; right: 0; bottom: calc(var(--nav) + var(--sab)); height: 224px; pointer-events: none; }
   .play-dock button { pointer-events: auto; }
@@ -345,6 +346,7 @@
     .side-stickers { top: calc(172px + var(--sat)); gap: 10px; }
     .round-sticker { width: 62px; height: 62px; }
     .round-sticker > .ico { transform: scale(.85); margin: -2px 0; }
+    .lobby-id { bottom: calc(var(--nav) + var(--sab) + 174px); }
   }
   @media (min-width: 760px) {
     .chapter-head { left: max(32px, calc(50vw - 520px)); right: max(32px, calc(50vw - 520px)); }
@@ -357,7 +359,9 @@
     .launch-row { left: auto; right: max(32px, calc(50vw - 520px)); width: 470px; bottom: 30px; height: 96px; }
     .launch-btn { font-size: 58px; }
     .mode-slab { flex-basis: 124px; }
+    .lobby-id { right: max(32px, calc(50vw - 520px)); bottom: calc(var(--nav) + var(--sab) + 140px); }
   }
+  @media (min-width: 760px) and (max-height: 640px) { .lobby-id { right: calc(max(32px, 50vw - 520px) + 98px); } }
 
   /* ---------- 상점 ---------- */
   #shopScientistCanvas { position: absolute; right: -6px; top: 2px; width: 140px; height: 140px; pointer-events: none; }
@@ -876,7 +880,13 @@
   .cloud-box { display: grid; gap: 8px; margin-top: 8px; }
   .cloud-line { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; }
   .cloud-pill { padding: 1px 9px; background: var(--paper); font-size: 12px; font-weight: 900; white-space: nowrap; }
-  .cloud-pill.is-online, .cloud-pill.is-google { background: var(--green); color: #fff; } .cloud-pill.is-offline { background: var(--dim); color: #fff; }
+  .cloud-pill.is-online { background: var(--green); color: #fff; }
+  /* THRE3RIC ID 버튼의 자리. 버튼은 늦게 오므로 칸을 먼저 비워 둔다. 버튼 안쪽은 ID 파일이 그린다 */
+  .id-slot { --host-radius: 16px; --host-cut: 0px; --host-align: start; position: relative; display: grid; align-items: center; min-height: 62px; }
+  .id-slot-note { grid-area: 1 / 1; padding: 0 14px; font-size: 14px; line-height: 1.4; text-align: center; color: var(--mute); }
+  .id-slot-note.is-boxed { min-height: 62px; display: grid; place-items: center; background: var(--paper); border-radius: var(--rad); }
+  .id-slot > #settingsIdSlot { grid-area: 1 / 1; }
+  .cloud-box .two-btn { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
   .cloud-note { font-size: 13px; line-height: 1.45; color: var(--mute); }
   .set-row .sec-title, #settingsModal .sec-title { margin-top: 20px; } #settingsModal .sec-title:first-child { margin-top: 0; }
   #settingsModal .input-row { margin-top: 8px; } #settingsModal .cloud-box .input-row { margin: 0; }
@@ -1095,6 +1105,7 @@
     .chapter-nav { position: absolute; left: 0; top: 78px; flex-direction: row-reverse; } .chapter-nav .plate-btn { width: 48px; height: 42px; }
     .side-stickers { right: 16px; top: calc(68px + var(--sat)); bottom: auto; flex-direction: row; gap: 10px; min-height: 0; }
     .round-sticker { width: 62px; height: 62px; font-size: 12px; }
+    .lobby-id { right: 164px; top: calc(72px + var(--sat)); bottom: auto; }
     .play-dock { height: 120px; }
     .name-slab { left: 16px; bottom: 14px; min-width: 200px; } .name-text { font-size: 26px; }
     .launch-row { left: auto; right: 16px; width: 41vw; bottom: 14px; height: 74px; } .launch-btn { font-size: 42px; } .launch-cost { font-size: 20px; }
@@ -1128,7 +1139,7 @@
 <div id="lobbyScreen" data-tab="Play">
   <div class="lobby-topbar">
     <button id="profilePillBtn" type="button" class="profile-plate" aria-label="내 정보와 설정">
-      <span id="cloudStatusDot" class="cloud-status-dot" title="클라우드 동기화 상태"></span>
+      <span id="cloudStatusDot" class="cloud-status-dot"></span>
       <span id="topProfileLv" class="num">LV 1</span>
       <span class="profile-xp"><span id="topProfileXpFill"></span></span>
     </button>
@@ -1228,6 +1239,7 @@
           <button id="openSupplyHubBtn" type="button" class="round-sticker"><span id="supplyHubRailBadge" class="dot"></span><span class="ico" data-ico="gift" data-size="30"></span>보급함</button>
           <button id="openSeasonHubBtn" type="button" class="round-sticker"><span id="seasonHubRailBadge" class="dot"></span><span class="ico" data-ico="crown" data-size="30"></span>패스</button>
         </div>
+        <div id="lobbyIdSlot" class="lobby-id" role="group" aria-label="THRE3RIC ID"></div>
 
         <div class="play-dock">
           <button id="playResonanceStrip" type="button" class="res-strip" style="display:none;">색채 공명 <b id="playResCountText">1 / 14</b><span class="bar"><span id="playResBarFill"></span></span></button>
@@ -1636,20 +1648,38 @@
     <div class="set-row"><div class="set-label"><b>왼손잡이</b><span>꽥! 버튼을 왼쪽에 둬요</span></div><button id="leftHandedToggleBtn" type="button" class="toggle is-on">켬</button></div>
     <div class="set-row"><div class="set-label"><b>게임 방법</b></div><button id="openGuideBtn" type="button" class="toggle">보기</button></div>
     <div class="set-row" id="sandboxSettingRow"><div class="set-label"><b>체험 모드</b><span>오리 15종을 모두 써 봐요. 끄면 원래 기록으로 돌아가요</span></div><button id="sandboxToggleBtn" type="button" class="toggle is-on">켬</button></div>
-    <h3 class="sec-title">계정</h3>
-    <div id="cloudAccountBox" class="cloud-box">
-      <div class="cloud-line"><span id="cloudAccountMeta">계정 확인 중</span><span id="cloudStatusPill" class="cloud-pill">연결 중</span></div>
-      <div class="input-row"><input id="cloudNicknameInput" type="text" maxlength="20" placeholder="랭킹에 보일 이름" aria-label="닉네임"><button id="cloudSaveNickBtn" type="button" class="btn btn-gray">저장</button></div>
+    <h3 class="sec-title">THRE3RIC ID</h3>
+    <div class="cloud-box">
+      <div class="cloud-line"><span id="idMeta">게스트로 하고 있어요</span><span id="cloudStatusPill" class="cloud-pill">이 기기에만 저장</span></div>
+      <div class="id-slot"><span id="idSlotNote" class="id-slot-note is-boxed">불러오는 중이에요</span><div id="settingsIdSlot"></div></div>
+      <div class="cloud-note" id="idNotice" role="status"></div>
+      <div class="input-row" id="nickRow"><input id="nickInput" type="text" maxlength="20" placeholder="랭킹에 보일 이름" aria-label="닉네임"><button id="nickSaveBtn" type="button" class="btn btn-gray">저장</button></div>
+      <div class="set-row" id="asideRow" style="display:none;"><div class="set-label"><b>따로 둔 기록</b><span id="asideRowText"></span></div><button id="asideOpenBtn" type="button" class="toggle">합치기</button></div>
       <div class="two-btn">
-        <button id="cloudGoogleBtn" type="button" class="btn btn-ink"><span class="ico" data-ico="google" data-size="17"></span><span id="cloudGoogleBtnText">Google 연동</span></button>
-        <button id="cloudSyncNowBtn" type="button" class="btn btn-gray">지금 동기화</button>
+        <button id="idFindBtn" type="button" class="btn btn-gray">예전 기록 찾기</button>
+        <button id="idOutBtn" type="button" class="btn btn-gray" style="display:none;">로그아웃</button>
       </div>
-      <div class="cloud-note"><span id="cloudNoticeText">Google 계정을 연동하면 다른 기기에서도 이어서 할 수 있어요.</span> <span id="cloudLastSyncMeta"></span></div>
     </div>
     <h3 class="sec-title">백업 코드</h3>
     <div class="input-row"><input id="saveCodeInput" type="text" placeholder="여기에 코드 붙여넣기" aria-label="백업 코드"><button id="importSaveBtn" type="button" class="btn btn-gray">불러오기</button><button id="exportSaveBtn" type="button" class="btn btn-gray">만들기</button></div>
     <div id="saveCodeStatus" class="cloud-note"></div>
-    <div class="set-row"><div class="set-label"><b>기록 지우기</b><span>모든 재화·오리·기록이 사라져요</span></div><button id="resetSaveBtn" type="button" class="toggle is-danger">초기화</button></div>
+    <div class="set-row"><div class="set-label"><b>기록 지우기</b><span id="resetNote">모든 재화·오리·기록이 사라져요</span></div><button id="resetSaveBtn" type="button" class="toggle is-danger">초기화</button></div>
+  </div>
+</div>
+
+<div id="asideModal" class="modal-backdrop">
+  <div class="modal-box" style="--w:360px" role="dialog" aria-modal="true" aria-labelledby="asideTitle">
+    <button id="closeX_asideModal" class="modal-x" type="button" aria-label="닫기"></button>
+    <h2 id="asideTitle" class="modal-title">따로 있던 기록이 있어요</h2>
+    <div class="confirm-body">
+      <div class="confirm-desc">ID를 연결하기 전에 이 기기에서 하던 기록이에요. 합치면 두 기록이 모두 남아요.</div>
+      <div class="confirm-bal"><b>이 기기의 기록</b><br><span id="asideHere"></span></div>
+      <div class="confirm-bal"><b>내 ID의 기록</b><br><span id="asideMine"></span></div>
+    </div>
+    <div class="modal-actions">
+      <button id="asideLeaveBtn" type="button" class="btn btn-gray">따로 두기</button>
+      <button id="asideJoinBtn" type="button" class="btn btn-yellow">합치기</button>
+    </div>
   </div>
 </div>
 
@@ -1953,7 +1983,6 @@ const ICONS = (() => {
     chev_left: s('M21.4 3L6.4 16L21.4 29L26 24L17 16L26 8Z', Y, 17, 16, 0.86, 0, -0.3), chev_right: s('M10.6 3L25.6 16L10.6 29L6 24L15 16L6 8Z', Y, 15, 16, 0.86, 0, -0.3),
     infinity: ol('M16 16C13.4 12 11.4 9.6 8.4 9.6C5 9.6 3.4 12.6 3.4 16C3.4 19.4 5 22.4 8.4 22.4C11.4 22.4 13.4 20 16 16C18.6 12 20.6 9.6 23.6 9.6C27 9.6 28.6 12.6 28.6 16C28.6 19.4 27 22.4 23.6 22.4C20.6 22.4 18.6 20 16 16Z', Y[0], 3.6),
     cloud_sync: s(CLOUD, W, 16, 15, 0.88) + ol('M10.4 17L14.6 21.2L22 12.8', G[0], 3),
-    google: `<circle cx="16" cy="16" r="14" fill="#fff"/><path d="M27.2 16.3c0-.9-.1-1.6-.2-2.3H16v4.4h6.4a5.5 5.5 0 0 1-2.4 3.6v3h3.8c2.300-2.100 3.400-5.100 3.400-8.700z" fill="#4285F4"/><path d="M16 28c3.200 0 5.900-1.100 7.800-2.900l-3.800-3c-1.100.7-2.400 1.100-4 1.100-3.100 0-5.700-2.100-6.600-4.900H5.500v3C7.500 25.400 11.400 28 16 28z" fill="#34A853"/><path d="M9.400 18.300a7.300 7.300 0 0 1 0-4.600v-3H5.500a12 12 0 0 0 0 10.700z" fill="#FBBC05"/><path d="M16 8.800c1.700 0 3.300.6 4.500 1.800l3.400-3.400A12 12 0 0 0 5.500 10.700l3.900 3c.9-2.800 3.500-4.900 6.600-4.900z" fill="#EA4335"/>`
   };
 })();
 
@@ -3044,10 +3073,57 @@ const SAVE_RULES = (() => {
     seenTutorial: on, checkInDay: int(0, 6),
     stats: map(int(0, 1e8), () => ['totalKills', 'runsPlayed', 'bossesKilled', 'totalJustDodges', 'totalRelics', 'totalEvos']),
     soundMuted: on, soundVolume: num(0, 1), musicVolume: num(0, 1), bgmEnabled: on, hapticEnabled: on, leftHanded: on, showDmgNums: on, screenShakeEnabled: on,
-    graphicsQuality: pick(() => ['high', 'medium']), playerName: text(20), schemaVersion: int(1, 2)
+    graphicsQuality: pick(() => ['high', 'medium']), playerName: text(20), nameAt: time(), schemaVersion: int(1, 2)
   };
 })();
 SAVE_KIND.levels = (v, d) => Array.isArray(v) ? [Array.from(new Set(v.filter(n => Number.isInteger(n) && n >= 1 && n <= 99))), v.length <= 99 && v.every(n => Number.isInteger(n))] : [d, false];
+
+/* ---------------------------------------------------------------------------
+   합치기 표. 두 기록이 서로 따로 바뀌었을 때만 쓴다(기기와 ID, 게스트와 ID, 예전 저장소와 기기).
+   같은 것을 다시 합쳐도, 앞뒤를 바꿔도, 셋을 어떻게 묶어도 결과가 같아야 한다.
+   새 저장 항목은 여기에도 넣는다. 빠뜨리면 tools/id-check.js가 알려 준다.
+
+   | 남기는 법                              | 저장 항목 |
+   |----------------------------------------|-----------|
+   | 큰 값                                  | coins gems dna energy maxEnergy trophies accountLv accountXp bestEndlessSec bossRushClears maxComboEver chestPityCount bpXp |
+   |                                        | lastFreeSupplyTime lastPatrolTime lastEnergyTime updatedAt schemaVersion dailyOpsClearedDay(늦은 날) |
+   | 칸마다 큰 값                           | chapterMastery bestTimes duckStars duckShards equipLevels stats |
+   | 모두 합침                              | unlockedDucks firstClearedChapters claimedTrophies claimedAchievements claimedStamps claimedChapterChests codexWeapons codexMobs bpClaimedFree bpClaimedPrem |
+   | 한쪽이라도 있으면 있음                 | bpPremium seenTutorial, 칸마다 talents |
+   | 퀘스트: 늦은 날 것, 같은 날이면 합침   | dailyQuestDayKey / dailyQuestStats(칸마다 큰 값) claimedQuests dailyChestClaimed(모두) |
+   | 상점: 늦은 날 것, 같은 날이면 합침     | shopDayKey / shopExchangeCounts(칸마다 큰 값) shopRerollsUsed(큰 값) · shopDailySeed claimedDeals는 목록을 더 많이 바꾼 쪽, 같으면 모두 |
+   | 출석: 마지막에 출석한 쪽               | lastCheckInTime / checkInDay |
+   | 이름: 마지막에 정한 것                 | nameAt / playerName |
+   | 고른 것과 설정: 더 최근에 저장한 쪽    | selectedDuck squadWingmen selectedChapter gameMode selectedDifficulty soundMuted soundVolume musicVolume bgmEnabled hapticEnabled leftHanded showDmgNums screenShakeEnabled graphicsQuality |
+   | 기록이 아님(늘 비움)                   | sandbox realUnlockedDucks |
+
+   패스는 시즌이 바뀌어도 새로 시작하지 않아 "최근 쪽"으로 고르면 보석으로 산 프리미엄이 사라진다. 그래서 하루 기록이 아니라 쌓이는 기록으로 다룬다.
+   --------------------------------------------------------------------------- */
+const MERGE_RULES = (() => {
+  const rules = {}, set = (how, names, by) => names.split(' ').forEach(k => { rules[k] = { how, by }; });
+  const bigger = (a, b) => a > b ? a : b, either = (a, b) => a || b;
+  const every = (a, b) => Array.from(new Set(a.concat(b))).sort((x, y) => x < y ? -1 : x > y ? 1 : 0);
+  const cells = how => (a, b) => { const out = {}; every(Object.keys(a), Object.keys(b)).forEach(k => { out[k] = !_own(a, k) ? b[k] : !_own(b, k) ? a[k] : how(a[k], b[k]); }); return out; };
+  set(bigger, 'coins gems dna energy maxEnergy trophies accountLv accountXp bestEndlessSec bossRushClears maxComboEver chestPityCount bpXp lastFreeSupplyTime lastPatrolTime lastEnergyTime updatedAt schemaVersion dailyOpsClearedDay dailyQuestDayKey shopDayKey lastCheckInTime nameAt');
+  set(cells(bigger), 'chapterMastery bestTimes duckStars duckShards equipLevels stats');
+  set(every, 'unlockedDucks firstClearedChapters claimedTrophies claimedAchievements claimedStamps claimedChapterChests codexWeapons codexMobs bpClaimedFree bpClaimedPrem');
+  set(either, 'bpPremium seenTutorial sandbox realUnlockedDucks'); set(cells(either), 'talents');
+  // by가 있으면 그 값이 큰 쪽 것만 남기고, 같을 때 합친다
+  const quest = s => [s.dailyQuestDayKey], shop = s => [s.shopDayKey];
+  set(cells(bigger), 'dailyQuestStats', quest); set(every, 'claimedQuests dailyChestClaimed', quest);
+  set(cells(bigger), 'shopExchangeCounts', shop); set(bigger, 'shopRerollsUsed', shop);
+  set(bigger, 'shopDailySeed', s => [s.shopDayKey, s.shopRerollsUsed]); set(every, 'claimedDeals', s => [s.shopDayKey, s.shopRerollsUsed, s.shopDailySeed]);
+  set(bigger, 'checkInDay', s => [s.lastCheckInTime]); set(bigger, 'playerName', s => [s.nameAt]);
+  const choices = 'selectedDuck squadWingmen selectedChapter gameMode selectedDifficulty soundMuted soundVolume musicVolume bgmEnabled hapticEnabled leftHanded showDmgNums screenShakeEnabled graphicsQuality';
+  // 저장한 때까지 같으면 내용으로 순서를 정한다. 그래야 앞뒤를 바꿔도 같다
+  set(a => a, choices, s => [s.updatedAt, JSON.stringify(choices.split(' ').map(k => s[k]))]);
+  return rules;
+})();
+const DEVICE_SETTINGS = ['soundMuted', 'soundVolume', 'musicVolume', 'bgmEnabled', 'hapticEnabled', 'leftHanded', 'showDmgNums', 'screenShakeEnabled', 'graphicsQuality'];
+/** 놀지 않아도 저절로 바뀌는 것. 이것만 달라진 기록은 바뀌지 않은 것으로 본다. 아니면 날마다 "둘 다 바뀌었다"가 되어 다른 기기에서 쓴 옥수수가 되살아난다 */
+const SAVE_DRIFT = new Set('energy lastEnergyTime lastPatrolTime updatedAt nameAt schemaVersion sandbox realUnlockedDucks dailyQuestDayKey dailyQuestStats claimedQuests dailyChestClaimed shopDayKey shopDailySeed shopRerollsUsed shopExchangeCounts claimedDeals'.split(' '));
+/** 바꿔도 "했다"고 치지 않는 것 */
+const SAVE_CHOICES = new Set([...DEVICE_SETTINGS, 'selectedDuck', 'squadWingmen', 'selectedChapter', 'gameMode', 'selectedDifficulty', 'seenTutorial']);
 const SAVE_CODE_MAX = 60000;        // 백업 코드 길이 상한 (정상 세이브는 1만 자 안쪽)
 const SAVE_KEEP_KEY = SAVE_KEY + '_keep';     // 백업 코드를 불러오기 직전의 기록
 const SAVE_BROKEN_KEY = SAVE_KEY + '_broken'; // 읽지 못한 기록 원본
@@ -3069,6 +3145,8 @@ const SaveManager = {
       data.musicVolume = Math.round(Math.min(0.6, data.soundVolume * 0.8) * 100) / 100;
       if (data.soundMuted) data.bgmEnabled = false;
     }
+    if (!data.playerName) data.nameAt = 0;
+    else if (!_own(raw, 'nameAt')) data.nameAt = _own(raw, 'updatedAt') ? data.updatedAt : 0; // 이름을 정한 때를 적지 않던 기록
     return { data: this.settle(data), bad };
   },
 
@@ -3158,17 +3236,25 @@ const SaveManager = {
       screenShakeEnabled: true,
       graphicsQuality: 'high',
       playerName: '',
+      nameAt: 0,
       schemaVersion: 2,
       updatedAt: Date.now()
     };
   },
 
+  owner: '',    // 이 기기 기록의 주인. ID의 번호이고, 비어 있으면 게스트. 기록과 한 덩어리로 적어 둘이 어긋나지 않게 한다
+  fresh: true,  // 읽을 기록이 없어 새로 만들었다
+  stored: true, // 마지막 저장이 기기에 적혔다
+
   load() {
     let raw = null;
+    this.owner = ''; this.fresh = true;
     try {
       raw = localStorage.getItem(SAVE_KEY);
       if (!raw) return this.createDefault();
-      const { data } = this.inspect(JSON.parse(raw));
+      const parsed = JSON.parse(raw), { data } = this.inspect(parsed);
+      this.fresh = !_isMap(parsed);
+      if (!this.fresh && typeof parsed.idOwner === 'string') this.owner = parsed.idOwner;
       this.tickEnergy(data);
       return data;
     } catch (e) {
@@ -3217,80 +3303,52 @@ const SaveManager = {
   },
 
   cloudSyncHook: null,
-  _cloudSyncTimer: null,
 
   registerCloudSync(fn) {
     this.cloudSyncHook = typeof fn === 'function' ? fn : null;
   },
 
-  /** 기기 기록과 클라우드 기록을 합친다. 클라우드에서 형식·범위가 틀린 항목은 기기 값을 쓴다 */
+  /** 저장소에서 온 기록을 기기 기록에 합친다. 이 게임의 기록이 아니면 기기 기록을 그대로 돌려준다 */
   mergeCloudSave(localData, cloudRaw) {
-    if (!_isMap(cloudRaw) || !Array.isArray(cloudRaw.unlockedDucks)) return localData;
-    const cloudData = this.inspect(cloudRaw, localData).data;
-    const localRuns = (localData.stats && localData.stats.runsPlayed) || 0;
-    const cloudRuns = (cloudData.stats && cloudData.stats.runsPlayed) || 0;
-    const localScore = (localData.trophies || 0) * 10 + localRuns * 25 + (localData.accountLv || 1) * 50;
-    const cloudScore = (cloudData.trophies || 0) * 10 + cloudRuns * 25 + (cloudData.accountLv || 1) * 50;
-    const preferCloud = cloudScore > localScore || (cloudScore === localScore && (cloudData.updatedAt || 0) > (localData.updatedAt || 0));
-    const primary = preferCloud ? cloudData : localData;
-    const secondary = preferCloud ? localData : cloudData;
-    const base = Object.assign(this.createDefault(), primary);
-    base.unlockedDucks = Array.from(new Set([...(localData.unlockedDucks || []), ...(cloudData.unlockedDucks || []), 'yellow']));
-    base.firstClearedChapters = Array.from(new Set([...(localData.firstClearedChapters || []), ...(cloudData.firstClearedChapters || [])]));
-    base.codexWeapons = Array.from(new Set([...(localData.codexWeapons || []), ...(cloudData.codexWeapons || []), 'feather_dart']));
-    base.codexMobs = Array.from(new Set([...(localData.codexMobs || []), ...(cloudData.codexMobs || [])]));
-    base.claimedAchievements = Array.from(new Set([...(localData.claimedAchievements || []), ...(cloudData.claimedAchievements || [])]));
-    base.claimedStamps = Array.from(new Set([...(localData.claimedStamps || []), ...(cloudData.claimedStamps || [])]));
-    const rawW = Array.isArray(primary.squadWingmen) ? primary.squadWingmen : (Array.isArray(secondary.squadWingmen) ? secondary.squadWingmen : [null, null]);
-    const usedCloudW = new Set([base.selectedDuck || 'yellow']);
-    base.squadWingmen = [0, 1].map(i => {
-      const wid = rawW[i];
-      if (wid && !usedCloudW.has(wid) && base.unlockedDucks.includes(wid)) { usedCloudW.add(wid); return wid; }
-      return null;
-    });
-    base.bestTimes = Object.assign({ park: 0, city: 0, beach: 0, desert: 0, glacier: 0, volcano: 0, night: 0, void: 0 }, primary.bestTimes || {});
-    Object.keys(base.bestTimes).forEach(k => {
-      base.bestTimes[k] = Math.max(Number(localData.bestTimes && localData.bestTimes[k]) || 0, Number(cloudData.bestTimes && cloudData.bestTimes[k]) || 0);
-    });
-    base.stats = Object.assign({ totalKills: 0, runsPlayed: 0, bossesKilled: 0, totalJustDodges: 0, totalRelics: 0, totalEvos: 0 }, primary.stats || {});
-    base.stats.totalKills = Math.max(Number(localData.stats && localData.stats.totalKills) || 0, Number(cloudData.stats && cloudData.stats.totalKills) || 0);
-    base.stats.runsPlayed = Math.max(Number(localData.stats && localData.stats.runsPlayed) || 0, Number(cloudData.stats && cloudData.stats.runsPlayed) || 0);
-    base.stats.totalJustDodges = Math.max(Number(localData.stats && localData.stats.totalJustDodges) || 0, Number(cloudData.stats && cloudData.stats.totalJustDodges) || 0);
-    base.stats.totalRelics = Math.max(Number(localData.stats && localData.stats.totalRelics) || 0, Number(cloudData.stats && cloudData.stats.totalRelics) || 0);
-    base.stats.totalEvos = Math.max(Number(localData.stats && localData.stats.totalEvos) || 0, Number(cloudData.stats && cloudData.stats.totalEvos) || 0);
-    base.stats.bossesKilled = Math.max(Number(localData.stats && localData.stats.bossesKilled) || 0, Number(cloudData.stats && cloudData.stats.bossesKilled) || 0);
-    base.bestEndlessSec = Math.max(Number(localData.bestEndlessSec) || 0, Number(cloudData.bestEndlessSec) || 0);
-    base.bossRushClears = Math.max(Number(localData.bossRushClears) || 0, Number(cloudData.bossRushClears) || 0);
-    base.maxComboEver = Math.max(Number(localData.maxComboEver) || 0, Number(cloudData.maxComboEver) || 0);
-    base.equipLevels = Object.assign({ weapon: 1, necklace: 1, glove: 1, vest: 1, belt: 1, boots: 1 }, primary.equipLevels || {});
-    base.duckStars = Object.assign({ yellow: 1 }, primary.duckStars || {});
-    base.duckShards = Object.assign({}, primary.duckShards || {});
-    base.talents = Object.assign({}, primary.talents || {});
-    base.chestPityCount = Math.max(0, Math.min(9, Math.floor(Math.max(Number(localData.chestPityCount) || 0, Number(cloudData.chestPityCount) || 0))));
-    base.shopDayKey = typeof primary.shopDayKey === 'string' ? primary.shopDayKey : '';
-    base.shopDailySeed = Math.floor(Number(primary.shopDailySeed) || 0);
-    base.shopRerollsUsed = Math.max(0, Math.floor(Number(primary.shopRerollsUsed) || 0));
-    base.shopExchangeCounts = (primary.shopExchangeCounts && typeof primary.shopExchangeCounts === 'object' && !Array.isArray(primary.shopExchangeCounts)) ? Object.assign({}, primary.shopExchangeCounts) : {};
-    base.selectedDifficulty = ['normal', 'elite', 'nightmare'].includes(localData.selectedDifficulty) ? localData.selectedDifficulty : 'normal';
-    base.chapterMastery = Object.assign({ park: 0, city: 0, beach: 0, desert: 0, glacier: 0, volcano: 0, night: 0, void: 0 }, primary.chapterMastery || {});
-    Object.keys(base.chapterMastery).forEach(k => {
-      base.chapterMastery[k] = Math.max(
-        Math.floor(Number(localData.chapterMastery && localData.chapterMastery[k]) || 0),
-        Math.floor(Number(cloudData.chapterMastery && cloudData.chapterMastery[k]) || 0),
-        base.firstClearedChapters.includes(k) ? 1 : 0
-      );
-    });
-    base.dailyOpsClearedDay = [localData.dailyOpsClearedDay || '', cloudData.dailyOpsClearedDay || ''].sort().pop() || '';
-    base.dailyQuestDayKey = typeof primary.dailyQuestDayKey === 'string' ? primary.dailyQuestDayKey : '';
-    base.dailyQuestStats = Object.assign({ runs: 0, kills: 0, bosses: 0, levelUps: 0, opsOrShop: 0 }, primary.dailyQuestStats || {});
-    base.dailyChestClaimed = Array.isArray(primary.dailyChestClaimed) ? Array.from(new Set(primary.dailyChestClaimed)) : [];
-    base.playerName = Array.from(String(primary.playerName || secondary.playerName || '').trim()).slice(0, 20).join('');
-    base.leftHanded = !!(localData.leftHanded);
-    base.sandbox = false;
-    base.realUnlockedDucks = null;
-    base.schemaVersion = 2;
-    base.updatedAt = Math.max(Number(localData.updatedAt) || 0, Number(cloudData.updatedAt) || 0, Date.now());
-    return this.settle(base);
+    return _isMap(cloudRaw) && Array.isArray(cloudRaw.unlockedDucks) ? this.merge(localData, cloudRaw) : localData;
+  },
+
+  /** 두 기록을 MERGE_RULES대로 합쳐 새 기록을 만든다. 넣은 기록은 바꾸지 않는다 */
+  merge(a, b) {
+    const ours = v => _isMap(v) && Array.isArray(v.unlockedDucks);
+    const x = this.tidy(ours(a) ? a : b), y = this.tidy(ours(b) ? b : a), out = {};
+    const compare = (p, q) => { for (let i = 0; i < p.length; i++) if (p[i] !== q[i]) return p[i] > q[i] ? 1 : -1; return 0; };
+    for (const key of Object.keys(MERGE_RULES)) {
+      const { how, by } = MERGE_RULES[key], side = by ? compare(by(x), by(y)) : 0;
+      out[key] = side ? how((side > 0 ? x : y)[key], (side > 0 ? x : y)[key]) : how(x[key], y[key]);
+    }
+    // 목록을 바꿔도 오늘의 무료 선물은 받은 것으로 남는다
+    if (x.shopDayKey === y.shopDayKey && !out.claimedDeals.includes('deal_free') && x.claimedDeals.concat(y.claimedDeals).includes('deal_free')) out.claimedDeals = out.claimedDeals.concat('deal_free').sort();
+    return this.tidy(out);
+  },
+
+  /** 깨끗이 옮기되 없는 시각을 지금으로 채우지 않는다. 채우면 합칠 때마다 결과가 달라진다 */
+  tidy(raw) {
+    const { data } = this.inspect(raw);
+    ['updatedAt', 'lastPatrolTime', 'lastEnergyTime'].forEach(k => { if (!_isMap(raw) || typeof raw[k] !== 'number') data[k] = 0; });
+    if (_isMap(raw) && raw.updatedAt === 0) data.updatedAt = 0;
+    return data;
+  },
+
+  /** 기록의 지문. 저절로 바뀌는 것(SAVE_DRIFT)과 목록의 차례는 보지 않는다 */
+  sum(raw) {
+    const { data } = this.inspect(raw);
+    const flat = (v, key) => Array.isArray(v) ? (key === 'squadWingmen' ? v : v.slice().sort()) : _isMap(v) ? Object.keys(v).sort().map(k => [k, v[k]]) : v;
+    const text = JSON.stringify(Object.keys(SAVE_RULES).filter(k => !SAVE_DRIFT.has(k)).map(k => flat(data[k], k)));
+    let h = 0xdeadbeef, g = 0x41c6ce57;
+    for (let i = 0; i < text.length; i++) { const c = text.charCodeAt(i); h = Math.imul(h ^ c, 2654435761); g = Math.imul(g ^ c, 1597334677); }
+    return (h >>> 0).toString(36) + (g >>> 0).toString(36) + text.length.toString(36);
+  },
+
+  /** 하나라도 한 것이 있는가. 켜 보기만 한 기록은 아니다 */
+  played(raw) {
+    const { data } = this.inspect(raw), def = this.createDefault();
+    return Object.keys(SAVE_RULES).some(k => !SAVE_DRIFT.has(k) && !SAVE_CHOICES.has(k) && JSON.stringify(data[k]) !== JSON.stringify(def[k]));
   },
 
   save(data, opts) {
@@ -3299,14 +3357,11 @@ const SaveManager = {
         data.schemaVersion = 2;
         if (!opts || !opts.preserveTimestamp) data.updatedAt = Date.now();
       }
-      localStorage.setItem(SAVE_KEY, JSON.stringify(data));
-      if (!(opts && opts.skipCloud) && this.cloudSyncHook && data && !data.sandbox) {
-        if (this._cloudSyncTimer) clearTimeout(this._cloudSyncTimer);
-        this._cloudSyncTimer = setTimeout(() => {
-          try { this.cloudSyncHook(data); } catch (e) {}
-        }, 2500);
-      }
+      this.stored = false;
+      localStorage.setItem(SAVE_KEY, JSON.stringify(this.owner ? Object.assign({}, data, { idOwner: this.owner }) : data));
+      this.stored = true;
     } catch (e) { /* storage disabled in private mode */ }
+    if (!(opts && opts.skipCloud) && this.cloudSyncHook && data && !data.sandbox) this.cloudSyncHook(data);
   },
 
   toggleSandbox(data) {
@@ -11051,7 +11106,7 @@ const AppController = {
   resetConfirmTimer: null,
   rankMetric: 'trophies',
   leaderboardCache: {},
-  leaderboardLoading: false,
+  leaderboardJobs: {},
   _initialized: false,
 
   /** 화면 요소 찾기. 한 번 찾은 것은 기억한다. 다시 그려져 떨어져 나간 요소는 새로 찾는다 */
@@ -11084,6 +11139,12 @@ const AppController = {
       rBtn.textContent = '초기화';
       rBtn.className = 'toggle is-danger';
     }
+  },
+
+  disarmSignOut() {
+    this.outConfirmArmed = false;
+    clearTimeout(this.outConfirmTimer);
+    this.$('idOutBtn').textContent = '로그아웃';
   },
 
   showToast(msg, tone = '') {
@@ -11319,51 +11380,73 @@ const AppController = {
     if (this.$('rankMetricEndless')) this.$('rankMetricEndless').onclick = () => { SoundEngine.playClick(); this.rankMetric = 'bestEndlessSec'; this.refreshLeaderboard(false); };
     if (this.$('rankMetricKills')) this.$('rankMetricKills').onclick = () => { SoundEngine.playClick(); this.rankMetric = 'totalKills'; this.refreshLeaderboard(false); };
     if (this.$('refreshRankBtn')) this.$('refreshRankBtn').onclick = () => { SoundEngine.playClick(); this.refreshLeaderboard(true); };
-    if (this.$('cloudSaveNickBtn')) {
-      this.$('cloudSaveNickBtn').onclick = async () => {
-        const inp = this.$('cloudNicknameInput');
-        const cleaned = cleanName(inp ? inp.value : '');
-        if (!cleaned) {
-          SoundEngine.playDenied();
-          this.showToast('닉네임을 1~20자로 적어 주세요', 'warn');
-          return;
-        }
-        SoundEngine.playClaim();
-        this.save.playerName = cleaned;
-        SaveManager.save(this.save);
-        if (window.FirebaseBridge && typeof window.FirebaseBridge.syncNow === 'function') {
-          await window.FirebaseBridge.syncNow(this.save, { immediate: true, showToast: false });
-        }
-        this.refreshCloudUI();
-        if (this.activeTab === 'Challenge' && this.challengeSubTab === 'rank') this.refreshLeaderboard(true);
-        this.showToast(`닉네임을 ${cleaned}(으)로 바꿨어요`, 'good');
-      };
-    }
-    if (this.$('cloudGoogleBtn')) {
-      this.$('cloudGoogleBtn').onclick = async () => {
-        SoundEngine.playClick();
-        if (!window.FirebaseBridge) {
-          this.showToast('아직 연결하는 중이에요. 잠시 뒤에 눌러 주세요', 'warn');
-          return;
-        }
-        const st = window.FirebaseBridge.getState();
-        if (st.isGoogle) {
-          await window.FirebaseBridge.signOutGoogle();
-        } else {
-          await window.FirebaseBridge.signInGoogle();
-        }
-      };
-    }
-    if (this.$('cloudSyncNowBtn')) {
-      this.$('cloudSyncNowBtn').onclick = async () => {
-        SoundEngine.playClick();
-        if (!window.FirebaseBridge) {
-          this.showToast('아직 연결하는 중이에요. 잠시 뒤에 눌러 주세요', 'warn');
-          return;
-        }
-        await window.FirebaseBridge.syncNow(this.save, { immediate: true, showToast: true });
-      };
-    }
+    this.$('nickSaveBtn').onclick = () => {
+      const cleaned = cleanName(this.$('nickInput').value);
+      if (!cleaned) {
+        SoundEngine.playDenied();
+        this.showToast('닉네임을 1~20자로 적어 주세요', 'warn');
+        return;
+      }
+      SoundEngine.playClaim();
+      this.save.playerName = cleaned;
+      this.save.nameAt = Date.now();
+      SaveManager.save(this.save);
+      IdLink.renamed();
+      this.refreshCloudUI();
+      this.showToast(`닉네임을 ${cleaned}(으)로 바꿨어요`, 'good');
+    };
+    // Google 창은 누르는 순간 열려야 한다. 이 함수 앞에 기다림을 넣지 않는다
+    this.$('idFindBtn').onclick = () => {
+      const btn = this.$('idFindBtn'), asked = IdLink.find();
+      SoundEngine.playClick();
+      btn.disabled = true;
+      btn.textContent = '찾는 중이에요';
+      asked.then(ok => {
+        if (ok) SoundEngine.playClaim();
+        this.showToast(ok ? '예전 기록을 합쳤어요' : '예전에 연동한 기록이 없어요', ok ? 'good' : '');
+      }, e => {
+        const why = { closed: 'Google 창을 닫았어요', blocked: 'Google 창이 막혔어요. 한 번 더 눌러 주세요', offline: '인터넷 연결을 확인하고 다시 눌러 주세요' }[e && e.code];
+        this.showToast(why || '지금은 찾지 못했어요. 잠시 뒤에 다시 눌러 주세요', 'warn');
+      }).then(() => { btn.disabled = false; btn.textContent = '예전 기록 찾기'; });
+    };
+    this.$('idOutBtn').onclick = async () => {
+      const btn = this.$('idOutBtn');
+      if (!this.outConfirmArmed) {
+        this.outConfirmArmed = true;
+        btn.textContent = '정말요?';
+        SoundEngine.playDenied();
+        this.showToast('한 번 더 누르면 이 기기의 모든 작품에서 나가요', 'warn');
+        this.outConfirmTimer = setTimeout(() => this.disarmSignOut(), 4000);
+        return;
+      }
+      this.disarmSignOut();
+      SoundEngine.playClick();
+      btn.disabled = true;
+      try {
+        const r = await IdLink.signOut();
+        this.showToast(r.saved ? '로그아웃했어요' : '로그아웃했어요. 못 올린 기록은 다시 들어오면 올라가요');
+      } catch (e) { this.showToast('로그아웃하지 못했어요. 다시 눌러 주세요', 'warn'); }
+      btn.disabled = false;
+    };
+    // 누르고 있는 사이에 예전 저장소를 미리 받아 둔다
+    ['lobbyIdSlot', 'settingsIdSlot'].forEach(id => this.$(id).addEventListener('pointerdown', () => IdLink.prepareFind()));
+    this.$('asideOpenBtn').onclick = () => { SoundEngine.playClick(); this.askAside(IdLink.asideOf()); };
+    this.$('asideLeaveBtn').onclick = () => { SoundEngine.playClick(); this.closeAside(); };
+    this.$('asideJoinBtn').onclick = async () => {
+      const btn = this.$('asideJoinBtn');
+      btn.disabled = true;
+      const ok = await IdLink.joinAside().catch(() => false);
+      btn.disabled = false;
+      if (!ok) {
+        SoundEngine.playDenied();
+        this.showToast('지금은 합치지 못했어요. 다시 눌러 주세요', 'warn');
+        return;
+      }
+      this.$('asideModal').classList.remove('open');
+      SoundEngine.playClaim();
+      this.refreshCloudUI();
+      this.showToast('두 기록을 합쳤어요', 'good');
+    };
     if (this.$('claimAllChallengeBtn')) this.$('claimAllChallengeBtn').onclick = () => this.claimAllChallengeRewards();
     if (this.$('openCodexMobsBtn')) this.$('openCodexMobsBtn').onclick = () => { SoundEngine.playClick(); this.openCodexModal('mobs'); };
     if (this.$('openCodexWeaponsBtn')) this.$('openCodexWeaponsBtn').onclick = () => { SoundEngine.playClick(); this.openCodexModal('weapons'); };
@@ -11483,7 +11566,7 @@ const AppController = {
           rBtn.className = 'toggle is-armed';
         }
         SoundEngine.playDenied();
-        this.showToast('한 번 더 누르면 모든 기록이 지워져요', 'warn');
+        this.showToast(IdLink.who() ? '한 번 더 누르면 내 ID의 기록까지 지워져요' : '한 번 더 누르면 모든 기록이 지워져요', 'warn');
         if (this.resetConfirmTimer) clearTimeout(this.resetConfirmTimer);
         this.resetConfirmTimer = setTimeout(() => this.disarmResetConfirm(), 4000);
         return;
@@ -11491,6 +11574,7 @@ const AppController = {
       this.disarmResetConfirm();
       this.save = SaveManager.createDefault();
       SaveManager.save(this.save);
+      IdLink.sendRank(true).catch(() => {});
       SoundEngine.sync(this.save);
       this.$('settingsModal').classList.remove('open');
       this.refreshLobby();
@@ -11505,7 +11589,7 @@ const AppController = {
     this.$('claimPatrolBtn').onclick = () => this.claimPatrol();
 
     // Dismissible Lobby Modals: Backdrop tap + Top-Right Close X
-    const dismissibleModalIds = ['duckPickerModal', 'modeSelectModal', 'shopConfirmModal', 'supplyHubModal', 'checkInModal', 'patrolModal', 'chapterChestModal', 'battlePassModal', 'duckDetailModal', 'resonanceModal', 'codexModal', 'settingsModal', 'guideModal'];
+    const dismissibleModalIds = ['duckPickerModal', 'modeSelectModal', 'shopConfirmModal', 'supplyHubModal', 'checkInModal', 'patrolModal', 'chapterChestModal', 'battlePassModal', 'duckDetailModal', 'resonanceModal', 'codexModal', 'settingsModal', 'guideModal', 'asideModal'];
     dismissibleModalIds.forEach(mId => {
       const mEl = this.$(mId);
       if (mEl) {
@@ -11519,6 +11603,7 @@ const AppController = {
             mEl.classList.remove('open');
             if (mId === 'settingsModal') this.disarmResetConfirm();
             if (mId === 'shopConfirmModal') this._pendingShopConfirm = null;
+            if (mId === 'asideModal') this.closeAside();
           }
         });
       }
@@ -11528,6 +11613,7 @@ const AppController = {
           mEl.classList.remove('open');
           if (mId === 'settingsModal') this.disarmResetConfirm();
           if (mId === 'shopConfirmModal') this._pendingShopConfirm = null;
+          if (mId === 'asideModal') this.closeAside();
         };
       }
     });
@@ -11616,6 +11702,8 @@ const AppController = {
         if (GameEngine.active && !GameEngine.gameOver) {
           this.togglePause();
         } else if (!GameEngine.active) {
+          if (document.querySelector('[data-t3="window"]')) return; // ID 창이 스스로 닫힌다. 그 뒤의 창은 그대로 둔다
+          if (this.$('asideModal').classList.contains('open')) this.closeAside();
           ['guideModal', 'codexModal', 'duckDetailModal', 'resonanceModal', 'battlePassModal', 'chapterChestModal', 'patrolModal', 'checkInModal', 'duckPickerModal', 'modeSelectModal', 'shopConfirmModal', 'supplyHubModal', 'settingsModal'].forEach(mId => {
             const mEl = this.$(mId);
             if (mEl && mEl.classList && mEl.classList.contains('open')) mEl.classList.remove('open');
@@ -11636,7 +11724,7 @@ const AppController = {
       if (playStageEl) {
         playStageEl.addEventListener('pointerdown', e => {
           if (GameEngine.active || this.activeTab !== 'Play') return;
-          if (e.target && e.target.closest && e.target.closest('button')) return;
+          if (e.target && e.target.closest && e.target.closest('button, .lobby-id')) return;
           this._swipeActive = true;
           this._swipeStartX = e.clientX;
           this._swipeStartY = e.clientY;
@@ -11938,7 +12026,7 @@ const AppController = {
     s.dailyQuestStats = { runs: 0, kills: 0, bosses: 0, levelUps: 0, opsOrShop: 0 };
     s.claimedQuests = [];
     s.dailyChestClaimed = [];
-    SaveManager.save(s);
+    SaveManager.save(s, { preserveTimestamp: true }); // 날이 바뀌어 새로 시작한 것뿐이다
     return true;
   },
 
@@ -12141,7 +12229,7 @@ const AppController = {
     s.claimedDeals = [];
     s.shopRerollsUsed = 0;
     s.shopExchangeCounts = {};
-    SaveManager.save(s);
+    SaveManager.save(s, { preserveTimestamp: true });
     return true;
   },
 
@@ -13265,91 +13353,73 @@ const AppController = {
     if (sub === 'rank') this.refreshLeaderboard(false);
   },
 
+  /** THRE3RIC ID의 상태를 설정 창과 로비에 그린다. 저장이 되고 있다는 말은 내 ID일 때만 한다 */
   refreshCloudUI() {
-    const bridge = window.FirebaseBridge;
-    const st = bridge && typeof bridge.getState === 'function'
-      ? bridge.getState()
-      : { status: 'offline', isGoogle: false, isAnonymous: false, uid: null, email: '', displayName: '', lastSyncAt: 0, errorMsg: '' };
-    const isSandbox = !!(this.save && this.save.sandbox);
-    const dot = this.$('cloudStatusDot');
-    if (dot) {
-      dot.className = 'cloud-status-dot' + (
-        st.status === 'syncing' ? ' is-syncing' :
-        st.status === 'error' ? ' is-error' :
-        st.isGoogle ? ' is-google' :
-        st.uid ? ' is-guest' : ''
-      );
-      dot.title = st.isGoogle ? 'Google 계정에 저장 중' : (st.uid ? '자동 저장 중' : '이 기기에만 저장');
-    }
+    const { status, me, error } = IdLink.getState(), s = this.save;
+    this.$('cloudStatusDot').className = 'cloud-status-dot' + (me ? ' is-online' : '');
+    this.$('cloudStatusDot').title = me ? '내 ID에 저장하고 있어요' : '이 기기에만 저장하고 있어요';
     const pill = this.$('cloudStatusPill');
-    if (pill) {
-      let label = '이 기기에만 저장';
-      let cls = 'cloud-pill';
-      if (isSandbox) { label = '체험 모드'; cls += ' is-sandbox'; }
-      else if (st.status === 'syncing') { label = '저장하는 중'; cls += ' is-syncing'; }
-      else if (st.status === 'error') { label = '연결 오류'; cls += ' is-error'; }
-      else if (st.isGoogle) { label = 'Google 연동 중'; cls += ' is-google'; }
-      else if (st.uid) { label = '자동 저장 중'; cls += ' is-guest'; }
-      else if (st.status === 'file') { label = '이 기기에만 저장'; }
-      pill.textContent = label;
-      pill.className = cls;
-    }
-    const meta = this.$('cloudAccountMeta');
-    if (meta) {
-      if (st.isGoogle) {
-        meta.textContent = st.email || st.displayName || 'Google 계정';
-      } else if (st.uid) {
-        meta.textContent = `손님 #${st.uid.slice(-6).toUpperCase()}`;
-      } else if (st.status === 'file') {
-        meta.textContent = '웹 주소로 열면 계정을 쓸 수 있어요';
-      } else {
-        meta.textContent = st.errorMsg || '인터넷에 연결되지 않았어요';
-      }
-    }
-    const lastEl = this.$('cloudLastSyncMeta');
-    if (lastEl) {
-      if (st.lastSyncAt) {
-        const d = new Date(st.lastSyncAt);
-        const hh = String(d.getHours()).padStart(2, '0');
-        const mm = String(d.getMinutes()).padStart(2, '0');
-        lastEl.textContent = `마지막 저장 ${hh}:${mm}`;
-      } else {
-        lastEl.textContent = '';
-      }
-    }
-    const nickInp = this.$('cloudNicknameInput');
-    if (nickInp && document.activeElement !== nickInp) {
-      const currentNick = (this.save && this.save.playerName) || (st.uid ? `특공대 #${st.uid.slice(-4).toUpperCase()}` : '');
-      nickInp.value = Array.from(String(currentNick || '')).slice(0, 20).join('');
-    }
-    const gBtn = this.$('cloudGoogleBtn');
-    const gTxt = this.$('cloudGoogleBtnText');
-    if (gBtn && gTxt) {
-      if (st.isGoogle) {
-        gBtn.className = 'btn btn-gray';
-        gTxt.textContent = '로그아웃';
-      } else {
-        gBtn.className = 'btn btn-ink';
-        gTxt.textContent = 'Google 연동';
-      }
-      gBtn.disabled = st.status === 'file';
-    }
-    const syncBtn = this.$('cloudSyncNowBtn');
-    if (syncBtn) {
-      syncBtn.disabled = !st.uid || isSandbox || st.status === 'syncing';
-    }
-    const notice = this.$('cloudNoticeText');
-    if (notice) {
-      if (isSandbox) {
-        notice.textContent = '체험 모드에서는 계정 저장과 랭킹 등록을 멈춰요.';
-      } else if (st.errorMsg) {
-        notice.style.color = 'var(--tomato)';
-        notice.textContent = st.errorMsg;
-      } else {
-        notice.style.color = '';
-        notice.textContent = 'Google 계정을 연동하면 다른 기기에서도 이어서 할 수 있어요.';
-      }
-    }
+    pill.textContent = s.sandbox ? '체험 모드' : me ? '내 ID에 저장' : '이 기기에만 저장';
+    pill.className = 'cloud-pill' + (me && !s.sandbox ? ' is-online' : '');
+    this.$('idMeta').textContent = me ? '내 ID로 하고 있어요' : '게스트로 하고 있어요';
+    const note = this.$('idSlotNote');
+    note.style.display = this.idButtons.length ? 'none' : '';
+    note.textContent = status === 'loading' ? '불러오는 중이에요' : status === 'file' ? '웹 주소로 열면 ID를 쓸 수 있어요' : '지금은 ID를 부를 수 없어요';
+    const notice = this.$('idNotice');
+    notice.style.color = error ? 'var(--tomato)' : '';
+    notice.textContent = s.sandbox ? '체험 모드에서는 저장과 랭킹 등록을 멈춰요.' : error || (me ? '다른 기기에서도 이 ID로 이어서 할 수 있어요.' : 'ID를 연결하면 휴대폰을 바꿔도 이어서 할 수 있어요.');
+    this.$('nickRow').style.display = me ? 'none' : ''; // 연결하면 ID의 이름을 쓴다
+    const nick = this.$('nickInput');
+    if (document.activeElement !== nick) nick.value = IdLink.myName();
+    this.$('idFindBtn').style.display = status === 'file' ? 'none' : '';
+    this.$('idOutBtn').style.display = me ? '' : 'none';
+    this.$('resetNote').textContent = me ? '내 ID에 저장된 기록까지 모두 사라져요' : '모든 재화·오리·기록이 사라져요';
+    const aside = IdLink.asideOf();
+    this.$('asideRow').style.display = aside ? '' : 'none';
+    if (aside) this.$('asideRowText').textContent = this.saveLine(aside);
+    if (this.activeTab === 'Challenge' && this.challengeSubTab === 'rank') this.refreshLeaderboard(false);
+  },
+
+  /** 기록을 한 줄로 */
+  saveLine(data) {
+    const s = SaveManager.inspect(data).data;
+    return `LV ${s.accountLv} · 오리 ${s.unlockedDucks.length}마리 · 트로피 ${s.trophies.toLocaleString()}`;
+  },
+
+  idButtons: [],
+  /** ID 버튼을 로비와 설정의 빈 칸에 놓는다. 비우려면 null */
+  mountIdButtons(t3) {
+    this.idButtons.forEach(remove => remove());
+    this.idButtons = t3 ? [t3.button(this.$('lobbyIdSlot'), { look: 'ink', label: '연결' }), t3.button(this.$('settingsIdSlot'), { look: 'blue' })] : [];
+    this.refreshCloudUI();
+  },
+
+  /** 들고 있던 기록이 통째로 바뀌었다. 소리와 화면을 새 기록에 맞춘다 */
+  saveReplaced() {
+    SoundEngine.sync(this.save);
+    this.leaderboardCache = {};
+    this.refreshSettingsUI();
+    if (!GameEngine.active) this.refreshLobby();
+  },
+
+  /** 로비가 한가한가. 인트로, 전투, 열린 창 위에 다른 창을 겹치지 않는다 */
+  isCalm() {
+    return !document.hidden && !GameEngine.active && !document.querySelector('.modal-backdrop.open, .full-sheet.open, #studioCover, [data-thre3ric-splash], [data-t3="window"]');
+  },
+
+  askAside(data) {
+    if (!data) return;
+    this.$('asideHere').textContent = this.saveLine(data);
+    this.$('asideMine').textContent = this.saveLine(this.save);
+    this.$('asideModal').classList.add('open');
+  },
+
+  /** 고르지 않고 닫아도 따로 둔다. 설정에서 다시 합칠 수 있다 */
+  closeAside() {
+    this.$('asideModal').classList.remove('open');
+    IdLink.leaveAside();
+    this.refreshCloudUI();
+    this.showToast('따로 둘게요. 설정에서 합칠 수 있어요');
   },
 
   formatRankValue(metric, entry) {
@@ -13368,11 +13438,10 @@ const AppController = {
       titleEl.textContent = `${metric === 'bestEndlessSec' ? '무한 생존' : metric === 'totalKills' ? '누적 처치' : '트로피'} 상위 20명`;
     }
 
-    const bridge = window.FirebaseBridge;
-    const st = bridge && typeof bridge.getState === 'function' ? bridge.getState() : { uid: null, isGoogle: false };
+    const st = IdLink.getState();
     const s = this.save;
     const myDuck = DUCKS.find(d => d.id === s.selectedDuck) || DUCKS[0];
-    const myName = this.escapeHtml((cleanName(s.playerName) || (st.uid ? `특공대 #${st.uid.slice(-4).toUpperCase()}` : '나')));
+    const myName = this.escapeHtml(IdLink.myName() || '나');
     const myEntry = {
       trophies: s.trophies || 0,
       bestEndlessSec: s.bestEndlessSec || 0,
@@ -13387,10 +13456,10 @@ const AppController = {
       if (!myCardEl) return;
       const pos = s.sandbox ? '체험' : myRankNum > 0 ? myRankNum : '20위<br>밖';
       myCardEl.innerHTML = rowHtml(pos, myDuck, myName, `LV ${s.accountLv} · ${myDuck.name}`, this.formatRankValue(metric, myEntry))
-        + (!st.isGoogle && st.status !== 'file' ? '<button id="rankQuickGoogleBtn" type="button" class="btn btn-white rank-link">Google 연동하기</button>' : '');
+        + (IdLink.t3 && !st.me ? '<button id="rankIdBtn" type="button" class="btn btn-white rank-link">THRE3RIC ID 연결하기</button>' : '');
       paintAll(myCardEl);
-      const qb = this.$('rankQuickGoogleBtn');
-      if (qb) qb.onclick = () => { SoundEngine.playClick(); this.openSettingsModal(); };
+      const qb = this.$('rankIdBtn');
+      if (qb) qb.onclick = () => { SoundEngine.playClick(); IdLink.prepareFind(); IdLink.t3.open().catch(() => {}); };
     };
 
     const renderList = (rows) => {
@@ -13403,8 +13472,8 @@ const AppController = {
       let myRankNum = 0;
       listEl.innerHTML = rows.map((row, idx) => {
         const pos = idx + 1;
-        const isMe = !!(st.uid && row.uid === st.uid);
-        if (isMe) myRankNum = pos;
+        const isMe = row.isMe;
+        if (isMe && !myRankNum) myRankNum = pos;
         const duck = DUCKS.find(d => d.id === row.selectedDuck) || DUCKS[0];
         return `<div class="rank-row${pos <= 3 ? ' is-p' + pos : ''}${isMe ? ' is-me' : ''}">${rowHtml(pos, duck, this.escapeHtml(cleanName(row.nickname) || '이름 없는 오리'), `LV ${Number(row.accountLv) || 1} · ${duck.name}${row.isGoogle ? ' · 인증' : ''}`, this.formatRankValue(metric, row))}</div>`;
       }).join('');
@@ -13413,7 +13482,7 @@ const AppController = {
     };
 
     renderMyCard(0);
-    if (!bridge || typeof bridge.fetchLeaderboard !== 'function') {
+    if (st.status === 'file') {
       if (listEl) listEl.innerHTML = '<div class="rank-empty">랭킹은 인터넷에 연결된 웹 주소에서 볼 수 있어요.</div>';
       return;
     }
@@ -13425,8 +13494,10 @@ const AppController = {
     }
 
     if (listEl) listEl.innerHTML = '<div class="rank-empty">불러오는 중이에요…</div>';
+    // 받는 사이에 다시 부르면(ID가 막 연결될 때) 같은 것을 기다린다
+    const jobs = this.leaderboardJobs, job = (!force && jobs[metric]) || (jobs[metric] = IdLink.ranking(metric, 20).finally(() => { if (jobs[metric] === job) delete jobs[metric]; }));
     try {
-      const rows = await bridge.fetchLeaderboard(metric, 20);
+      const rows = await job;
       this.leaderboardCache[metric] = { ts: Date.now(), rows };
       if (this.activeTab === 'Challenge' && this.challengeSubTab === 'rank' && this.rankMetric === metric) {
         renderList(rows);
@@ -13772,7 +13843,9 @@ const AppController = {
 
   openSettingsModal() {
     this.disarmResetConfirm();
+    this.disarmSignOut();
     this.refreshSettingsUI();
+    IdLink.prepareFind();
     this.$('settingsModal').classList.add('open');
   },
 
@@ -14670,9 +14743,7 @@ const AppController = {
       hot.push('보라색 오리가 합류했어요!');
     }
     SaveManager.save(s);
-    if (window.FirebaseBridge && typeof window.FirebaseBridge.syncAfterRun === 'function') {
-      window.FirebaseBridge.syncAfterRun(s);
-    }
+    IdLink.afterRun();
 
     const rank = (sum.victory || (sum.mode === 'endless' && sum.time >= 180) || sum.kills >= 3000) ? 'S'
       : (sum.time >= 120 || sum.bossesDown >= 2) ? 'A'
@@ -14980,7 +15051,7 @@ const AppController = {
       if (this.save && Math.floor(tSec) !== this._lastEnergySec) {
         this._lastEnergySec = Math.floor(tSec);
         if (SaveManager.tickEnergy(this.save)) {
-          SaveManager.save(this.save, { skipCloud: true });
+          SaveManager.save(this.save, { skipCloud: true, preserveTimestamp: true });
           this.$('lobbyEnergy').textContent = this.save.energy;
         }
       }
@@ -15016,12 +15087,474 @@ const AppController = {
   }
 };
 
-window.QuackGame = { cleanName, AppController, SaveManager, DUCKS, RELEASE_CONFIG };
+/* ============================================================================
+   7. THRE3RIC ID 연결
+
+   · 게임은 ID를 기다리지 않는다. 파일을 못 받아도, file://이어도, 인터넷이 없어도 이 기기의 기록(SAVE_KEY)으로 그대로 돌아간다.
+   · ID 쪽 저장(t3.save)은 기기 기록 위에 얹는다. 저장할 때마다 건네고, 다른 기기나 탭의 것이 오면 받은 것으로 바꿔 쓴다.
+   · 기기 기록에는 주인(SaveManager.owner)이 함께 적힌다. 로그인한 사람이 바뀌면 앞 사람의 기록을 놓고 새로 받아 이어 간다.
+     아직 건네지 못한 것이 있으면 따로 두었다가(aside) 그 사람이 돌아오면 합친다. 남의 기록에는 묻지 않고 섞지 않는다.
+   · 예전 저장소(OldStore)의 기록은 기기마다 한 번 옮긴다. 새 저장에 넣고 다시 읽어 본 다음에만 "옮김"이라고 적는다.
+
+   바꾼 뒤에는 node tools/id-check.js를 돌린다.
+   ============================================================================ */
+const T3_URL = 'https://eric1013-pro.github.io/thre3ric-id/v1/t3id.js';
+/** 이날까지 예전 랭킹을 함께 보여 준다. 지나면 새 랭킹만 본다 */
+const OLD_RANK_END = Date.parse('2027-02-28T23:59:59+09:00');
+const LINK_KEY = SAVE_KEY + '_link';   // { owner, sum, due, name }: 마지막으로 맞춘 기록의 지문, 랭킹에 올릴 것이 남았는가, 랭킹에 올린 이름
+const ASIDE_KEY = SAVE_KEY + '_aside'; // { 주인: { data, later } }: 건네지 못하고 따로 둔 기록
+const MOVED_KEY = SAVE_KEY + '_moved'; // { uid, google, saved, ranked, asked, none }: 예전 저장소에서 옮긴 자리
+
+/** ID 파일의 주소. localhost에서만 ?t3=주소로 바꿔 시험할 수 있다(CSP 때문에 같은 주소의 파일만 된다) */
+function t3Address(loc) {
+  const pick = loc.hostname === 'localhost' ? new URLSearchParams(loc.search).get('t3') : '';
+  return pick ? new URL(pick, loc.href).href : T3_URL;
+}
+
+/** ms 안에 끝나지 않으면 끊긴 것으로 본다 */
+function within(job, ms = 10000) {
+  let timer;
+  const late = new Promise((_, no) => { timer = setTimeout(() => no(Object.assign(new Error('응답이 없음'), { code: 'offline' })), ms); });
+  return Promise.race([job, late]).finally(() => clearTimeout(timer));
+}
+
+/** ID가 생기기 전의 저장소(Firebase quack-commando-thre3ric). 읽고, 내 랭킹 줄을 지우기만 한다. 세이브는 지우지 않고, 게스트 로그인을 새로 만들지 않는다 */
+const OldStore = {
+  CONFIG: {
+    apiKey: 'AIzaSyDrqDzNQFwdlhxoJD6b6SiKRfQKLqJchnc',
+    authDomain: 'quack-commando-thre3ric.firebaseapp.com',
+    projectId: 'quack-commando-thre3ric',
+    storageBucket: 'quack-commando-thre3ric.firebasestorage.app',
+    messagingSenderId: '245712798379',
+    appId: '1:245712798379:web:0039bb9c502408086e6dee'
+  },
+
+  async open() {
+    const sdk = name => import(`https://www.gstatic.com/firebasejs/13.5.1/firebase-${name}.js`);
+    const [A, U, F] = await Promise.all([sdk('app'), sdk('auth'), sdk('firestore')]);
+    // 앱에 이름을 붙이지 않는다. 로그인은 앱 이름마다 따로 저장돼, 다른 이름으로 열면 오류도 없이 "로그인 없음"이 된다
+    const app = A.initializeApp(this.CONFIG), db = F.getFirestore(app);
+    const auth = U.initializeAuth(app, { persistence: [U.indexedDBLocalPersistence, U.browserLocalPersistence, U.browserSessionPersistence] });
+    /** 세이브. 없거나 알아볼 수 없으면 null, 읽지 못했으면 던진다. 저장해 둔 사본이 아니라 서버에 묻는다 */
+    const read = async (from, uid) => {
+      const snap = await within(F.getDocFromServer(F.doc(from, 'saves', uid)));
+      try { return snap.exists() ? JSON.parse(snap.data().saveJson) : null; } catch (e) { return null; }
+    };
+    const dropRank = (from, uid) => within(F.deleteDoc(F.doc(from, 'leaderboard', uid)));
+    let side = null; // "예전 기록 찾기"의 로그인. 이 기기의 예전 로그인을 밀어내지 않게 따로 두고, 창을 닫으면 사라진다
+    const warm = () => {
+      if (side) return side;
+      const app2 = A.initializeApp(OldStore.CONFIG, 'quack-find');
+      side = { db: F.getFirestore(app2), auth: U.initializeAuth(app2, { persistence: U.inMemoryPersistence, popupRedirectResolver: U.browserPopupRedirectResolver }) };
+      return side;
+    };
+    return {
+      async user() { await within(auth.authStateReady()); const u = auth.currentUser; return u && { uid: u.uid, google: !u.isAnonymous }; },
+      read: uid => read(db, uid),
+      dropRank: uid => dropRank(db, uid),
+      async top(metric, n) {
+        const snap = await within(F.getDocsFromServer(F.query(F.collection(db, 'leaderboard'), F.orderBy(metric, 'desc'), F.limit(n))));
+        return snap.docs.map(d => d.data());
+      },
+      /** 아이폰은 Google 창에 쓸 것을 미리 받아 두어야 누를 때 바로 열린다 */
+      warm,
+      /** 누른 바로 그 순간에 부른다. 앞에 기다림을 넣으면 브라우저가 창을 막는다 */
+      find() {
+        const { auth: a, db: from } = warm(), google = new U.GoogleAuthProvider();
+        google.setCustomParameters({ prompt: 'select_account' });
+        return U.signInWithPopup(a, google).then(async r => {
+          const uid = r.user.uid;
+          // 예전에 쓴 적이 없는 계정이다. 방금 생긴 로그인 기록을 남기지 않는다
+          if ((U.getAdditionalUserInfo(r) || {}).isNewUser) { await U.deleteUser(r.user).catch(() => {}); return null; }
+          const save = await read(from, uid);
+          return save && { uid, save, dropRank: () => dropRank(from, uid) };
+        }).catch(e => {
+          const code = { 'auth/popup-closed-by-user': 'closed', 'auth/cancelled-popup-request': 'closed', 'auth/user-cancelled': 'closed', 'auth/popup-blocked': 'blocked', 'auth/network-request-failed': 'offline', unavailable: 'offline' }[e && e.code];
+          throw code ? Object.assign(new Error(code), { code }) : e;
+        });
+      }
+    };
+  }
+};
+
+const IdLink = {
+  t3: null, game: null,
+  status: 'loading',  // loading · on · off(ID를 부르지 못함) · file(웹 주소로 열지 않음)
+  error: '',
+  sum: null,          // 마지막으로 맞춘 기록의 지문. 지금 기록과 다르면 아직 건네지 못한 것이 있다
+  had: false,         // 지금 주인의 기록이 새 저장에 있는가
+  settled: false,     // 지금 주인의 기록을 받아 왔는가. 그 전에는 저장을 건네지 않는다
+  due: false,         // 랭킹에 올릴 것이 남았는가
+  ranked: '',         // 랭킹에 올린 이름. ID의 이름을 바꾸면 다시 올린다
+  open: false,        // 켜면서 할 일(옮기기까지)을 마쳤는가. 그 전에는 묻거나 랭킹을 올리지 않는다
+  aside: {}, moved: {}, round: 0, tries: 0, lastLook: 0, tail: Promise.resolve(),
+  loadT3: url => import(url), openOld: () => OldStore.open(), today: () => Date.now(),
+
+  read(key) { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { return {}; } },
+  write(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; } },
+  /** 옮긴 자리를 적는다. 다른 탭이 적은 것을 지우지 않게 다시 읽고 고친다 */
+  note(o) { Object.assign(this.moved, this.read(MOVED_KEY), o); this.write(MOVED_KEY, this.moved); },
+  /** 따로 둔 기록을 고친다. 마찬가지로 다시 읽고 고친다 */
+  shelve(fn) { Object.assign(this.aside, this.read(ASIDE_KEY)); fn(this.aside); return this.write(ASIDE_KEY, this.aside); },
+  /** 합친 것은 치운다. 그 사이 다른 탭이 더 넣었으면 남겨 둔다 */
+  unshelve(owner, data) { this.shelve(all => { if (all[owner] && SaveManager.sum(all[owner].data) === SaveManager.sum(data)) delete all[owner]; }); },
+  /** 기록을 맞추는 일은 한 줄로 세운다. 겹치면 옛 기록이 새 기록을 덮는다 */
+  line(fn) { const job = this.tail.then(fn); this.tail = job.catch(() => {}); return job; },
+  /** 지금 연결한 사람의 번호. 게스트면 빈 글자 */
+  who() { const me = this.t3 && this.t3.me; return me ? me.uid : ''; },
+  getState() { return { status: this.status, me: (this.t3 && this.t3.me) || null, error: this.error }; },
+  show() { this.game.refreshCloudUI(); },
+
+  /* ---------- 켜기 ---------- */
+
+  start(game) {
+    this.game = game;
+    const link = this.read(LINK_KEY), mine = link.owner === SaveManager.owner;
+    // 읽을 기록이 없어 새로 만든 것은 "바뀐 기록"이 아니다. 새 저장에 있으면 그것을 되찾는다
+    this.sum = SaveManager.fresh ? SaveManager.sum(game.save) : mine && link.sum || null;
+    this.due = !!(mine && link.due); this.ranked = mine && link.name || '';
+    if (SaveManager.fresh) this.mark(this.sum); // 적어 두지 않으면 다음에 켤 때 새 게임이 "바뀐 기록"으로 보여 있던 기록을 덮는다
+    this.aside = this.read(ASIDE_KEY); this.moved = this.read(MOVED_KEY);
+    SaveManager.registerCloudSync(data => this.saved(data));
+    if (!/^https?:$/.test(location.protocol)) { this.status = 'file'; this.show(); return Promise.resolve(); }
+    window.addEventListener('online', () => this.connect());
+    // 다른 기기에서 하고 돌아왔을 때 옛 기록으로 이어 하지 않게, 다시 볼 때 새 기록을 확인한다
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden || !this.settled || GameEngine.active || this.today() - this.lastLook < 60000) return;
+      this.lastLook = this.today(); this.settle();
+    });
+    return this.connect();
+  },
+
+  connect() {
+    if (!this.connecting) this.connecting = this.join().catch(e => console.error('ID 연결', e)).then(() => { this.connecting = null; });
+    return this.connecting;
+  },
+
+  async join() {
+    this.loading = this.t3 ? Promise.resolve() : this.load();
+    await this.loading;
+    if (!this.t3) return;
+    await this.settle();
+    this.status = 'on'; this.lastLook = this.today(); this.show();
+    await this.move();
+    this.open = true;
+    this.after(); this.invite();
+  },
+
+  async load() {
+    try {
+      const url = new URL(t3Address(location));
+      if (this.tries++) url.searchParams.set('again', this.tries); // 받지 못한 주소를 기억해 두고 다시 받지 않는 브라우저가 있다
+      const t3 = await within(this.loadT3(url.href), 20000);
+      this.t3 = t3;
+      t3.save.onChange(data => { if (this.meet(data)) this.put(); });
+      t3.onChange(() => this.person());
+      this.game.mountIdButtons(t3);
+      await t3.init({
+        work: 'quack', merge: (a, b) => SaveManager.merge(a, b), find: () => this.find(),
+        note: ['오리를 안전하게 지켜 드려요', '휴대폰을 바꿔도 기록이 그대로예요.']
+      });
+    } catch (e) { this.t3 = null; this.status = 'off'; this.game.mountIdButtons(null); this.show(); }
+  },
+
+  /* ---------- 기록 맞추기 ---------- */
+
+  /** 새 저장의 기록을 받아 지금 기록과 맞춘다 */
+  settle() {
+    return this.line(async () => {
+      for (let i = 0; i < 5; i++) {
+        const owner = this.who(), cell = await this.t3.save.get();
+        if (this.who() !== owner) continue; // 받는 사이 사람이 바뀌었다
+        const send = this.meet(cell);
+        this.settled = true;
+        if (send) await this.put();
+        const kept = this.aside[owner];
+        if (kept && await this.pour(kept.data)) this.unshelve(owner, kept.data);
+        this.show();
+        return;
+      }
+    }).catch(e => console.error('ID 기록', e));
+  },
+
+  /** 새 저장의 기록(없으면 null)과 지금 기록을 맞춘다. 기다리지 않는다. 새 저장에 건넬 것이 있으면 true */
+  meet(cell) {
+    const save = this.game.save, to = this.who(), from = SaveManager.owner;
+    const here = SaveManager.sum(save), there = cell ? SaveManager.sum(cell) : null;
+    this.had = !!cell;
+    if (to !== from) {
+      // 들고 있던 것은 다른 사람의 기록이다. 건네지 못한 것이 있으면 따로 두고 놓는다
+      if (here !== this.sum && SaveManager.played(save)) this.keep(from, save);
+      this.due = !!to; this.ranked = '';
+      const next = cell || this.blank(save);
+      this.apply(next, to, SaveManager.sum(next));
+      return false;
+    }
+    if (!cell) return SaveManager.played(save);
+    if (here === there) { this.mark(there); return false; }
+    if (here === this.sum || (this.sum === null && !SaveManager.played(save))) { this.apply(cell, to, there); return false; } // 새 저장만 바뀌었다
+    if (there === this.sum) return true;                                                                                 // 여기만 바뀌었다
+    this.apply(SaveManager.merge(save, cell), to, there);                                                                // 둘 다 바뀌었다
+    return SaveManager.sum(this.game.save) !== there;
+  },
+
+  /** 새 게임. 소리와 화면 설정은 이 기기의 것이라 이어 쓴다 */
+  blank(save) {
+    const next = SaveManager.createDefault();
+    DEVICE_SETTINGS.forEach(k => { next[k] = save[k]; });
+    return next;
+  },
+
+  /** 게임이 들고 있는 기록을 통째로 바꾼다. 전투 엔진도 같은 객체를 들고 있으므로 안의 것만 갈아 끼운다 */
+  apply(data, owner, sum) {
+    const save = this.game.save, next = SaveManager.inspect(data).data;
+    SaveManager.tickEnergy(next);
+    Object.keys(save).forEach(k => { delete save[k]; });
+    Object.assign(save, next);
+    SaveManager.owner = owner;
+    this.round++;
+    SaveManager.save(save, { skipCloud: true, preserveTimestamp: true });
+    this.mark(sum);
+    this.game.saveReplaced();
+  },
+
+  /** 여기까지 맞췄다. 기기에 적지 못한 기록이면 지문을 남기지 않는다. 남기면 다음에 켤 때 옛 기록이 "바뀐 기록"으로 보여 새 것을 덮는다 */
+  mark(sum) { this.sum = sum; this.write(LINK_KEY, { owner: SaveManager.owner, sum: SaveManager.stored ? sum : null, due: this.due, name: this.ranked }); },
+
+  keep(owner, data) {
+    return this.shelve(all => { all[owner] = { data: all[owner] ? SaveManager.merge(all[owner].data, data) : SaveManager.tidy(data) }; });
+  },
+
+  /** 게임이 저장했다. 아무것도 하지 않은 처음 상태는 건네지 않는다. 건네면 ID를 연결할 때 빈 기록을 합칠지 묻게 된다 */
+  saved(data) { if (this.settled && (this.had || SaveManager.played(data))) this.put(data); },
+
+  /** 새 저장에 건넨다. 서버에 올리는 일은 ID 쪽이 모았다가 한다 */
+  async put(data = this.game.save) {
+    const owner = SaveManager.owner, round = this.round;
+    if (!this.t3 || !this.settled || this.who() !== owner) return false;
+    const snap = JSON.parse(JSON.stringify(data)), sum = SaveManager.sum(snap);
+    try { await this.t3.save.put(snap); } catch (e) {
+      if (e && e.code === 'stale') this.settle(); // 그 사이 주인이 바뀌었거나 다른 탭이 옮겼다. 새 기록을 받아 이어 간다
+      else { this.error = '기록을 ID에 저장하지 못했어요. 이 기기에는 저장돼 있어요.'; console.error('ID 저장', e); this.show(); }
+      return false;
+    }
+    if (owner !== SaveManager.owner) return false;
+    this.had = true;
+    if (this.error) { this.error = ''; this.show(); }
+    if (round === this.round) this.mark(sum);
+    return true;
+  },
+
+  /** 다른 기록을 지금 기록에 합쳐 건네고, 다시 읽어 모두 들어 있으면 true. 여러 번 해도 결과가 같다 */
+  async pour(raw) {
+    const save = this.game.save, owner = SaveManager.owner, all = SaveManager.mergeCloudSave(save, raw);
+    if (SaveManager.sum(all) !== SaveManager.sum(save)) this.apply(all, owner, this.sum);
+    if (!SaveManager.played(save)) return true;
+    const want = JSON.parse(JSON.stringify(save));
+    if (!await this.put()) return false;
+    const back = await this.t3.save.get();
+    return this.who() === owner && !!back && SaveManager.sum(SaveManager.merge(back, want)) === SaveManager.sum(back);
+  },
+
+  /* ---------- 사람 ---------- */
+
+  /** 들어옴 · 나감 · 이름 바꿈 */
+  person() {
+    this.show();
+    if (this.who() === SaveManager.owner) return void this.after();
+    this.settled = false;
+    this.settle().then(() => { this.after(); if (this.moved.saved) this.move(); });
+  },
+
+  after() {
+    if (!this.open) return;
+    if (this.due || (this.who() && this.ranked && this.ranked !== this.t3.me.nick)) this.sendRank().catch(() => {});
+    this.askAside();
+  },
+
+  /** 이 기기의 모든 작품에서 나간다. 게스트의 기록이 있었으면 그것으로, 없으면 새 게임으로 돌아간다. ID의 기록을 게스트로 옮기지 않는다 */
+  async signOut() {
+    const r = await this.t3.signOut();
+    await this.settle();
+    return r;
+  },
+
+  /** 연결한 사람이 합칠지 정하지 않은, 이 기기의 게스트 기록 */
+  asideOf() { return SaveManager.owner && this.aside[''] ? this.aside[''].data : null; },
+
+  askAside() {
+    if (!this.asideOf() || this.aside[''].later || this.asking) return;
+    this.asking = true;
+    this.whenCalm(() => { this.asking = false; if (this.asideOf() && !this.aside[''].later) this.game.askAside(this.asideOf()); });
+  },
+
+  async joinAside() {
+    const ok = await this.line(async () => {
+      const data = this.asideOf();
+      if (!data || !this.settled || this.who() !== SaveManager.owner || !await this.pour(data)) return false;
+      this.unshelve('', data);
+      return true;
+    });
+    if (ok) this.move();
+    return ok;
+  },
+
+  leaveAside() { this.shelve(all => { if (all['']) all[''].later = true; }); },
+
+  /** 로비가 한가해지면 부른다. 인트로나 전투, 열린 창 위에 겹쳐 띄우지 않는다 */
+  whenCalm(fn) { const look = () => { if (this.game.isCalm()) fn(); else setTimeout(look, 800); }; look(); },
+
+  /* ---------- 예전 저장소에서 옮기기 ---------- */
+
+  old() {
+    if (!this.oldJob) this.oldJob = within(this.openOld(), 20000).then(o => { this.oldNow = o; return o; }, e => { this.oldJob = null; throw e; });
+    return this.oldJob;
+  },
+
+  /** 기기마다 한 번. 어디서 끊겨도 다음에 켤 때 이어서 한다. 순서를 바꾸지 않는다: 새 저장에 넣고 확인 → 표시 → 새 랭킹 → 예전 줄 지우기 */
+  move() {
+    if (!this.moving) this.moving = this.moveOnce().then(() => { this.moving = null; });
+    return this.moving;
+  },
+
+  async moveOnce() {
+    const m = this.moved;
+    // 옮긴 기록을 아직 합치지 않고 따로 두었으면 그 기록의 랭킹 줄도 그대로 둔다
+    if ((m.saved && (m.ranked || this.asideOf())) || m.none >= 3) return;
+    try {
+      const old = await this.old(), user = await old.user();
+      // 기기의 저장소가 잠깐 막혀도 "로그인 없음"으로 보인다. 세 번 확인하고 그만둔다
+      if (!user) return this.note({ none: (m.none || 0) + 1 });
+      if (!m.saved || m.uid !== user.uid) {
+        const raw = await old.read(user.uid); // 없으면 null, 읽지 못했으면 던진다
+        if (!await this.takeOld(raw)) return;
+        this.note({ uid: user.uid, google: user.google, saved: true, ranked: false });
+      }
+      if (!m.ranked && !this.asideOf()) {
+        await this.sendRank();
+        await old.dropRank(user.uid);
+        this.note({ ranked: true });
+      }
+    } catch (e) { /* 끊겼다. 다음에 켤 때 다시 한다 */ }
+  },
+
+  takeOld(raw) {
+    return this.line(async () => {
+      if (!this.settled || this.who() !== SaveManager.owner) return false;
+      if (!SaveManager.owner) return this.pour(raw);
+      // 이미 ID로 들어와 있다. 이 기기의 예전 기록이 그 사람의 것인지 모르므로 따로 두고 묻는다
+      return !SaveManager.mergeCloudSave(null, raw) || this.keep('', raw);
+    });
+  },
+
+  /** 예전에 Google을 연동했던 사람에게 연결 창을 한 번만 권한다 */
+  invite() {
+    const wants = () => this.moved.saved && this.moved.google && !this.moved.asked && !this.who();
+    if (!wants() || this.inviting) return;
+    this.inviting = true;
+    this.whenCalm(() => {
+      this.inviting = false;
+      if (!wants()) return;
+      this.note({ asked: true });
+      Promise.resolve(this.t3.open()).catch(() => {});
+    });
+  },
+
+  /** 예전에 연동한 기록 찾기. 누르는 순간 불러야 Google 창이 열린다. 찾아 합쳤으면 true, 없으면 false, 못 했으면 던진다(code: closed blocked offline) */
+  find() {
+    const asked = this.oldNow ? this.oldNow.find() : this.old().then(o => o.find());
+    return asked.then(async got => {
+      if (!got || !SaveManager.mergeCloudSave(null, got.save)) return false;
+      if (!this.t3) { // ID를 부르지 못했다. 이 기기의 기록에 합쳐 두면 이어질 때 올라간다
+        this.apply(SaveManager.merge(this.game.save, got.save), SaveManager.owner, this.sum);
+        return true;
+      }
+      await this.settle();
+      if (await this.line(() => this.pour(got.save))) this.sendRank().then(() => got.dropRank()).catch(() => {});
+      return true;
+    });
+  },
+
+  /** 곧 "예전 기록 찾기"를 누를 수 있다. 창을 바로 열 수 있게 미리 받아 둔다 */
+  prepareFind() {
+    if (this.status === 'file') return;
+    if (this.status === 'off') this.connect();
+    this.old().then(o => o.warm()).catch(() => {});
+  },
+
+  /* ---------- 랭킹 ---------- */
+
+  afterRun() { this.rankSoon(); },
+  renamed() { this.rankSoon(); },
+  rankSoon() {
+    this.due = true; this.mark(this.sum);
+    clearTimeout(this.rankTimer);
+    this.rankTimer = setTimeout(() => this.sendRank().catch(() => {}), 1000);
+  },
+
+  guestName: uid => `특공대 #${uid.slice(-4).toUpperCase()}`,
+  async nick() {
+    if (this.who()) return this.t3.me.nick;
+    const name = cleanName(this.game.save.playerName);
+    if (name) return name;
+    return this.tag = this.guestName(this.moved.uid || await this.t3.rank.uid() || (await this.t3.guest()).uid);
+  },
+  /** 화면에 보일 내 이름 */
+  myName() {
+    const me = this.t3 && this.t3.me;
+    if (!this.game) return '';
+    return me ? me.nick : cleanName(this.game.save.playerName) || this.tag || (this.moved.uid ? this.guestName(this.moved.uid) : '');
+  },
+
+  /** 내 줄을 올린다. 못 하면 던지고, 다음에 켤 때 다시 올린다. reset: 초기화했으므로 빈 기록도 올린다 */
+  async sendRank(reset) {
+    const s = this.game.save, owner = SaveManager.owner;
+    if (!this.due) { this.due = true; this.mark(this.sum); }
+    if (!this.t3 || !this.settled || this.who() !== owner) throw new Error('아직 연결하지 않음');
+    if (SaveManager.played(s) || (reset && await this.t3.rank.uid())) {
+      const nick = await this.nick(), n = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.floor(Number(v) || 0)));
+      await within(this.t3.rank.put({
+        nick, duck: s.selectedDuck, level: n(s.accountLv, 1, 999), trophies: n(s.trophies, 0, 1e6),
+        endless: n(s.bestEndlessSec, 0, 86400), boss: n(s.bossRushClears, 0, 1e5), kills: n(s.stats && s.stats.totalKills, 0, 1e8)
+      }), 15000);
+    }
+    if (owner !== SaveManager.owner) return;
+    this.due = false; this.ranked = this.who() ? this.t3.me.nick : ''; this.mark(this.sum);
+    this.game.leaderboardCache = {};
+    this.show();
+  },
+
+  /** 새 랭킹과 예전 랭킹을 합친 상위 n줄. 한쪽만 받아도 보여 주고, 하나도 못 받으면 던진다 */
+  async ranking(metric, n) {
+    if (this.status === 'file') throw new Error('웹 주소로 열지 않음');
+    if (!this.t3 && this.loading) await within(this.loading, 6000).catch(() => {});
+    const by = { trophies: 'trophies', bestEndlessSec: 'endless', totalKills: 'kills' }[metric], more = Math.min(50, n + 10);
+    const both = this.today() <= OLD_RANK_END, get = job => within(job(), 8000).catch(() => null);
+    const [fresh, past, mine] = await Promise.all([
+      get(async () => this.t3.rank.top({ by, n: more })),
+      both ? get(async () => (await this.old()).top(metric, more)) : null,
+      get(async () => this.t3.rank.uid())
+    ]);
+    if (!fresh && !past) throw new Error('랭킹을 받지 못함');
+    const rows = (fresh || []).map(r => ({
+      uid: r.uid, nickname: r.nick, selectedDuck: r.duck, accountLv: r.level, trophies: r.trophies, bestEndlessSec: r.endless,
+      bossRushClears: r.boss, totalKills: r.kills, isGoogle: !!r.id, isMe: !!mine && r.uid === mine
+    }));
+    // 옮긴 사람은 예전 줄을 지웠다. 지우다 끊긴 줄이 남았을 때만 여기서 거른다: 나이거나, 성적이 하나도 다르지 않은 줄
+    const score = r => [r.trophies, r.bestEndlessSec, r.bossRushClears, r.totalKills, r.accountLv].join();
+    const seen = new Set(rows.filter(r => r.totalKills > 0).map(score)), here = rows.some(r => r.isMe);
+    (past || []).forEach(r => {
+      const isMe = !!this.moved.uid && r.uid === this.moved.uid;
+      if (!(isMe && here) && !seen.has(score(r))) rows.push(Object.assign({}, r, { isMe }));
+    });
+    return rows.sort((a, b) => (Number(b[metric]) || 0) - (Number(a[metric]) || 0)).slice(0, n);
+  }
+};
+
+window.QuackGame = { cleanName, AppController, SaveManager, IdLink, DUCKS, RELEASE_CONFIG };
 document.addEventListener('DOMContentLoaded', () => {
   AppController.init();
-  if (window.FirebaseBridge && typeof window.FirebaseBridge.init === 'function') {
-    window.FirebaseBridge.init(AppController);
-  }
+  IdLink.start(AppController);
 });
 </script>
 <script type="module">
@@ -15052,456 +15585,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (q === '0' || (seen && q !== '1')) cover.remove();
   else if (document.readyState === 'complete') start();
   else { document.addEventListener('DOMContentLoaded', start); setTimeout(start, 600); }
-}
-</script>
-<script type="module">
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
-import {
-  getAuth,
-  GoogleAuthProvider,
-  signInAnonymously,
-  signInWithPopup,
-  linkWithPopup,
-  signInWithCredential,
-  onAuthStateChanged,
-  signOut
-} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
-import {
-  getFirestore,
-  doc,
-  getDoc,
-  setDoc,
-  collection,
-  query,
-  orderBy,
-  limit,
-  getDocs,
-  serverTimestamp
-} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
-
-const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyDrqDzNQFwdlhxoJD6b6SiKRfQKLqJchnc",
-  authDomain: "quack-commando-thre3ric.firebaseapp.com",
-  projectId: "quack-commando-thre3ric",
-  storageBucket: "quack-commando-thre3ric.firebasestorage.app",
-  messagingSenderId: "245712798379",
-  appId: "1:245712798379:web:0039bb9c502408086e6dee"
-};
-
-const VALID_DUCK_IDS = new Set([
-  'yellow', 'white', 'skyblue', 'green', 'red',
-  'blue', 'brown', 'black', 'orange', 'mint',
-  'pink', 'gray', 'gold', 'rainbow', 'purple'
-]);
-
-function clampInt(val, min, max) {
-  const n = Math.floor(Number(val) || 0);
-  return Math.max(min, Math.min(max, n));
-}
-
-function sanitizeDuck(id) {
-  return VALID_DUCK_IDS.has(id) ? id : 'yellow';
-}
-
-function sanitizeNickname(rawName, user) {
-  const fallback = user && user.uid ? `특공대 #${user.uid.slice(-4).toUpperCase()}` : '오리 특공대';
-  // Google 계정의 실제 이름은 쓰지 않는다. 랭킹은 누구나 볼 수 있다
-  return window.QuackGame.cleanName(rawName) || fallback;
-}
-
-const FirebaseBridge = {
-  app: null,
-  auth: null,
-  db: null,
-  controller: null,
-  _started: false,
-  _signedOutExplicitly: false,
-  _syncInFlight: false,
-  _lastUploadedHash: '',
-  state: {
-    status: 'offline',
-    uid: null,
-    isAnonymous: false,
-    isGoogle: false,
-    email: '',
-    displayName: '',
-    lastSyncAt: 0,
-    errorMsg: ''
-  },
-
-  getState() {
-    return Object.assign({}, this.state);
-  },
-
-  _notifyUI() {
-    if (this.controller && typeof this.controller.refreshCloudUI === 'function') {
-      this.controller.refreshCloudUI();
-    }
-  },
-
-  async _isTokenGoogle(user) {
-    if (!user) return false;
-    try {
-      const res = await user.getIdTokenResult(false);
-      return !!(res && res.signInProvider === 'google.com');
-    } catch (e) {
-      return false;
-    }
-  },
-
-  init(controller) {
-    if (this._started) return;
-    this._started = true;
-    this.controller = controller;
-    const isFile = window.location.protocol === 'file:';
-
-    try {
-      this.app = initializeApp(FIREBASE_CONFIG);
-      this.db = getFirestore(this.app);
-    } catch (e) {
-      this.state.status = 'error';
-      this.state.errorMsg = '계정에 연결하지 못했어요. 이 기기에는 계속 저장돼요.';
-      this._notifyUI();
-      return;
-    }
-
-    if (isFile) {
-      this.state.status = 'file';
-      this._notifyUI();
-      return;
-    }
-
-    try {
-      this.auth = getAuth(this.app);
-    } catch (e) {
-      this.state.status = 'error';
-      this.state.errorMsg = '계정에 연결하지 못했어요. 이 기기에는 계속 저장돼요.';
-      this._notifyUI();
-      return;
-    }
-
-    const qg = window.QuackGame;
-    if (qg && qg.SaveManager && typeof qg.SaveManager.registerCloudSync === 'function') {
-      qg.SaveManager.registerCloudSync((data) => {
-        this.syncNow(data, { immediate: false, showToast: false });
-      });
-    }
-
-    onAuthStateChanged(this.auth, async (user) => {
-      if (!user) {
-        this.state.uid = null;
-        this.state.isAnonymous = false;
-        this.state.isGoogle = false;
-        this.state.email = '';
-        this.state.displayName = '';
-        if (!this._signedOutExplicitly) {
-          this.state.status = 'syncing';
-          this._notifyUI();
-          try {
-            await signInAnonymously(this.auth);
-          } catch (err) {
-            this.state.status = 'offline';
-            this.state.errorMsg = err && err.code === 'auth/operation-not-allowed'
-              ? '자동 저장 계정을 만들 수 없어요.'
-              : '인터넷에 연결되지 않았어요. 이 기기에는 계속 저장돼요.';
-            this._notifyUI();
-          }
-        } else {
-          this.state.status = 'offline';
-          this.state.errorMsg = '로그아웃한 상태예요. 이 기기에는 계속 저장돼요.';
-          this._notifyUI();
-        }
-        return;
-      }
-
-      const isGoogle = await this._isTokenGoogle(user);
-      this.state.uid = user.uid;
-      this.state.isAnonymous = !!user.isAnonymous && !isGoogle;
-      this.state.isGoogle = isGoogle;
-      this.state.email = user.email || '';
-      this.state.displayName = user.displayName || '';
-      this.state.errorMsg = '';
-      this.state.status = 'syncing';
-      this._notifyUI();
-
-      await this._pullAndMerge(user);
-    });
-  },
-
-  async _pullAndMerge(user) {
-    if (!this.db || !user || !this.controller || !this.controller.save) return;
-    const qg = window.QuackGame;
-    const SaveMgr = qg && qg.SaveManager;
-    if (!SaveMgr) return;
-
-    // Never overwrite an active sandbox session with cloud state
-    if (this.controller.save.sandbox) {
-      this.state.status = 'synced';
-      this._notifyUI();
-      return;
-    }
-
-    try {
-      const saveRef = doc(this.db, 'saves', user.uid);
-      const snap = await getDoc(saveRef);
-      let shouldUpload = true;
-
-      if (snap.exists()) {
-        const remoteDoc = snap.data();
-        let cloudData = null;
-        if (remoteDoc && typeof remoteDoc.saveJson === 'string') {
-          try { cloudData = JSON.parse(remoteDoc.saveJson); } catch (e) {}
-        }
-        const readable = !!cloudData && typeof cloudData === 'object' && Array.isArray(cloudData.unlockedDucks);
-        if (!readable && !((this.controller.save.stats || {}).runsPlayed > 0)) {
-          this.state.status = 'error';
-          this.state.errorMsg = '계정 기록이 손상돼 불러오지 못했어요. 덮어쓰지 않고 그대로 두었어요.';
-          this._notifyUI();
-          return;
-        }
-        if (readable) {
-          const merged = SaveMgr.mergeCloudSave(this.controller.save, cloudData);
-          this.controller.save = merged;
-          SaveMgr.save(merged, { skipCloud: true, preserveTimestamp: true });
-          if (typeof this.controller.refreshLobby === 'function') this.controller.refreshLobby();
-          if (typeof this.controller.refreshSettingsUI === 'function') this.controller.refreshSettingsUI();
-
-          const localStr = JSON.stringify(merged);
-          if (localStr === remoteDoc.saveJson && remoteDoc.nickname === sanitizeNickname(merged.playerName, user)) {
-            shouldUpload = false;
-          }
-        }
-      }
-
-      if (shouldUpload) {
-        await this.syncNow(this.controller.save, { immediate: true, showToast: false });
-      } else {
-        this.state.status = 'synced';
-        this.state.lastSyncAt = Date.now();
-        this._notifyUI();
-      }
-    } catch (err) {
-      this.state.status = 'error';
-      this.state.errorMsg = '계정 기록을 불러오지 못했어요. 이 기기의 기록은 그대로예요.';
-      this._notifyUI();
-    }
-  },
-
-  async syncNow(saveData, opts = {}) {
-    const user = this.auth && this.auth.currentUser;
-    if (!this.db || !user || !saveData) {
-      if (opts.showToast && this.controller) {
-        this.controller.showToast('계정에 연결되지 않았어요', 'warn');
-      }
-      return false;
-    }
-    if (saveData.sandbox) {
-      if (opts.showToast && this.controller) {
-        this.controller.showToast('체험 모드에서는 저장하지 않아요', 'warn');
-      }
-      return false;
-    }
-    if (this._syncInFlight && !opts.immediate) return false;
-
-    this._syncInFlight = true;
-    this.state.status = 'syncing';
-    this.state.errorMsg = '';
-    this._notifyUI();
-
-    try {
-      const cleanSave = Object.assign({}, saveData, {
-        sandbox: false,
-        realUnlockedDucks: null,
-        schemaVersion: 2
-      });
-      const saveJson = JSON.stringify(cleanSave);
-      if (saveJson.length < 2 || saveJson.length > 32768) {
-        throw new Error('SAVE_SIZE_LIMIT');
-      }
-
-      const nickname = sanitizeNickname(cleanSave.playerName, user);
-      const selectedDuck = sanitizeDuck(cleanSave.selectedDuck);
-      const trophies = clampInt(cleanSave.trophies, 0, 1000000);
-      const accountLv = clampInt(cleanSave.accountLv, 1, 999);
-      const bestEndlessSec = clampInt(cleanSave.bestEndlessSec, 0, 86400);
-      const bossRushClears = clampInt(cleanSave.bossRushClears, 0, 100000);
-      const totalKills = clampInt(cleanSave.stats && cleanSave.stats.totalKills, 0, 100000000);
-      const updatedAt = clampInt(cleanSave.updatedAt || Date.now(), 1, 9999999999999);
-      const isGoogle = await this._isTokenGoogle(user);
-
-      this.state.isGoogle = isGoogle;
-      this.state.isAnonymous = !!user.isAnonymous && !isGoogle;
-
-      const savePayload = {
-        schemaVersion: 2,
-        updatedAt,
-        serverUpdatedAt: serverTimestamp(),
-        nickname,
-        selectedDuck,
-        trophies,
-        accountLv,
-        saveJson
-      };
-
-      const lbPayload = {
-        uid: user.uid,
-        nickname,
-        selectedDuck,
-        accountLv,
-        trophies,
-        bestEndlessSec,
-        bossRushClears,
-        totalKills,
-        isGoogle,
-        updatedAt: serverTimestamp()
-      };
-
-      await Promise.all([
-        setDoc(doc(this.db, 'saves', user.uid), savePayload),
-        setDoc(doc(this.db, 'leaderboard', user.uid), lbPayload)
-      ]);
-
-      this._lastUploadedHash = `${saveJson.length}:${updatedAt}:${nickname}:${isGoogle}`;
-      this.state.status = 'synced';
-      this.state.lastSyncAt = Date.now();
-      this.state.errorMsg = '';
-      this._notifyUI();
-
-      if (this.controller && this.controller.leaderboardCache) {
-        this.controller.leaderboardCache = {};
-      }
-      if (opts.showToast && this.controller) {
-        this.controller.showToast('저장했어요', 'good');
-      }
-      return true;
-    } catch (err) {
-      this.state.status = 'error';
-      this.state.errorMsg = (err && err.message === 'SAVE_SIZE_LIMIT')
-        ? '기록이 너무 커서 저장하지 못했어요.'
-        : '동기화 실패 (잠시 후 다시 시도해 주세요)';
-      this._notifyUI();
-      if (opts.showToast && this.controller) {
-        this.controller.showToast(this.state.errorMsg, 'warn');
-      }
-      return false;
-    } finally {
-      this._syncInFlight = false;
-    }
-  },
-
-  syncAfterRun(saveData) {
-    this.syncNow(saveData, { immediate: true, showToast: false });
-  },
-
-  async signInGoogle() {
-    if (!this.auth) {
-      if (this.controller) this.controller.showToast('Google 로그인은 웹 주소에서만 할 수 있어요', 'warn');
-      return;
-    }
-    this._signedOutExplicitly = false;
-    const provider = new GoogleAuthProvider();
-    provider.setCustomParameters({ prompt: 'select_account' });
-    this.state.status = 'syncing';
-    this.state.errorMsg = '';
-    this._notifyUI();
-
-    try {
-      let result = null;
-      const cur = this.auth.currentUser;
-      if (cur && cur.isAnonymous) {
-        try {
-          result = await linkWithPopup(cur, provider);
-        } catch (linkErr) {
-          if (linkErr && linkErr.code === 'auth/credential-already-in-use') {
-            const cred = GoogleAuthProvider.credentialFromError(linkErr);
-            if (cred) {
-              result = await signInWithCredential(this.auth, cred);
-            } else {
-              result = await signInWithPopup(this.auth, provider);
-            }
-          } else {
-            throw linkErr;
-          }
-        }
-      } else {
-        result = await signInWithPopup(this.auth, provider);
-      }
-
-      if (result && result.user) {
-        await result.user.getIdToken(true);
-        const isGoogle = await this._isTokenGoogle(result.user);
-        this.state.uid = result.user.uid;
-        this.state.isGoogle = isGoogle;
-        this.state.isAnonymous = !isGoogle;
-        this.state.email = result.user.email || '';
-        this.state.displayName = result.user.displayName || '';
-        await this._pullAndMerge(result.user);
-        if (this.controller) {
-          this.controller.showToast('Google 계정과 연동했어요', 'good');
-          if (this.controller.activeTab === 'Challenge' && this.controller.challengeSubTab === 'rank') {
-            this.controller.refreshLeaderboard(true);
-          }
-        }
-      }
-    } catch (err) {
-      const code = err && err.code ? err.code : '';
-      if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
-        this.state.status = this.auth.currentUser ? 'synced' : 'offline';
-        this.state.errorMsg = '';
-      } else if (code === 'auth/unauthorized-domain') {
-        this.state.status = 'error';
-        this.state.errorMsg = `승인되지 않은 도메인(${window.location.hostname}) — Firebase 콘솔 Authentication > 설정 > 승인된 도메인에 추가해 주세요.`;
-      } else if (code === 'auth/popup-blocked') {
-        this.state.status = 'error';
-        this.state.errorMsg = '팝업이 막혀 있어요. 허용한 뒤 다시 눌러 주세요.';
-      } else {
-        this.state.status = 'error';
-        this.state.errorMsg = `Google 로그인을 하지 못했어요 (${code || '알 수 없는 오류'})`;
-      }
-      this._notifyUI();
-      if (this.state.errorMsg && this.controller) {
-        this.controller.showToast(this.state.errorMsg, 'warn');
-      }
-    }
-  },
-
-  async signOutGoogle() {
-    if (!this.auth) return;
-    this._signedOutExplicitly = true;
-    try {
-      await signOut(this.auth);
-      this.state.uid = null;
-      this.state.isGoogle = false;
-      this.state.isAnonymous = false;
-      this.state.email = '';
-      this.state.displayName = '';
-      this.state.status = 'offline';
-      this.state.errorMsg = '로그아웃한 상태예요. 이 기기에는 계속 저장돼요.';
-      this._notifyUI();
-      if (this.controller) this.controller.showToast('로그아웃했어요. 이 기기의 기록은 그대로예요');
-    } catch (e) {
-      if (this.controller) this.controller.showToast('로그아웃하지 못했어요. 다시 눌러 주세요', 'warn');
-    }
-  },
-
-  async fetchLeaderboard(metric = 'trophies', maxCount = 20) {
-    if (!this.db) throw new Error('NO_DB');
-    const safeMetric = ['trophies', 'bestEndlessSec', 'totalKills'].includes(metric) ? metric : 'trophies';
-    const safeLimit = Math.max(1, Math.min(50, Math.floor(Number(maxCount) || 20)));
-    const q = query(collection(this.db, 'leaderboard'), orderBy(safeMetric, 'desc'), limit(safeLimit));
-    const snap = await getDocs(q);
-    const rows = [];
-    snap.forEach(d => {
-      const data = d.data();
-      if (data) rows.push(data);
-    });
-    return rows;
-  }
-};
-
-window.FirebaseBridge = FirebaseBridge;
-if (window.QuackGame && window.QuackGame.AppController && window.QuackGame.AppController._initialized) {
-  FirebaseBridge.init(window.QuackGame.AppController);
 }
 </script>
 </body>
