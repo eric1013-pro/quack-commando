@@ -361,6 +361,8 @@
     .mode-slab { flex-basis: 124px; }
     .lobby-id { right: max(32px, calc(50vw - 520px)); bottom: calc(var(--nav) + var(--sab) + 140px); }
   }
+  /* 아주 작은 휴대폰: 동그란 버튼을 줄여 로그인 버튼과 겹치지 않게 */
+  @media (max-width: 759px) and (min-height: 481px) and (max-height: 620px) { .side-stickers { gap: 8px; } .round-sticker { width: 50px; height: 50px; border-radius: 15px; font-size: 11px; line-height: 1.1; } .round-sticker > .ico { transform: scale(.66); margin: -6px 0; } }
   @media (min-width: 760px) and (max-height: 640px) { .lobby-id { right: calc(max(32px, 50vw - 520px) + 98px); } }
 
   /* ---------- 상점 ---------- */
@@ -1105,7 +1107,7 @@
     .chapter-nav { position: absolute; left: 0; top: 78px; flex-direction: row-reverse; } .chapter-nav .plate-btn { width: 48px; height: 42px; }
     .side-stickers { right: 16px; top: calc(68px + var(--sat)); bottom: auto; flex-direction: row; gap: 10px; min-height: 0; }
     .round-sticker { width: 62px; height: 62px; font-size: 12px; }
-    .lobby-id { right: 164px; top: calc(72px + var(--sat)); bottom: auto; }
+    .lobby-id { right: 16px; bottom: calc(var(--nav) + var(--sab) + 92px); }
     .play-dock { height: 120px; }
     .name-slab { left: 16px; bottom: 14px; min-width: 200px; } .name-text { font-size: 26px; }
     .launch-row { left: auto; right: 16px; width: 41vw; bottom: 14px; height: 74px; } .launch-btn { font-size: 42px; } .launch-cost { font-size: 20px; }
@@ -11821,9 +11823,9 @@ const AppController = {
     const W = this.viewW, H = this.viewH;
     if (H < 480 && W > H) return { x: W * 0.4, feet: H - 88, h: Math.max(140, H - 186), scale: Math.max(140, H - 186) / 45 }; // 가로로 돌린 휴대폰
     const wide = W >= 760, short = H < 740;
-    const feet = H - (wide ? 250 : short ? 262 : 300);
+    const feet = H - (wide ? 250 : short ? 296 : 324); // 발밑에 THRE3RIC ID 버튼이 선다
     const top = short ? 176 : wide ? 190 : 206;
-    const h = Math.max(150, Math.min(wide ? 420 : 330, feet - top, wide ? 420 : W * 0.76));
+    const h = Math.max(short ? 104 : 150, Math.min(wide ? 420 : 330, feet - top, wide ? 420 : W * 0.76));
     return { x: W * (wide ? 0.5 : 0.43), feet: wide || short ? feet : feet - 14, h, scale: h / 45, front: !wide };
   },
 
@@ -13369,7 +13371,7 @@ const AppController = {
     note.textContent = status === 'loading' ? '불러오는 중이에요' : status === 'file' ? '웹 주소로 열면 ID를 쓸 수 있어요' : '지금은 ID를 부를 수 없어요';
     const notice = this.$('idNotice');
     notice.style.color = error ? 'var(--tomato)' : '';
-    notice.textContent = s.sandbox ? '체험 모드에서는 저장과 랭킹 등록을 멈춰요.' : error || (me ? '다른 기기에서도 이 ID로 이어서 할 수 있어요.' : 'ID를 연결하면 휴대폰을 바꿔도 이어서 할 수 있어요.');
+    notice.textContent = s.sandbox ? '체험 모드에서는 저장과 랭킹 등록을 멈춰요.' : error || (me ? '다른 기기에서도 이 ID로 이어서 할 수 있어요.' : 'ID로 로그인하면 휴대폰을 바꿔도 이어서 할 수 있어요.');
     this.$('nickRow').style.display = me ? 'none' : ''; // 연결하면 ID의 이름을 쓴다
     const nick = this.$('nickInput');
     if (document.activeElement !== nick) nick.value = IdLink.myName();
@@ -13392,7 +13394,7 @@ const AppController = {
   /** ID 버튼을 로비와 설정의 빈 칸에 놓는다. 비우려면 null */
   mountIdButtons(t3) {
     this.idButtons.forEach(remove => remove());
-    this.idButtons = t3 ? [t3.button(this.$('lobbyIdSlot'), { look: 'ink', label: '연결' }), t3.button(this.$('settingsIdSlot'), { look: 'blue' })] : [];
+    this.idButtons = t3 ? [t3.button(this.$('lobbyIdSlot'), { look: 'small', fixed: true }), t3.button(this.$('settingsIdSlot'), { look: 'blue' })] : [];
     this.refreshCloudUI();
   },
 
@@ -13458,7 +13460,7 @@ const AppController = {
       if (!myCardEl) return;
       const pos = s.sandbox ? '체험' : myRankNum > 0 ? myRankNum : '20위<br>밖';
       myCardEl.innerHTML = rowHtml(pos, myDuck, myName, `LV ${s.accountLv} · ${myDuck.name}`, this.formatRankValue(metric, myEntry))
-        + (IdLink.t3 && !st.me ? '<button id="rankIdBtn" type="button" class="btn btn-white rank-link">THRE3RIC ID 연결하기</button>' : '');
+        + (IdLink.t3 && !st.me ? '<button id="rankIdBtn" type="button" class="btn btn-white rank-link">THRE3RIC ID로 로그인하기</button>' : '');
       paintAll(myCardEl);
       const qb = this.$('rankIdBtn');
       if (qb) qb.onclick = () => { SoundEngine.playClick(); IdLink.prepareFind(); IdLink.t3.open().catch(() => {}); };
